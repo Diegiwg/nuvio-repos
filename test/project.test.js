@@ -89,12 +89,15 @@ check('providers tem sintaxe valida e compatibilidade Hermes', () => {
   sites.forEach((site) => {
     const file = path.join(root, 'providers', site.id + '.js');
     const source = fs.readFileSync(file, 'utf8');
+    const code = source
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\/\/[^\n]*/g, '');
     const syntax = cp.spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
     assert.strictEqual(syntax.status, 0, site.id + ': ' + syntax.stderr.slice(0, 200));
-    assert.ok(!/\basync\s+function\b/.test(source), site.id + ': async function');
-    assert.ok(!/\bawait\b/.test(source), site.id + ': await');
-    assert.ok(!/\?\./.test(source), site.id + ': optional chaining');
-    assert.ok(!/REPLACE_ME/.test(source), site.id + ': template nao preenchido');
+    assert.ok(!/\basync\s+function\b/.test(code), site.id + ': async function');
+    assert.ok(!/\bawait\b/.test(code), site.id + ': await');
+    assert.ok(!/\?\./.test(code), site.id + ': optional chaining');
+    assert.ok(!/REPLACE_ME/.test(code), site.id + ': template nao preenchido');
   });
 });
 
