@@ -1,0 +1,21 @@
+{
+  "id": "ds-yesmovie",
+  "site": "YesMovie",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:18:00.000Z",
+  "domainsTestados": ["ww1.yesmovies.ag", "ww2.yesmovies.ag"],
+  "endpoints": [
+    "https://www1.yesmovies.ag/",
+    "https://ww2.yesmovies.ag/",
+    "https://ww2.yesmovies.ag/search.html?q=inception",
+    "https://ww2.yesmovies.ag/searching?q=inception&limit=40&offset=0",
+    "https://ww2.yesmovies.ag/movie/inception-2756.html",
+    "https://ww2.yesmovies.ag/movie_episodes/2756",
+    "https://ww2.yesmovies.ag/datas",
+    "https://ployan.me/watch?v="
+  ],
+  "notes": "ww1.yesmovies.ag redireciona para ww2.yesmovies.ag (200). O bundle /js/search.min.<hash>.js revelou a API GET /searching?q=&limit=&offset=, que responde JSON real: Inception -> {t:Inception, s:inception-2756, d:m, y:2010}; a pagina /movie/<slug>.html abre com os servidores 1/2/5. O player e carregado por /js/player.js via POST /datas {m,e,s}, mas essa rota responde 403 com desafio Cloudflare; /movie_episodes/2756 responde 404. O iframe final usa plyURL (base64 de https://ployan.me/watch?v=) com token AES derivado de /cdn-cgi/trace e timestamp, impossivel de gerar fora do navegador. Busca implementada com endpoint real; streams retornam [] com TODO. Sem URL m3u8/mp4 observada.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}
