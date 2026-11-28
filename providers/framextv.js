@@ -142,14 +142,42 @@
   // ------------------------------------------------------------------
   // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
   // ------------------------------------------------------------------
+  // API REAL observada: GET https://api.framextv.cc/api/search?q=<titulo>&type=movie|tv&page=1
+  // Resposta: { success, results: [{ id, title, type, year, poster, ... }] }
   function findMedia(title, mediaType) {
-    console.log('[' + PROVIDER_ID + '] findMedia nao implementado');
-    return Promise.resolve(null);
+    var type = String(mediaType).toLowerCase().indexOf('movie') !== -1 ? 'movie' : 'tv';
+    var url = API + '/api/search?q=' + encodeURIComponent(title) + '&type=' + type + '&page=1';
+    return httpJson(url).then(function (data) {
+      var rows = data && Array.isArray(data.results) ? data.results : [];
+      var row = pickByTitle(rows, title, function (item) { return item && item.title; });
+      if (!row) return null;
+      return { id: row.id, title: row.title || title, type: row.type || type };
+    }).catch(function () { return null; });
   }
 
+  // API REAL observada: GET https://api.framextv.cc/api/stream?type=movie&id=603
+  // ou ?type=tv&id=1396&season=1&episode=1
+  // Resposta: { success, provider, sources: [{ url, quality, type: 'hls', server }], subtitles: [] }
   function getPlayableStreams(media, mediaType, season, episode) {
-    console.log('[' + PROVIDER_ID + '] getPlayableStreams nao implementado');
-    return Promise.resolve([]);
+    if (!media || !media.id) return Promise.resolve([]);
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var url = API + '/api/stream?type=' + (isMovie ? 'movie' : 'tv') +
+      '&id=' + encodeURIComponent(media.id);
+    if (!isMovie) {
+      url += '&season=' + encodeURIComponent(season || 1) +
+        '&episode=' + encodeURIComponent(episode || 1);
+    }
+    return httpJson(url).then(function (data) {
+      var rows = data && Array.isArray(data.sources) ? data.sources : [];
+      var streams = [];
+      for (var i = 0; i < rows.length; i++) {
+        var source = rows[i];
+        if (!source || !source.url) continue;
+        streams.push(makeStream(source.url, source.quality || '1080p',
+          PROVIDER_NAME + ' • ' + (source.server || data.provider || 'HLS')));
+      }
+      return streams;
+    }).catch(function () { return []; });
   }
 
   // ------------------------------------------------------------------

@@ -1,0 +1,17 @@
+{
+  "id": "3eyedraven",
+  "site": "https://3eyedraven.watch",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T22:34:46.000Z",
+  "domainsTestados": [
+    "3eyedraven.watch"
+  ],
+  "endpoints": [],
+  "notes": "Questao de alcance: homepage respondeu 403 com Cloudflare (HTML de desafio). Nenhum endpoint de busca ou player observado; provider e stub que retorna []. Rever se o site sair do Cloudflare.",
+  "version": 1,
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": []
+}

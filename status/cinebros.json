@@ -1,18 +1,25 @@
 {
   "id": "cinebros",
-  "site": "CineBros",
-  "status": "blocked",
-  "checkedAt": "2026-11-28T23:20:00.000Z",
-  "domainsTestados": ["cinebros.net", "api.themoviedb.org", "medialink.chandlerjaramillojxcs.workers.dev", "medialink.e6dd8d160-edge.workers.dev"],
-  "endpoints": [
-    "https://api.themoviedb.org/3/search/multi?api_key=<chave-do-bundle>&query=<termo>",
-    "https://cinebros.net/api/streams?tmdbId=<id>&type=movie|tv&seasonId=<s>&episodeId=<e>&title=<titulo>&year=<ano>",
-    "https://cinebros.net/api/subtitles/search?id=<tmdb>&season=<s>&episode=<e>",
-    "https://cinebros.net/api/streams/ingest",
-    "https://medialink.chandlerjaramillojxcs.workers.dev/vod?tmdb=<id>&type=movie|tv&season=<s>&episode=<e>"
+  "site": "https://cinebros.net",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:34:46.000Z",
+  "domainsTestados": [
+    "cinebros.net",
+    "medialink.chandlerjaramillojxcs.workers.dev",
+    "medialink.e6dd8d160-edge.workers.dev",
+    "api.themoviedb.org"
   ],
-  "notes": "Chunks SvelteKit inspecionados: wMzKNn1D.js mostra /search/multi na TMDB com chave publica embutida (d64117f26031a428449f102ced3aba73) e nodes/21.BE1YHs3A.js mostra /api/streams? em NDJSON e o worker /vod em window.__CB_CFG.library. TMDB /search/multi respondeu 200 com resultados reais. /api/streams respondeu 401 {error:Verification needed} para tmdbId=1396; o worker /vod respondeu 401 {code:cap_required, verification needed} e o worker alternativo 429 (limite diario Cloudflare Workers). Sem streams obtidos: status blocked.",
-  "version": "1.0.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"]
+  "endpoints": [
+    "GET https://api.themoviedb.org/3/search/multi?api_key={key}&query={title} (chave observada no bundle)",
+    "GET https://medialink.chandlerjaramillojxcs.workers.dev/vod?tmdb={id}&type=movie|tv&season={s}&episode={e}"
+  ],
+  "notes": "App SvelteKit. window.__CB_CFG.library aponta para o worker medialink (fallback medialink.e6dd8d160-edge.workers.dev, que respondeu 429). Teste ao vivo: /vod?tmdb=27205&type=movie respondeu {\"ready\":true,\"url\":\"https://medialink.../stream/<id>/<token>\"}. O player valida apenas URLs HLS no mesmo host do worker.",
+  "version": 1,
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }

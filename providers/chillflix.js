@@ -144,7 +144,7 @@
     return httpRequest(url).then(function (html) {
       if (typeof html !== 'string') return null;
       var rows = [];
-      var re = /href="\/(movie|tv)\/(\d+)"[^>]*>([\s\S]{0,600}?)<\/a>/g;
+      var re = /data-id="(\d+)"\s+data-type="(movie|tv)"[\s\S]{0,3000}?<h3[^>]*>([\s\S]{0,300}?)<\/h3>/g;
       var match = re.exec(html);
       while (match !== null) {
         var name = String(match[3] || '')
@@ -152,7 +152,7 @@
           .replace(/&(?:amp|quot|#\d+);/g, ' ')
           .replace(/\s+/g, ' ')
           .trim();
-        rows.push({ id: match[2], type: match[1], title: name || match[2] });
+        rows.push({ id: match[1], type: match[2], title: name || match[1] });
         match = re.exec(html);
       }
       var candidates = [];

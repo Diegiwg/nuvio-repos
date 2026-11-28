@@ -1,0 +1,22 @@
+{
+  "id": "mapple",
+  "site": "https://mapple.fun",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T22:34:46.000Z",
+  "domainsTestados": [
+    "mapple.fun",
+    "mapple.uk"
+  ],
+  "endpoints": [
+    "POST https://mapple.fun/api/ui/session (bootstrap de token, observado no HTML)",
+    "POST https://mapple.fun/api/encrypt (observado no chunk, exige endpoint/token)",
+    "POST https://mapple.fun/api/media-session (observado no chunk, exige token)"
+  ],
+  "notes": "Site acessivel (Next.js, paginas /watch/movie/{id} server-rendered). A API de streams e protegida por tokens e criptografia no cliente; nenhum HLS direto observado. Provider e stub seguro que retorna [].",
+  "version": 1,
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": []
+}

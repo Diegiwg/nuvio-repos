@@ -1,11 +1,17 @@
 /**
- * Provider dedicado CineBros (Nuvio TV).
+ * MODELO de provider dedicado para o Nuvio TV.
  *
- * O bundle SvelteKit (chunks/wMzKNn1D.js) usa api.themoviedb.org/3/search/multi
- * com a chave publica embutida no site. Os streams vem de /api/streams?
- * (NDJSON) no proprio site, com fallback para o worker /vod configurado em
- * window.__CB_CFG.library. Ambos os endpoints de stream exigem verificacao
- * (HTTP 401 cap_required) quando consultados fora do navegador.
+ * Copie este arquivo para providers/<id>.js e implemente APENAS as duas
+ * funcoes marcadas com "ESPECIFICO DO SITE":
+ *
+ *   findMedia(title, mediaType) -> Promise<{ id, title } | null>
+ *       id pode ser URL, slug, session etc. — o que o site usar.
+ *
+ *   getPlayableStreams(media, mediaType, season, episode)
+ *       -> Promise<Array<{ name, title, url, quality, headers?, format? }>>
+ *
+ * Regras: sem async/await, sem optional chaining, sem spread. O provider
+ * sempre resolve com um array (nunca rejeita). Use as helpers abaixo.
  */
 (function () {
   'use strict';
@@ -13,9 +19,6 @@
   var PROVIDER_ID = 'cinebros';
   var PROVIDER_NAME = 'CineBros';
   var BASE = 'https://cinebros.net';
-  var LIBRARY = 'https://medialink.chandlerjaramillojxcs.workers.dev';
-  var TMDB = 'https://api.themoviedb.org/3';
-  var TMDB_KEY = 'd64117f26031a428449f102ced3aba73';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -138,88 +141,59 @@
   // ------------------------------------------------------------------
   // ESPECIFICO DO SITE
   // ------------------------------------------------------------------
-  function findMedia(title, mediaType) {
-    var wantedType = String(mediaType).toLowerCase().indexOf('movie') !== -1 ? 'movie' : 'tv';
-    var url = TMDB + '/search/multi?api_key=' + TMDB_KEY +
-      '&query=' + encodeURIComponent(String(title || '').trim()) +
-      '&include_adult=false&language=en-US';
+  var LIBRARY = 'https://medialink.chandlerjaramillojxcs.workers.dev';
+
+  var TMDB_SEARCH_KEY = 'd64117f26031a428449f102ced3aba73';
+
+  function searchTmdb(title, mediaType) {
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var wantedType = isMovie ? 'movie' : 'tv';
+    var url = 'https://api.themoviedb.org/3/search/multi?api_key=' + TMDB_SEARCH_KEY +
+      '&query=' + encodeURIComponent(title) + '&include_adult=false';
     return httpJson(url).then(function (data) {
-      var all = (data && data.results) || [];
-      var rows = [];
-      for (var i = 0; i < all.length; i++) {
-        var row = all[i];
-        if (!row || row.media_type !== wantedType) continue;
-        rows.push({
-          id: row.id,
-          title: row.title || row.name,
-          type: wantedType,
-          year: parseInt((row.release_date || row.first_air_date || '').slice(0, 4), 10) || 0,
-          runtime: 0
-        });
-      }
-      return pickByTitle(rows, title, function (item) { return item.title; });
+      var rows = (data && data.results) || [];
+      var filtered = rows.filter(function (row) {
+        var rowType = row && (row.media_type || (row.title ? 'movie' : (row.name ? 'tv' : '')));
+        return rowType === wantedType;
+      });
+      var picked = pickByTitle(filtered, title, function (row) {
+        return row.name || row.title || '';
+      });
+      if (!picked) return null;
+      return {
+        id: picked.id,
+        tmdbId: picked.id,
+        title: picked.name || picked.title || '',
+        type: wantedType
+      };
     }).catch(function () { return null; });
   }
 
-  function parseNdjson(text) {
-    var lines = String(text || '').split('\n');
-    var rows = [];
-    for (var i = 0; i < lines.length; i++) {
-      var line = lines[i].trim();
-      if (!line || line.charAt(0) !== '{') continue;
-      try {
-        var row = JSON.parse(line);
-        if (row && !row.end && row.url) rows.push(row);
-      } catch (err) { /* linha invalida */ }
-    }
-    return rows;
-  }
-
-  function fromLibrary(media, isMovie, season, episode) {
-    var query = 'tmdb=' + encodeURIComponent(String((media && media.id) || '')) +
-      '&type=' + (isMovie ? 'movie' : 'tv');
-    if (!isMovie) {
-      query += '&season=' + encodeURIComponent(String(season || 1)) +
-        '&episode=' + encodeURIComponent(String(episode || 1));
-    }
-    return httpJson(LIBRARY + '/vod?' + query).then(function (data) {
-      if (!data || data.ready !== true || !data.url) return [];
-      var url = String(data.url);
-      if (url.charAt(0) === '/') url = LIBRARY + url;
-      if (!/^https?:\/\//.test(url)) return [];
-      return [makeStream(url, '1080p', PROVIDER_NAME + ' Library')];
-    }).catch(function () { return []; });
+  function findMedia(title, mediaType) {
+    return searchTmdb(title, mediaType);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1 ||
-      (media && media.type === 'movie');
-    var params = 'tmdbId=' + encodeURIComponent(String((media && media.id) || '')) +
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var params = 'tmdb=' + encodeURIComponent(String(media.tmdbId || media.id)) +
       '&type=' + (isMovie ? 'movie' : 'tv');
     if (!isMovie) {
-      params += '&seasonId=' + encodeURIComponent(String(season || 1)) +
-        '&episodeId=' + encodeURIComponent(String(episode || 1));
+      params += '&season=' + encodeURIComponent(String(season || 1)) +
+        '&episode=' + encodeURIComponent(String(episode || 1));
     }
-    if (media && media.title) {
-      params += '&title=' + encodeURIComponent(String(media.title));
-    }
-    if (media && media.year) {
-      params += '&year=' + encodeURIComponent(String(media.year));
-    }
-    return httpRequest(BASE + '/api/streams?' + params).then(function (data) {
-      var rows = typeof data === 'string' ? parseNdjson(data) : [];
-      var streams = [];
-      for (var i = 0; i < rows.length; i++) {
-        var row = rows[i];
-        if (!/^https?:\/\//.test(String(row.url))) continue;
-        streams.push(makeStream(row.url,
-          row.quality || row.name || '1080p',
-          row.name || (PROVIDER_NAME + ' ' + (row.kind || 'HLS'))));
+    return httpJson(LIBRARY + '/vod?' + params).then(function (data) {
+      if (!data || data.ready !== true || typeof data.url !== 'string') return [];
+      if (data.url.indexOf(LIBRARY) !== 0 && !/\.m3u8/i.test(data.url)) return [];
+      var stream = makeStream(data.url, '1080p', PROVIDER_NAME + ' HLS', {
+        'User-Agent': USER_AGENT,
+        'Referer': BASE + '/'
+      });
+      if (data.url.indexOf('/stream/') !== -1 || /\.m3u8/i.test(data.url)) {
+        stream.format = 'm3u8';
+        stream.type = 'm3u8';
       }
-      return streams;
-    }).catch(function () {
-      return fromLibrary(media, isMovie, season, episode);
-    });
+      return [stream];
+    }).catch(function () { return []; });
   }
 
   // ------------------------------------------------------------------

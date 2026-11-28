@@ -1,9 +1,17 @@
 /**
- * Provider dedicado cineruv (Nuvio TV).
+ * MODELO de provider dedicado para o Nuvio TV.
  *
- * O site e um SPA React cujo bundle (/assets/index-CHfnWnr4.js) revela o
- * backend real: https://api.cineruv.website com /api/media/search e
- * /api/stream. As fontes HLS retornadas ja vem pelo proxy assinado do site.
+ * Copie este arquivo para providers/<id>.js e implemente APENAS as duas
+ * funcoes marcadas com "ESPECIFICO DO SITE":
+ *
+ *   findMedia(title, mediaType) -> Promise<{ id, title } | null>
+ *       id pode ser URL, slug, session etc. — o que o site usar.
+ *
+ *   getPlayableStreams(media, mediaType, season, episode)
+ *       -> Promise<Array<{ name, title, url, quality, headers?, format? }>>
+ *
+ * Regras: sem async/await, sem optional chaining, sem spread. O provider
+ * sempre resolve com um array (nunca rejeita). Use as helpers abaixo.
  */
 (function () {
   'use strict';
@@ -11,7 +19,6 @@
   var PROVIDER_ID = 'cineruv';
   var PROVIDER_NAME = 'cineruv';
   var BASE = 'https://cineruv.website';
-  var API = 'https://api.cineruv.website';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -134,54 +141,50 @@
   // ------------------------------------------------------------------
   // ESPECIFICO DO SITE
   // ------------------------------------------------------------------
+  var API = 'https://api.cineruv.website';
+
   function findMedia(title, mediaType) {
-    var wantedType = String(mediaType).toLowerCase().indexOf('movie') !== -1 ? 'movie' : 'tv';
-    var url = API + '/api/media/search?q=' + encodeURIComponent(String(title || '').trim());
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var wantedType = isMovie ? 'movie' : 'tv';
+    var url = API + '/api/media/search?q=' + encodeURIComponent(title);
     return httpJson(url).then(function (data) {
-      var all = (data && data.results) || [];
-      var rows = [];
-      for (var i = 0; i < all.length; i++) {
-        if (all[i] && all[i].type === wantedType) rows.push(all[i]);
-      }
-      var picked = pickByTitle(rows, title, function (row) {
+      var rows = (data && data.results) || [];
+      var filtered = rows.filter(function (row) {
+        return row && row.type === wantedType;
+      });
+      var picked = pickByTitle(filtered, title, function (row) {
         return row.title || row.originalTitle || '';
       });
-      if (!picked) {
-        picked = pickByTitle(all, title, function (row) {
-          return row.title || row.originalTitle || '';
-        });
-      }
       if (!picked) return null;
       return {
         id: picked.id,
-        title: picked.title || picked.originalTitle,
-        type: picked.type || wantedType,
-        year: picked.year || 0
+        tmdbId: picked.id,
+        title: picked.title || picked.originalTitle || '',
+        type: picked.type || wantedType
       };
     }).catch(function () { return null; });
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1 ||
-      (media && media.type === 'movie');
-    var query = 'tmdbId=' + encodeURIComponent(String((media && media.id) || '')) +
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var params = 'tmdbId=' + encodeURIComponent(String(media.tmdbId || media.id)) +
       '&type=' + (isMovie ? 'movie' : 'tv') +
-      '&title=' + encodeURIComponent(String((media && media.title) || '')) +
+      '&title=' + encodeURIComponent(media.title || '') +
       '&language=en';
     if (!isMovie) {
-      query += '&season=' + encodeURIComponent(String(season || 1)) +
+      params += '&season=' + encodeURIComponent(String(season || 1)) +
         '&episode=' + encodeURIComponent(String(episode || 1));
     }
-    return httpJson(API + '/api/stream?' + query).then(function (data) {
-      var rows = (data && data.primarySources) || [];
-      var streams = [];
-      for (var i = 0; i < rows.length; i++) {
-        var source = rows[i];
+    return httpJson(API + '/api/stream?' + params).then(function (data) {
+      var sources = (data && data.primarySources) || [];
+      var out = [];
+      for (var i = 0; i < sources.length; i++) {
+        var source = sources[i];
         if (!source || !source.url || !/^https?:\/\//.test(source.url)) continue;
-        streams.push(makeStream(source.url, source.quality || source.name,
-          source.name || (PROVIDER_NAME + ' ' + source.providerName)));
+        out.push(makeStream(source.url, source.quality || source.name || '',
+          source.name || (PROVIDER_NAME + ' HLS'), source.headers));
       }
-      return streams;
+      return out;
     }).catch(function () { return []; });
   }
 

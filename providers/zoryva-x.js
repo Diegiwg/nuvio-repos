@@ -16,9 +16,9 @@
 (function () {
   'use strict';
 
-  var PROVIDER_ID = 'REPLACE_ME';
-  var PROVIDER_NAME = 'Replace Me';
-  var BASE = 'https://example.com';
+  var PROVIDER_ID = 'zoryva-x';
+  var PROVIDER_NAME = 'Zoryva X';
+  var BASE = 'https://zoryva.me';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -141,13 +141,26 @@
   // ------------------------------------------------------------------
   // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
   // ------------------------------------------------------------------
+  // API REAL observada: GET https://zoryva.me/api/search?q=<titulo>&type=movie|tv
+  // Resposta: { items: [{ id: 'tmdb-603', mediaType, externalId, title, ... }] }
   function findMedia(title, mediaType) {
-    console.log('[' + PROVIDER_ID + '] findMedia nao implementado');
-    return Promise.resolve(null);
+    var type = String(mediaType).toLowerCase().indexOf('movie') !== -1 ? 'movie' : 'tv';
+    var url = BASE + '/api/search?q=' + encodeURIComponent(title) + '&type=' + type;
+    return httpJson(url).then(function (data) {
+      var rows = data && Array.isArray(data.items) ? data.items : [];
+      var row = pickByTitle(rows, title, function (item) { return item && item.title; });
+      if (!row) return null;
+      return { id: row.id, title: row.title || title, mediaType: row.mediaType, externalId: row.externalId };
+    }).catch(function () { return null; });
   }
 
+  // TODO: endpoint de reproducao do Zoryva X nao identificado.
+  // /api/detail?type=movie&id=tmdb-603 responde com metadados, mas o campo
+  // "providers" contem apenas servicos pagos (JustWatch), nao streams HLS/MP4.
+  // Rotas candidatas testadas (/api/stream, /api/sources, /api/servers,
+  // /api/streams) retornam HTML da SPA, nao JSON. Ao descobrir a rota real do
+  // player (provavelmente protegida por login), implementar aqui usando makeStream.
   function getPlayableStreams(media, mediaType, season, episode) {
-    console.log('[' + PROVIDER_ID + '] getPlayableStreams nao implementado');
     return Promise.resolve([]);
   }
 

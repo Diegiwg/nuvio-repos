@@ -1,0 +1,27 @@
+{
+  "id": "movienerds",
+  "site": "https://movienerds.site",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:34:46.000Z",
+  "domainsTestados": [
+    "movienerds.site",
+    "vidflix.live",
+    "movieplex.online",
+    "api.movienerds.online",
+    "api.themoviedb.org"
+  ],
+  "endpoints": [
+    "GET https://api.themoviedb.org/3/search/multi?api_key={key}&query={title} (chave observada no bundle)",
+    "GET https://api.movienerds.online/api/stream?tmdbId={id}&type=movie|tv&title={title}&season={s}&episode={e}&language=en",
+    "GET https://api.movienerds.online/api/stream/subtitles?tmdbId={id}&type=movie|tv"
+  ],
+  "notes": "SPA; /api/stream exige headers x-client-app=movienerds e x-app-key=mn_sec_2026_stream_auth (observados no JS). Teste ao vivo: 200 com 11 sources, activeSource e 25 legendas. /api/search sem esses headers respondeu 403; a busca usa TMDB direto com a chave do bundle. Sem tmdbId a API responde 400, por isso findMedia resolved via TMDB.",
+  "version": 1,
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "m3u8"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "vivarium",
+  "site": "Vivarium",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:15:00.000Z",
+  "domainsTestados": ["vivarium.st", "vivarium.cx"],
+  "endpoints": [
+    "https://vivarium.st/",
+    "https://vivarium.cx/",
+    "https://vivarium.st/_next/static/chunks/1e8bd211627ce571.js"
+  ],
+  "notes": "Ambos os dominios respondem 200 com HTML identico de app Next.js (sem __NEXT_DATA__). O unico script e ofuscado: o chunk 1e8bd211627ce571.js decodifica uma URL via XOR e depois usa WASM + eval para carregar o codigo real, sem expor rotas de API em texto claro. Websearch nao encontrou scraper publico. Nenhum endpoint de busca ou player foi observado respondendo; provider e stub que retorna [].",
+  "version": 1,
+  "supportedTypes": [],
+  "formats": []
+}
