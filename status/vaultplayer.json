@@ -3,35 +3,35 @@
   "site": "VaultPlayer",
   "status": "verified",
   "checkedAt": "2026-11-28T22:42:57Z",
-  "domainsTestados": ["vaultplayer.co.uk", "vidapi.ru (referenciado no HTML, nao chamado diretamente)"],
+  "domainsTestados": ["vaultplayer.co.uk", "vidapi.ru (referenced in HTML, not called directly)"],
   "endpoints": [
     {
       "method": "GET",
       "url": "https://vaultplayer.co.uk/tmdb_proxy.php?path=%2Fsearch%2Fmovie%3Fquery%3DShawshank...",
-      "observed": "HTTP 200, JSON com results (The Shawshank Redemption, id 278)"
+      "observed": "HTTP 200, JSON with results (The Shawshank Redemption, id 278)"
     },
     {
       "method": "GET",
       "url": "https://vaultplayer.co.uk/tmdb_proxy.php?path=/movie/<id>/external_ids",
-      "observed": "Viisto no JS da pagina para converter TMDB id em IMDb id"
+      "observed": "Seen in the page JS to convert a TMDB id to an IMDb id"
     },
     {
       "method": "POST",
       "url": "https://vaultplayer.co.uk/playback_grant.php",
-      "observed": "HTTP 200 {ok:true}, define cookie vp_playback_grant"
+      "observed": "HTTP 200 {ok:true}, sets the vp_playback_grant cookie"
     },
     {
       "method": "GET",
       "url": "https://vaultplayer.co.uk/resolve_stream.php?imdb=<tt>&type=movie|tv&season=<s>&episode=<e>",
-      "observed": "HTTP 200 com streams: 1 token HLS (provider framextv) + 6 embeds de terceiros; sem o cookie responde 403 missing_playback_grant"
+      "observed": "HTTP 200 with streams: 1 HLS token (provider framextv) + 6 third-party embeds; without the cookie it responds with 403 missing_playback_grant"
     },
     {
       "method": "GET",
       "url": "https://vaultplayer.co.uk/vod_hls_proxy.php?token=<token>",
-      "observed": "HTTP 200, content-type application/vnd.apple.mpegurl, playlist #EXTM3U com segmentos via proxy"
+      "observed": "HTTP 200, content-type application/vnd.apple.mpegurl, #EXTM3U playlist with segments via proxy"
     }
   ],
-  "notes": "Busca e reproducao confirmadas com dados reais. O provider so usa o stream HLS (token -> vod_hls_proxy.php), ignorando os embeds. Resolve exige cookie de grant obtido via POST /playback_grant.php; ambas as chamadas usam credentials:'include'.",
+  "notes": "Search and playback confirmed with real data. The provider only uses the HLS stream (token -> vod_hls_proxy.php), ignoring the embeds. Resolve requires a grant cookie obtained via POST /playback_grant.php; both calls use credentials:'include'.",
   "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]

@@ -5,15 +5,15 @@
   "checkedAt": "2026-11-28T22:58:00.000Z",
   "domainsTestados": ["svstream.cc", "nomorflix.cc", "diostream.cc"],
   "endpoints": [
-    "https://svstream.cc/ (200, SPA React identica as irma): api.js?v=kr-k261124qfu-035677921b ofuscado)",
-    "https://nomorflix.cc/ (200, mesma SPA com outro branding)",
-    "https://diostream.cc/ (200, mesma SPA com outro branding)",
-    "https://svstream.cc/api/search?q=matrix (200, apenas HTML da SPA)",
-    "https://svstream.cc/api/v1/search?q=matrix (200, apenas HTML da SPA)",
-    "https://svstream.cc/api/stream/movie/603 (200, apenas HTML da SPA)",
-    "https://svstream.cc/api.js?v=kr-k261124qfu-035677921b (200, 327 KB ofuscados)"
+    "https://svstream.cc/ (200, React SPA identical to its siblings; api.js?v=kr-k261124qfu-035677921b obfuscated)",
+    "https://nomorflix.cc/ (200, same SPA with different branding)",
+    "https://diostream.cc/ (200, same SPA with different branding)",
+    "https://svstream.cc/api/search?q=matrix (200, only SPA HTML)",
+    "https://svstream.cc/api/v1/search?q=matrix (200, only SPA HTML)",
+    "https://svstream.cc/api/stream/movie/603 (200, only SPA HTML)",
+    "https://svstream.cc/api.js?v=kr-k261124qfu-035677921b (200, 327 KB obfuscated)"
   ],
-  "notes": "Os tres dominios respondem, mas sao SPAS com api.js ofuscado (array de strings + RC4); nenhuma rota /api testada devolveu JSON e nao foi possivel identificar host de API. Sem endpoint real confirmado, o provider e um stub seguro que retorna [] com TODO. classificado como stub.",
+  "notes": "All three domains respond, but they are SPAs with an obfuscated api.js (string array + RC4); no tested /api route returned JSON and no API host could be identified. With no confirmed real endpoint, the provider is a safe stub that returns [] with a TODO. Classified as stub.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []

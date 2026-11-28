@@ -1,16 +1,16 @@
 /**
- * Provider dedicated do Nuvio TV — SvStream (https://svstream.cc).
+ * Dedicated Nuvio TV provider — SvStream (https://svstream.cc).
  *
- * Situacao observada: svstream.cc, nomorflix.cc e diostream.cc respondem 200
- * com um SPA React identico (home.build.js / app.build.js / api.js), mas todo
- * o modulo de API vem ofuscado (RC4 + array de strings) e nenhum endpoint
- * /api/... respondeu com JSON — todas as rotas testadas devolvem o HTML do SPA.
+ * Observed situation: svstream.cc, nomorflix.cc, and diostream.cc respond with 200
+ * with an identical React SPA (home.build.js / app.build.js / api.js), but the entire
+ * API module is obfuscated (RC4 + string array) and no /api/... endpoint
+ * responded with JSON — all tested routes returned SPA HTML.
  *
- * Provider seguro (stub): nao inventa endpoints e sempre resolve com [].
+ * Safe provider (stub): does not invent endpoints and always resolves with [].
  *
- * TODO: desofuscar api.js?v=... e identificar os endpoints reais de busca e
- * de sources, ou encontrar o dominio de API usado pelo app, antes de ativar.
- * Sem async/await, optional chaining ou spread. Sempre resolve com array.
+ * TODO: deobfuscate api.js?v=... and identify the real search and sources
+ * endpoints, or find the API domain used by the app, before enabling.
+ * No async/await, optional chaining, or spread. Always resolves with an array.
  */
 (function () {
   'use strict';
@@ -34,7 +34,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -138,26 +138,26 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — stub seguro (veja TODO no cabecalho).
+  // SITE-SPECIFIC — safe stub (see TODO in header).
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    // TODO: API de busca ainda nao identificada (api.js ofuscado).
+    // TODO: search API not yet identified (obfuscated api.js).
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: endpoint de sources ainda nao identificado.
+    // TODO: sources endpoint not yet identified.
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

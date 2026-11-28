@@ -11,7 +11,7 @@
     "GET https://vivarium.st/ (200, HTML Next.js com script ofuscado via XOR 91)",
     "GET https://vivarium.st/_next/static/chunks/1e8bd211627ce571.js (200, bundle ofuscado; sem strings /api, fetch, search ou m3u8)"
   ],
-  "notes": "Site no ar e sem Cloudflare, porem e uma SPA com bundle ofuscado/pacoteado. Nao foi possivel observar endpoint de busca ou player. Provider e stub seguro que retorna []. TODO: desofuscar o bundle ou inspecionar a SPA no navegador.",
+  "notes": "The site is online and has no Cloudflare, but it is an SPA with an obfuscated/packed bundle. No search or player endpoint could be observed. The provider is a safe stub that returns []. TODO: deobfuscate the bundle or inspect the SPA in a browser.",
   "version": "0.1.0",
   "supportedTypes": [],
   "formats": []

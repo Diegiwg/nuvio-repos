@@ -7,12 +7,12 @@
   "endpoints": [
     {
       "method": "GET",
-      "url": "https://tonitrus.online/api/movies?q=<titulo>&page=1&limit=5",
+      "url": "https://tonitrus.online/api/movies?q=<title>&page=1&limit=5",
       "observed": "HTTP 200 {movies:[{id,title,tmdbId,...}]}; 'Shawshank' -> The Shawshank Redemption (tmdbId 278)"
     },
     {
       "method": "GET",
-      "url": "https://tonitrus.online/api/tv?q=<titulo>&page=1&limit=5",
+      "url": "https://tonitrus.online/api/tv?q=<title>&page=1&limit=5",
       "observed": "HTTP 200 {shows:[...]}; 'Breaking Bad' -> id 0b8569a0-..., tmdbId 1396"
     },
     {
@@ -23,7 +23,7 @@
     {
       "method": "GET",
       "url": "https://tonitrus.online/api/tv/<showId>/seasons/<season>/episodes",
-      "observed": "HTTP 200 {season:{episodes:[{id,episodeNumber,title,...}]}}; 7 episodios na temporada 1 de Breaking Bad"
+      "observed": "HTTP 200 {season:{episodes:[{id,episodeNumber,title,...}]}}; 7 episodes in season 1 of Breaking Bad"
     },
     {
       "method": "GET",
@@ -31,7 +31,7 @@
       "observed": "HTTP 200 {episode:{mirrors:[{type:'direct',url:'/api/tv/episodes/<id>/direct'}, embeds...], subtitles:[...]}}"
     }
   ],
-  "notes": "Busca e playback confirmados para filmes e series. Sources/mirrors com URL relativa recebem o prefixo https://tonitrus.online; entradas type='embed' (primesrc, vidrock) sao ignoradas por nao serem midia direta.",
+  "notes": "Search and playback confirmed for movies and series. Sources/mirrors with relative URLs get the https://tonitrus.online prefix; type='embed' entries (primesrc, vidrock) are ignored because they are not direct media.",
   "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]

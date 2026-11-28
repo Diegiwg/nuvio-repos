@@ -1,18 +1,18 @@
 /**
- * VidPlay — provider dedicado para o Nuvio TV.
+ * VidPlay — dedicated provider for Nuvio TV.
  *
- * O aplicativo web e um bundle Expo em https://vidplay.to/ ("embeda.vercel.app").
- * Endpoints reais observados no bundle JS:
- *   https://api.themoviedb.org/3/search/movie?query=...&api_key=<chave do app>
- *   https://api.themoviedb.org/3/search/tv?query=...&api_key=<chave do app>
+ * The web app is an Expo bundle at https://vidplay.to/ ("embeda.vercel.app").
+ * Real endpoints observed in the JS bundle:
+ *   https://api.themoviedb.org/3/search/movie?query=...&api_key=<app key>
+ *   https://api.themoviedb.org/3/search/tv?query=...&api_key=<app key>
  *
- * A reproducao e feita por templates de player configuraveis no app. O default
- * observado no bundle e:
+ * Playback is done through player templates configurable in the app. The default
+ * observed in the bundle is:
  *   https://stream.torrentio.to/movie/{TMDBID}
  *   https://stream.torrentio.to/tv/{TMDBID}/{SEASON}/{EPISODE}
- * (o site tambem sugere player.videasy.net nos textos de ajuda). Essas URLs
- * sao paginas de player (iframe), nao arquivos de midia diretos — por isso
- * sao devolvidas com format/type "embed" e nao como m3u8/mp4.
+ * (the site also suggests player.videasy.net in help texts). These URLs
+ * are player pages (iframes), not direct media files — so they are
+ * returned with format/type "embed" and not as m3u8/mp4.
  */
 (function () {
   'use strict';
@@ -39,7 +39,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -143,7 +143,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
@@ -168,20 +168,20 @@
         encodeURIComponent(String(season || 1)) + '/' +
         encodeURIComponent(String(episode || 1)));
     var stream = makeStream(url, '1080p', PROVIDER_NAME + ' • player (embed)');
-    // O site abre estes links dentro de um WebView; nao sao ficheiros de midia.
+    // The site opens these links inside a WebView; they are not media files.
     stream.format = 'embed';
     stream.type = 'embed';
     return Promise.resolve([stream]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

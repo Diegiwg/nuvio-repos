@@ -1,15 +1,15 @@
 /**
- * VaultPlayer — provider dedicado para o Nuvio TV.
+ * VaultPlayer — dedicated provider for Nuvio TV.
  *
- * Endpoints reais observados no HTML/JS de https://vaultplayer.co.uk/:
- *   GET  /tmdb_proxy.php?path=/search/movie?query=...   (busca via TMDB do site)
+ * Real endpoints observed in the HTML/JS of https://vaultplayer.co.uk/:
+ *   GET  /tmdb_proxy.php?path=/search/movie?query=...   (search via the site's TMDB)
  *   GET  /tmdb_proxy.php?path=/movie/<id>/external_ids  (TMDB id -> IMDb id)
  *   POST /playback_grant.php                            (cookie vp_playback_grant)
  *   GET  /resolve_stream.php?imdb=tt...&type=movie|tv&season=&episode=
- *   GET  /vod_hls_proxy.php?token=<token>               (playlist HLS / proxy de segmentos)
+ *   GET  /vod_hls_proxy.php?token=<token>               (HLS playlist / segment proxy)
  *
- * O resolve devolve streams "hls" (token) e varios "iframe" (sites de terceiros).
- * Somente os HLS são utilizados aqui, porque são os unicos com URL de midia direta.
+ * The resolve endpoint returns "hls" streams (token) and several "iframe" ones (third-party sites).
+ * Only the HLS streams are used here, because they are the only ones with a direct media URL.
  */
 (function () {
   'use strict';
@@ -33,7 +33,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -138,16 +138,16 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function tmdbProxy(path) {
     return httpJson(BASE + '/tmdb_proxy.php?path=' + encodeURIComponent(path));
   }
 
-  // Busca hors-site: guarda o cookie do grant mesmo em runtimes que nao mantem
-  // automaticamente o jar de cookies entre chamadas fetch (ex.: Node).
+  // Out-of-band search: stores the grant cookie even in runtimes that do not keep
+  // a cookie jar automatically across fetch calls (e.g. Node).
   function fetchJsonWithCookie(url, method, cookie) {
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     var headers = Object.assign({}, HEADERS, { 'Accept': 'application/json' });
     if (cookie) headers.Cookie = cookie;
     return fetch(url, {
@@ -192,7 +192,7 @@
 
   function getPlayableStreams(media, mediaType, season, episode) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    // O site exige um cookie de sessao (vp_playback_grant) para liberar o resolve.
+    // The site requires a session cookie (vp_playback_grant) to allow resolve.
     var grantCookie = '';
     return fetchJsonWithCookie(BASE + '/playback_grant.php', 'POST').then(function (grant) {
       var match = String(grant.setCookie || '').match(/vp_playback_grant=[^;]+/);
@@ -220,13 +220,13 @@
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

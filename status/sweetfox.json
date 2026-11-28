@@ -5,7 +5,7 @@
   "checkedAt": "2026-11-28T22:56:00.000Z",
   "domainsTestados": ["sweetfox.st", "sweetfox.app", "111flix.net"],
   "endpoints": [
-    "https://sweetfox.st/tmdb/search/multi?query=<titulo>&language=en-US",
+    "https://sweetfox.st/tmdb/search/multi?query=<title>&language=en-US",
     "https://sweetfox.st/tmdb/<movie|tv>/<tmdbId>?language=en-US",
     "https://player.vidqueen.st/embed/movie/<tmdbId>",
     "https://vidbolt.pro/movie/<tmdbId>?autoPlay=true",
@@ -13,7 +13,7 @@
     "https://vidlink.pro/movie/<tmdbId>?autoplay=true",
     "https://api.vidqueen.st/movie?id=<tmdbId>&mode=json (410 Gone)"
   ],
-  "notes": "SPA com catalogo local e kino.js sobrescrevendo liveApi para o proxy proprio /tmdb/...; /tmdb/search/multi?query=avatar respondeu JSON TMDB real. O mesmo arquivo lista os players usados no watch page (VidQueen, VidGold, VidMario, VidBolt, Cinezo, Vidora, Vidlink, Vidup, VsEmbed), todos com paginas HTTP 200 observadas. A API direta api.vidqueen.st/movie?id=19995&mode=json respondeu 410, entao nao ha HLS direto extraivel; provider devolve as URLs dos players (format embed). sweetfox.app redireciona para sweetfox.st; 111flix.net e outro clone Next.js da mesma familia.",
+  "notes": "SPA with a local catalog and kino.js overriding liveApi to its own /tmdb/... proxy; /tmdb/search/multi?query=avatar returned real TMDB JSON. The same file lists the players used on the watch page (VidQueen, VidGold, VidMario, VidBolt, Cinezo, Vidora, Vidlink, Vidup, VsEmbed), all with observed HTTP 200 pages. The direct API api.vidqueen.st/movie?id=19995&mode=json responded with 410, so there is no extractable direct HLS; the provider returns the player URLs (embed format). sweetfox.app redirects to sweetfox.st; 111flix.net is another Next.js clone of the same family.",
   "version": 1,
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]

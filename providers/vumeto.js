@@ -1,13 +1,13 @@
 /**
- * Provider dedicado para o Nuvio TV — Vumeto (vumeto.live).
+ * Dedicated provider for Nuvio TV — Vumeto (vumeto.live).
  *
- * Endpoints reais observados respondendo dados:
- *   GET https://vumeto.live/api/search?q=<titulo>            -> {items:[...]}
- *   GET https://player.vumeto.live/embed/movie/<id>          -> HTML com
+ * Real endpoints observed responding with data:
+ *   GET https://vumeto.live/api/search?q=<title>            -> {items:[...]}
+ *   GET https://player.vumeto.live/embed/movie/<id>          -> HTML with
  *       <meta name="vumeto-session" content="..."> e providers
  *   GET https://player.vumeto.live/_player/resolve?type=movie&id=<id>&provider=stream-library
  *       (header X-Vumeto-Session) -> {sources:[{url,label,quality,...}]}
- * Tambem suporta type=tv com season/episode.
+ * Also supports type=tv with season/episode.
  */
 (function () {
   'use strict';
@@ -34,7 +34,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -138,7 +138,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var wantMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
@@ -207,7 +207,7 @@
       var match = text.match(/name="vumeto-session"\s+content="([^"]+)"/);
       if (!match) match = text.match(/content="([^"]+)"\s+name="vumeto-session"/);
       var token = match ? match[1] : '';
-      if (!token) throw new Error('sem sessao do player');
+      if (!token) throw new Error('no player session');
       return collect(0, token, []);
     }).catch(function (err) {
       console.log('[vumeto] ' + (err && err.message ? err.message : String(err)));
@@ -218,9 +218,9 @@
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

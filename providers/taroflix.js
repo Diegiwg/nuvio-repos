@@ -1,18 +1,18 @@
 /**
- * TaroFlix / Cinetaro — provider dedicado (STUB).
+ * TaroFlix / Cinetaro — dedicated provider (STUB).
  *
- * Pesquisa real (2026-11-28):
- *  - https://taroflix.net/ responde 200 (Next.js SSR) e usa IDs TMDB em /watch/<id>?media_type=movie|tv.
- *  - O JS do site (__next/static/chunks/0mmvdn6-7h3zu.js) faz a busca com
+ * Actual research (2026-11-28):
+ *  - https://taroflix.net/ responds with 200 (Next.js SSR) and uses TMDB IDs in /watch/<id>?media_type=movie|tv.
+ *  - The site's JS (__next/static/chunks/0mmvdn6-7h3zu.js) searches with
  *    https://api.themoviedb.org/3/search/multi?api_key=61e2290429798c561450eb56b26de19b&query=... (200 OK).
- *  - O player e carregado via https://starkio.cyou/api/cinero/movie/<id> e
- *    https://starkio.cyou/api/cinero/tv/<id>/<temporada>/<episodio> (HTML 200), que lista
- *    servidores em https://starkio.cyou/api/proxy?server=<nome>&tmdb=<id>&type=movie|tv.
- *  - /api/proxy responde 200, mas somente com {"enc":"..."} cifrado e aviso explicito de
- *    que acesso automatizado/extracao de streams nao e permitido (decrypt.wasm).
- *    Sem quebrar essa protecao nao ha URL m3u8/mp4 publica: provider permanece stub.
+ *  - The player is loaded via https://starkio.cyou/api/cinero/movie/<id> and
+ *    https://starkio.cyou/api/cinero/tv/<id>/<season>/<episode> (HTML 200), which lists
+ *    servers at https://starkio.cyou/api/proxy?server=<name>&tmdb=<id>&type=movie|tv.
+ *  - /api/proxy responds with 200, but only with encrypted {"enc":"..."} and an explicit warning
+ *    that automated access/stream extraction is not permitted (decrypt.wasm).
+ *    Without bypassing this protection there is no public m3u8/mp4 URL: the provider remains a stub.
  *
- * Regras: sem async/await, sem optional chaining, sem spread. Sempre resolve array.
+ * Rules: no async/await, no optional chaining, no spread. Always resolves with an array.
  */
 (function () {
   'use strict';
@@ -36,7 +36,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -139,7 +139,7 @@
     return next();
   }
 
-  // Streams cifrados no host starkio.cyou — sem URL reproduzivel publica.
+  // Encrypted streams on the starkio.cyou host — no public playable URL.
   function findMedia(title, mediaType) {
     return Promise.resolve(null);
   }
@@ -150,9 +150,9 @@
 
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

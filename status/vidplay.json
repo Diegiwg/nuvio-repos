@@ -3,25 +3,25 @@
   "site": "VidPlay",
   "status": "verified",
   "checkedAt": "2026-11-28T22:42:57Z",
-  "domainsTestados": ["vidplay.to", "api.themoviedb.org", "stream.torrentio.to", "player.videasy.net (referenciado no app)"],
+  "domainsTestados": ["vidplay.to", "api.themoviedb.org", "stream.torrentio.to", "player.videasy.net (referenced in the app)"],
   "endpoints": [
     {
       "method": "GET",
-      "url": "https://api.themoviedb.org/3/search/movie?query=<titulo>&api_key=<chave do bundle>",
-      "observed": "HTTP 200, total_results=5 para 'Shawshank', primeiro resultado The Shawshank Redemption. Chave 3dad22d2c1a95c5a3ae50e086423de85 lida do bundle Expo."
+      "url": "https://api.themoviedb.org/3/search/movie?query=<title>&api_key=<key from bundle>",
+      "observed": "HTTP 200, total_results=5 for 'Shawshank', first result The Shawshank Redemption. Key 3dad22d2c1a95c5a3ae50e086423de85 read from the Expo bundle."
     },
     {
       "method": "GET",
-      "url": "https://api.themoviedb.org/3/search/tv?query=<titulo>&api_key=<chave do bundle>",
-      "observed": "Construido no bundle; mesma chave TMDB do app"
+      "url": "https://api.themoviedb.org/3/search/tv?query=<title>&api_key=<key from bundle>",
+      "observed": "Built in the bundle; same TMDB key as the app"
     },
     {
       "method": "GET",
       "url": "https://stream.torrentio.to/movie/{TMDBID} e /tv/{TMDBID}/{SEASON}/{EPISODE}",
-      "observed": "HTTP 200, pagina de player Video.js (HTML, nao m3u8) — e o template de embed default configurado no app"
+      "observed": "HTTP 200, Video.js player page (HTML, not m3u8) — the default embed template configured in the app"
     }
   ],
-  "notes": "VidPlay e um app Expo que faz a busca diretamente na API TMDB com chave embutida e abre URLs de player configuraveis (default stream.torrentio.to, alternativa player.videasy.net). Nao ha endpoint publico de streams diretos: o provider devolve a URL real do player com format/type 'embed'. `/api/settings`, `/api/watchlist`, etc. exigem token de usuario.",
+  "notes": "VidPlay is an Expo app that searches the TMDB API directly with an embedded key and opens configurable player URLs (default stream.torrentio.to, alternative player.videasy.net). There is no public direct-stream endpoint: the provider returns the real player URL with format/type 'embed'. `/api/settings`, `/api/watchlist`, etc. require a user token.",
   "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]
