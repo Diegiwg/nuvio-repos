@@ -1066,6 +1066,150 @@
         "mp4"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=allaboutmovies.pages.dev&sz=128"
+    },
+    {
+      "id": "ds-filmo",
+      "name": "Filmo",
+      "description": "[verified] filmo.to. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-filmo.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=filmo.to&sz=128"
+    },
+    {
+      "id": "ds-play4u",
+      "name": "Play4u",
+      "description": "[verified] play4u.org. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-play4u.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=play4u.org&sz=128"
+    },
+    {
+      "id": "ds-onionplay",
+      "name": "OnionPlay",
+      "description": "[blocked] onionplay.ae. blocked: Site WordPress DooPlay: o HTML da homepage revela as rotas /wp-json/dooplay/search/, /wp-admin/admin-ajax.php e /?s=, mas todas as tentativas de busca responderam 403 com 'Just a moment...' (Cloudflare Challenge",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-onionplay.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=onionplay.ae&sz=128"
+    },
+    {
+      "id": "ds-azmovies",
+      "name": "AZMovies",
+      "description": "[blocked] azmovies.to. blocked: A homepage redireciona para /verify com a pagina 'Verifying your browser - AZMovies' (verificacao de navegador/Cloudflare). Nao ha HTML de catalogo, formulario de busca ou player accessivel via curl com User-Age",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-azmovies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=azmovies.to&sz=128"
+    },
+    {
+      "id": "ds-m4uhd",
+      "name": "M4uHD",
+      "description": "[verified] m4uhd.vip. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-m4uhd.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=m4uhd.vip&sz=128"
+    },
+    {
+      "id": "ds-fsharetv",
+      "name": "FshareTV",
+      "description": "[verified] fsharetv.co. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-fsharetv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=fsharetv.co&sz=128"
+    },
+    {
+      "id": "ds-levidia",
+      "name": "Levidia",
+      "description": "[verified] levidia.ch. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-levidia.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=levidia.ch&sz=128"
+    },
+    {
+      "id": "ds-subsl",
+      "name": "SubSL",
+      "description": "[verified] subsl.top. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-subsl.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=subsl.top&sz=128"
     }
   ],
   "scrapers": [
@@ -2130,6 +2274,150 @@
         "mp4"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=allaboutmovies.pages.dev&sz=128"
+    },
+    {
+      "id": "ds-filmo",
+      "name": "Filmo",
+      "description": "[verified] filmo.to. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-filmo.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=filmo.to&sz=128"
+    },
+    {
+      "id": "ds-play4u",
+      "name": "Play4u",
+      "description": "[verified] play4u.org. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-play4u.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=play4u.org&sz=128"
+    },
+    {
+      "id": "ds-onionplay",
+      "name": "OnionPlay",
+      "description": "[blocked] onionplay.ae. blocked: Site WordPress DooPlay: o HTML da homepage revela as rotas /wp-json/dooplay/search/, /wp-admin/admin-ajax.php e /?s=, mas todas as tentativas de busca responderam 403 com 'Just a moment...' (Cloudflare Challenge",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-onionplay.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=onionplay.ae&sz=128"
+    },
+    {
+      "id": "ds-azmovies",
+      "name": "AZMovies",
+      "description": "[blocked] azmovies.to. blocked: A homepage redireciona para /verify com a pagina 'Verifying your browser - AZMovies' (verificacao de navegador/Cloudflare). Nao ha HTML de catalogo, formulario de busca ou player accessivel via curl com User-Age",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-azmovies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=azmovies.to&sz=128"
+    },
+    {
+      "id": "ds-m4uhd",
+      "name": "M4uHD",
+      "description": "[verified] m4uhd.vip. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-m4uhd.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=m4uhd.vip&sz=128"
+    },
+    {
+      "id": "ds-fsharetv",
+      "name": "FshareTV",
+      "description": "[verified] fsharetv.co. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-fsharetv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=fsharetv.co&sz=128"
+    },
+    {
+      "id": "ds-levidia",
+      "name": "Levidia",
+      "description": "[verified] levidia.ch. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-levidia.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=levidia.ch&sz=128"
+    },
+    {
+      "id": "ds-subsl",
+      "name": "SubSL",
+      "description": "[verified] subsl.top. verificado e online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-subsl.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=subsl.top&sz=128"
     }
   ]
 }
