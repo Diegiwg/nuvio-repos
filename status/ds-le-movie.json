@@ -1,0 +1,18 @@
+{
+  "id": "ds-le-movie",
+  "site": "LE MOVIE",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:18:00.000Z",
+  "domainsTestados": ["lemovie.site"],
+  "endpoints": [
+    "https://lemovie.site/assets/index-Dx8Fg-5C.js",
+    "https://lemovie.site/api/tmdb/search/multi?_catalogue_rev=day1&api_key=a41c910ae2d967cf648de17110b7f99e&query=interstellar&language=en-US",
+    "https://lemovie.site/api/bolt-self/movie/157336",
+    "https://lemovie.site/api/check/movie/157336",
+    "https://lemovie.site/embed/movie/157336?autoPlay=true"
+  ],
+  "notes": "Bundle /assets/index-Dx8Fg-5C.js mostra o proxy TMDB propriedade do site (YE='/api/tmdb', chave publica embutida). GET /api/tmdb/search/multi?...query=interstellar retornou JSON real do TMDB com Interstellar (id 157336, media_type movie) e 20+ resultados. Busca confirmada com resposta observada. Player nao confirmado: /api/bolt-self/movie/157336 respondeu 502, /api/check/movie/157336 e /embed/movie/157336 responderam 404; os players reais parecem ser embeds externos (vidlink.pro, vidfast.vc, vidrock.net). getPlayableStreams e TODO que retorna [].",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}
