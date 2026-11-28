@@ -51,61 +51,76 @@ check('varredura de dominios cobre todos os sites', () => {
   assert.strictEqual(Object.keys(reachability.hosts).length, hosts.size);
 });
 
-check('todo site tem provider e status', () => {
-  sites.forEach((site) => {
-    assert.ok(fs.existsSync(path.join(root, 'providers', site.id + '.js')),
-      'provider ausente: ' + site.id);
-    assert.ok(fs.existsSync(path.join(root, 'status', site.id + '.json')),
-      'status ausente: ' + site.id);
+const report = require(path.join(root, 'scripts', 'validate-sites')).validateAll();
+const byId = {};
+report.forEach((entry) => { byId[entry.id] = entry; });
+const included = report.filter((entry) => entry.decision === 'enabled' || entry.decision === 'disabled');
+const manifestIds = new Set(manifest.providers.map((entry) => entry.id));
+
+check('relatorio cobre todos os sites com decisao e motivo', () => {
+  assert.strictEqual(report.length, sites.length);
+  const allowed = ['enabled', 'disabled', 'invalid', 'off'];
+  report.forEach((entry) => {
+    assert.ok(allowed.indexOf(entry.decision) !== -1, 'decisao invalida: ' + entry.id);
+    assert.ok(typeof entry.reason === 'string' && entry.reason.length > 0,
+      'sem motivo: ' + entry.id);
   });
 });
 
-check('status tem campos obrigatorios e valores validos', () => {
-  const allowed = ['verified', 'unverified', 'blocked', 'dead', 'stub', 'error'];
-  sites.forEach((site) => {
-    const status = JSON.parse(fs.readFileSync(path.join(root, 'status', site.id + '.json'), 'utf8'));
-    assert.strictEqual(status.id, site.id, 'id divergente: ' + site.id);
-    assert.ok(allowed.indexOf(status.status) !== -1,
-      'status invalido em ' + site.id + ': ' + status.status);
-    assert.ok(typeof status.notes === 'string' && status.notes.length > 0,
-      'sem nota explicativa: ' + site.id);
+check('sites incluidos tem provider e status validos', () => {
+  included.forEach((entry) => {
+    assert.ok(fs.existsSync(path.join(root, 'providers', entry.id + '.js')),
+      'provider ausente: ' + entry.id);
+    assert.ok(fs.existsSync(path.join(root, 'status', entry.id + '.json')),
+      'status ausente: ' + entry.id);
   });
 });
 
-check('manifest cobre todos os sites e so habilita verificados', () => {
-  assert.strictEqual(manifest.providers.length, sites.length);
-  assert.strictEqual(manifest.scrapers.length, sites.length);
-  const ids = new Set(sites.map((site) => site.id));
+check('manifest contem apenas sites elegiveis', () => {
+  assert.strictEqual(manifest.providers.length, included.length);
+  assert.strictEqual(manifest.scrapers.length, included.length);
+  included.forEach((entry) => {
+    assert.ok(manifestIds.has(entry.id), 'entrada ausente no manifest: ' + entry.id);
+  });
   manifest.providers.forEach((entry) => {
-    assert.ok(ids.has(entry.id), 'entrada desconhecida: ' + entry.id);
-    assert.ok(fs.existsSync(path.join(root, entry.filename)), 'arquivo ausente: ' + entry.filename);
-    const status = JSON.parse(fs.readFileSync(path.join(root, 'status', entry.id + '.json'), 'utf8'));
-    assert.strictEqual(entry.enabled, status.status === 'verified',
+    const decision = byId[entry.id] && byId[entry.id].decision;
+    assert.ok(decision === 'enabled' || decision === 'disabled',
+      'entrada nao elegivel no manifest: ' + entry.id);
+    assert.strictEqual(entry.enabled, decision === 'enabled',
       'enabled inconsistente: ' + entry.id);
   });
 });
 
+check('sites off e invalidos ficam fora do manifest', () => {
+  report.filter((entry) => entry.decision === 'off' || entry.decision === 'invalid')
+    .forEach((entry) => {
+      assert.ok(!manifestIds.has(entry.id), 'site ' + entry.decision + ' no manifest: ' + entry.id);
+    });
+});
+
 check('providers tem sintaxe valida e compatibilidade Hermes', () => {
-  sites.forEach((site) => {
-    const file = path.join(root, 'providers', site.id + '.js');
-    const source = fs.readFileSync(file, 'utf8');
-    const code = source
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/\/\/[^\n]*/g, '');
-    const syntax = cp.spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
-    assert.strictEqual(syntax.status, 0, site.id + ': ' + syntax.stderr.slice(0, 200));
-    assert.ok(!/\basync\s+function\b/.test(code), site.id + ': async function');
-    assert.ok(!/\bawait\b/.test(code), site.id + ': await');
-    assert.ok(!/\?\./.test(code), site.id + ': optional chaining');
-    assert.ok(!/REPLACE_ME/.test(code), site.id + ': template nao preenchido');
-  });
+  sites.filter((site) => fs.existsSync(path.join(root, 'providers', site.id + '.js')))
+    .forEach((site) => {
+      const file = path.join(root, 'providers', site.id + '.js');
+      const source = fs.readFileSync(file, 'utf8');
+      const code = source
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/\/\/[^\n]*/g, '');
+      const syntax = cp.spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+      assert.strictEqual(syntax.status, 0, site.id + ': ' + syntax.stderr.slice(0, 200));
+      assert.ok(!/\basync\s+function\b/.test(code), site.id + ': async function');
+      assert.ok(!/\bawait\b/.test(code), site.id + ': await');
+      assert.ok(!/\?\./.test(code), site.id + ': optional chaining');
+      assert.ok(!/REPLACE_ME/.test(code), site.id + ': template nao preenchido');
+    });
 });
 
 check('providers exportam getStreams', () => {
-  sites.forEach((site) => {
-    const api = require(path.join(root, 'providers', site.id + '.js'));
-    assert.strictEqual(typeof api.getStreams, 'function', site.id);
-  });
+  sites.filter((site) => fs.existsSync(path.join(root, 'providers', site.id + '.js')))
+    .forEach((site) => {
+      const api = require(path.join(root, 'providers', site.id + '.js'));
+      assert.strictEqual(typeof api.getStreams, 'function', site.id);
+    });
 });
 
 const enabled = manifest.providers.filter((entry) => entry.enabled).length;

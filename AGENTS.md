@@ -40,6 +40,9 @@ renomeie um id já existente: os arquivos e o manifest dependem dele.
 | `scripts/build-manifest.js` | gera `manifest.json` a partir de sites + status |
 | `scripts/serve.js` | servidor local para o Plugin Tester do Nuvio |
 | `test/project.test.js` | validação estrutural e de compatibilidade |
+| `scripts/validate-sites.js` | classifica cada site como enabled/disabled/invalid/off |
+| `data/manifest-report.json` | relatório gerado com a decisão de cada site |
+| `scripts/auto-manifest.js` | valida, gera, commita (e opcionalmente faz push) |
 
 ## 3. Contrato do provider
 
@@ -130,7 +133,11 @@ Para cada site:
 3. Escreva `status/<id>.json`.
 4. Rode `node --check providers/<id>.js`.
 5. Faça commit **somente dos seus arquivos** (use pathspec explícito no `git add`).
-6. Ao final da leva, rode `node scripts/build-manifest.js` e `node test/project.test.js`.
+6. Ao final da leva, rode `node scripts/auto-manifest.js`. Ele valida cada site,
+   gera `manifest.json` + `data/manifest-report.json` e commita apenas esses
+   arquivos. Use `--refresh` para atualizar a reachability e `--push` para
+   publicar. Sites `off`/`invalid` ficam **fora** do manifest, com o motivo no
+   relatório; nunca reinsira esses sites manualmente.
 
 Regras de colaboração:
 

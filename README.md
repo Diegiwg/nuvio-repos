@@ -49,6 +49,35 @@ significa que o site está funcional — service real é decidido por
 Só entram habilitados no `manifest.json` os providers `verified` com arquivo
 presente. Os demais continuam listados, desabilitados, com o motivo na descrição.
 
+## Processo automático de manifest
+
+`scripts/auto-manifest.js` valida **todos** os sites, gera `manifest.json` e
+`data/manifest-report.json`, roda os testes e commita o resultado:
+
+```bash
+node scripts/auto-manifest.js            # valida + gera + commita
+node scripts/auto-manifest.js --refresh  # atualiza reachability antes
+node scripts/auto-manifest.js --push     # envia o commit para o GitHub
+node scripts/auto-manifest.js --dry-run  # só simula
+```
+
+Decisões possíveis para cada site (todas registradas no relatório):
+
+| Decisão | Entrada no manifest? | Significado |
+| --- | --- | --- |
+| `enabled` | sim, `enabled: true` | online, provider/status válidos e `verified` |
+| `disabled` | sim, `enabled: false` | online e válido, mas ainda não verificado |
+| `invalid` | **não** | provider/status ausente ou inválido |
+| `off` | **não** | nenhum domínio respondeu ou status `dead` |
+
+Sites `off` ficam marcados como `off` em `data/manifest-report.json` e são
+removidos do manifest. O mesmo vale para `invalid`, para evitar referências a
+arquivos inexistentes.
+
+O repositório também tem `.github/workflows/auto-manifest.yml`: roda diariamente
+e pode ser disparado manualmente em **Actions → Auto manifest → Run workflow**.
+Ele atualiza a reachability e faz commit/push automáticos.
+
 ## Estrutura
 
 ```
