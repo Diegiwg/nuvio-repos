@@ -1,7 +1,7 @@
 {
   "id": "ds-streamingunity",
   "site": "StreamingUnity",
-  "status": "verified",
+  "status": "unverified",
   "checkedAt": "2026-11-28T23:18:17Z",
   "domainsTestados": [
     "streamingunity.day (200)",
@@ -12,7 +12,7 @@
     "GET https://streamingunity.day/en/watch/733 (200, props.embedUrl = /en/iframe/733)",
     "GET https://streamingunity.day/en/iframe/733 (200, iframe https://vixcloud.cc/embed/790935?token=...)"
   ],
-  "notes": "Clonel Laravel/Inertia: busca server-side confirmada com resultados reais e player iframe observado. O ID do site e interno (diferente do TMDB); o provider usa o id retornado na busca. O embed vixcloud exige token com validade curta e nao expoe URL de midia direta, entao o stream retornado e a URL do player (formato embed). TODO: substituir por HLS se o player publicar manifesto acessivel.",
+  "notes": "Laravel/Inertia clone: server-side search and player iframe confirmed. The vixcloud embed requires a short-lived token and exposes no direct media URL, so the provider returns the player URL (format: embed) instead of HLS/mp4. Kept disabled until a direct stream is observed. TODO: replace with HLS if the player publishes an accessible manifest.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]

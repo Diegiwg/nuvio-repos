@@ -1,7 +1,7 @@
 {
   "id": "ds-cno",
   "site": "Cno (cno.to / beta.cno.to / Flicx)",
-  "status": "verified",
+  "status": "unverified",
   "checkedAt": "2026-11-28T23:18:17Z",
   "domainsTestados": [
     "cno.to (200)",
@@ -15,7 +15,7 @@
     "GET https://cno.to/api/s/21/movie/27205?v=3 (404 'Not on this server' sem o token do gate)",
     "GET https://cno.to/api/s/21/pass.js?c=<callback>&_=<ts> (200, JS ofuscado que gera o token de acesso ao HLS)"
   ],
-  "notes": "Busca oficial confirmada (/api/search) e pagina de detalhe com sources reais. A fonte HLS propria e protegida por gate JS ofuscado (/api/s/21/pass.js): ao resolver o desafio em ambiente de navegador o endpoint devolve #EXTM3U com variantes 4k/1080p/720p em v.lumenbox.top, mas o provider nao reimplementa esse anti-bot (risco de quebra e regra do projeto). GetPlayableStreams retorna apenas os players embed publicados pela propria API (vidfast.vc / cinesrc.st), formato embed; TODO: integrar geracao do token do gate para HLS direto.",
+  "notes": "Official search and detail endpoints confirmed. The first-party HLS source is protected by an obfuscated JS gate (/api/s/21/pass.js); reproducing that anti-bot step is out of scope. The provider only exposes official embed player URLs (format: embed), not direct HLS/mp4, so it is kept disabled until a direct stream is verified. TODO: integrate the gate token for direct HLS.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]

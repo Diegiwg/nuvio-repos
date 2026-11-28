@@ -37,6 +37,7 @@ function buildEntry(entry) {
     filename: entry.provider,
     enabled: entry.decision === 'enabled',
     formats: ['m3u8', 'mp4'],
+    contentLanguage: site.contentLanguage || ['en'],
     logo: domain ? 'https://www.google.com/s2/favicons?domain=' + domain + '&sz=128' : ''
   };
 }

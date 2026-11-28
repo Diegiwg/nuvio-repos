@@ -1,260 +1,269 @@
 {
-  "checkedAt": "2026-11-28T22:35:59.425Z",
-  "total": 159,
-  "alive": 125,
+  "checkedAt": "2026-11-28T23:23:07.331Z",
+  "total": 204,
+  "alive": 159,
   "hosts": {
-    "popcornmovies.st": {
-      "host": "popcornmovies.st",
-      "checkedAt": "2026-11-28T22:35:37.219Z",
-      "status": 403,
-      "finalUrl": "https://popcornmovies.st/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
-    },
-    "7movies.ws": {
-      "host": "7movies.ws",
-      "checkedAt": "2026-11-28T22:35:37.034Z",
-      "status": 200,
-      "finalUrl": "https://7movies.ws/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "catflix.mov": {
-      "host": "catflix.mov",
-      "checkedAt": "2026-11-28T22:35:37.212Z",
-      "status": 200,
-      "finalUrl": "https://catflix.mov/",
-      "contentType": "text/html",
-      "cloudflare": false,
-      "alive": true
-    },
     "7movies.ac": {
       "host": "7movies.ac",
-      "checkedAt": "2026-11-28T22:35:37.205Z",
+      "checkedAt": "2026-11-28T23:22:19.518Z",
       "status": 200,
       "finalUrl": "https://7movies.ac/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "7movies.ws": {
+      "host": "7movies.ws",
+      "checkedAt": "2026-11-28T23:22:19.386Z",
+      "status": 200,
+      "finalUrl": "https://7movies.ws/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "popcornmovies.st": {
+      "host": "popcornmovies.st",
+      "checkedAt": "2026-11-28T23:22:19.529Z",
+      "status": 403,
+      "finalUrl": "https://popcornmovies.st/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
     "7shows.st": {
       "host": "7shows.st",
-      "checkedAt": "2026-11-28T22:35:37.208Z",
+      "checkedAt": "2026-11-28T23:22:19.521Z",
       "status": 200,
       "finalUrl": "https://7shows.st/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "atlantic.bz": {
-      "host": "atlantic.bz",
-      "checkedAt": "2026-11-28T22:35:37.225Z",
+    "catflix.mov": {
+      "host": "catflix.mov",
+      "checkedAt": "2026-11-28T23:22:19.523Z",
       "status": 200,
-      "finalUrl": "https://atlantic.bz/",
+      "finalUrl": "https://catflix.mov/",
       "contentType": "text/html",
-      "cloudflare": false,
-      "alive": true
-    },
-    "beta.cinecat.eu": {
-      "host": "beta.cinecat.eu",
-      "checkedAt": "2026-11-28T22:35:37.215Z",
-      "status": 200,
-      "finalUrl": "https://beta.cinecat.eu/",
-      "contentType": "text/html",
-      "cloudflare": false,
-      "alive": true
-    },
-    "fprime.at": {
-      "host": "fprime.at",
-      "checkedAt": "2026-11-28T22:35:37.228Z",
-      "status": 200,
-      "finalUrl": "https://fprime.at/",
-      "contentType": "text/html",
-      "cloudflare": false,
-      "alive": true
-    },
-    "sweetfox.st": {
-      "host": "sweetfox.st",
-      "checkedAt": "2026-11-28T22:35:37.986Z",
-      "status": 200,
-      "finalUrl": "https://sweetfox.st/",
-      "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
     "shuttletv.me": {
       "host": "shuttletv.me",
-      "checkedAt": "2026-11-28T22:35:37.862Z",
+      "checkedAt": "2026-11-28T23:22:21.720Z",
       "status": 403,
       "finalUrl": "https://shuttletv.me/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": true,
       "alive": false
     },
+    "beta.cinecat.eu": {
+      "host": "beta.cinecat.eu",
+      "checkedAt": "2026-11-28T23:22:19.526Z",
+      "status": 200,
+      "finalUrl": "https://beta.cinecat.eu/",
+      "contentType": "text/html",
+      "cloudflare": false,
+      "alive": true
+    },
+    "atlantic.bz": {
+      "host": "atlantic.bz",
+      "checkedAt": "2026-11-28T23:22:19.533Z",
+      "status": 200,
+      "finalUrl": "https://atlantic.bz/",
+      "contentType": "text/html",
+      "cloudflare": false,
+      "alive": true
+    },
     "bingebox.ac": {
       "host": "bingebox.ac",
-      "checkedAt": "2026-11-28T22:35:37.221Z",
+      "checkedAt": "2026-11-28T23:22:19.531Z",
       "status": 403,
       "finalUrl": "https://bingebox.st/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": true,
       "alive": false
     },
-    "shuttletv.pk": {
-      "host": "shuttletv.pk",
-      "checkedAt": "2026-11-28T22:35:37.232Z",
-      "status": 200,
-      "finalUrl": "https://shuttletv.pk/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "sweetfox.app": {
-      "host": "sweetfox.app",
-      "checkedAt": "2026-11-28T22:35:38.000Z",
+    "sweetfox.st": {
+      "host": "sweetfox.st",
+      "checkedAt": "2026-11-28T23:22:21.729Z",
       "status": 200,
       "finalUrl": "https://sweetfox.st/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "cinelite.xyz": {
-      "host": "cinelite.xyz",
-      "checkedAt": "2026-11-28T22:35:38.158Z",
+    "fprime.at": {
+      "host": "fprime.at",
+      "checkedAt": "2026-11-28T23:22:19.535Z",
       "status": 200,
-      "finalUrl": "https://cinelite.xyz/",
-      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://fprime.at/",
+      "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
-    "arrowtv.net": {
-      "host": "arrowtv.net",
-      "checkedAt": "2026-11-28T22:35:38.375Z",
+    "sweetfox.app": {
+      "host": "sweetfox.app",
+      "checkedAt": "2026-11-28T23:22:21.764Z",
       "status": 200,
-      "finalUrl": "https://arrowtv.net/",
+      "finalUrl": "https://sweetfox.st/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
     "111flix.net": {
       "host": "111flix.net",
-      "checkedAt": "2026-11-28T22:35:38.015Z",
+      "checkedAt": "2026-11-28T23:22:21.769Z",
       "status": 200,
       "finalUrl": "https://111flix.net/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "cinelite.xyz": {
+      "host": "cinelite.xyz",
+      "checkedAt": "2026-11-28T23:22:22.252Z",
+      "status": 200,
+      "finalUrl": "https://cinelite.xyz/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
     "flystream.net": {
       "host": "flystream.net",
-      "checkedAt": "2026-11-28T22:35:38.034Z",
+      "checkedAt": "2026-11-28T23:22:21.886Z",
       "status": 200,
       "finalUrl": "https://flystream.net/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "vivarium.st": {
-      "host": "vivarium.st",
-      "checkedAt": "2026-11-28T22:35:38.247Z",
+    "shuttletv.pk": {
+      "host": "shuttletv.pk",
+      "checkedAt": "2026-11-28T23:22:19.539Z",
       "status": 200,
-      "finalUrl": "https://vivarium.st/",
+      "finalUrl": "https://shuttletv.pk/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "arrowtv.net": {
+      "host": "arrowtv.net",
+      "checkedAt": "2026-11-28T23:22:22.411Z",
+      "status": 200,
+      "finalUrl": "https://arrowtv.net/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
     "flystream.pk": {
       "host": "flystream.pk",
-      "checkedAt": "2026-11-28T22:35:38.072Z",
+      "checkedAt": "2026-11-28T23:22:22.060Z",
       "status": 200,
       "finalUrl": "https://flystream.pk/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "flikhub.net": {
-      "host": "flikhub.net",
-      "checkedAt": "2026-11-28T22:35:38.787Z",
+    "vivarium.st": {
+      "host": "vivarium.st",
+      "checkedAt": "2026-11-28T23:22:22.311Z",
       "status": 200,
-      "finalUrl": "https://flikhub.net/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "rivestream.app": {
-      "host": "rivestream.app",
-      "checkedAt": "2026-11-28T22:35:39.398Z",
-      "alive": false,
-      "error": "fetch failed"
-    },
-    "reelix.ac": {
-      "host": "reelix.ac",
-      "checkedAt": "2026-11-28T22:35:39.051Z",
-      "status": 200,
-      "finalUrl": "https://reelix.ac/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "arrowtv.st": {
-      "host": "arrowtv.st",
-      "checkedAt": "2026-11-28T22:35:38.437Z",
-      "status": 200,
-      "finalUrl": "https://arrowtv.st/",
+      "finalUrl": "https://vivarium.st/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
     "cinezo.st": {
       "host": "cinezo.st",
-      "checkedAt": "2026-11-28T22:35:38.742Z",
+      "checkedAt": "2026-11-28T23:22:22.581Z",
       "status": 403,
       "finalUrl": "https://cinezo.st/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": false
     },
-    "rivestream.pro": {
-      "host": "rivestream.pro",
-      "checkedAt": "2026-11-28T22:35:39.467Z",
+    "flikhub.net": {
+      "host": "flikhub.net",
+      "checkedAt": "2026-11-28T23:22:22.686Z",
       "status": 200,
-      "finalUrl": "https://rivestream.pro/",
+      "finalUrl": "https://flikhub.net/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "rivestream.st": {
-      "host": "rivestream.st",
-      "checkedAt": "2026-11-28T22:35:39.425Z",
+    "reelix.ac": {
+      "host": "reelix.ac",
+      "checkedAt": "2026-11-28T23:22:23.234Z",
       "status": 200,
-      "finalUrl": "https://rivestream.st/",
+      "finalUrl": "https://reelix.ac/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
+    },
+    "rivestream.app": {
+      "host": "rivestream.app",
+      "checkedAt": "2026-11-28T23:22:23.438Z",
+      "alive": false,
+      "error": "fetch failed"
     },
     "vivarium.cx": {
       "host": "vivarium.cx",
-      "checkedAt": "2026-11-28T22:35:38.339Z",
+      "checkedAt": "2026-11-28T23:22:22.407Z",
       "status": 200,
       "finalUrl": "https://vivarium.cx/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "arrowtv.st": {
+      "host": "arrowtv.st",
+      "checkedAt": "2026-11-28T23:22:22.414Z",
+      "status": 200,
+      "finalUrl": "https://arrowtv.st/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "rivestream.st": {
+      "host": "rivestream.st",
+      "checkedAt": "2026-11-28T23:22:23.448Z",
+      "status": 200,
+      "finalUrl": "https://rivestream.st/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "rivestream.pro": {
+      "host": "rivestream.pro",
+      "checkedAt": "2026-11-28T23:22:23.645Z",
+      "status": 200,
+      "finalUrl": "https://rivestream.pro/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
     "rivestream.cz": {
       "host": "rivestream.cz",
-      "checkedAt": "2026-11-28T22:35:39.538Z",
+      "checkedAt": "2026-11-28T23:22:23.782Z",
       "status": 200,
       "finalUrl": "https://rivestream.cz/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "coreflix.tv": {
+      "host": "coreflix.tv",
+      "checkedAt": "2026-11-28T23:22:23.433Z",
+      "status": 200,
+      "finalUrl": "https://coreflix.tv/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
     "watch.corsflix.net": {
       "host": "watch.corsflix.net",
-      "checkedAt": "2026-11-28T22:35:39.642Z",
+      "checkedAt": "2026-11-28T23:22:23.808Z",
       "status": 200,
       "finalUrl": "https://watch.corsflix.net/",
       "contentType": "text/html; charset=utf-8",
@@ -263,79 +272,61 @@
     },
     "watch.corsflix.dpdns.org": {
       "host": "watch.corsflix.dpdns.org",
-      "checkedAt": "2026-11-28T22:35:39.654Z",
+      "checkedAt": "2026-11-28T23:22:23.979Z",
       "status": 200,
       "finalUrl": "https://watch.corsflix.dpdns.org/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "coreflix.tv": {
-      "host": "coreflix.tv",
-      "checkedAt": "2026-11-28T22:35:39.379Z",
-      "status": 200,
-      "finalUrl": "https://coreflix.tv/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "meowtv.ru": {
-      "host": "meowtv.ru",
-      "checkedAt": "2026-11-28T22:35:39.718Z",
-      "status": 200,
-      "finalUrl": "https://meowtv.ru/",
-      "contentType": "text/html",
-      "cloudflare": false,
-      "alive": true
-    },
     "lfmx.app": {
       "host": "lfmx.app",
-      "checkedAt": "2026-11-28T22:35:38.886Z",
+      "checkedAt": "2026-11-28T23:22:23.215Z",
       "status": 403,
       "finalUrl": "https://moanatv.lfmx.app/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": true,
       "alive": false
     },
-    "flickystream.mov": {
-      "host": "flickystream.mov",
-      "checkedAt": "2026-11-28T22:35:39.720Z",
+    "meowtv.ru": {
+      "host": "meowtv.ru",
+      "checkedAt": "2026-11-28T23:22:24.001Z",
       "status": 200,
-      "finalUrl": "https://flickystream.mov/",
+      "finalUrl": "https://meowtv.ru/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
     "ghostflix.st": {
       "host": "ghostflix.st",
-      "checkedAt": "2026-11-28T22:35:40.273Z",
+      "checkedAt": "2026-11-28T23:22:24.716Z",
       "status": 200,
       "finalUrl": "https://ghostflix.st/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "spacedom.live": {
-      "host": "spacedom.live",
-      "checkedAt": "2026-11-28T22:35:40.866Z",
-      "status": 403,
-      "finalUrl": "https://spacedom.live/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
-    },
-    "flixer.gd": {
-      "host": "flixer.gd",
-      "checkedAt": "2026-11-28T22:35:39.792Z",
+    "redflix.st": {
+      "host": "redflix.st",
+      "checkedAt": "2026-11-28T23:22:24.730Z",
       "status": 200,
-      "finalUrl": "https://flixer.gd/",
-      "contentType": "text/html; charset=utf8",
+      "finalUrl": "https://redflix.st/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "flickystream.mov": {
+      "host": "flickystream.mov",
+      "checkedAt": "2026-11-28T23:22:24.203Z",
+      "status": 200,
+      "finalUrl": "https://flickystream.mov/",
+      "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
     "redflix.ac": {
       "host": "redflix.ac",
-      "checkedAt": "2026-11-28T22:35:40.490Z",
+      "checkedAt": "2026-11-28T23:22:24.741Z",
       "status": 200,
       "finalUrl": "https://redflix.ac/",
       "contentType": "text/html; charset=utf-8",
@@ -344,52 +335,61 @@
     },
     "hexa.su": {
       "host": "hexa.su",
-      "checkedAt": "2026-11-28T22:35:40.185Z",
+      "checkedAt": "2026-11-28T23:22:24.585Z",
       "status": 200,
       "finalUrl": "https://hexa.su/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "redflix.st": {
-      "host": "redflix.st",
-      "checkedAt": "2026-11-28T22:35:40.302Z",
+    "flixer.gd": {
+      "host": "flixer.gd",
+      "checkedAt": "2026-11-28T23:22:24.205Z",
       "status": 200,
-      "finalUrl": "https://redflix.st/",
-      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://flixer.gd/",
+      "contentType": "text/html; charset=utf8",
       "cloudflare": false,
       "alive": true
     },
-    "movy.sx": {
-      "host": "movy.sx",
-      "checkedAt": "2026-11-28T22:35:38.811Z",
-      "status": 200,
-      "finalUrl": "https://www.movy.sx/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
+    "spacedom.live": {
+      "host": "spacedom.live",
+      "checkedAt": "2026-11-28T23:22:25.499Z",
+      "status": 403,
+      "finalUrl": "https://spacedom.live/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
     },
     "dulo.mov": {
       "host": "dulo.mov",
-      "checkedAt": "2026-11-28T22:35:40.567Z",
+      "checkedAt": "2026-11-28T23:22:24.822Z",
       "status": 200,
       "finalUrl": "https://dulo.mov/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
-    "way2movies.vip": {
-      "host": "way2movies.vip",
-      "checkedAt": "2026-11-28T22:35:41.245Z",
-      "status": 403,
-      "finalUrl": "https://way2movies.vip/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
+    "movy.sx": {
+      "host": "movy.sx",
+      "checkedAt": "2026-11-28T23:22:22.962Z",
+      "status": 200,
+      "finalUrl": "https://www.movy.sx/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "racz.to": {
+      "host": "racz.to",
+      "checkedAt": "2026-11-28T23:22:23.087Z",
+      "status": 200,
+      "finalUrl": "https://www.racz.to/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
     },
     "old.way2movies.vip": {
       "host": "old.way2movies.vip",
-      "checkedAt": "2026-11-28T22:35:41.261Z",
+      "checkedAt": "2026-11-28T23:22:26.038Z",
       "status": 403,
       "finalUrl": "https://old.way2movies.vip/",
       "contentType": "text/html; charset=UTF-8",
@@ -398,52 +398,61 @@
     },
     "bingebang.sx": {
       "host": "bingebang.sx",
-      "checkedAt": "2026-11-28T22:35:41.131Z",
+      "checkedAt": "2026-11-28T23:22:25.613Z",
       "status": 200,
       "finalUrl": "https://bingebang.sx/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
-    "racz.to": {
-      "host": "racz.to",
-      "checkedAt": "2026-11-28T22:35:38.851Z",
-      "status": 200,
-      "finalUrl": "https://www.racz.to/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
+    "way2movies.vip": {
+      "host": "way2movies.vip",
+      "checkedAt": "2026-11-28T23:22:26.000Z",
+      "status": 403,
+      "finalUrl": "https://way2movies.vip/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
     },
     "beta.way2movies.live": {
       "host": "beta.way2movies.live",
-      "checkedAt": "2026-11-28T22:35:41.480Z",
+      "checkedAt": "2026-11-28T23:22:26.292Z",
       "status": 403,
       "finalUrl": "https://beta.way2movies.live/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": true,
       "alive": false
     },
-    "way2movies.live": {
-      "host": "way2movies.live",
-      "checkedAt": "2026-11-28T22:35:41.657Z",
-      "status": 403,
-      "finalUrl": "https://way2movies.live/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
+    "flixer.cx": {
+      "host": "flixer.cx",
+      "checkedAt": "2026-11-28T23:22:24.280Z",
+      "status": 200,
+      "finalUrl": "https://flixer.gd/",
+      "contentType": "text/html; charset=utf8",
+      "cloudflare": false,
+      "alive": true
     },
     "toflix.co": {
       "host": "toflix.co",
-      "checkedAt": "2026-11-28T22:35:41.179Z",
+      "checkedAt": "2026-11-28T23:22:25.817Z",
       "status": 429,
       "finalUrl": "https://toflix.co/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": false
     },
+    "way2movies.live": {
+      "host": "way2movies.live",
+      "checkedAt": "2026-11-28T23:22:26.398Z",
+      "status": 403,
+      "finalUrl": "https://way2movies.live/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
     "vumeto.live": {
       "host": "vumeto.live",
-      "checkedAt": "2026-11-28T22:35:40.852Z",
+      "checkedAt": "2026-11-28T23:22:25.453Z",
       "status": 200,
       "finalUrl": "https://vumeto.live/",
       "contentType": "text/html; charset=utf-8",
@@ -452,25 +461,16 @@
     },
     "vuflix.co": {
       "host": "vuflix.co",
-      "checkedAt": "2026-11-28T22:35:41.184Z",
+      "checkedAt": "2026-11-28T23:22:25.941Z",
       "status": 200,
       "finalUrl": "https://vuflix.co/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
-    "flixer.cx": {
-      "host": "flixer.cx",
-      "checkedAt": "2026-11-28T22:35:39.923Z",
-      "status": 200,
-      "finalUrl": "https://flixer.gd/",
-      "contentType": "text/html; charset=utf8",
-      "cloudflare": false,
-      "alive": true
-    },
     "m-zone.cc": {
       "host": "m-zone.cc",
-      "checkedAt": "2026-11-28T22:35:41.941Z",
+      "checkedAt": "2026-11-28T23:22:26.641Z",
       "status": 403,
       "finalUrl": "https://m-zone.cc/",
       "contentType": "text/html; charset=UTF-8",
@@ -479,7 +479,7 @@
     },
     "m-zone.org": {
       "host": "m-zone.org",
-      "checkedAt": "2026-11-28T22:35:41.952Z",
+      "checkedAt": "2026-11-28T23:22:26.707Z",
       "status": 403,
       "finalUrl": "https://m-zone.cc/",
       "contentType": "text/html; charset=UTF-8",
@@ -488,7 +488,7 @@
     },
     "afterdusk.app": {
       "host": "afterdusk.app",
-      "checkedAt": "2026-11-28T22:35:41.773Z",
+      "checkedAt": "2026-11-28T23:22:26.414Z",
       "status": 200,
       "finalUrl": "https://afterdusk.app/",
       "contentType": "text/html; charset=utf-8",
@@ -497,16 +497,16 @@
     },
     "chillflix.lol": {
       "host": "chillflix.lol",
-      "checkedAt": "2026-11-28T22:35:41.155Z",
+      "checkedAt": "2026-11-28T23:22:25.736Z",
       "status": 200,
       "finalUrl": "https://www.chillflix.lol/",
-      "contentType": "text/html; charset=utf-8",
+      "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
     "movienig.ht": {
       "host": "movienig.ht",
-      "checkedAt": "2026-11-28T22:35:42.235Z",
+      "checkedAt": "2026-11-28T23:22:26.832Z",
       "status": 200,
       "finalUrl": "https://movienig.ht/",
       "contentType": "text/html",
@@ -515,61 +515,34 @@
     },
     "koddo.to": {
       "host": "koddo.to",
-      "checkedAt": "2026-11-28T22:35:42.259Z",
+      "checkedAt": "2026-11-28T23:22:26.971Z",
       "status": 403,
       "finalUrl": "https://koddo.to/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": false
     },
-    "bingr.st": {
-      "host": "bingr.st",
-      "checkedAt": "2026-11-28T22:35:41.901Z",
-      "status": 200,
-      "finalUrl": "https://bingr.st/home",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
     "reeflix.st": {
       "host": "reeflix.st",
-      "checkedAt": "2026-11-28T22:35:42.003Z",
+      "checkedAt": "2026-11-28T23:22:26.783Z",
       "status": 200,
       "finalUrl": "https://reeflix.st/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "moviebite.org": {
-      "host": "moviebite.org",
-      "checkedAt": "2026-11-28T22:35:42.394Z",
-      "status": 200,
-      "finalUrl": "https://moviebite.org/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
     "sleepy.lat": {
       "host": "sleepy.lat",
-      "checkedAt": "2026-11-28T22:35:41.974Z",
+      "checkedAt": "2026-11-28T23:22:26.760Z",
       "status": 200,
       "finalUrl": "https://sleepy.lat/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
-    "lightflix.app": {
-      "host": "lightflix.app",
-      "checkedAt": "2026-11-28T22:35:41.681Z",
-      "status": 200,
-      "finalUrl": "https://lightflix.app/en",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
     "moonflix.website": {
       "host": "moonflix.website",
-      "checkedAt": "2026-11-28T22:35:43.306Z",
+      "checkedAt": "2026-11-28T23:22:27.829Z",
       "status": 200,
       "finalUrl": "https://moonflix.website/",
       "contentType": "text/html; charset=utf-8",
@@ -578,70 +551,97 @@
     },
     "svstream.cc": {
       "host": "svstream.cc",
-      "checkedAt": "2026-11-28T22:35:42.972Z",
+      "checkedAt": "2026-11-28T23:22:27.542Z",
       "status": 200,
       "finalUrl": "https://svstream.cc/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "4movie.in": {
-      "host": "4movie.in",
-      "checkedAt": "2026-11-28T22:35:43.761Z",
+    "bingr.st": {
+      "host": "bingr.st",
+      "checkedAt": "2026-11-28T23:22:26.424Z",
       "status": 200,
-      "finalUrl": "https://4movie.in/",
+      "finalUrl": "https://bingr.st/home",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "freekz.to": {
-      "host": "freekz.to",
-      "checkedAt": "2026-11-28T22:35:43.792Z",
-      "status": 403,
-      "finalUrl": "https://freekz.to/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
-    },
-    "thugtv.st": {
-      "host": "thugtv.st",
-      "checkedAt": "2026-11-28T22:35:42.681Z",
+    "lightflix.app": {
+      "host": "lightflix.app",
+      "checkedAt": "2026-11-28T23:22:26.403Z",
       "status": 200,
-      "finalUrl": "https://thugtv.st/",
+      "finalUrl": "https://lightflix.app/en",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
     "nomorflix.cc": {
       "host": "nomorflix.cc",
-      "checkedAt": "2026-11-28T22:35:43.155Z",
+      "checkedAt": "2026-11-28T23:22:27.587Z",
       "status": 200,
       "finalUrl": "https://nomorflix.cc/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "cinema.army": {
-      "host": "cinema.army",
-      "checkedAt": "2026-11-28T22:35:43.374Z",
+    "thugtv.st": {
+      "host": "thugtv.st",
+      "checkedAt": "2026-11-28T23:22:27.257Z",
       "status": 200,
-      "finalUrl": "https://cinema.army/",
-      "contentType": "text/html",
+      "finalUrl": "https://thugtv.st/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "cinetaro.to": {
+      "host": "cinetaro.to",
+      "checkedAt": "2026-11-28T23:22:28.307Z",
+      "status": 200,
+      "finalUrl": "https://cinetaro.to/",
+      "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
     "diostream.cc": {
       "host": "diostream.cc",
-      "checkedAt": "2026-11-28T22:35:43.226Z",
+      "checkedAt": "2026-11-28T23:22:27.791Z",
       "status": 200,
       "finalUrl": "https://diostream.cc/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "4movie.in": {
+      "host": "4movie.in",
+      "checkedAt": "2026-11-28T23:22:28.644Z",
+      "status": 200,
+      "finalUrl": "https://4movie.in/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "cinema.army": {
+      "host": "cinema.army",
+      "checkedAt": "2026-11-28T23:22:27.896Z",
+      "status": 200,
+      "finalUrl": "https://cinema.army/",
+      "contentType": "text/html",
+      "cloudflare": false,
+      "alive": true
+    },
+    "freekz.to": {
+      "host": "freekz.to",
+      "checkedAt": "2026-11-28T23:22:28.730Z",
+      "status": 403,
+      "finalUrl": "https://freekz.to/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
     "taroflix.net": {
       "host": "taroflix.net",
-      "checkedAt": "2026-11-28T22:35:43.403Z",
+      "checkedAt": "2026-11-28T23:22:28.176Z",
       "status": 200,
       "finalUrl": "https://taroflix.net/",
       "contentType": "text/html; charset=utf-8",
@@ -650,43 +650,34 @@
     },
     "rivo.st": {
       "host": "rivo.st",
-      "checkedAt": "2026-11-28T22:35:44.317Z",
+      "checkedAt": "2026-11-28T23:22:28.950Z",
       "status": 200,
       "finalUrl": "https://rivo.st/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "cinetaro.to": {
-      "host": "cinetaro.to",
-      "checkedAt": "2026-11-28T22:35:43.448Z",
-      "status": 200,
-      "finalUrl": "https://cinetaro.to/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "zxcstream.com": {
-      "host": "zxcstream.com",
-      "checkedAt": "2026-11-28T22:35:44.026Z",
-      "status": 200,
-      "finalUrl": "https://zxcstream.com/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
     "cinemaos.live": {
       "host": "cinemaos.live",
-      "checkedAt": "2026-11-28T22:35:44.450Z",
+      "checkedAt": "2026-11-28T23:22:29.229Z",
       "status": 403,
       "finalUrl": "https://cinemaos.live/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": true,
       "alive": false
     },
+    "zxcstream.com": {
+      "host": "zxcstream.com",
+      "checkedAt": "2026-11-28T23:22:28.810Z",
+      "status": 200,
+      "finalUrl": "https://zxcstream.com/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
     "cinemaos.tech": {
       "host": "cinemaos.tech",
-      "checkedAt": "2026-11-28T22:35:44.510Z",
+      "checkedAt": "2026-11-28T23:22:29.337Z",
       "status": 403,
       "finalUrl": "https://cinemaos.tech/",
       "contentType": "text/html; charset=UTF-8",
@@ -695,7 +686,7 @@
     },
     "cinemaos.me": {
       "host": "cinemaos.me",
-      "checkedAt": "2026-11-28T22:35:44.654Z",
+      "checkedAt": "2026-11-28T23:22:29.523Z",
       "status": 403,
       "finalUrl": "https://cinemaos.me/",
       "contentType": "text/html; charset=UTF-8",
@@ -704,7 +695,7 @@
     },
     "nexa.mov": {
       "host": "nexa.mov",
-      "checkedAt": "2026-11-28T22:35:43.506Z",
+      "checkedAt": "2026-11-28T23:22:28.450Z",
       "status": 200,
       "finalUrl": "https://nexa.mov/",
       "contentType": "text/html; charset=utf-8",
@@ -713,34 +704,25 @@
     },
     "zenox.lol": {
       "host": "zenox.lol",
-      "checkedAt": "2026-11-28T22:35:43.498Z",
+      "checkedAt": "2026-11-28T23:22:28.434Z",
       "status": 200,
       "finalUrl": "https://zenox.lol/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "driftly.live": {
-      "host": "driftly.live",
-      "checkedAt": "2026-11-28T22:35:44.932Z",
+    "moviebite.org": {
+      "host": "moviebite.org",
+      "checkedAt": "2026-11-28T23:22:27.088Z",
       "status": 200,
-      "finalUrl": "https://driftly.live/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "vidplay.to": {
-      "host": "vidplay.to",
-      "checkedAt": "2026-11-28T22:35:45.165Z",
-      "status": 200,
-      "finalUrl": "https://vidplay.to/",
+      "finalUrl": "https://moviebite.org/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
     "bowdtv.com": {
       "host": "bowdtv.com",
-      "checkedAt": "2026-11-28T22:35:44.416Z",
+      "checkedAt": "2026-11-28T23:22:29.205Z",
       "status": 200,
       "finalUrl": "https://bowdtv.com/",
       "contentType": "text/html",
@@ -749,7 +731,7 @@
     },
     "plyx.cc": {
       "host": "plyx.cc",
-      "checkedAt": "2026-11-28T22:35:45.036Z",
+      "checkedAt": "2026-11-28T23:22:30.083Z",
       "status": 200,
       "finalUrl": "https://plyx.cc/",
       "contentType": "text/html",
@@ -758,142 +740,142 @@
     },
     "cinemaos.in": {
       "host": "cinemaos.in",
-      "checkedAt": "2026-11-28T22:35:44.664Z",
+      "checkedAt": "2026-11-28T23:22:29.619Z",
       "status": 200,
       "finalUrl": "https://cinemaos.in/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "pflix.net": {
-      "host": "pflix.net",
-      "checkedAt": "2026-11-28T22:35:45.653Z",
-      "status": 403,
-      "finalUrl": "https://pflix.net/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
+    "driftly.live": {
+      "host": "driftly.live",
+      "checkedAt": "2026-11-28T23:22:29.855Z",
+      "status": 200,
+      "finalUrl": "https://driftly.live/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
     },
     "watched.cx": {
       "host": "watched.cx",
-      "checkedAt": "2026-11-28T22:35:44.167Z",
+      "checkedAt": "2026-11-28T23:22:28.925Z",
       "status": 200,
       "finalUrl": "https://watched.cx/home",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "vidplay.to": {
+      "host": "vidplay.to",
+      "checkedAt": "2026-11-28T23:22:30.420Z",
+      "status": 200,
+      "finalUrl": "https://vidplay.to/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
     "kaizoku.site": {
       "host": "kaizoku.site",
-      "checkedAt": "2026-11-28T22:35:44.875Z",
+      "checkedAt": "2026-11-28T23:22:29.843Z",
       "status": 200,
       "finalUrl": "https://kaizoku.site/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "tonitrus.online": {
-      "host": "tonitrus.online",
-      "checkedAt": "2026-11-28T22:35:45.701Z",
-      "status": 200,
-      "finalUrl": "https://tonitrus.online/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
     "stellar.rip": {
       "host": "stellar.rip",
-      "checkedAt": "2026-11-28T22:35:44.809Z",
+      "checkedAt": "2026-11-28T23:22:29.798Z",
       "status": 200,
       "finalUrl": "https://stellar.rip/en",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "tonitrus.online": {
+      "host": "tonitrus.online",
+      "checkedAt": "2026-11-28T23:22:30.946Z",
+      "status": 200,
+      "finalUrl": "https://tonitrus.online/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
     "web.nxsha.app": {
       "host": "web.nxsha.app",
-      "checkedAt": "2026-11-28T22:35:45.951Z",
+      "checkedAt": "2026-11-28T23:22:31.044Z",
       "status": 200,
       "finalUrl": "https://web.nxsha.app/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "3eyedraven.watch": {
-      "host": "3eyedraven.watch",
-      "checkedAt": "2026-11-28T22:35:46.171Z",
-      "status": 403,
-      "finalUrl": "https://3eyedraven.watch/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
-    },
-    "cineruv.website": {
-      "host": "cineruv.website",
-      "checkedAt": "2026-11-28T22:35:45.957Z",
-      "status": 200,
-      "finalUrl": "https://cineruv.website/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
     "greyboxtv.duckdns.org": {
       "host": "greyboxtv.duckdns.org",
-      "checkedAt": "2026-11-28T22:35:44.373Z",
+      "checkedAt": "2026-11-28T23:22:29.157Z",
       "status": 200,
       "finalUrl": "https://greyboxtv.duckdns.org/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "cinebros.net": {
-      "host": "cinebros.net",
-      "checkedAt": "2026-11-28T22:35:46.034Z",
-      "status": 200,
-      "finalUrl": "https://cinebros.net/",
-      "contentType": "text/html",
-      "cloudflare": false,
-      "alive": true
-    },
     "hivex.stream": {
       "host": "hivex.stream",
-      "checkedAt": "2026-11-28T22:35:45.843Z",
+      "checkedAt": "2026-11-28T23:22:30.978Z",
       "status": 200,
       "finalUrl": "https://hivex.stream/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "cinebros.net": {
+      "host": "cinebros.net",
+      "checkedAt": "2026-11-28T23:22:31.227Z",
+      "status": 200,
+      "finalUrl": "https://cinebros.net/",
+      "contentType": "text/html",
+      "cloudflare": false,
+      "alive": true
+    },
+    "pflix.net": {
+      "host": "pflix.net",
+      "checkedAt": "2026-11-28T23:22:30.668Z",
+      "status": 200,
+      "finalUrl": "https://pflix.net/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "cineruv.website": {
+      "host": "cineruv.website",
+      "checkedAt": "2026-11-28T23:22:31.076Z",
+      "status": 200,
+      "finalUrl": "https://cineruv.website/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "3eyedraven.watch": {
+      "host": "3eyedraven.watch",
+      "checkedAt": "2026-11-28T23:22:31.743Z",
+      "status": 403,
+      "finalUrl": "https://3eyedraven.watch/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
     "vaultplayer.co.uk": {
       "host": "vaultplayer.co.uk",
-      "checkedAt": "2026-11-28T22:35:45.114Z",
+      "checkedAt": "2026-11-28T23:22:30.388Z",
       "status": 200,
       "finalUrl": "https://vaultplayer.co.uk/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
-    "movienerds.site": {
-      "host": "movienerds.site",
-      "checkedAt": "2026-11-28T22:35:46.315Z",
-      "status": 200,
-      "finalUrl": "https://movienerds.site/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "netplayz.icu": {
-      "host": "netplayz.icu",
-      "checkedAt": "2026-11-28T22:35:46.930Z",
-      "status": 403,
-      "finalUrl": "https://netplayz.icu/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
-    },
     "vidflix.live": {
       "host": "vidflix.live",
-      "checkedAt": "2026-11-28T22:35:46.375Z",
+      "checkedAt": "2026-11-28T23:22:31.877Z",
       "status": 200,
       "finalUrl": "https://vidflix.live/",
       "contentType": "text/html; charset=utf-8",
@@ -902,61 +884,106 @@
     },
     "novahd.cc": {
       "host": "novahd.cc",
-      "checkedAt": "2026-11-28T22:35:46.738Z",
+      "checkedAt": "2026-11-28T23:22:32.217Z",
       "status": 200,
       "finalUrl": "https://novahd.cc/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
-    "mapple.fun": {
-      "host": "mapple.fun",
-      "checkedAt": "2026-11-28T22:35:46.256Z",
-      "status": 200,
-      "finalUrl": "https://mapple.fun/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
     "movieplex.online": {
       "host": "movieplex.online",
-      "checkedAt": "2026-11-28T22:35:46.479Z",
+      "checkedAt": "2026-11-28T23:22:31.992Z",
       "status": 200,
       "finalUrl": "https://movieplex.online/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "movienerds.site": {
+      "host": "movienerds.site",
+      "checkedAt": "2026-11-28T23:22:31.868Z",
+      "status": 200,
+      "finalUrl": "https://movienerds.site/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "netplayz.icu": {
+      "host": "netplayz.icu",
+      "checkedAt": "2026-11-28T23:22:33.253Z",
+      "status": 403,
+      "finalUrl": "https://netplayz.icu/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
     "framextv.cc": {
       "host": "framextv.cc",
-      "checkedAt": "2026-11-28T22:35:46.825Z",
+      "checkedAt": "2026-11-28T23:22:33.078Z",
       "status": 200,
       "finalUrl": "https://framextv.cc/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
+    "willowmovies.com": {
+      "host": "willowmovies.com",
+      "checkedAt": "2026-11-28T23:22:31.033Z",
+      "status": 200,
+      "finalUrl": "https://willowmovies.com/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "mapple.fun": {
+      "host": "mapple.fun",
+      "checkedAt": "2026-11-28T23:22:31.811Z",
+      "status": 200,
+      "finalUrl": "https://mapple.fun/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "zoryva.me": {
+      "host": "zoryva.me",
+      "checkedAt": "2026-11-28T23:22:33.036Z",
+      "status": 200,
+      "finalUrl": "https://zoryva.me/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "smashystream.xyz": {
+      "host": "smashystream.xyz",
+      "checkedAt": "2026-11-28T23:22:32.112Z",
+      "status": 200,
+      "finalUrl": "https://smashystream.xyz/",
+      "contentType": "text/html",
+      "cloudflare": false,
+      "alive": true
+    },
     "cinelove.live": {
       "host": "cinelove.live",
-      "checkedAt": "2026-11-28T22:35:47.102Z",
+      "checkedAt": "2026-11-28T23:22:33.526Z",
       "status": 403,
       "finalUrl": "https://cinelove.live/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": true,
       "alive": false
     },
-    "kofi.mov": {
-      "host": "kofi.mov",
-      "checkedAt": "2026-11-28T22:35:47.120Z",
-      "status": 200,
-      "finalUrl": "https://kofi.mov/",
-      "contentType": "text/html",
-      "cloudflare": false,
-      "alive": true
+    "screenscape.me": {
+      "host": "screenscape.me",
+      "checkedAt": "2026-11-28T23:22:34.554Z",
+      "status": 403,
+      "finalUrl": "https://screenscape.me/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
     },
     "allaboutmovies.pages.dev": {
       "host": "allaboutmovies.pages.dev",
-      "checkedAt": "2026-11-28T22:35:47.270Z",
+      "checkedAt": "2026-11-28T23:22:34.569Z",
       "status": 200,
       "finalUrl": "https://allaboutmovies.pages.dev/",
       "contentType": "text/html; charset=utf-8",
@@ -965,43 +992,16 @@
     },
     "youplex.site": {
       "host": "youplex.site",
-      "checkedAt": "2026-11-28T22:35:47.147Z",
+      "checkedAt": "2026-11-28T23:22:34.563Z",
       "status": 403,
       "finalUrl": "https://youplex.site/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": true,
       "alive": false
     },
-    "screenscape.me": {
-      "host": "screenscape.me",
-      "checkedAt": "2026-11-28T22:35:47.128Z",
-      "status": 403,
-      "finalUrl": "https://screenscape.me/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
-    },
-    "zoryva.me": {
-      "host": "zoryva.me",
-      "checkedAt": "2026-11-28T22:35:46.746Z",
-      "status": 200,
-      "finalUrl": "https://zoryva.me/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "cno.to": {
-      "host": "cno.to",
-      "checkedAt": "2026-11-28T22:35:47.276Z",
-      "status": 200,
-      "finalUrl": "https://cno.to/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
     "nepu.io": {
       "host": "nepu.io",
-      "checkedAt": "2026-11-28T22:35:47.384Z",
+      "checkedAt": "2026-11-28T23:22:34.759Z",
       "status": 403,
       "finalUrl": "https://nepu.io/",
       "contentType": "text/html; charset=UTF-8",
@@ -1010,34 +1010,25 @@
     },
     "beta.cno.to": {
       "host": "beta.cno.to",
-      "checkedAt": "2026-11-28T22:35:47.332Z",
+      "checkedAt": "2026-11-28T23:22:34.742Z",
       "status": 200,
       "finalUrl": "https://beta.cno.to/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "smashystream.xyz": {
-      "host": "smashystream.xyz",
-      "checkedAt": "2026-11-28T22:35:46.679Z",
+    "cno.to": {
+      "host": "cno.to",
+      "checkedAt": "2026-11-28T23:22:34.578Z",
       "status": 200,
-      "finalUrl": "https://smashystream.xyz/",
-      "contentType": "text/html",
+      "finalUrl": "https://cno.to/",
+      "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "nepu.is": {
-      "host": "nepu.is",
-      "checkedAt": "2026-11-28T22:35:47.554Z",
-      "status": 403,
-      "finalUrl": "https://nepu.is/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
-    },
     "fli.cx": {
       "host": "fli.cx",
-      "checkedAt": "2026-11-28T22:35:47.350Z",
+      "checkedAt": "2026-11-28T23:22:34.752Z",
       "status": 200,
       "finalUrl": "https://fli.cx/",
       "contentType": "text/html; charset=utf-8",
@@ -1046,211 +1037,229 @@
     },
     "nepu.app": {
       "host": "nepu.app",
-      "checkedAt": "2026-11-28T22:35:47.588Z",
+      "checkedAt": "2026-11-28T23:22:36.509Z",
       "status": 403,
       "finalUrl": "https://nepu.app/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": true,
       "alive": false
     },
-    "willowmovies.com": {
-      "host": "willowmovies.com",
-      "checkedAt": "2026-11-28T22:35:45.866Z",
-      "status": 200,
-      "finalUrl": "https://willowmovies.com/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "lemovie.site": {
-      "host": "lemovie.site",
-      "checkedAt": "2026-11-28T22:35:47.591Z",
-      "status": 200,
-      "finalUrl": "https://lemovie.site/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "ridomovie.to": {
-      "host": "ridomovie.to",
-      "checkedAt": "2026-11-28T22:35:48.225Z",
+    "nepu.is": {
+      "host": "nepu.is",
+      "checkedAt": "2026-11-28T23:22:36.498Z",
       "status": 403,
-      "finalUrl": "https://ridomovie.to/",
+      "finalUrl": "https://nepu.is/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": true,
       "alive": false
-    },
-    "flixtrz.com": {
-      "host": "flixtrz.com",
-      "checkedAt": "2026-11-28T22:35:47.903Z",
-      "status": 403,
-      "finalUrl": "https://flixtrz.com/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
-    },
-    "play4u.org": {
-      "host": "play4u.org",
-      "checkedAt": "2026-11-28T22:35:48.410Z",
-      "status": 200,
-      "finalUrl": "https://play4u.org/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "arc018.stream": {
-      "host": "arc018.stream",
-      "checkedAt": "2026-11-28T22:35:47.669Z",
-      "status": 200,
-      "finalUrl": "https://arc018.stream/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "showbox.media": {
-      "host": "showbox.media",
-      "checkedAt": "2026-11-28T22:35:47.848Z",
-      "status": 200,
-      "finalUrl": "https://showbox.media/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
     },
     "pressplayz.top": {
       "host": "pressplayz.top",
-      "checkedAt": "2026-11-28T22:35:47.630Z",
+      "checkedAt": "2026-11-28T23:22:39.496Z",
       "status": 200,
       "finalUrl": "https://pressplayz.top/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
+    "lemovie.site": {
+      "host": "lemovie.site",
+      "checkedAt": "2026-11-28T23:22:38.757Z",
+      "status": 200,
+      "finalUrl": "https://lemovie.site/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "arc018.stream": {
+      "host": "arc018.stream",
+      "checkedAt": "2026-11-28T23:22:39.516Z",
+      "status": 200,
+      "finalUrl": "https://arc018.stream/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
     "streamingunity.day": {
       "host": "streamingunity.day",
-      "checkedAt": "2026-11-28T22:35:47.839Z",
+      "checkedAt": "2026-11-28T23:22:39.736Z",
       "status": 200,
       "finalUrl": "https://streamingunity.day/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "m4uhd.vip": {
-      "host": "m4uhd.vip",
-      "checkedAt": "2026-11-28T22:35:48.885Z",
-      "status": 200,
-      "finalUrl": "https://m4uhd.vip/",
+    "flixtrz.com": {
+      "host": "flixtrz.com",
+      "checkedAt": "2026-11-28T23:22:39.958Z",
+      "status": 403,
+      "finalUrl": "https://flixtrz.com/",
       "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
+    "ridomovie.to": {
+      "host": "ridomovie.to",
+      "checkedAt": "2026-11-28T23:22:40.121Z",
+      "status": 403,
+      "finalUrl": "https://ridomovie.to/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
+    "play4u.org": {
+      "host": "play4u.org",
+      "checkedAt": "2026-11-28T23:22:40.478Z",
+      "status": 200,
+      "finalUrl": "https://play4u.org/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "showbox.media": {
+      "host": "showbox.media",
+      "checkedAt": "2026-11-28T23:22:39.846Z",
+      "status": 200,
+      "finalUrl": "https://showbox.media/",
+      "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
     "abibli.com": {
       "host": "abibli.com",
-      "checkedAt": "2026-11-28T22:35:47.972Z",
+      "checkedAt": "2026-11-28T23:22:39.979Z",
       "status": 200,
       "finalUrl": "https://abibli.com/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "filmo.to": {
-      "host": "filmo.to",
-      "checkedAt": "2026-11-28T22:35:48.232Z",
+    "kofi.mov": {
+      "host": "kofi.mov",
+      "checkedAt": "2026-11-28T23:22:33.590Z",
       "status": 200,
-      "finalUrl": "https://filmo.to/",
-      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://kofi.mov/",
+      "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
-    "supernova.to": {
-      "host": "supernova.to",
-      "checkedAt": "2026-11-28T22:35:49.400Z",
-      "status": 403,
-      "finalUrl": "https://supernova.to/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
-    },
     "onionplay.ae": {
       "host": "onionplay.ae",
-      "checkedAt": "2026-11-28T22:35:48.755Z",
+      "checkedAt": "2026-11-28T23:22:40.769Z",
       "status": 200,
       "finalUrl": "https://onionplay.ae/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
-    "ww1.goojara.to": {
-      "host": "ww1.goojara.to",
-      "checkedAt": "2026-11-28T22:35:49.412Z",
+    "m4uhd.vip": {
+      "host": "m4uhd.vip",
+      "checkedAt": "2026-11-28T23:22:40.921Z",
       "status": 200,
-      "finalUrl": "https://ww1.goojara.to/",
+      "finalUrl": "https://m4uhd.vip/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "supernova.to": {
+      "host": "supernova.to",
+      "checkedAt": "2026-11-28T23:22:41.765Z",
+      "status": 403,
+      "finalUrl": "https://supernova.to/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
+    "filmo.to": {
+      "host": "filmo.to",
+      "checkedAt": "2026-11-28T23:22:40.126Z",
+      "status": 200,
+      "finalUrl": "https://filmo.to/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "primewire.mov": {
+      "host": "primewire.mov",
+      "checkedAt": "2026-11-28T23:22:42.262Z",
+      "status": 200,
+      "finalUrl": "https://primewire.mov/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
     "fsharetv.co": {
       "host": "fsharetv.co",
-      "checkedAt": "2026-11-28T22:35:49.266Z",
+      "checkedAt": "2026-11-28T23:22:41.264Z",
       "status": 200,
       "finalUrl": "https://fsharetv.co/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "levidia.ch": {
+      "host": "levidia.ch",
+      "checkedAt": "2026-11-28T23:22:41.294Z",
+      "alive": false,
+      "error": "fetch failed"
+    },
     "hollymoviehd.cc": {
       "host": "hollymoviehd.cc",
-      "checkedAt": "2026-11-28T22:35:50.116Z",
+      "checkedAt": "2026-11-28T23:22:42.693Z",
       "status": 403,
       "finalUrl": "https://hollymoviehd.cc/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": true,
       "alive": false
     },
-    "levidia.ch": {
-      "host": "levidia.ch",
-      "checkedAt": "2026-11-28T22:35:49.317Z",
-      "alive": false,
-      "error": "fetch failed"
-    },
-    "primewire.pw": {
-      "host": "primewire.pw",
-      "checkedAt": "2026-11-28T22:35:49.840Z",
+    "ww1.goojara.to": {
+      "host": "ww1.goojara.to",
+      "checkedAt": "2026-11-28T23:22:42.096Z",
       "status": 200,
-      "finalUrl": "https://primewire.pw/",
+      "finalUrl": "https://ww1.goojara.to/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
     "primewire.zip": {
       "host": "primewire.zip",
-      "checkedAt": "2026-11-28T22:35:49.739Z",
+      "checkedAt": "2026-11-28T23:22:42.432Z",
       "status": 200,
       "finalUrl": "https://primewire.zip/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "ww1.yesmovies.ag": {
+      "host": "ww1.yesmovies.ag",
+      "checkedAt": "2026-11-28T23:22:42.635Z",
+      "status": 200,
+      "finalUrl": "https://ww2.yesmovies.ag/",
+      "contentType": "text/html",
+      "cloudflare": false,
+      "alive": true
+    },
     "subsl.top": {
       "host": "subsl.top",
-      "checkedAt": "2026-11-28T22:35:49.496Z",
+      "checkedAt": "2026-11-28T23:22:42.166Z",
       "status": 200,
       "finalUrl": "https://subsl.top/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "yeshd.net": {
-      "host": "yeshd.net",
-      "checkedAt": "2026-11-28T22:35:50.367Z",
+    "primewire.pw": {
+      "host": "primewire.pw",
+      "checkedAt": "2026-11-28T23:22:42.497Z",
       "status": 200,
-      "finalUrl": "https://yeshd.net/",
-      "contentType": "text/html; charset=UTF-8",
+      "finalUrl": "https://primewire.pw/",
+      "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
     "azmovies.to": {
       "host": "azmovies.to",
-      "checkedAt": "2026-11-28T22:35:48.851Z",
+      "checkedAt": "2026-11-28T23:22:40.872Z",
       "status": 200,
       "finalUrl": "https://azmovies.to/verify",
       "contentType": "text/html; charset=UTF-8",
@@ -1259,34 +1268,25 @@
     },
     "nmovies.cc": {
       "host": "nmovies.cc",
-      "checkedAt": "2026-11-28T22:35:50.746Z",
+      "checkedAt": "2026-11-28T23:22:43.002Z",
       "status": 200,
       "finalUrl": "https://nmovies.cc/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
-    "primewire.mov": {
-      "host": "primewire.mov",
-      "checkedAt": "2026-11-28T22:35:49.628Z",
+    "yeshd.net": {
+      "host": "yeshd.net",
+      "checkedAt": "2026-11-28T23:22:42.891Z",
       "status": 200,
-      "finalUrl": "https://primewire.mov/",
-      "contentType": "text/html; charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "novamovie.net": {
-      "host": "novamovie.net",
-      "checkedAt": "2026-11-28T22:35:50.371Z",
-      "status": 200,
-      "finalUrl": "https://novamovie.net/",
+      "finalUrl": "https://yeshd.net/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
     "officialmoviebox.com": {
       "host": "officialmoviebox.com",
-      "checkedAt": "2026-11-28T22:35:51.204Z",
+      "checkedAt": "2026-11-28T23:22:43.230Z",
       "status": 200,
       "finalUrl": "https://officialmoviebox.com/",
       "contentType": "text/html;charset=utf-8",
@@ -1295,16 +1295,34 @@
     },
     "netnaija.film": {
       "host": "netnaija.film",
-      "checkedAt": "2026-11-28T22:35:51.374Z",
+      "checkedAt": "2026-11-28T23:22:43.297Z",
       "status": 200,
       "finalUrl": "https://netnaija.film/",
       "contentType": "text/html;charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
+    "novamovie.net": {
+      "host": "novamovie.net",
+      "checkedAt": "2026-11-28T23:22:42.932Z",
+      "status": 200,
+      "finalUrl": "https://novamovie.net/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "123moviesfree.club": {
+      "host": "123moviesfree.club",
+      "checkedAt": "2026-11-28T23:22:43.263Z",
+      "status": 200,
+      "finalUrl": "https://123moviesfree.club/",
+      "contentType": "text/html;charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
     "movieboxonline.net": {
       "host": "movieboxonline.net",
-      "checkedAt": "2026-11-28T22:35:50.984Z",
+      "checkedAt": "2026-11-28T23:22:43.149Z",
       "status": 200,
       "finalUrl": "https://movieboxonline.net/",
       "contentType": "text/html;charset=utf-8",
@@ -1313,120 +1331,483 @@
     },
     "q62flix.ws": {
       "host": "q62flix.ws",
-      "checkedAt": "2026-11-28T22:35:50.879Z",
+      "checkedAt": "2026-11-28T23:22:43.045Z",
       "status": 200,
       "finalUrl": "https://q62flix.ws/",
       "contentType": "text/html; charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "ww1.yesmovies.ag": {
-      "host": "ww1.yesmovies.ag",
-      "checkedAt": "2026-11-28T22:35:50.081Z",
-      "status": 200,
-      "finalUrl": "https://ww2.yesmovies.ag/",
-      "contentType": "text/html",
-      "cloudflare": false,
-      "alive": true
-    },
     "m2box.org": {
       "host": "m2box.org",
-      "checkedAt": "2026-11-28T22:35:51.378Z",
+      "checkedAt": "2026-11-28T23:22:43.588Z",
       "status": 200,
       "finalUrl": "https://m2box.org/",
       "contentType": "text/html;charset=utf-8",
       "cloudflare": false,
       "alive": true
     },
-    "123moviesfree.club": {
-      "host": "123moviesfree.club",
-      "checkedAt": "2026-11-28T22:35:51.300Z",
-      "status": 200,
-      "finalUrl": "https://123moviesfree.club/",
-      "contentType": "text/html;charset=utf-8",
-      "cloudflare": false,
-      "alive": true
-    },
     "downloads-anymovies.co": {
       "host": "downloads-anymovies.co",
-      "checkedAt": "2026-11-28T22:35:50.784Z",
+      "checkedAt": "2026-11-28T23:22:43.030Z",
       "status": 200,
       "finalUrl": "https://www.downloads-anymovies.co/",
       "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
-    "lookmovie2.la": {
-      "host": "lookmovie2.la",
-      "checkedAt": "2026-11-28T22:35:51.576Z",
-      "status": 200,
-      "finalUrl": "https://lookmovie2.la/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": false,
-      "alive": true
-    },
-    "cinemacity.cc": {
-      "host": "cinemacity.cc",
-      "checkedAt": "2026-11-28T22:35:53.149Z",
-      "status": 403,
-      "finalUrl": "https://cinemacity.cc/",
-      "contentType": "text/html; charset=UTF-8",
-      "cloudflare": true,
-      "alive": false
-    },
     "lookmovie0.to": {
       "host": "lookmovie0.to",
-      "checkedAt": "2026-11-28T22:35:52.031Z",
+      "checkedAt": "2026-11-28T23:22:43.870Z",
       "status": 200,
       "finalUrl": "https://lookmovie0.to/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
+    "cinemacity.cc": {
+      "host": "cinemacity.cc",
+      "checkedAt": "2026-11-28T23:22:44.737Z",
+      "status": 403,
+      "finalUrl": "https://cinemacity.cc/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
+    "lookmovie2.la": {
+      "host": "lookmovie2.la",
+      "checkedAt": "2026-11-28T23:22:43.688Z",
+      "status": 200,
+      "finalUrl": "https://lookmovie2.la/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "brflix.lat": {
+      "host": "brflix.lat",
+      "checkedAt": "2026-11-28T23:22:47.728Z",
+      "status": 200,
+      "finalUrl": "https://brflix.lat/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
     "www4.fusionmovies.to": {
       "host": "www4.fusionmovies.to",
-      "checkedAt": "2026-11-28T22:35:53.321Z",
+      "checkedAt": "2026-11-28T23:22:44.960Z",
       "status": 200,
       "finalUrl": "https://www4.fusionmovies.to/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
+    "lookmovie4.to": {
+      "host": "lookmovie4.to",
+      "checkedAt": "2026-11-28T23:22:43.952Z",
+      "status": 200,
+      "finalUrl": "https://lookmovie4.to/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "redecanais.fm": {
+      "host": "redecanais.fm",
+      "checkedAt": "2026-11-28T23:22:47.212Z",
+      "status": 200,
+      "finalUrl": "https://www.google.com/url?sa=t&esrc=s&source=web&query=redecanais&q=%68%74%74%70%73%3A%2F%2F%2572%2565%2564%2565%2563%2561%256E%2561%2569%2573%2E%2562%2579%2F&sa=D&ved=2ahUKEwjz_4TB_5DoAhUfxzgGHaLWCLMQFjAEegQIBRAB&usg=AOvVaw0tQzLTWCS7Dd0u4NZi2OPy",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
     "lookmovie5.to": {
       "host": "lookmovie5.to",
-      "checkedAt": "2026-11-28T22:35:52.574Z",
+      "checkedAt": "2026-11-28T23:22:43.964Z",
       "status": 200,
       "finalUrl": "https://lookmovie5.to/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
-    "lookmovie2.to": {
-      "host": "lookmovie2.to",
-      "checkedAt": "2026-11-28T22:35:51.476Z",
+    "pomfy.online": {
+      "host": "pomfy.online",
+      "checkedAt": "2026-11-28T23:22:47.745Z",
       "status": 200,
-      "finalUrl": "https://www.lookmovie2.to/",
-      "contentType": "text/html; charset=UTF-8",
+      "finalUrl": "https://pomfy.my/",
+      "contentType": "text/html",
       "cloudflare": false,
       "alive": true
     },
     "lookmovie6.to": {
       "host": "lookmovie6.to",
-      "checkedAt": "2026-11-28T22:35:52.735Z",
+      "checkedAt": "2026-11-28T23:22:44.006Z",
       "status": 200,
       "finalUrl": "https://lookmovie6.to/",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
     },
-    "lookmovie4.to": {
-      "host": "lookmovie4.to",
-      "checkedAt": "2026-11-28T22:35:52.195Z",
+    "redecanais.cool": {
+      "host": "redecanais.cool",
+      "checkedAt": "2026-11-28T23:22:47.688Z",
       "status": 200,
-      "finalUrl": "https://lookmovie4.to/",
+      "finalUrl": "https://www.google.com/url?sa=t&esrc=s&source=web&query=redecanais&q=%68%74%74%70%73%3A%2F%2F%2572%2565%2564%2565%2563%2561%256E%2561%2569%2573%2E%2562%2579%2F&sa=D&ved=2ahUKEwjz_4TB_5DoAhUfxzgGHaLWCLMQFjAEegQIBRAB&usg=AOvVaw0tQzLTWCS7Dd0u4NZi2OPy",
       "contentType": "text/html; charset=UTF-8",
       "cloudflare": false,
       "alive": true
+    },
+    "pomfy.stream": {
+      "host": "pomfy.stream",
+      "checkedAt": "2026-11-28T23:22:48.331Z",
+      "status": 200,
+      "finalUrl": "https://pomfy.stream/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "lookmovie2.to": {
+      "host": "lookmovie2.to",
+      "checkedAt": "2026-11-28T23:22:43.684Z",
+      "status": 200,
+      "finalUrl": "https://www.lookmovie2.to/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "seuseriados.com": {
+      "host": "seuseriados.com",
+      "checkedAt": "2026-11-28T23:22:48.470Z",
+      "status": 200,
+      "finalUrl": "https://seuseriado.pages.dev/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "hypetvbr.com": {
+      "host": "hypetvbr.com",
+      "checkedAt": "2026-11-28T23:22:48.525Z",
+      "status": 200,
+      "finalUrl": "https://hypetvbr.com/",
+      "contentType": "text/html;charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "streamverde.net": {
+      "host": "streamverde.net",
+      "checkedAt": "2026-11-28T23:22:48.462Z",
+      "status": 200,
+      "finalUrl": "https://streamverde.net/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "codeberg.org": {
+      "host": "codeberg.org",
+      "checkedAt": "2026-11-28T23:22:49.322Z",
+      "status": 403,
+      "finalUrl": "https://codeberg.org/",
+      "contentType": "text/plain",
+      "cloudflare": false,
+      "alive": false
+    },
+    "legacy.aether.mom": {
+      "host": "legacy.aether.mom",
+      "checkedAt": "2026-11-28T23:22:49.922Z",
+      "alive": false,
+      "error": "fetch failed"
+    },
+    "rentry.co": {
+      "host": "rentry.co",
+      "checkedAt": "2026-11-28T23:22:49.828Z",
+      "status": 200,
+      "finalUrl": "https://rentry.co/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "netcinex.si": {
+      "host": "netcinex.si",
+      "checkedAt": "2026-11-28T23:22:48.985Z",
+      "status": 200,
+      "finalUrl": "https://netcineyt.lat/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "hdtoday.tv": {
+      "host": "hdtoday.tv",
+      "checkedAt": "2026-11-28T23:22:52.462Z",
+      "alive": false,
+      "error": "fetch failed"
+    },
+    "kairou.space": {
+      "host": "kairou.space",
+      "checkedAt": "2026-11-28T23:22:48.977Z",
+      "status": 200,
+      "finalUrl": "https://www.kairou.space/",
+      "contentType": "text/html",
+      "cloudflare": false,
+      "alive": true
+    },
+    "clubehd.com": {
+      "host": "clubehd.com",
+      "checkedAt": "2026-11-28T23:22:48.948Z",
+      "status": 200,
+      "finalUrl": "https://www.clubehd.com/login/?redirect_to=https%3A%2F%2Fwww.clubehd.com%2F",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "memoriadatv.com": {
+      "host": "memoriadatv.com",
+      "checkedAt": "2026-11-28T23:22:48.923Z",
+      "status": 200,
+      "finalUrl": "https://www.memoriadatv.net/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "clubedodual.com": {
+      "host": "clubedodual.com",
+      "checkedAt": "2026-11-28T23:22:48.607Z",
+      "status": 200,
+      "finalUrl": "https://clubedodual.com/index.php?app=core&module=system&controller=login",
+      "contentType": "text/html;charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "ucinema.so": {
+      "host": "ucinema.so",
+      "checkedAt": "2026-11-28T23:22:50.296Z",
+      "status": 200,
+      "finalUrl": "https://ucinema.so/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "dashflix.top": {
+      "host": "dashflix.top",
+      "checkedAt": "2026-11-28T23:22:53.107Z",
+      "status": 200,
+      "finalUrl": "https://dashflix.top/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "doramogo.net": {
+      "host": "doramogo.net",
+      "checkedAt": "2026-11-28T23:22:52.679Z",
+      "status": 200,
+      "finalUrl": "https://www.doramogo.net/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "bcine.ru": {
+      "host": "bcine.ru",
+      "checkedAt": "2026-11-28T23:22:50.807Z",
+      "status": 403,
+      "finalUrl": "https://freekz.to/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
+    "donkey.to": {
+      "host": "donkey.to",
+      "checkedAt": "2026-11-28T23:22:53.542Z",
+      "status": 200,
+      "finalUrl": "https://donkey.to/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "aether.bar": {
+      "host": "aether.bar",
+      "checkedAt": "2026-11-28T23:22:50.238Z",
+      "status": 200,
+      "finalUrl": "https://aether.ist/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "heartive.pages.dev": {
+      "host": "heartive.pages.dev",
+      "checkedAt": "2026-11-28T23:22:53.753Z",
+      "status": 200,
+      "finalUrl": "https://heartiveplaystv.pages.dev/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "filmex.to": {
+      "host": "filmex.to",
+      "checkedAt": "2026-11-28T23:22:53.576Z",
+      "status": 200,
+      "finalUrl": "https://filmex.to/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "pressplay.top": {
+      "host": "pressplay.top",
+      "checkedAt": "2026-11-28T23:22:54.309Z",
+      "status": 200,
+      "finalUrl": "https://pressplay.top/",
+      "contentType": "text/html",
+      "cloudflare": false,
+      "alive": true
+    },
+    "multicanaishd.best": {
+      "host": "multicanaishd.best",
+      "checkedAt": "2026-11-28T23:22:55.887Z",
+      "alive": false,
+      "error": "fetch failed"
+    },
+    "redecanaistv.wales": {
+      "host": "redecanaistv.wales",
+      "checkedAt": "2026-11-28T23:22:54.682Z",
+      "status": 200,
+      "finalUrl": "https://www.google.com/url?sa=t&esrc=s&source=web&query=redecanaistv&q=%68%74%74%70%73%3A%2F%2F%2572%2565%2564%2565%2563%2561%256E%2561%2569%2573%2574%2576%2E%2562%2579%2F&sa=D&ved=2ahUKEwjz_4TB_5DoAhUfxzgGHaLWCLMQFjAEegQIBRAB&usg=AOvVaw0tQzLTWCS7Dd0u4NZi2OPy",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "htforum.net": {
+      "host": "htforum.net",
+      "checkedAt": "2026-11-28T23:22:55.301Z",
+      "status": 200,
+      "finalUrl": "https://htforum.net/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "redecanais.by": {
+      "host": "redecanais.by",
+      "checkedAt": "2026-11-28T23:22:45.055Z",
+      "alive": false,
+      "error": "fetch failed"
+    },
+    "tvacabo.free.nf": {
+      "host": "tvacabo.free.nf",
+      "checkedAt": "2026-11-28T23:22:54.824Z",
+      "status": 200,
+      "finalUrl": "https://tvacabo.free.nf/",
+      "contentType": "text/html",
+      "cloudflare": false,
+      "alive": true
+    },
+    "kodi.tv": {
+      "host": "kodi.tv",
+      "checkedAt": "2026-11-28T23:22:56.273Z",
+      "status": 403,
+      "finalUrl": "https://kodi.tv/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
+    "brflix.online": {
+      "host": "brflix.online",
+      "checkedAt": "2026-11-28T23:22:56.155Z",
+      "status": 200,
+      "finalUrl": "https://brflix.online/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "yassflix.net": {
+      "host": "yassflix.net",
+      "checkedAt": "2026-11-28T23:22:54.438Z",
+      "status": 200,
+      "finalUrl": "https://yassflix.cc/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "cxtv.com.br": {
+      "host": "cxtv.com.br",
+      "checkedAt": "2026-11-28T23:22:56.573Z",
+      "status": 403,
+      "finalUrl": "https://cxtv.com.br/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": true,
+      "alive": false
+    },
+    "stremio-addons.net": {
+      "host": "stremio-addons.net",
+      "checkedAt": "2026-11-28T23:22:56.186Z",
+      "status": 200,
+      "finalUrl": "https://stremio-addons.net/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "rivestream.xyz": {
+      "host": "rivestream.xyz",
+      "checkedAt": "2026-11-28T23:22:54.320Z",
+      "status": 200,
+      "finalUrl": "https://rivestream.xyz/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "piratatvs.com": {
+      "host": "piratatvs.com",
+      "checkedAt": "2026-11-28T23:22:56.560Z",
+      "status": 200,
+      "finalUrl": "https://piratatvs.com/",
+      "contentType": "text/html",
+      "cloudflare": false,
+      "alive": true
+    },
+    "pluto.tv": {
+      "host": "pluto.tv",
+      "checkedAt": "2026-11-28T23:22:56.315Z",
+      "status": 200,
+      "finalUrl": "https://pluto.tv/br/",
+      "contentType": "text/html; charset=utf-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "noveflix.online": {
+      "host": "noveflix.online",
+      "checkedAt": "2026-11-28T23:22:56.984Z",
+      "status": 200,
+      "finalUrl": "https://noveflix.lol/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "upnovelas.com": {
+      "host": "upnovelas.com",
+      "checkedAt": "2026-11-28T23:22:56.678Z",
+      "status": 200,
+      "finalUrl": "https://noveflix.lol/",
+      "contentType": "text/html; charset=UTF-8",
+      "cloudflare": false,
+      "alive": true
+    },
+    "encontre.me": {
+      "host": "encontre.me",
+      "checkedAt": "2026-11-28T23:22:49.543Z",
+      "alive": false,
+      "error": "fetch failed"
+    },
+    "redecanaistv.by": {
+      "host": "redecanaistv.by",
+      "checkedAt": "2026-11-28T23:22:54.489Z",
+      "alive": false,
+      "error": "fetch failed"
+    },
+    "multicanaishd.bid": {
+      "host": "multicanaishd.bid",
+      "checkedAt": "2026-11-28T23:22:55.819Z",
+      "alive": false,
+      "error": "fetch failed"
+    },
+    "reidoscanais.st": {
+      "host": "reidoscanais.st",
+      "checkedAt": "2026-11-28T23:22:56.565Z",
+      "alive": false,
+      "error": "fetch failed"
     }
   }
 }

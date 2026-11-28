@@ -3,9 +3,10 @@
   "section": "Stream Aggregators",
   "sections": [
     "Stream Aggregators",
-    "Dedicated Server"
+    "Dedicated Server",
+    "Pirataria.link BR"
   ],
-  "total": 97,
+  "total": 132,
   "sites": [
     {
       "id": "7movies",
@@ -1577,6 +1578,581 @@
         }
       ],
       "features": "Fusion Movies - 480p"
+    },
+    {
+      "id": "br-rede-canais",
+      "name": "Rede Canais",
+      "domains": [
+        {
+          "host": "redecanais.by",
+          "url": "https://redecanais.by/",
+          "label": "Rede Canais"
+        },
+        {
+          "host": "redecanais.fm",
+          "url": "https://redecanais.fm/",
+          "label": "2"
+        },
+        {
+          "host": "redecanais.cool",
+          "url": "https://redecanais.cool/",
+          "label": "3"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-brflix",
+      "name": "BRFLIX",
+      "domains": [
+        {
+          "host": "brflix.lat",
+          "url": "https://brflix.lat/",
+          "label": "BRFLIX"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-pomfy",
+      "name": "Pomfy",
+      "domains": [
+        {
+          "host": "pomfy.online",
+          "url": "https://pomfy.online/",
+          "label": "Pomfy"
+        },
+        {
+          "host": "pomfy.stream",
+          "url": "https://pomfy.stream/",
+          "label": "2"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-stream-verde",
+      "name": "Stream Verde",
+      "domains": [
+        {
+          "host": "streamverde.net",
+          "url": "https://streamverde.net/",
+          "label": "Stream Verde"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-seu-seriado",
+      "name": "Seu Seriado",
+      "domains": [
+        {
+          "host": "seuseriados.com",
+          "url": "https://seuseriados.com/",
+          "label": "Seu Seriado"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-hypetv",
+      "name": "HypeTV",
+      "domains": [
+        {
+          "host": "hypetvbr.com",
+          "url": "https://hypetvbr.com/",
+          "label": "HypeTV"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-clube-do-dual",
+      "name": "Clube do Dual",
+      "domains": [
+        {
+          "host": "clubedodual.com",
+          "url": "https://clubedodual.com/",
+          "label": "Clube do Dual"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-memoriadatv",
+      "name": "MemóriadaTV",
+      "domains": [
+        {
+          "host": "memoriadatv.com",
+          "url": "https://www.memoriadatv.com/",
+          "label": "MemóriadaTV"
+        },
+        {
+          "host": "clubehd.com",
+          "url": "https://www.clubehd.com/",
+          "label": "ClubeHD"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-kairou",
+      "name": "Kairou",
+      "domains": [
+        {
+          "host": "kairou.space",
+          "url": "https://kairou.space/",
+          "label": "Kairou"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-netcine",
+      "name": "NetCine",
+      "domains": [
+        {
+          "host": "netcinex.si",
+          "url": "https://netcinex.si/",
+          "label": "NetCine"
+        },
+        {
+          "host": "codeberg.org",
+          "url": "https://codeberg.org/",
+          "label": "nuMatrix"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-encontrei-me",
+      "name": "Encontrei.me",
+      "domains": [
+        {
+          "host": "encontre.me",
+          "url": "https://encontre.me/",
+          "label": "Encontrei.me"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-aether",
+      "name": "Aether",
+      "domains": [
+        {
+          "host": "rentry.co",
+          "url": "https://rentry.co/",
+          "label": "Aether"
+        },
+        {
+          "host": "legacy.aether.mom",
+          "url": "https://legacy.aether.mom/",
+          "label": "2"
+        },
+        {
+          "host": "aether.bar",
+          "url": "https://aether.bar/",
+          "label": "3"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-ucinema",
+      "name": "uCinema",
+      "domains": [
+        {
+          "host": "ucinema.so",
+          "url": "https://ucinema.so/",
+          "label": "uCinema"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-bcine",
+      "name": "Bcine",
+      "domains": [
+        {
+          "host": "bcine.ru",
+          "url": "https://bcine.ru/",
+          "label": "Bcine"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-hdtoday",
+      "name": "HDToday",
+      "domains": [
+        {
+          "host": "hdtoday.tv",
+          "url": "https://hdtoday.tv/",
+          "label": "HDToday"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-doramogo",
+      "name": "Doramogo",
+      "domains": [
+        {
+          "host": "doramogo.net",
+          "url": "https://www.doramogo.net/",
+          "label": "Doramogo"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-dashflix",
+      "name": "DashFlix",
+      "domains": [
+        {
+          "host": "dashflix.top",
+          "url": "https://dashflix.top/",
+          "label": "DashFlix"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-donkey",
+      "name": "Donkey",
+      "domains": [
+        {
+          "host": "donkey.to",
+          "url": "https://donkey.to/",
+          "label": "Donkey"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-filmex",
+      "name": "FilmeX",
+      "domains": [
+        {
+          "host": "filmex.to",
+          "url": "https://filmex.to/",
+          "label": "FilmeX"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-heartive",
+      "name": "Heartive",
+      "domains": [
+        {
+          "host": "heartive.pages.dev",
+          "url": "https://heartive.pages.dev/",
+          "label": "Heartive"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-pressplayz",
+      "name": "PressPlayz",
+      "domains": [
+        {
+          "host": "pressplay.top",
+          "url": "https://www.pressplay.top/",
+          "label": "PressPlayz"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-rive",
+      "name": "Rive",
+      "domains": [
+        {
+          "host": "rivestream.xyz",
+          "url": "https://rivestream.xyz/",
+          "label": "Rive"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-yassflix",
+      "name": "YassFlix",
+      "domains": [
+        {
+          "host": "yassflix.net",
+          "url": "https://yassflix.net/",
+          "label": "YassFlix"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-rede-canais-tv",
+      "name": "Rede Canais TV",
+      "domains": [
+        {
+          "host": "redecanaistv.by",
+          "url": "https://redecanaistv.by/",
+          "label": "Rede Canais TV"
+        },
+        {
+          "host": "redecanaistv.wales",
+          "url": "https://redecanaistv.wales/",
+          "label": "2"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-tv-a-cabo",
+      "name": "TV a Cabo",
+      "domains": [
+        {
+          "host": "tvacabo.free.nf",
+          "url": "https://tvacabo.free.nf/",
+          "label": "TV a Cabo"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-ht-forum",
+      "name": "HT Fórum",
+      "domains": [
+        {
+          "host": "htforum.net",
+          "url": "https://htforum.net/",
+          "label": "HT Fórum"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-multicanais",
+      "name": "Multicanais",
+      "domains": [
+        {
+          "host": "multicanaishd.bid",
+          "url": "https://multicanaishd.bid/",
+          "label": "Multicanais"
+        },
+        {
+          "host": "multicanaishd.best",
+          "url": "https://multicanaishd.best/",
+          "label": "2"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-brflix-tv",
+      "name": "BRFLIX TV",
+      "domains": [
+        {
+          "host": "brflix.online",
+          "url": "https://brflix.online/",
+          "label": "BRFLIX TV"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-minha-tv",
+      "name": "Minha TV",
+      "domains": [
+        {
+          "host": "stremio-addons.net",
+          "url": "https://stremio-addons.net/",
+          "label": "Minha TV"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-cliente-simples-de-iptv-para-o-kodi",
+      "name": "Cliente simples de IPTV para o Kodi",
+      "domains": [
+        {
+          "host": "kodi.tv",
+          "url": "https://kodi.tv/",
+          "label": "Cliente simples de IPTV para o Kodi"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-pluto-tv",
+      "name": "Pluto TV",
+      "domains": [
+        {
+          "host": "pluto.tv",
+          "url": "https://pluto.tv/",
+          "label": "Pluto TV"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-pirata-tv",
+      "name": "Pirata TV",
+      "domains": [
+        {
+          "host": "piratatvs.com",
+          "url": "https://piratatvs.com/",
+          "label": "Pirata TV"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-rei-dos-canais",
+      "name": "Rei dos Canais",
+      "domains": [
+        {
+          "host": "reidoscanais.st",
+          "url": "https://reidoscanais.st/",
+          "label": "Rei dos Canais"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-cxtv",
+      "name": "CXTV",
+      "domains": [
+        {
+          "host": "cxtv.com.br",
+          "url": "https://www.cxtv.com.br/",
+          "label": "CXTV"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
+    },
+    {
+      "id": "br-up-novelas",
+      "name": "UP Novelas",
+      "domains": [
+        {
+          "host": "upnovelas.com",
+          "url": "https://upnovelas.com/",
+          "label": "UP Novelas"
+        },
+        {
+          "host": "noveflix.online",
+          "url": "https://noveflix.online/",
+          "label": "NoveFlix"
+        }
+      ],
+      "section": "Pirataria.link BR",
+      "contentLanguage": [
+        "pt-BR"
+      ]
     }
   ]
 }
