@@ -20,37 +20,6 @@
   var PROVIDER_NAME = 'arc018';
   var BASE = 'https://arc018.stream';
 
-  function decodeEntities(value) {
-    return String(value || '')
-      .replace(/&quot;/g, '"')
-      .replace(/&#0?39;/g, "'")
-      .replace(/&amp;/g, '&')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>');
-  }
-
-  function inertiaPage(html) {
-    var text = String(html || '');
-    var marker = 'data-page="';
-    var start = text.indexOf(marker);
-    if (start < 0) return null;
-    start += marker.length;
-    var end = text.indexOf('"', start);
-    if (end < 0) return null;
-    try { return JSON.parse(decodeEntities(text.slice(start, end))); } catch (e) { return null; }
-  }
-
-  function addStream(streams, url, quality, label, headers, format) {
-    if (!url || !/^https?:\/\//.test(String(url))) return;
-    for (var i = 0; i < streams.length; i++) {
-      if (streams[i].url === url) return;
-    }
-    var stream = makeStream(url, quality, label, headers);
-    if (format) { stream.format = format; stream.type = format; }
-    streams.push(stream);
-  }
-
-
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
   var HEADERS = {
@@ -172,62 +141,112 @@
   // ------------------------------------------------------------------
   // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
   // ------------------------------------------------------------------
+  function decodeEntities(value) {
+    return String(value || '')
+      .replace(/&quot;/g, '"')
+      .replace(/&#0*39;/g, "'")
+      .replace(/&amp;/g, '&');
+  }
+
+  function originOf(url) {
+    var match = String(url || '').match(/^(https?:\/\/[^/]+)/i);
+    return match ? match[1] + '/' : BASE + '/';
+  }
+
+  function extractM3u8(html) {
+    var match = String(html || '').match(
+      /file\s*:\s*['"](https?:\/\/[^'"]+\.m3u8[^'"]*)['"]/i);
+    return match ? match[1] : '';
+  }
+
+  function qualityFromManifest(manifest) {
+    var re = /RESOLUTION=(\d+)x(\d+)/g;
+    var match;
+    var best = 0;
+    var text = String(manifest || '');
+    while ((match = re.exec(text)) !== null) {
+      var height = parseInt(match[2], 10);
+      if (height > best) best = height;
+    }
+    return best ? (best + 'p') : '1080p';
+  }
+
+  // Endpoint real: GET /livesearch?q=<titulo> devolve um fragmento HTML com
+  // <a href="https://arc018.stream/watch-movie/<slug>/"> e film-name.
   function findMedia(title, mediaType) {
-    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    var wanted = isMovie ? 'movie' : 'tv';
-    var url = BASE + '/search?q=' + encodeURIComponent(String(title || ''));
-    return httpRequest(url).then(function (html) {
-      var text = String(html || '');
-      var re = /href="(?:https:\/\/arc018\.stream)?\/(watch-(movie|tv)\/[^"]+)"/g;
-      var found = [];
-      var match;
-      while ((match = re.exec(text)) !== null) {
-        if (match[2] !== wanted) continue;
-        var href = '/' + match[1];
-        if (found.indexOf(href) < 0) found.push(href);
-      }
-      if (!found.length) return null;
-      var chosen = found[0];
-      var target = normalizeTitle(title);
-      for (var i = 0; i < found.length; i++) {
-        var slug = normalizeTitle(found[i]
-          .replace(/^\/watch-(movie|tv)\//, '')
-          .replace(/-watch-online\/?$/, '')
-          .replace(/-/g, ' '));
-        if (slug === target || slug.indexOf(target) === 0) { chosen = found[i]; break; }
-      }
-      return { id: chosen, title: String(title), type: wanted };
-    }).catch(function () { return null; });
+    var wanted = String(mediaType).toLowerCase().indexOf('movie') !== -1 ? 'movie' : 'tv';
+    return httpRequest(BASE + '/livesearch?q=' + encodeURIComponent(title))
+      .then(function (html) {
+        var text = String(html || '');
+        var re = /href="(https?:\/\/[^"]*\/watch-(movie|series)\/[^"]+)"/g;
+        var rows = [];
+        var seen = {};
+        var match;
+        while ((match = re.exec(text)) !== null) {
+          var url = match[1];
+          var kind = match[2] === 'movie' ? 'movie' : 'tv';
+          if (kind !== wanted || seen[url]) continue;
+          seen[url] = 1;
+          var tail = text.slice(match.index, match.index + 1500);
+          var nameMatch = tail.match(/class="film-name[^"]*">\s*([^<]+)/);
+          var name = nameMatch ? decodeEntities(nameMatch[1]).trim() : '';
+          if (name) rows.push({ id: url, title: name, type: kind });
+        }
+        var found = pickByTitle(rows, title, function (row) { return row.title; });
+        return found ? { id: found.id, title: found.title, type: found.type } : null;
+      }).catch(function () { return null; });
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    var pageUrl = /^https?:\/\//.test(String(media.id)) ? String(media.id) :
-      BASE + (String(media.id).charAt(0) === '/' ? '' : '/') + String(media.id);
+    // Cadeia real observada: pagina /watch-movie/<slug>/ tem
+    // <section class="player" data-token="...">; POST /ajax/ajax.php com
+    // players=<token> (urlencoded) responde [{"name","link"}]; a pagina do
+    // embed (ex.: kaembed.net) traz sources:[{file:'...master.m3u8?...'}],
+    // cujo manifesto respondeu #EXTM3U com variantes de 720p/480p.
+    // TODO: paginas /watch-series/<slug>/ nao expuseram data-token, portanto
+    // episodios de TV ainda nao tem player extraido.
+    var pageUrl = typeof media === 'string' ? media : (media && media.id);
+    if (!pageUrl || !/^https?:\/\//.test(pageUrl)) return Promise.resolve([]);
     return httpRequest(pageUrl).then(function (html) {
-      var token = String(html).match(/data-token="([^"]+)"/);
-      if (!token || !token[1]) return [];
-      var fd = new FormData();
-      fd.append('players', token[1]);
-      return httpRequest(BASE + '/ajax/ajax.php', {
+      var tokenMatch = String(html || '').match(/data-token="([^"]+)"/);
+      if (!tokenMatch || !tokenMatch[1]) return [];
+      var options = {
         method: 'POST',
-        body: fd,
+        body: 'players=' + encodeURIComponent(tokenMatch[1]),
         headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
           'X-Requested-With': 'XMLHttpRequest',
-          'Referer': pageUrl
+          'Accept': 'application/json'
         }
-      }).then(function (data) {
-        var rows = typeof data === 'string' ? JSON.parse(data) : data;
-        if (!Array.isArray(rows)) rows = [rows];
-        var streams = [];
-        for (var i = 0; i < rows.length; i++) {
-          var row = rows[i];
-          if (!row || !row.link || !/^https?:\/\//.test(String(row.link))) continue;
-          // TODO: os links retornados sao paginas de player (embed), nao HLS direto.
-          addStream(streams, row.link, '1080p',
-            media.title + ' • ' + (row.name || 'arc018'), HEADERS, 'embed');
+      };
+      return httpJson(BASE + '/ajax/ajax.php', options).then(function (data) {
+        var servers = Array.isArray(data) ? data : [data];
+        var chain = Promise.resolve([]);
+        for (var i = 0; i < servers.length; i++) {
+          (function (server) {
+            chain = chain.then(function (acc) {
+              if (!server || !server.link) return acc;
+              return httpRequest(server.link).then(function (embedHtml) {
+                var m3u8 = extractM3u8(embedHtml);
+                if (!m3u8) return acc;
+                var headers = {
+                  'User-Agent': USER_AGENT,
+                  'Referer': originOf(server.link)
+                };
+                var label = (server.name || PROVIDER_NAME) + ' • ' + PROVIDER_NAME;
+                return httpRequest(m3u8).then(function (manifest) {
+                  acc.push(makeStream(m3u8, qualityFromManifest(manifest), label, headers));
+                  return acc;
+                }).catch(function () {
+                  acc.push(makeStream(m3u8, '1080p', label, headers));
+                  return acc;
+                });
+              }).catch(function () { return acc; });
+            });
+          })(servers[i]);
         }
-        return streams;
-      });
+        return chain;
+      }).catch(function () { return []; });
     }).catch(function () { return []; });
   }
 

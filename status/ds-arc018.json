@@ -2,19 +2,17 @@
   "id": "ds-arc018",
   "site": "arc018",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:18:17Z",
-  "domainsTestados": [
-    "arc018.stream (200)",
-    "mfw09.org (200)",
-    "kaembed.net (player embutido)"
-  ],
+  "checkedAt": "2026-11-28T23:23:00.000Z",
+  "domainsTestados": ["arc018.stream", "kaembed.net", "mfw09.org", "prx-1476-ant.vmpx.online"],
   "endpoints": [
-    "GET https://arc018.stream/search?q=Inception (200, HTML com /watch-movie/inception-2010-watch-online/)",
-    "GET https://arc018.stream/watch-movie/inception-2010-watch-online/ (200, section.player com data-token)",
-    "POST https://arc018.stream/ajax/ajax.php (multipart players=<data-token>, 200, JSON [{name,link}] com mfw09.org e kaembed.net)"
+    "https://arc018.stream/livesearch?q=interstellar",
+    "https://arc018.stream/watch-movie/interstellar-2014-watch-online/",
+    "https://arc018.stream/ajax/ajax.php",
+    "https://kaembed.net/embed-0b2f3dbw4nfj.html",
+    "https://prx-1476-ant.vmpx.online/hls2/02/02662/0b2f3dbw4nfj_,n,l,.urlset/master.m3u8"
   ],
-  "notes": "Busca SSR e endpoint de carregamento de servidores confirmados com dados reais. O AJAX devolve paginas de player (embeds), nao HLS direto; o bundle do player e ofuscado e nao foi possivel observar manifesto. Provider retorna os links reais de player como streams formato embed. TODO: extrair m3u8 do player se o site publicar API.",
+  "notes": "Cadeia completa observada com respostas reais: GET /livesearch?q=interstellar devolveu HTML com o link /watch-movie/interstellar-2014-watch-online/; a pagina traz <section class='player' data-token='...'>; POST /ajax/ajax.php (urlencoded players=<token>) respondeu [{\"name\":\"arc018\",\"link\":\"https://mfw09.org/e/...\"},{\"name\":\"Vidmoly\",\"link\":\"https://kaembed.net/embed-...\"}]; o embed kaembed traz sources:[{file:'https://prx-1476-ant.vmpx.online/.../master.m3u8?t=...'}] e o manifesto respondeu HTTP 200 #EXTM3U com variantes 1280x720 e 852x480. findMedia e getPlayableStreams executados via node retornaram 1 stream m3u8 720p. Paginas /watch-series/ nao expuseram data-token, entao episodios seguem sem player extraido.",
   "version": "0.1.0",
-  "supportedTypes": ["movie"],
-  "formats": ["embed"]
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
 }
