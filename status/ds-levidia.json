@@ -1,0 +1,16 @@
+{
+  "id": "ds-levidia",
+  "site": "Levidia",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:03:17.000Z",
+  "domainsTestados": ["levidia.ch", "supernova.to", "ww1.goojara.to"],
+  "endpoints": [
+    "https://ww1.goojara.to/",
+    "https://ww1.goojara.to/xmre.php",
+    "https://ww1.goojara.to/mVwQRV"
+  ],
+  "notes": "levidia.ch falhou (fetch failed) e supernova.to respondeu 403 Cloudflare; o dominio alternativo ww1.goojara.to respondeu e a busca real foi confirmada: POST /xmre.php com z=<data-ins de #res>, x=<token rotativo no JS da homepage>, q=interstellar e cookie aGooz do Set-Cookie retornou HTML com <a href=\"/mVwQRV\"><strong>Interstellar</strong>. A pagina /mVwQRV revelou o handshake do player (?p=2&sig=&exp= e GET ?p=&h= com vs[].src), nao reproduzido; provider implementa a busca e deixa getPlayableStreams como TODO que devolve [].",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

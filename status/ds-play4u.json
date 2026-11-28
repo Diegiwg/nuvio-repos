@@ -1,0 +1,18 @@
+{
+  "id": "ds-play4u",
+  "site": "Play4u",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:03:17.000Z",
+  "domainsTestados": ["play4u.org", "uprising.best"],
+  "endpoints": [
+    "https://play4u.org/api/search.php?q=interstellar&per_page=24",
+    "https://play4u.org/watch/tt0816692",
+    "https://play4u.org/assets/min/js/home.js?v=4eb98359bd",
+    "https://play4u.org/assets/min/js/player.js?v=72755a59a9",
+    "https://uprising.best/range/jZYqp4UpC5kHtJjDBOt54UBRqowmjTr2G-tSf_g5yc0LFGI-7mqlzVScJbRNN874_FGvAt8Xb1FoQH-yKtUZkg8Ugw4jFcxrEHc3vJnMyLqf0T87OUU.css"
+  ],
+  "notes": "GET /api/search.php (descoberto em home.js) respondeu JSON real com tmdb_id, imdb_id, watch e stream_count. GET /watch/tt0816692 contem window.__PA_PLAY__ com m3u8_url ofuscado no formato 'pa!~' + base64url; o algoritmo do bundle e atob seguido de XOR com a chave publica pa4u-stream-seal-v1. Ao decodificar, obtive um manifest #EXTM3U real (HLS disfarçado de .css) em uprising.best. Provider porta o decodificador sem dependencias; teste local retornou 1 stream m3u8. Series aparecem na busca, mas episodios nao foram testados.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie"],
+  "formats": ["m3u8"]
+}

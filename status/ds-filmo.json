@@ -1,0 +1,18 @@
+{
+  "id": "ds-filmo",
+  "site": "Filmo",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:03:17.000Z",
+  "domainsTestados": ["filmo.to", "voe.sx", "caseyseemavoid.com"],
+  "endpoints": [
+    "https://filmo.to/search/suggest?q=interstellar",
+    "https://filmo.to/search?q=interstellar",
+    "https://filmo.to/movies/interstellar",
+    "https://filmo.to/n",
+    "https://filmo.to/build/assets/app-C366ySK6.js"
+  ],
+  "notes": "GET /search/suggest?q= respondeu {\"movies\":[{\"title\":\"Interstellar\",\"url\":\"https://filmo.to/movies/interstellar\"}]}. Player observado no bundle: POST /n com p=<data-p cifrado da pagina>, cookie de sessao e header X-CSRF-TOKEN respondeu {\"x\":\"...\"}; GET /n/<x> redireciona para voe.sx/e/<id> e depois para um clone VOE. Busca e endpoint do player confirmados com respostas reais, mas o m3u8 final do host externo nao foi extraido; getPlayableStreams e TODO que devolve [].",
+  "version": "0.1.0",
+  "supportedTypes": ["movie"],
+  "formats": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ds-fsharetv",
+  "site": "FshareTV",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:03:17.000Z",
+  "domainsTestados": ["fsharetv.co"],
+  "endpoints": [
+    "https://fsharetv.co/api/movie/autocomplete-search?query=interstellar",
+    "https://fsharetv.co/search?q=interstellar",
+    "https://fsharetv.co/movie/interstellar-episode-1-tt0816692",
+    "https://fsharetv.co/js/disk.js?t=1589873325354"
+  ],
+  "notes": "GET /api/movie/autocomplete-search?query= (descoberto em js/disk.js) respondeu JSON real: data.movies[0] = Interstellar (2014), imdb_id tt0816692, uri /movie/interstellar-episode-1-tt0816692. A pagina /movie/<slug> traz apenas o trailer; o link 'Watch Full Movie' leva a /w/<slug>, que respondeu 403 com desafio Cloudflare. Busca confirmada; player nao extraido e getPlayableStreams e TODO que devolve [].",
+  "version": "0.1.0",
+  "supportedTypes": ["movie"],
+  "formats": []
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ds-ridomovies",
+  "site": "RidoMovies",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:03:17.000Z",
+  "domainsTestados": ["ridomovie.to"],
+  "endpoints": ["https://ridomovie.to/"],
+  "notes": "Dominio respondeu HTTP 403 com HTML de desafio Cloudflare (ddos-guard) mesmo com User-Agent de navegador; varredura em data/reachability.json tambem marca cloudflare=true e alive=false. Nenhuma rota de busca ou player observada; provider e stub seguro que retorna [].",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

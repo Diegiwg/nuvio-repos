@@ -143,31 +143,44 @@
   // ------------------------------------------------------------------
 
   // Dominio alternativo listado para Levidia. Busca real: POST /xmre.php com
-  // z=<data-ins/#res da homepage>, x=4a7b0fb15a e q=<titulo> (JS da homepage).
+  // z=<data-ins/#res>, x=<token rotativo no JS> e q=<titulo>; exige o cookie
+  // aGooz recebido no Set-Cookie da homepage.
   function findMedia(title, mediaType) {
-    return httpRequest(BASE + '/').then(function (html) {
-      var src = String(html || '');
-      var m = src.match(/id="res"[^>]*data-(?:ins|rand)="([^"]+)"/);
-      var z = m ? m[1] : '';
-      if (!z) return null;
-      var body = 'z=' + encodeURIComponent(z) + '&x=4a7b0fb15a&q=' + encodeURIComponent(title);
-      return httpRequest(BASE + '/xmre.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          'X-Requested-With': 'XMLHttpRequest'
-        },
-        body: body
-      }).then(function (res) {
-        var rows = [];
-        var re = /<a\s+href="(\/[^"]+)"[^>]*>\s*<div[^>]*>\s*<strong>([^<]+)<\/strong>/g;
-        var match;
-        while ((match = re.exec(String(res || ''))) !== null) {
-          rows.push({ href: match[1], title: match[2] });
-        }
-        var found = pickByTitle(rows, title, function (row) { return row.title; });
-        if (!found) return null;
-        return { id: found.href.replace(/^\//, ''), title: found.title };
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    return fetch(BASE + '/', {
+      method: 'GET',
+      headers: { 'User-Agent': USER_AGENT, 'Referer': BASE + '/' }
+    }).then(function (res) {
+      var cookie = res.headers && typeof res.headers.get === 'function' ?
+        (res.headers.get('set-cookie') || '') : '';
+      var goo = cookie.match(/aGooz=([^;]+)/);
+      return res.text().then(function (html) {
+        var src = String(html || '');
+        var z = (src.match(/id="res"[^>]*data-(?:ins|rand)="([^"]+)"/) || [])[1] || '';
+        var x = (src.match(/&x=([0-9a-f]+)&q=/) || [])[1] || '';
+        if (!z || !x || !goo) return null;
+        var body = 'z=' + encodeURIComponent(z) + '&x=' + x + '&q=' + encodeURIComponent(title);
+        return fetch(BASE + '/xmre.php', {
+          method: 'POST',
+          headers: {
+            'User-Agent': USER_AGENT,
+            'Referer': BASE + '/',
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-Requested-With': 'XMLHttpRequest',
+            'Cookie': 'aGooz=' + goo[1]
+          },
+          body: body
+        }).then(function (resp) { return resp.text(); }).then(function (text) {
+          var rows = [];
+          var re = /<a\s+href="(\/[^"]+)"[^>]*>\s*<div[^>]*>\s*<strong>([^<]+)<\/strong>/g;
+          var match;
+          while ((match = re.exec(String(text || ''))) !== null) {
+            rows.push({ href: match[1], title: match[2] });
+          }
+          var found = pickByTitle(rows, title, function (row) { return row.title; });
+          if (!found) return null;
+          return { id: found.href.replace(/^\//, ''), title: found.title };
+        });
       });
     }).catch(function () { return null; });
   }

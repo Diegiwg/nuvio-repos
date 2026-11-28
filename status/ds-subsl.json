@@ -1,0 +1,17 @@
+{
+  "id": "ds-subsl",
+  "site": "SubSL",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:03:17.000Z",
+  "domainsTestados": ["subsl.top", "arrangement-devel-holiday-significant.trycloudflare.com"],
+  "endpoints": [
+    "https://subsl.top/search?q=interstellar",
+    "https://arrangement-devel-holiday-significant.trycloudflare.com/movies/search/?title=avatar&genre=all&skip=0&limit=10",
+    "https://arrangement-devel-holiday-significant.trycloudflare.com/tvshows/search/?title=breaking%20bad&genre=all&skip=0&limit=1",
+    "https://subsl.top/_next/static/chunks/app/search/page-53cfe77472e80428.js"
+  ],
+  "notes": "Next.js SPA. O backend real foi extraido do chunk app/search/page-53cfe77472e80428.js (tunel trycloudflare.com). GET /movies/search/?title=&genre=all&skip=0&limit=10 e GET /tvshows/search/?title= responderam JSON real: filmes trazem movie_links[].url/.quality e series trazem seasons[].episodes[].video_link, ambos URLs mp4 diretos em scontent-*.fbcdn.net (HTTP 200). Provider implementa busca e streams para movie e tv; teste local retornou 1 stream para Avatar e 1 para Breaking Bad S1E1.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["mp4"]
+}
