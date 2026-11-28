@@ -3,7 +3,12 @@
   "site": "https://www.movy.sx/",
   "status": "unverified",
   "checkedAt": "2026-11-28T23:05:00.000Z",
-  "domainsTestados": ["www.movy.sx", "db.wecollege.net", "api.wecollege.net", "www.racz.to"],
+  "domainsTestados": [
+    "www.movy.sx",
+    "db.wecollege.net",
+    "api.wecollege.net",
+    "www.racz.to"
+  ],
   "endpoints": [
     "GET https://db.wecollege.net/3/search/multi?query=breaking%20bad (200, JSON de resultados TMDB)",
     "GET https://www.movy.sx/movie/1153576?play=true (200, HTML sem URL de midia)",
@@ -12,6 +17,9 @@
   ],
   "notes": "Busca via proxy TMDB do proprio site confirmada. API de fontes descoberta nos chunks JS mas exige assinatura/parametros nao replicados (403); getPlayableStreams tenta os servers observados e retorna [] quando falha. TODO: resolver o secret/assinatura ou observar as requisicoes de video da pagina ?play=true.",
   "version": "0.1.0",
-  "supportedTypes": ["movie", "series"],
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
   "formats": []
 }

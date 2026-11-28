@@ -3,7 +3,10 @@
   "site": "https://lfmx.app/",
   "status": "blocked",
   "checkedAt": "2026-11-28T23:05:00.000Z",
-  "domainsTestados": ["lfmx.app", "moanatv.lfmx.app"],
+  "domainsTestados": [
+    "lfmx.app",
+    "moanatv.lfmx.app"
+  ],
   "endpoints": [
     "GET https://lfmx.app/ -> https://moanatv.lfmx.app/ (403, HTML de desafio Cloudflare)"
   ],

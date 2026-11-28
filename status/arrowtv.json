@@ -3,7 +3,11 @@
   "site": "https://arrowtv.net/",
   "status": "verified",
   "checkedAt": "2026-11-28T23:05:00.000Z",
-  "domainsTestados": ["arrowtv.net", "arrowtv.st", "player.cinezo.live"],
+  "domainsTestados": [
+    "arrowtv.net",
+    "arrowtv.st",
+    "player.cinezo.live"
+  ],
   "endpoints": [
     "GET https://arrowtv.net/search?q=breaking%20bad (200, HTML com 15 cards /movie/<id> e /tv/<id>)",
     "GET https://arrowtv.net/watch/movie/1396 (200, iframe https://player.cinezo.live/embed/movie/1396)",
@@ -11,6 +15,11 @@
   ],
   "notes": "Busca server-rendered confirmada com dados; ID usado e o TMDB ID. Player e um iframe Cinezo, entao os streams retornados sao URLs de pagina de player (nao HLS direto).",
   "version": "0.1.0",
-  "supportedTypes": ["movie", "series"],
-  "formats": ["embed"]
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "embed"
+  ]
 }

@@ -3,7 +3,10 @@
   "site": "https://vivarium.st/",
   "status": "unverified",
   "checkedAt": "2026-11-28T23:05:00.000Z",
-  "domainsTestados": ["vivarium.st", "vivarium.cx"],
+  "domainsTestados": [
+    "vivarium.st",
+    "vivarium.cx"
+  ],
   "endpoints": [
     "GET https://vivarium.st/ (200, HTML Next.js com script ofuscado via XOR 91)",
     "GET https://vivarium.st/_next/static/chunks/1e8bd211627ce571.js (200, bundle ofuscado; sem strings /api, fetch, search ou m3u8)"
