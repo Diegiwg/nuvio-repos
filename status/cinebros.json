@@ -1,0 +1,18 @@
+{
+  "id": "cinebros",
+  "site": "CineBros",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:20:00.000Z",
+  "domainsTestados": ["cinebros.net", "api.themoviedb.org", "medialink.chandlerjaramillojxcs.workers.dev", "medialink.e6dd8d160-edge.workers.dev"],
+  "endpoints": [
+    "https://api.themoviedb.org/3/search/multi?api_key=<chave-do-bundle>&query=<termo>",
+    "https://cinebros.net/api/streams?tmdbId=<id>&type=movie|tv&seasonId=<s>&episodeId=<e>&title=<titulo>&year=<ano>",
+    "https://cinebros.net/api/subtitles/search?id=<tmdb>&season=<s>&episode=<e>",
+    "https://cinebros.net/api/streams/ingest",
+    "https://medialink.chandlerjaramillojxcs.workers.dev/vod?tmdb=<id>&type=movie|tv&season=<s>&episode=<e>"
+  ],
+  "notes": "Chunks SvelteKit inspecionados: wMzKNn1D.js mostra /search/multi na TMDB com chave publica embutida (d64117f26031a428449f102ced3aba73) e nodes/21.BE1YHs3A.js mostra /api/streams? em NDJSON e o worker /vod em window.__CB_CFG.library. TMDB /search/multi respondeu 200 com resultados reais. /api/streams respondeu 401 {error:Verification needed} para tmdbId=1396; o worker /vod respondeu 401 {code:cap_required, verification needed} e o worker alternativo 429 (limite diario Cloudflare Workers). Sem streams obtidos: status blocked.",
+  "version": "1.0.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8", "mp4"]
+}
