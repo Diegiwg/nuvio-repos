@@ -85,7 +85,7 @@ Sem `npm`: use os comandos `node` acima diretamente.
 Depois do push para o GitHub:
 
 ```
-https://raw.githubusercontent.com/<seu-usuario>/<seu-repo>/main/manifest.json
+https://raw.githubusercontent.com/Diegiwg/nuvio-repos/main/manifest.json
 ```
 
 Em **Settings → Content & Discovery → Plugins → Add Plugin**. Ative somente os
