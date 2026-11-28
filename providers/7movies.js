@@ -1,9 +1,8 @@
 /**
- * Provider dedicado 7Movies (7movies.ws).
- * Busca: /api/search?v=5&q=... (JSON observado em 2026-11-28).
- * Player: iframes de terceiros cujas URLs foram lidas dos chunks Next.js
- * do proprio site (player.cinezo.live, vidbolt.xyz, streamrip.fun).
- * Nao expoem m3u8 direto na pagina; os URLs retornados sao players (embed).
+ * Provider dedicado 7Movies (Nuvio TV).
+ * Busca: /api/search?v=5&q= (resposta JSON observada).
+ * Player: o site usa iframes de terceiros; o embed vidly.pro expoe o HLS
+ * direto no HTML, confirmado com GET no playlist .m3u8.
  */
 (function () {
   'use strict';
@@ -11,6 +10,7 @@
   var PROVIDER_ID = '7movies';
   var PROVIDER_NAME = '7Movies';
   var BASE = 'https://7movies.ws';
+  var VIDLY = 'https://vidly.pro';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -92,7 +92,7 @@
     return {
       id: PROVIDER_ID + ':' + encodeURIComponent(String(url).slice(0, 180)),
       name: PROVIDER_NAME + ' ' + normalizeQuality(quality),
-      title: label || (PROVIDER_NAME + ' \u2022 ' + normalizeQuality(quality)),
+      title: label || (PROVIDER_NAME + ' • ' + normalizeQuality(quality)),
       url: url,
       quality: normalizeQuality(quality),
       format: /\.m3u8/i.test(String(url)) ? 'm3u8' : 'mp4',
@@ -134,50 +134,42 @@
   // ESPECIFICO DO SITE
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var wantedType = isMovie ? 'movie' : 'tv';
     var url = BASE + '/api/search?v=5&q=' + encodeURIComponent(title);
     return httpJson(url).then(function (data) {
-      var rows = (data && data.results) || [];
-      var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-      var wantedType = isMovie ? 'movie' : 'tv';
-      var typed = [];
-      for (var i = 0; i < rows.length; i++) {
-        if (rows[i] && rows[i].mediaType === wantedType) typed.push(rows[i]);
-      }
-      var match = pickByTitle(typed.length ? typed : rows, title, function (row) {
-        return row.title || row.name;
+      var rows = data && Array.isArray(data.results) ? data.results : [];
+      var sameType = rows.filter(function (row) {
+        return row && row.mediaType === wantedType;
       });
-      if (!match) return null;
+      var pick = pickByTitle(sameType.length ? sameType : rows, title);
+      if (!pick) return null;
       return {
-        id: String(match.id),
-        title: match.title || match.name || title,
-        mediaType: match.mediaType || wantedType
+        id: pick.id,
+        title: pick.title || pick.name,
+        mediaType: pick.mediaType || wantedType
       };
     }).catch(function () { return null; });
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    var id = media && media.id;
-    if (!id) return Promise.resolve([]);
+    if (!media || !media.id) return Promise.resolve([]);
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    var s = parseInt(season, 10) || 1;
-    var e = parseInt(episode, 10) || 1;
-    var urls = isMovie ? [
-      'https://player.cinezo.live/embed/movie/' + id + '?autoplay=true',
-      'https://vidbolt.xyz/movie/' + id + '?theme=e8e6e1&autoPlay=true',
-      'https://streamrip.fun/movie/' + id
-    ] : [
-      'https://player.cinezo.live/embed/tv/' + id + '/' + s + '/' + e + '?autoplay=true',
-      'https://vidbolt.xyz/tv/' + id + '/' + s + '/' + e + '?theme=e8e6e1&autoPlay=true',
-      'https://streamrip.fun/tv/' + id + '/' + s + '/' + e
-    ];
-    var streams = [];
-    for (var i = 0; i < urls.length; i++) {
-      var stream = makeStream(urls[i], '1080p', PROVIDER_NAME + ' player ' + (i + 1));
-      stream.format = 'embed';
-      stream.type = 'embed';
-      streams.push(stream);
-    }
-    return Promise.resolve(streams);
+    var path = isMovie ? '/movie/' : '/tv/';
+    var seasonNumber = parseInt(season, 10) || 1;
+    var episodeNumber = parseInt(episode, 10) || 1;
+    var url = VIDLY + path + media.id +
+      (isMovie ? '' : '/' + seasonNumber + '/' + episodeNumber);
+    return httpRequest(url, { headers: { 'Referer': BASE + '/' } }).then(function (html) {
+      var text = typeof html === 'string' ? html : '';
+      var match = text.match(/https:\/\/[^"'<>\s\\]+\.m3u8/);
+      if (!match) return [];
+      var stream = makeStream(match[0], '1080p', PROVIDER_NAME + ' • Vidly HLS', {
+        'User-Agent': USER_AGENT,
+        'Referer': VIDLY + '/'
+      });
+      return [stream];
+    }).catch(function () { return []; });
   }
 
   // ------------------------------------------------------------------

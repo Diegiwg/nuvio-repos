@@ -1,12 +1,9 @@
 /**
- * Provider dedicado Catflix (catflix.mov; beta.cinecat.eu redireciona para la).
- * Busca observada no app: TMDB via chave publica em /config.js
- *   VITE_SOURCES_API_URL = https://edge.catflix.mov
- *   TMDB_PROXY_URL = https://epfopf2vba.a38106507-edge.workers.dev (429 no teste)
- * O endpoint real de sources (https://edge.catflix.mov/sources?tmdbId=...)
- * responde 401 {"error":{"code":"cap_required"}}: exige verificacao humana.
- * TODO: descobrir como o app obtem o token de verificacao e entao implementar
- * getPlayableStreams. Enquanto isso o provider devolve [] com seguranca.
+ * Provider dedicado Catflix (Nuvio TV).
+ * Busca: TMDB /search/multi com a chave publica encontrada no bundle do site.
+ * Player: o app consulta ZCDN_URL + /cdn?tmdb=&type= e recebe uma URL /play/
+ * que serve playlist HLS #EXTM3U (observado em filme e episodio).
+ * O endpoint edge.catflix.mov/sources exige verificacao humana (cap_required).
  */
 (function () {
   'use strict';
@@ -14,6 +11,8 @@
   var PROVIDER_ID = 'catflix';
   var PROVIDER_NAME = 'Catflix';
   var BASE = 'https://catflix.mov';
+  var CDN = 'https://zcdn1.chandlerjaramillojxcs.workers.dev';
+  var TMDB = 'https://api.themoviedb.org/3';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -23,9 +22,9 @@
     'Referer': BASE + '/'
   };
 
+  // Chave de leitura publica encontrada no bundle da aplicacao Catflix.
   var TMDB_KEYS = [
-    '1865f43a0549ae50d7878097d6244770',
-    '439c478a771f35c05022f9feabcca01c'
+    '1865f43a0549ca50d341dd9ab8b29f49'
   ];
 
   function httpRequest(url, options) {
@@ -95,7 +94,7 @@
     return {
       id: PROVIDER_ID + ':' + encodeURIComponent(String(url).slice(0, 180)),
       name: PROVIDER_NAME + ' ' + normalizeQuality(quality),
-      title: label || (PROVIDER_NAME + ' \u2022 ' + normalizeQuality(quality)),
+      title: label || (PROVIDER_NAME + ' • ' + normalizeQuality(quality)),
       url: url,
       quality: normalizeQuality(quality),
       format: /\.m3u8/i.test(String(url)) ? 'm3u8' : 'mp4',
@@ -120,7 +119,7 @@
     function next() {
       if (index >= keys.length) return Promise.resolve('');
       var endpoint = isMovie ? 'movie' : 'tv';
-      var url = 'https://api.tmdb.org/3/' + endpoint + '/' + id +
+      var url = TMDB + '/' + endpoint + '/' + id +
         '?api_key=' + keys[index++] + '&language=en-US';
       return httpJson(url)
         .then(function (data) {
@@ -137,34 +136,49 @@
   // ESPECIFICO DO SITE
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    var key = '1865f43a0549ca50d341dd9ab8b29f49';
-    var url = 'https://api.themoviedb.org/3/search/multi?query=' +
-      encodeURIComponent(title) + '&include_adult=false&page=1&api_key=' + key;
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var url = TMDB + '/search/multi?query=' + encodeURIComponent(title) +
+      '&include_adult=false&page=1&language=en-US&api_key=' + TMDB_KEYS[0];
     return httpJson(url).then(function (data) {
-      var rows = (data && data.results) || [];
-      var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-      var wantedType = isMovie ? 'movie' : 'tv';
-      var typed = [];
-      for (var i = 0; i < rows.length; i++) {
-        if (rows[i] && rows[i].media_type === wantedType) typed.push(rows[i]);
-      }
-      var match = pickByTitle(typed.length ? typed : rows, title, function (row) {
+      var rows = data && Array.isArray(data.results) ? data.results : [];
+      var wanted = isMovie ? 'movie' : 'tv';
+      var sameType = rows.filter(function (row) {
+        return row && (row.media_type === wanted ||
+          (wanted === 'movie' && row.title) || (wanted === 'tv' && row.name));
+      });
+      var pick = pickByTitle(sameType.length ? sameType : rows, title, function (row) {
         return row.title || row.name;
       });
-      if (!match) return null;
+      if (!pick) return null;
       return {
-        id: String(match.id),
-        title: match.title || match.name || title,
-        mediaType: match.media_type || wantedType
+        id: pick.id,
+        title: pick.title || pick.name,
+        mediaType: pick.media_type || wanted
       };
     }).catch(function () { return null; });
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: https://edge.catflix.mov/sources?tmdbId=<id>&type=movie|tv
-    // responde 401 cap_required. Descobrir o fluxo de verificacao usado
-    // pelo app (token/captcha) antes de implementar a extracao de streams.
-    return Promise.resolve([]);
+    if (!media || !media.id) return Promise.resolve([]);
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var url = CDN + '/cdn?tmdb=' + encodeURIComponent(media.id) +
+      '&type=' + (isMovie ? 'movie' : 'tv');
+    if (!isMovie) {
+      url += '&season=' + (parseInt(season, 10) || 1) +
+        '&episode=' + (parseInt(episode, 10) || 1);
+    }
+    return httpJson(url, { headers: { 'Referer': BASE + '/' } }).then(function (data) {
+      if (!data || data.ready !== true || !data.url) return [];
+      var stream = makeStream(data.url, '2160p', PROVIDER_NAME + ' • ZCDN', {
+        'User-Agent': USER_AGENT,
+        'Referer': BASE + '/',
+        'Accept': 'application/vnd.apple.mpegurl,application/json,*/*'
+      });
+      // A URL /play/ nao termina em .m3u8, mas o endpoint serve um playlist HLS.
+      stream.format = 'm3u8';
+      stream.type = 'm3u8';
+      return [stream];
+    }).catch(function () { return []; });
   }
 
   // ------------------------------------------------------------------
