@@ -1,0 +1,19 @@
+{
+  "id": "ds-cno",
+  "site": "Cno",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:15:00.000Z",
+  "domainsTestados": ["cno.to", "beta.cno.to", "fli.cx"],
+  "endpoints": [
+    "https://cno.to/assets/UI-C3e26jr9.js",
+    "https://cno.to/api/suggest?q=interstellar",
+    "https://cno.to/api/search?q=interstellar&type=movie&page=1",
+    "https://cno.to/api/movie/157336",
+    "https://cno.to/api/tv/1405/episode/1/1",
+    "https://cno.to/api/s/21/movie/157336?v=3"
+  ],
+  "notes": "Bundle /assets/UI-C3e26jr9.js revelou o wrapper X() = fetch('/api'+rota). GET /api/suggest?q=interstellar retornou JSON com 7 itens reais e GET /api/search?q=interstellar&type=movie&page=1 retornou {\"totalResults\":27,\"results\":[...]} com Interstellar (id 157336). Player observado: GET /api/movie/157336 devolve sources (HLS proprio /api/s/21/movie/157336?v=3 e embeds vidfast.vc/cinesrc.st); GET /api/tv/1405/episode/1/1 tambem devolve sources. O HLS proprio respondeu 404 {\"error\":\"Not on this server\"} para este IP e os embeds exigem navegador, entao getPlayableStreams e TODO que retorna []. Busca real confirmada com resposta observada.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}
