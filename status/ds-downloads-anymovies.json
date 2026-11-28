@@ -2,8 +2,10 @@
   "id": "ds-downloads-anymovies",
   "site": "Downloads-Anymovies",
   "status": "unverified",
-  "checkedAt": "2026-11-28T23:40:00.000Z",
-  "domainsTestados": ["www.downloads-anymovies.co"],
+  "checkedAt": "2026-11-28T23:28:52.858Z",
+  "domainsTestados": [
+    "www.downloads-anymovies.co"
+  ],
   "endpoints": [
     "https://www.downloads-anymovies.co/search/search.php?q=interstellar&suggest=1",
     "https://www.downloads-anymovies.co/filter/search.php?zoom_query=interstellar",
@@ -12,6 +14,9 @@
   ],
   "notes": "O JSON-LD/header1 da home declara SearchAction em /search/search.php?q={termo}. Sem o parametro a rota responde 403 Cloudflare, mas com &suggest=1 respondeu HTTP 200 com JSON real: items[{title,year,url:/movie/<slug>,tmdb_id,type,...}]. findMedia implementado com essa rota. A pagina de detalhe /movie/<slug> traz embeds de terceiros (playmogo.com, vidsrc.sh, player.unlimitedfiles.xyz, vidfast.vc, primesrc.me, multiembed.mov, videasy.xyz) em onclick=\"_loadP(this,'<url>')\", porem nenhum expoe m3u8/mp4 direto no HTML obtido via curl. getPlayableStreams e stub seguro que retorna [] com TODO. Status unverified porque apenas a busca foi confirmada.",
   "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
   "formats": []
 }

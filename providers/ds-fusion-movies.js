@@ -13,6 +13,7 @@
  * Regras: sem async/await, sem optional chaining, sem spread. O provider
  * sempre resolve com um array (nunca rejeita). Use as helpers abaixo.
  */
+// Validacao final 2026-11-28: node --check e teste funcional concluidos.
 (function () {
   'use strict';
 

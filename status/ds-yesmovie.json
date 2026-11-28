@@ -2,8 +2,11 @@
   "id": "ds-yesmovie",
   "site": "YesMovie",
   "status": "unverified",
-  "checkedAt": "2026-11-28T23:30:00.000Z",
-  "domainsTestados": ["ww1.yesmovies.ag", "ww2.yesmovies.ag"],
+  "checkedAt": "2026-11-28T23:28:52.858Z",
+  "domainsTestados": [
+    "ww1.yesmovies.ag",
+    "ww2.yesmovies.ag"
+  ],
   "endpoints": [
     "https://ww2.yesmovies.ag/search.html?q=interstellar",
     "https://ww2.yesmovies.ag/searching?q=interstellar&limit=40&offset=0",
@@ -13,6 +16,9 @@
   ],
   "notes": "Busca real descoberta no bundle search.min.*.js: GET /searching?q=<titulo>&limit=40&offset=0 respondeu HTTP 200 com JSON real (ex.: Interstellar -> s=interstellar-1655, d=m, y=2014). findMedia implementado com essa rota. O player (/js/player.js) usa POST /datas com payload {m,e,s}, que respondeu HTTP 403 com desafio Cloudflare; o host de terceiros do iframe (plyURL em base64, playyan.me) nao resolve DNS e os tokens AES-GCM sao gerados no navegador via /cdn-cgi/trace. Sem stream observado, getPlayableStreams e stub seguro que retorna []. Status unverified porque apenas a busca foi confirmada.",
   "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
   "formats": []
 }

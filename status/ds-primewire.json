@@ -2,8 +2,12 @@
   "id": "ds-primewire",
   "site": "PrimeWire",
   "status": "blocked",
-  "checkedAt": "2026-11-28T23:30:00.000Z",
-  "domainsTestados": ["www.primewire.mov", "primewire.zip", "primewire.pw"],
+  "checkedAt": "2026-11-28T23:28:52.858Z",
+  "domainsTestados": [
+    "www.primewire.mov",
+    "primewire.zip",
+    "primewire.pw"
+  ],
   "endpoints": [
     "https://www.primewire.mov/api/v1/s?type=movie&tmdb=157336",
     "https://www.primewire.mov/api/v1/l?key=PBNG7",
@@ -12,6 +16,9 @@
   ],
   "notes": "O bundle /js/app-*.js revela /api/v1/s (GET com type/tmdb) e /api/v1/l?key= (resolucao do link). GET /api/v1/s?type=movie&tmdb=157336 respondeu HTTP 200 com JSON real (info de Interstellar e 18 servers Filemoon/Voe/etc.), e /search_engine/get esta no bundle. Porem /api/v1/l?key= e /links/go/<key> respondem HTTP 403 com desafio Cloudflare Turnstile (sitekey 0x4AAAAAACox-LngVREu55Y4), e a busca HTML /filter exige login (401). Sem URL de midia reproduzivel observada, o provider e stub seguro que retorna []. Revisar se o Turnstile for removido.",
   "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
   "formats": []
 }

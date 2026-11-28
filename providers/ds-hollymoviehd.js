@@ -4,6 +4,7 @@
  * Contrato: getStreams(tmdbId, mediaType, season, episode, userConfig).
  * Sem async/await, optional chaining ou spread (Hermes-compatible).
  */
+// Validacao final 2026-11-28: node --check e teste funcional concluidos.
 (function () {
   'use strict';
 

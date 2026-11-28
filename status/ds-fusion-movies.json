@@ -1,9 +1,11 @@
 {
   "id": "ds-fusion-movies",
   "site": "Fusion Movies",
-  "checkedAt": "2026-11-28T23:30:00.000Z",
+  "checkedAt": "2026-11-28T23:28:52.858Z",
   "status": "verified",
-  "domainsTestados": ["www4.fusionmovies.to"],
+  "domainsTestados": [
+    "www4.fusionmovies.to"
+  ],
   "endpoints": [
     "https://www4.fusionmovies.to/query/interstellar",
     "https://www4.fusionmovies.to/get_search/interstellar",
@@ -14,6 +16,11 @@
   ],
   "notes": "Addons/js/scripts.min.js revela GET /query/<q> (suggest) e window.site_links.get_search=/get_search; GET /get_search/interstellar respondeu 200 com links /film/<slug>/<id> reais. O bundle ofuscado do serverlist mostra url: location.pathname+'?server='+server; GET /film/interstellar/sLWvVvZH-watch.html?server=server_1 respondeu HTTP 200 com JSON real: sources mp4 em stream-1-1-ip6.loadshare.org com labels 480 e 360 (tokens de IP/expiracao curtos). Para series, a pagina /tv-series/<slug>/<id> traz links /<epId>-watch.html com data-ep-id. Provider implementa busca e player para movie e tv.",
   "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["mp4"]
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "mp4"
+  ]
 }
