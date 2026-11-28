@@ -113,7 +113,7 @@
     {
       "id": "flystream",
       "name": "FlyStream",
-      "description": "[blocked] flystream.net. blocked: Ambos os dominios servem o desafio de prova de trabalho Anubis ('Making sure you're not a bot!'). Paginas 404 internas revelaram os scripts /js/config.js, /js/tmdb.js e /js/source.js, com rotas reais /api/tmdb<p",
+      "description": "[blocked] flystream.net. blocked: Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> an",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -323,7 +323,7 @@
     {
       "id": "dulo",
       "name": "dulo",
-      "description": "[stub] dulo.mov. stub: Site no ar, mas o JavaScript servido (chunk /_app/immutable/chunks/R1vqtjd2.js) contem aviso explicito de que o codigo nao e open source e proibe scraping/reuso por assistentes de IA e scrapers. O provider e delibe",
+      "description": "[stub] dulo.mov. stub: The site is online, but the served JavaScript (chunk /_app/immutable/chunks/R1vqtjd2.js) contains an explicit notice that the code is not open source and prohibits scraping/reuse by AI assistants and scrapers. The ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -701,7 +701,7 @@
     {
       "id": "freekz",
       "name": "Freekz",
-      "description": "[blocked] freekz.to. blocked: Dominio principal bloqueado por Cloudflare (403). Alias ZXCSTREAM acessivel, mas usa a mesma stack do TaroFlix: busca TMDB e streams terceirizados cifrados, sem URL m3u8/mp4 publica confirmada. Provider stub, se",
+      "description": "[blocked] freekz.to. blocked: Main domain blocked by Cloudflare (403). The ZXCSTREAM alias is accessible but uses the same stack as TaroFlix: TMDB search and encrypted third-party streams, with no confirmed public m3u8/mp4 URL. Stub provider",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -995,7 +995,7 @@
     {
       "id": "hivex",
       "name": "HiveX",
-      "description": "[unverified] hivex.stream. unverified: Site acessivel (200), mas o catalogo/search e o player sao client-side (Next.js + Supabase) e nao foi identificado endpoint publico que devolva titulos ou URLs de midia. /api/stream/list so lista nomes de ser",
+      "description": "[unverified] hivex.stream. unverified: The site is accessible (200), but the catalog/search and player are client-side (Next.js + Supabase) and no public endpoint returning titles or media URLs was identified. /api/stream/list only lists server na",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1268,7 +1268,7 @@
     {
       "id": "ds-cno",
       "name": "Cno",
-      "description": "[verified] cno.to. verified and online",
+      "description": "[unverified] cno.to. unverified: Official search and detail endpoints confirmed. The first-party HLS source is protected by an obfuscated JS gate (/api/s/21/pass.js); reproducing that anti-bot step is out of scope. The provider only exposes ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1276,7 +1276,7 @@
         "tv"
       ],
       "filename": "providers/ds-cno.js",
-      "enabled": true,
+      "enabled": false,
       "formats": [
         "m3u8",
         "mp4"
@@ -1352,7 +1352,7 @@
     {
       "id": "ds-streamingunity",
       "name": "StreamingUnity",
-      "description": "[verified] streamingunity.day. verified and online",
+      "description": "[unverified] streamingunity.day. unverified: Laravel/Inertia clone: server-side search and player iframe confirmed. The vixcloud embed requires a short-lived token and exposes no direct media URL, so the provider returns the player URL (format: embed) i",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1360,7 +1360,7 @@
         "tv"
       ],
       "filename": "providers/ds-streamingunity.js",
-      "enabled": true,
+      "enabled": false,
       "formats": [
         "m3u8",
         "mp4"
@@ -1858,7 +1858,7 @@
     {
       "id": "flystream",
       "name": "FlyStream",
-      "description": "[blocked] flystream.net. blocked: Ambos os dominios servem o desafio de prova de trabalho Anubis ('Making sure you're not a bot!'). Paginas 404 internas revelaram os scripts /js/config.js, /js/tmdb.js e /js/source.js, com rotas reais /api/tmdb<p",
+      "description": "[blocked] flystream.net. blocked: Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> an",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2068,7 +2068,7 @@
     {
       "id": "dulo",
       "name": "dulo",
-      "description": "[stub] dulo.mov. stub: Site no ar, mas o JavaScript servido (chunk /_app/immutable/chunks/R1vqtjd2.js) contem aviso explicito de que o codigo nao e open source e proibe scraping/reuso por assistentes de IA e scrapers. O provider e delibe",
+      "description": "[stub] dulo.mov. stub: The site is online, but the served JavaScript (chunk /_app/immutable/chunks/R1vqtjd2.js) contains an explicit notice that the code is not open source and prohibits scraping/reuse by AI assistants and scrapers. The ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2446,7 +2446,7 @@
     {
       "id": "freekz",
       "name": "Freekz",
-      "description": "[blocked] freekz.to. blocked: Dominio principal bloqueado por Cloudflare (403). Alias ZXCSTREAM acessivel, mas usa a mesma stack do TaroFlix: busca TMDB e streams terceirizados cifrados, sem URL m3u8/mp4 publica confirmada. Provider stub, se",
+      "description": "[blocked] freekz.to. blocked: Main domain blocked by Cloudflare (403). The ZXCSTREAM alias is accessible but uses the same stack as TaroFlix: TMDB search and encrypted third-party streams, with no confirmed public m3u8/mp4 URL. Stub provider",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2740,7 +2740,7 @@
     {
       "id": "hivex",
       "name": "HiveX",
-      "description": "[unverified] hivex.stream. unverified: Site acessivel (200), mas o catalogo/search e o player sao client-side (Next.js + Supabase) e nao foi identificado endpoint publico que devolva titulos ou URLs de midia. /api/stream/list so lista nomes de ser",
+      "description": "[unverified] hivex.stream. unverified: The site is accessible (200), but the catalog/search and player are client-side (Next.js + Supabase) and no public endpoint returning titles or media URLs was identified. /api/stream/list only lists server na",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -3013,7 +3013,7 @@
     {
       "id": "ds-cno",
       "name": "Cno",
-      "description": "[verified] cno.to. verified and online",
+      "description": "[unverified] cno.to. unverified: Official search and detail endpoints confirmed. The first-party HLS source is protected by an obfuscated JS gate (/api/s/21/pass.js); reproducing that anti-bot step is out of scope. The provider only exposes ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -3021,7 +3021,7 @@
         "tv"
       ],
       "filename": "providers/ds-cno.js",
-      "enabled": true,
+      "enabled": false,
       "formats": [
         "m3u8",
         "mp4"
@@ -3097,7 +3097,7 @@
     {
       "id": "ds-streamingunity",
       "name": "StreamingUnity",
-      "description": "[verified] streamingunity.day. verified and online",
+      "description": "[unverified] streamingunity.day. unverified: Laravel/Inertia clone: server-side search and player iframe confirmed. The vixcloud embed requires a short-lived token and exposes no direct media URL, so the provider returns the player URL (format: embed) i",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -3105,7 +3105,7 @@
         "tv"
       ],
       "filename": "providers/ds-streamingunity.js",
-      "enabled": true,
+      "enabled": false,
       "formats": [
         "m3u8",
         "mp4"
