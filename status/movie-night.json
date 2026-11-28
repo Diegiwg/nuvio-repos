@@ -6,13 +6,13 @@
   "domainsTestados": ["movienig.ht"],
   "endpoints": [
     "https://movienig.ht/ (200, SPA Vite)",
-    "https://movienig.ht/api/servers (200, JSON com 11 servidores)",
+    "https://movienig.ht/api/servers (200, JSON with 11 servers)",
     "https://movienig.ht/api/discover/search?q=matrix&limit=30 (403 {error:Playback verification required})",
     "https://movienig.ht/api/discover/meta/movie/tt0133093 (403 verification_required)",
     "https://movienig.ht/api/streams/live (403 {error:locked})",
     "https://movienig.ht/api/stream/access/config (timeout)"
   ],
-  "notes": "Bundle /assets/index-BCpZx5nK.js revela /api/discover/search, /api/discover/meta/<type>/<id> e /api/stream/ppv/playlist.m3u8, mas todos exigem o gate de verificacao (POST /api/streams/gate/start + Turnstile /api/stream/access/challenge). Sem grant o site responde 403 verification_required. Provider tenta os endpoints reais e devolve [] com TODO; classificado como blocked.",
+  "notes": "The /assets/index-BCpZx5nK.js bundle reveals /api/discover/search, /api/discover/meta/<type>/<id>, and /api/stream/ppv/playlist.m3u8, but all require the verification gate (POST /api/streams/gate/start + Turnstile /api/stream/access/challenge). Without a grant the site responds with 403 verification_required. The provider tries the real endpoints and returns [] with a TODO; classified as blocked.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []

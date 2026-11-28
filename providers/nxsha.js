@@ -1,15 +1,15 @@
 /**
- * Nxsha — provider dedicado para o Nuvio TV.
+ * Nxsha — dedicated provider for Nuvio TV.
  *
- * Endpoints reais observados em https://web.nxsha.app/:
- *   GET /search?q=<titulo>                 -> HTML SSR com cartoes /movie/<id> e /tv/<id>
- *   GET /api/home-feed?tabKey=movies&country=US -> JSON do catalogo (id, title, mediaType)
- *   GET /watch/movie/<id>                  -> pagina com iframe /embed/movie/<id>
- *   GET /embed/movie/<id>                  -> pagina do player
+ * Real endpoints observed em https://web.nxsha.app/:
+ *   GET /search?q=<title>                 -> SSR HTML with /movie/<id> and /tv/<id> cards
+ *   GET /api/home-feed?tabKey=movies&country=US -> catalog JSON (id, title, mediaType)
+ *   GET /watch/movie/<id>                  -> page with an /embed/movie/<id> iframe
+ *   GET /embed/movie/<id>                  -> player page
  *
- * Nao foi encontrado um endpoint que devolva m3u8/mp4 direto: a reproducao e
- * feita dentro do iframe /embed/... Por isso getPlayableStreams devolve a URL
- * real do player com format/type "embed" (nao finge ser um ficheiro de midia).
+ * No endpoint returning direct m3u8/mp4 was found: playback happens
+ * inside the /embed/... iframe. Therefore getPlayableStreams returns the real
+ * player URL with format/type "embed" (it does not pretend to be a media file).
  */
 (function () {
   'use strict';
@@ -33,7 +33,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -137,7 +137,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function parseResults(html, wanted) {
     var rows = [];
@@ -169,7 +169,7 @@
         return row && row.title;
       });
       if (chosen) return chosen;
-      // Ultimo recurso: cartao sem alt legivel — usa o primeiro resultado do tipo.
+      // Last resort: card without a readable alt — use the first result of that type.
       return rows.length ? rows[0] : null;
     }).catch(function () { return null; });
   }
@@ -185,21 +185,21 @@
         encodeURIComponent(String(episode || 1));
     }
     var stream = makeStream(url, '1080p', PROVIDER_NAME + ' • player (embed)');
-    // TODO: o iframe /embed/... nao expoe m3u8 direto; se o site passar a
-    // publicar uma API de sources, trocar este embed pelo stream real.
+    // TODO: the /embed/... iframe does not expose direct m3u8; if the site starts
+    // publishing a sources API, replace this embed with the real stream.
     stream.format = 'embed';
     stream.type = 'embed';
     return Promise.resolve([stream]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

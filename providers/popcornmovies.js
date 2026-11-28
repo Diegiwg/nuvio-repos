@@ -1,9 +1,9 @@
 /**
- * Provider dedicado PopcornMovies / BingeBox.
- * Status: blocked. popcornmovies.st e bingebox.ac (-> bingebox.st) respondem
- * HTTP 403 com pagina de desafio Cloudflare; nenhum endpoint de busca ou
- * player pôde ser observado. TODO: reavaliar quando o desafio for removido
- * e entao implementar findMedia/getPlayableStreams com endpoints reais.
+ * Dedicated PopcornMovies / BingeBox provider.
+ * Status: blocked. popcornmovies.st and bingebox.ac (-> bingebox.st) respond
+ * with HTTP 403 with a Cloudflare challenge page; no search or player
+ * endpoint could be observed. TODO: re-evaluate when the challenge is removed
+ * and then implement findMedia/getPlayableStreams with real endpoints.
  */
 (function () {
   'use strict';
@@ -27,7 +27,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -131,28 +131,28 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    // TODO: site protegido por Cloudflare (403). Nenhum endpoint de busca
-    // foi observado; nao inventar rotas.
+    // TODO: site protected by Cloudflare (403). No search endpoint
+    // was observed; do not invent routes.
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: site protegido por Cloudflare (403). Nenhum endpoint de player
-    // foi observado; nao inventar rotas.
+    // TODO: site protected by Cloudflare (403). No player endpoint
+    // was observed; do not invent routes.
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

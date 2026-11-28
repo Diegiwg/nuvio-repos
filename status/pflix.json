@@ -5,7 +5,7 @@
   "checkedAt": "2026-11-28T22:42:57Z",
   "domainsTestados": ["pflix.net"],
   "endpoints": [],
-  "notes": "https://pflix.net/ responde 403 com pagina 'Just a moment...' do Cloudflare (managed challenge), tambem registrado em data/reachability.json. Nenhum HTML/JS do aplicativo foi obtido, logo nenhum endpoint pode ser confirmado. Provider e um stub seguro que retorna []. TODO: revisitar apos o desafio ser resolvido e inspecionar bundles para busca/reproducao.",
+  "notes": "https://pflix.net/ responds with 403 with a Cloudflare 'Just a moment...' page (managed challenge), also recorded in data/reachability.json. No application HTML/JS was obtained, so no endpoint could be confirmed. The provider is a safe stub that returns []. TODO: revisit after the challenge is resolved and inspect bundles for search/playback.",
   "version": "0.1.0-stub",
   "supportedTypes": [],
   "formats": []

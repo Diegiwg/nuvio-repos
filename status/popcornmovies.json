@@ -4,11 +4,11 @@
   "status": "blocked",
   "checkedAt": "2026-11-28T22:37:51.646Z",
   "domainsTestados": [
-    { "host": "popcornmovies.st", "result": "HTTP 403, pagina Cloudflare (cf-mitigated)" },
-    { "host": "bingebox.ac", "result": "redireciona para bingebox.st, HTTP 403 Cloudflare" }
+    { "host": "popcornmovies.st", "result": "HTTP 403, Cloudflare page (cf-mitigated)" },
+    { "host": "bingebox.ac", "result": "redirects to bingebox.st, HTTP 403 Cloudflare" }
   ],
   "endpoints": [],
-  "notes": "Nenhum HTML de aplicacao, script ou endpoint de busca/player foi obtido. Provider e stub seguro que resolve [] com TODO explicando o bloqueio. Nao ha endpoints inventados.",
+  "notes": "No application HTML, script, or search/player endpoint was obtained. The provider is a safe stub that resolves [] with a TODO explaining the block. No endpoints were invented.",
   "version": "0.1.0",
   "supportedTypes": [],
   "formats": []

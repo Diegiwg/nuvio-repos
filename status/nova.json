@@ -9,9 +9,9 @@
   "endpoints": [
     "GET https://novahd.cc/api/search?search={title}&page=1",
     "GET https://novahd.cc/api/sources?type=movie|show&tmdbId={id}&season={s}&episode={e}",
-    "GET https://novahd.cc/api/movies/{id} (detalhe, observado no bundle)"
+    "GET https://novahd.cc/api/movies/{id} (detail, observed in the bundle)"
   ],
-  "notes": "SPA com API same-origin. Testes ao vivo: /api/search?search=Inception respondeu resultados com tmdbId; /api/sources?type=movie&tmdbId=27205 respondeu {\"sources\":[{\"url\":\"https://novahd.cc/api/hls/index.m3u8?e=...\",\"quality\":\"1080p\",\"type\":\"hls\",\"provider\":\"Falcon\"}]}. Para series a API usa type=show.",
+  "notes": "SPA with a same-origin API. Live tests: /api/search?search=Inception returned results with tmdbId; /api/sources?type=movie&tmdbId=27205 returned {\"sources\":[{\"url\":\"https://novahd.cc/api/hls/index.m3u8?e=...\",\"quality\":\"1080p\",\"type\":\"hls\",\"provider\":\"Falcon\"}]}. For series the API uses type=show.",
   "version": 1,
   "supportedTypes": [
     "movie",

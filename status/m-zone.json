@@ -5,7 +5,7 @@
   "checkedAt": "2026-11-28T23:30:00.000Z",
   "domainsTestados": ["m-zone.cc", "m-zone.org"],
   "endpoints": [],
-  "notes": "m-zone.cc e m-zone.org (redireciona para m-zone.cc) retornaram HTTP 403 com pagina 'Just a moment...' do Cloudflare. Nenhum endpoint de busca ou player observado. Provider e stub seguro que sempre resolve com []. TODO: levantar rotas reais em um espelho acessivel.",
+  "notes": "m-zone.cc and m-zone.org (redirects to m-zone.cc) returned HTTP 403 with a Cloudflare 'Just a moment...' page. No search or player endpoint observed. The provider is a safe stub that always resolves with []. TODO: discover real routes on an accessible mirror.",
   "version": 1,
   "supportedTypes": [],
   "formats": []

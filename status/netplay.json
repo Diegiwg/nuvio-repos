@@ -12,7 +12,7 @@
     "https://api.hwnou.com/film-api/v2.0.7/movie/getVideo2",
     "https://cdn.kaxate.fun/streaming?id="
   ],
-  "notes": "Homepage carrega via curl com User-Agent de navegador, mas requisicoes automatizadas recebem challenge Cloudflare (HTTP 403 'Just a moment...'), inclusive para chunks Next.js. Os bundles pages/watch-*.js e pages/search-*.js referenciam APIs de terceiros (api.hwnou.com/film-api/v2.1.2/movie/searchByKeyword, v2.0.7/movie/getVideo2 via POST e cdn.kaxate.fun/streaming?id=). O endpoint searchByKeyword respondeu 200, porem com payload ofuscado que exige o decodificador do bundle; nao foi possivel confirmar um endpoint de busca/player do proprio NetPlay nem observar URLs de stream. Provider e stub seguro que retorna [].",
+  "notes": "The homepage loads via curl with a browser User-Agent, but automated requests receive a Cloudflare challenge (HTTP 403 'Just a moment...'), including for Next.js chunks. The pages/watch-*.js and pages/search-*.js bundles reference third-party APIs (api.hwnou.com/film-api/v2.1.2/movie/searchByKeyword, v2.0.7/movie/getVideo2 via POST, and cdn.kaxate.fun/streaming?id=). The searchByKeyword endpoint responded with 200, but with an obfuscated payload requiring the bundle's decoder; no search/player endpoint of NetPlay itself could be confirmed and no stream URLs were observed. The provider is a safe stub that returns [].",
   "version": 1,
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]

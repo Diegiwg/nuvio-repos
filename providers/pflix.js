@@ -1,12 +1,12 @@
 /**
  * PFlix — provider STUB.
  *
- * https://pflix.net/ responde 403 com pagina de desafio gerenciado do
- * Cloudflare (ver data/reachability.json). Nao foi possivel observar nenhum
- * endpoint de busca ou de reproducao sem resolver o desafio.
+ * https://pflix.net/ responds with 403 with a managed challenge page from
+ * Cloudflare (see data/reachability.json). No search or playback endpoint could
+ * be observed without solving the challenge.
  *
- * TODO: quando o site estiver acessivel, inspecionar o bundle frontend e
- * implementar findMedia()/getPlayableStreams() com os endpoints reais.
+ * TODO: when the site is accessible, inspect the front-end bundle and
+ * implement findMedia()/getPlayableStreams() with the real endpoints.
  */
 (function () {
   'use strict';
@@ -30,7 +30,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -134,10 +134,10 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — TODO: site bloqueado por Cloudflare.
+  // SITE-SPECIFIC — TODO: site blocked by Cloudflare.
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    console.log('[' + PROVIDER_ID + '] TODO: site bloqueado por Cloudflare');
+    console.log('[' + PROVIDER_ID + '] TODO: site blocked by Cloudflare');
     return Promise.resolve(null);
   }
 
@@ -146,13 +146,13 @@
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

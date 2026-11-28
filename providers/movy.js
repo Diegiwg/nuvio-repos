@@ -1,10 +1,10 @@
 /**
- * Provider dedicado Movy (movy.sx / racz.to), derivado de template/provider.js.
- * Endpoints observados nos chunks Next.js:
- *   - https://db.wecollege.net/3/search/multi com api_key e query (busca)
- *   - https://api.wecollege.net/seed?mediaId=<tmdbId> (seed de descriptografia)
- *   - https://api.wecollege.net/miami/sources com enc=2 e seed (fontes cifradas)
- * O algoritmo de descriptografia abaixo e o do chunk 3be564tl31qqe.js do site.
+ * Dedicated Movy provider (movy.sx / racz.to), derived from template/provider.js.
+ * Endpoints observed in the Next.js chunks:
+ *   - https://db.wecollege.net/3/search/multi with api_key and query (search)
+ *   - https://api.wecollege.net/seed?mediaId=<tmdbId> (decryption seed)
+ *   - https://api.wecollege.net/miami/sources com enc=2 e seed (encrypted sources)
+ * The decryption algorithm below is from the site's 3be564tl31qqe.js chunk.
  */
 (function () {
   'use strict';
@@ -32,7 +32,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -135,7 +135,7 @@
     return next();
   }
 
-  // --- descriptografia dos sources (algoritmo observado no bundle do Movy) ---
+  // --- source decryption (algorithm observed in the Movy bundle) ---
   var CRYPTO_D = [
     0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1,
     0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
@@ -285,7 +285,7 @@
     return httpJson(STREAM_API + '/seed?mediaId=' + encodeURIComponent(media.id))
       .then(function (info) {
         var seed = info && info.seed;
-        if (!seed) throw new Error('seed indisponivel');
+        if (!seed) throw new Error('seed unavailable');
         var params = 'title=' + encodeURIComponent(media.title || '') +
           '&mediaType=' + (isMovie ? 'movie' : 'tv') +
           '&year=' + encodeURIComponent(media.year || '') +
@@ -315,9 +315,9 @@
 
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

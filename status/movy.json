@@ -10,7 +10,7 @@
     "https://api.wecollege.net/miami/sources?title=Interstellar&mediaType=movie&year=2014&tmdbId=157336&enc=2&seed=<seed>",
     "https://www.movy.sx/_next/static/chunks/3be564tl31qqe.js"
   ],
-  "notes": "Next.js SPA (mesmo codigo em racz.to). Busca observada via proxy TMDB db.wecollege.net/3/search/multi com chave do bundle (HTTP 200). Fontes em api.wecollege.net: GET /seed?mediaId=<tmdbId> responde seed com TTL, GET /miami/sources com enc=2 e seed (com header Origin do site) responde payload cifrado em base64url; o algoritmo de descriptografia foi extraido do chunk 3be564tl31qqe.js e, ao decifrar, revelou sources m3u8 reais (1080p/720p/480p/2160p em moon.goldenkite.top). Provider porta o decodificador sem dependencias; teste local retornou 4 streams.",
+  "notes": "Next.js SPA (same code on racz.to). Search observed via the TMDB proxy db.wecollege.net/3/search/multi with the key from the bundle (HTTP 200). Sources at api.wecollege.net: GET /seed?mediaId=<tmdbId> returns a seed with TTL, GET /miami/sources with enc=2 and seed (with the site's Origin header) returns a base64url encrypted payload; the decryption algorithm was extracted from chunk 3be564tl31qqe.js and, when decrypted, revealed real m3u8 sources (1080p/720p/480p/2160p on moon.goldenkite.top). The provider ports the decoder without dependencies; a local test returned 4 streams.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]

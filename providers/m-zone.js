@@ -1,12 +1,12 @@
 /**
  * M-Zone — provider STUB.
  *
- * m-zone.cc e m-zone.org (que redireciona para m-zone.cc) responderam HTTP 403
- * com pagina "Just a moment..." do Cloudflare. Nenhum endpoint de busca ou
- * player foi observado. Nao inventar endpoints.
+ * m-zone.cc and m-zone.org (which redirects to m-zone.cc) responded with HTTP 403
+ * with a Cloudflare "Just a moment..." page. No search or player
+ * endpoint was observed. Do not invent endpoints.
  *
- * TODO: ao encontrar um espelho acessivel, levantar rotas reais de busca e
- * player e implementar findMedia()/getPlayableStreams() abaixo.
+ * TODO: when finding an accessible mirror, discover real search and player
+ * routes and implement findMedia()/getPlayableStreams() below.
  */
 (function () {
   'use strict';
@@ -30,7 +30,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -134,26 +134,26 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — STUB (Cloudflare 403 nos dois dominios)
+  // SITE-SPECIFIC — STUB (Cloudflare 403 on both domains)
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    // TODO: implementar apos descobrir uma rota de busca real e acessivel.
+    // TODO: implement after discovering a real, accessible search route.
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: implementar apos descobrir uma rota de player/stream real.
+    // TODO: implement after discovering a real player/stream route.
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

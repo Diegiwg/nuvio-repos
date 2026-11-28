@@ -1,19 +1,19 @@
 /**
- * Nexa — provider dedicado (STUB).
+ * Nexa — dedicated provider (STUB).
  *
- * Pesquisa real (2026-11-28):
- *  - https://nexa.mov/ responde 200 (SvelteKit, HTML SSR).
+ * Actual research (2026-11-28):
+ *  - https://nexa.mov/ responds with 200 (SvelteKit, SSR HTML).
  *  - Env: PUBLIC_BACKEND_URL=https://backend.nexa.mov,
  *    PUBLIC_SOURCES_URL=https://providers.nexa.mov.
- *  - GET https://backend.nexa.mov/v1/home?anilistShare=0 responde JSON real.
- *  - Rotas de reprodução: /watch/tmdb-movie/<id>, /watch/tmdb-tv/<id>/s1-e1.
- *  - As fontes são resolvidas por providers.nexa.mov/v1/runtime/sources.mjs,
- *    que usa WebAssembly + handshake (/v1/session, /v1/playlist com envelope
- *    cifrado). Não há endpoint de stream público observado em texto claro.
+ *  - GET https://backend.nexa.mov/v1/home?anilistShare=0 responds JSON real.
+ *  - Playback routes: /watch/tmdb-movie/<id>, /watch/tmdb-tv/<id>/s1-e1.
+ *  - Sources are resolved by providers.nexa.mov/v1/runtime/sources.mjs,
+ *    which uses WebAssembly + a handshake (/v1/session, /v1/playlist with an encrypted
+ *    envelope). No public stream endpoint was observed in clear text.
  *
- * TODO: quando existir um endpoint público (ou config do usuário com chave
- * de sessão legítima), implementar findMedia/getPlayableStreams abaixo.
- * Sem inventar endpoints: retorna null/[]; sempre resolve com um array.
+ * TODO: when a public endpoint exists (or user config with a legitimate
+ * session key), implement findMedia/getPlayableStreams below.
+ * Do not invent endpoints: return null/[]; always resolve with an array.
  */
 (function () {
   'use strict';
@@ -37,7 +37,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -141,24 +141,24 @@
   }
 
   function findMedia(title, mediaType) {
-    // TODO: backend.nexa.mov/v1/meta responde dados, mas o contrato de busca
-    // por título não foi confirmado. Não inventar endpoint.
-    console.log('[' + PROVIDER_ID + '] findMedia nao implementado');
+    // TODO: backend.nexa.mov/v1/meta returns data, but search
+    // by title was not confirmed. Do not invent an endpoint.
+    console.log('[' + PROVIDER_ID + '] findMedia not implemented');
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: sources.mjs exige handshake WASM (/v1/session + /v1/playlist);
-    // sem sessão legítima não existe URL de mídia publica observada.
-    console.log('[' + PROVIDER_ID + '] getPlayableStreams nao implementado');
+    // TODO: sources.mjs requires a WASM handshake (/v1/session + /v1/playlist);
+    // without a legitimate session there is no observed public media URL.
+    console.log('[' + PROVIDER_ID + '] getPlayableStreams not implemented');
     return Promise.resolve([]);
   }
 
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

@@ -13,17 +13,17 @@
     {
       "method": "GET",
       "url": "https://web.nxsha.app/search?q=Shawshank",
-      "observed": "HTTP 200, HTML SSR com cartoes de resultados e links /movie/278 e /movie/1528678 (poster TMDB correspondente)"
+      "observed": "HTTP 200, SSR HTML with result cards and /movie/278 and /movie/1528678 links (matching TMDB poster)"
     },
     {
       "method": "GET",
       "url": "https://web.nxsha.app/watch/movie/<id>",
-      "observed": "HTTP 200, pagina com iframe /embed/movie/<id>"
+      "observed": "HTTP 200, page with an /embed/movie/<id> iframe"
     },
     {
       "method": "GET",
       "url": "https://web.nxsha.app/embed/movie/<id>",
-      "observed": "HTTP 200, pagina do player; sem m3u8/mp4 no HTML e nenhum /api/ de sources nos chunks JS"
+      "observed": "HTTP 200, player page; no m3u8/mp4 in the HTML and no /api/ sources in the JS chunks"
     },
     {
       "method": "GET",
@@ -31,7 +31,7 @@
       "observed": "404"
     }
   ],
-  "notes": "Status verified porque /api/home-feed e /search?q= responderam com dados reais (catalogo e resultados). O provider faz a busca por HTML SSR do /search?q= e extrai /movie/<id> ou /tv/<id>. A reproducao e apenas via iframe /embed/...; nenhum endpoint de stream direto foi encontrado, entao getPlayableStreams devolve a URL real do player marcada como 'embed'. TODO: trocar pelo source m3u8 se o site publicar uma API de sources.",
+  "notes": "Status verified because /api/home-feed and /search?q= responded with real data (catalog and results). The provider searches via SSR HTML from /search?q= and extracts /movie/<id> or /tv/<id>. Playback is only via the /embed/... iframe; no direct stream endpoint was found, so getPlayableStreams returns the real player URL marked as 'embed'. TODO: replace with the m3u8 source if the site publishes a sources API.",
   "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]
