@@ -1,0 +1,16 @@
+{
+  "id": "freekz",
+  "site": "Freekz",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:02:00.000Z",
+  "domainsTestados": ["freekz.to", "zxcstream.com"],
+  "endpoints": [
+    "https://freekz.to/ (403 Cloudflare)",
+    "https://zxcstream.com/ (200, Next.js; chunks compartilhados com taroflix.net)",
+    "https://starkio.cyou/api/cinero/movie/<id> (mesma stack de player dos clones, responde com aviso noai e payload cifrado)"
+  ],
+  "notes": "Dominio principal bloqueado por Cloudflare (403). Alias ZXCSTREAM acessivel, mas usa a mesma stack do TaroFlix: busca TMDB e streams terceirizados cifrados, sem URL m3u8/mp4 publica confirmada. Provider stub, sem inventar endpoints.",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

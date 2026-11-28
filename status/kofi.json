@@ -1,0 +1,17 @@
+{
+  "id": "kofi",
+  "site": "Kofi",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T22:38:00.000Z",
+  "domainsTestados": ["kofi.mov"],
+  "endpoints": [
+    "https://kofi.mov/",
+    "https://kofi.mov/assets/tmdb-CvG5zJnh.js",
+    "https://kofi.mov/assets/watch._id-CvpBd1Re.js",
+    "https://api.themoviedb.org/3/search/multi?query=matrix&api_key=7c2e8abffda6948aebb20cd835d5fcd3&include_adult=false"
+  ],
+  "notes": "SPA React Router. O bundle tmdb-CvG5zJnh.js revelou a busca real usada pelo site: GET https://api.themoviedb.org/3/search/multi?query=<titulo>&api_key=<chave do bundle>&include_adult=false, que respondeu 200 com resultados reais (The Matrix, id 603). A pagina /watch/<id> e renderizada sem fontes de video; o modulo watch._id-*.js recebe 'sources' (array com 'urls') via loader e o backend e Convex (VITE_CONVEX_URL=https://ceaseless-dragon-567.convex.cloud). Nao foi identificado o nome/argumentos da query Convex que devolve as urls sem autenticacao, portanto nenhum endpoint de playback foi inventado e getPlayableStreams retorna [].",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

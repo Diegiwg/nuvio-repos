@@ -1,20 +1,16 @@
 {
   "id": "arrowtv",
-  "site": "ArrowTV",
+  "site": "https://arrowtv.net/",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:35:00.000Z",
-  "domainsTestados": ["arrowtv.net", "arrowtv.st", "cinezo.st", "flikhub.net", "player.cinezo.live"],
+  "checkedAt": "2026-11-28T23:05:00.000Z",
+  "domainsTestados": ["arrowtv.net", "arrowtv.st", "player.cinezo.live"],
   "endpoints": [
-    "https://arrowtv.net/api/search?q=Interstellar&type=movie",
-    "https://arrowtv.net/api/media-info?id=157336&type=movie",
-    "https://arrowtv.net/api/tv-episodes?id=84773&season=1",
-    "https://player.cinezo.live/embed/movie/157336",
-    "https://punkflix.net/movie/157336.json",
-    "https://punkflix.net/tv/84773/1/1.json",
-    "https://q.vidgold.vip/movie?id=157336&mode=json&sources=s1"
+    "GET https://arrowtv.net/search?q=breaking%20bad (200, HTML com 15 cards /movie/<id> e /tv/<id>)",
+    "GET https://arrowtv.net/watch/movie/1396 (200, iframe https://player.cinezo.live/embed/movie/1396)",
+    "GET https://arrowtv.net/watch/tv/1396?season=1&episode=1 (200, pagina do player Cinezo)"
   ],
-  "notes": "Next.js SPA. O bundle /_next/static/chunks/0q1ivhz7_qd3k.js expoe GET /api/search?q=&type= (HTTP 200, resultados TMDB reais), /api/trending, /api/categories e /api/media-info. O player /watch/movie/<id> usa iframe https://player.cinezo.live/embed/movie/<id>; o bundle do player revela os endpoints de fontes: punkflix.net/movie/<id>.json e punkflix.net/tv/<id>/<season>/<episode>.json (ambos HTTP 200 com stream.original/stream.hls m3u8 real), q.vidgold.vip/movie?id=&mode=json&sources=s1 (HTTP 200 JSON, source as vezes null), proxy.yenime.net e proxy1.flikhub.net (403/404 a partir deste ambiente). cinezo.st responde 403. Provider busca via /api/search e extrai streams do punkflix + fallbacks.",
-  "version": 1,
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "Busca server-rendered confirmada com dados; ID usado e o TMDB ID. Player e um iframe Cinezo, entao os streams retornados sao URLs de pagina de player (nao HLS direto).",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "series"],
+  "formats": ["embed"]
 }

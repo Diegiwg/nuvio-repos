@@ -1,0 +1,19 @@
+{
+  "id": "vumeto",
+  "site": "Vumeto",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:18:00.000Z",
+  "domainsTestados": ["vumeto.live (200)", "player.vumeto.live (200)"],
+  "endpoints": [
+    "GET https://vumeto.live/api/search?q=Inception",
+    "GET https://vumeto.live/api/config",
+    "GET https://player.vumeto.live/embed/movie/{id}",
+    "GET https://player.vumeto.live/embed/tv/{id}/{season}/{episode}",
+    "GET https://player.vumeto.live/_player/resolve?type=movie&id={id}&provider=stream-library",
+    "GET https://player.vumeto.live/_player/health"
+  ],
+  "notes": "Fluxo completo confirmado com dados reais: /api/search?q=Inception -> item 27205; /api/config -> embedOrigin player.vumeto.live; embed HTML traz meta name=vumeto-session (token de ~43 chars); /_player/resolve com header X-Vumeto-Session respondeu 200 e sources com HLS direto, ex.: https://media.silvered.lol/movies/4s/tmdb-27205-Inception-2010/index.m3u8 (movie) e https://media.silvered.lol/tv_shows/4s/1396%20Breaking_Bad/Season%2001%203572/hls/ep_01%2062085/master.m3u8 (tv). Provider implementa busca + resolve com varios providers e normaliza as fontes via makeStream.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

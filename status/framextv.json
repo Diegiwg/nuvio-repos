@@ -2,17 +2,18 @@
   "id": "framextv",
   "site": "frameXTV",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:35:00.000Z",
-  "domainsTestados": ["framextv.cc", "api.framextv.xyz", "api.framextv.cc", "api.framextv.tech", "api.framextv.pro", "themoviebox.uk"],
+  "checkedAt": "2026-11-28T22:38:00.000Z",
+  "domainsTestados": ["framextv.cc", "api.framextv.cc", "api.framextv.xyz", "api.framextv.tech", "api.framextv.pro", "themoviebox.uk"],
   "endpoints": [
-    "https://framextv.cc/",
     "https://framextv.cc/assets/index-DvMX4GhI.js",
-    "https://api.framextv.xyz/api/search?q=oppenheimer&page=1&per_page=5",
-    "https://themoviebox.uk/api/resolve?id=872585&type=movie",
+    "https://api.framextv.cc/api/search?q=matrix&type=movie&page=1",
+    "https://api.framextv.cc/api/details?id=603",
+    "https://api.framextv.cc/api/stream?type=movie&id=603",
+    "https://api.framextv.cc/api/stream?type=tv&id=1396&season=1&episode=1",
     "https://themoviebox.uk/api/resolve?id=1396&type=tv&s=1&e=1"
   ],
-  "notes": "SPA Vite: o bundle framextv.cc/assets/index-DvMX4GhI.js revelou /api/search e a base de resolucao https://themoviebox.uk/api/resolve. /api/search respondeu 200 com resultados reais (Oppenheimer, id 872585). /api/resolve respondeu 200 com success:false para o filme testado, mas success:true e 5 sources HLS (Vidrock/proxy themoviebox.uk) para Breaking Bad S01E01. Os quatro hosts api.framextv.* respondem a busca; /api/resolve existe apenas em themoviebox.uk (404 nos hosts api.framextv.*).",
+  "notes": "SPA Vite. O bundle revelou as bases api.framextv.cc/.xyz/.tech/.pro e as rotas /api/search, /api/details, /api/stream e /api/proxy. /api/search respondeu 200 com resultados reais (The Matrix, id 603); /api/details respondeu com metadados; /api/stream respondeu 200 com success:true, provider vidly e sources HLS reais (frappe/crap.hybrows.workers.dev e api.framextv.cc/api/proxy) para filme e para Breaking Bad S01E01. Fallback real observado no bundle: https://themoviebox.uk/api/resolve responde 200 com 5 sources HLS (Vidrock) para tv/1396 s1 e1. /api/stream em framextv.cc (origem da SPA) devolve HTML, e /api/resolve nos hosts api.framextv.* devolve 404.",
   "version": 1,
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"]
+  "formats": ["m3u8"]
 }

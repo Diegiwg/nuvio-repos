@@ -1,0 +1,38 @@
+{
+  "id": "vaultplayer",
+  "site": "VaultPlayer",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:42:57Z",
+  "domainsTestados": ["vaultplayer.co.uk", "vidapi.ru (referenciado no HTML, nao chamado diretamente)"],
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://vaultplayer.co.uk/tmdb_proxy.php?path=%2Fsearch%2Fmovie%3Fquery%3DShawshank...",
+      "observed": "HTTP 200, JSON com results (The Shawshank Redemption, id 278)"
+    },
+    {
+      "method": "GET",
+      "url": "https://vaultplayer.co.uk/tmdb_proxy.php?path=/movie/<id>/external_ids",
+      "observed": "Viisto no JS da pagina para converter TMDB id em IMDb id"
+    },
+    {
+      "method": "POST",
+      "url": "https://vaultplayer.co.uk/playback_grant.php",
+      "observed": "HTTP 200 {ok:true}, define cookie vp_playback_grant"
+    },
+    {
+      "method": "GET",
+      "url": "https://vaultplayer.co.uk/resolve_stream.php?imdb=<tt>&type=movie|tv&season=<s>&episode=<e>",
+      "observed": "HTTP 200 com streams: 1 token HLS (provider framextv) + 6 embeds de terceiros; sem o cookie responde 403 missing_playback_grant"
+    },
+    {
+      "method": "GET",
+      "url": "https://vaultplayer.co.uk/vod_hls_proxy.php?token=<token>",
+      "observed": "HTTP 200, content-type application/vnd.apple.mpegurl, playlist #EXTM3U com segmentos via proxy"
+    }
+  ],
+  "notes": "Busca e reproducao confirmadas com dados reais. O provider so usa o stream HLS (token -> vod_hls_proxy.php), ignorando os embeds. Resolve exige cookie de grant obtido via POST /playback_grant.php; ambas as chamadas usam credentials:'include'.",
+  "version": "1.0.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

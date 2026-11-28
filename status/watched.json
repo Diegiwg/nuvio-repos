@@ -1,0 +1,18 @@
+{
+  "id": "watched",
+  "site": "watched",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:05:00.000Z",
+  "domainsTestados": ["watched.cx", "m.voltality.xyz"],
+  "endpoints": [
+    "https://watched.cx/home (200, Next.js)",
+    "https://watched.cx/browse/movie/19995 (200, pagina de titulo)",
+    "https://watched.cx/api/vod/clearance (GET -> 405; somente POST)",
+    "https://watched.cx/search-index/1.json (testado, devolve HTML — nao e API JSON)",
+    "searchTitlesAction (referenciado nos chunks, server action do Next.js)"
+  ],
+  "notes": "Site acessivel e paginas de titulo respondem, mas nenhum endpoint de busca/player com dados foi confirmado: busca via server action e stream exige clearance. Provider stub que retorna [], sem inventar endpoints.",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rive",
+  "site": "Rive",
+  "status": "verified",
+  "checkedAt": "2026-11-28T00:20:00.000Z",
+  "domainsTestados": ["rivestream.app", "rivestream.st", "rivestream.pro", "rivestream.cz", "watch.corsflix.net", "watch.corsflix.dpdns.org", "scrapper.rivestream.app"],
+  "endpoints": [
+    "https://www.rivestream.app/_next/static/chunks/pages/_app-9638c754781958f5.js",
+    "https://api.themoviedb.org/3/search/multi?query=Interstellar&api_key=d64117f26031a428449f102ced3aba73",
+    "https://scrapper.rivestream.app/api/providers",
+    "https://scrapper.rivestream.app/api/provider?provider=riven&id=157336",
+    "https://scrapper.rivestream.app/api/provider?provider=primevids&id=157336",
+    "https://scrapper.rivestream.app/api/provider?provider=riven&id=84773&season=1&episode=1"
+  ],
+  "notes": "SPA Next.js identica nos quatro dominios rivestream.* e nos dois CorsFlix. O bundle expoe a API real https://scrapper.rivestream.app: /api/providers respondeu 200 com 35 nomes; /api/provider?provider=<nome>&id=<tmdbId> (com season/episode para TV) respondeu 200 com data.sources contendo URLs m3u8 reais (riven via proxy cors.corsflix.net, primevids via cdn*.ngcloud.app). Busca via TMDB search/multi com a chave do bundle respondeu 200. Provider consulta ate 8 provedores e normaliza cada fonte com makeStream.",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

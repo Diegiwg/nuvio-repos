@@ -1,0 +1,12 @@
+{
+  "id": "spacedom",
+  "site": "Spacedom",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:20:00.000Z",
+  "domainsTestados": ["spacedom.live (403 Cloudflare)"],
+  "endpoints": [],
+  "notes": "Homepage responde 403 com pagina de desafio Cloudflare (confirmado em data/reachability.json e em novo curl com User-Agent de navegador). Nenhum endpoint de busca ou player pôde ser observado. Provider e stub seguro que sempre resolve []. TODO: testes com navegador real/sessao liberada para levantar endpoints reais.",
+  "version": "0.1.0",
+  "supportedTypes": [],
+  "formats": []
+}

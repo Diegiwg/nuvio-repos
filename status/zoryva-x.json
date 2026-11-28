@@ -2,17 +2,18 @@
   "id": "zoryva-x",
   "site": "Zoryva X",
   "status": "unverified",
-  "checkedAt": "2026-11-28T22:35:00.000Z",
+  "checkedAt": "2026-11-28T22:38:00.000Z",
   "domainsTestados": ["zoryva.me"],
   "endpoints": [
     "https://zoryva.me/.well-known/ai-catalog.json",
-    "https://zoryva.me/api/search?q=oppenheimer",
-    "https://zoryva.me/api/detail?type=movie&id=872585",
-    "https://zoryva.me/api/detail?type=tv&id=1396&season=1",
+    "https://zoryva.me/api/search?q=breaking%20bad&type=tv",
+    "https://zoryva.me/api/autocomplete?q=matrix",
+    "https://zoryva.me/api/detail?type=movie&id=tmdb-603",
+    "https://zoryva.me/api/detail?type=tv&id=tmdb-1396&season=1",
     "https://zoryva.me/api/stream/ticket?mediaType=movie&id=872585",
-    "https://zoryva.me/api/extract?mediaType=movie&externalId=872585&ticket=<ticket>"
+    "https://zoryva.me/api/extract?mediaType=movie&externalId=872585&ticket=dummy"
   ],
-  "notes": "Site Next.js com ai-catalog publicando /api/search e /api/home. /api/search?q=... respondeu 200 com items reais (Oppenheimer, tmdb-872585); /api/detail respondeu 200 com metadados completos. O player em /embed/movie/<id> carrega o chunk bdfb936652e714ca.js que usa /api/stream/ticket e /api/extract (com parametros mediaType, externalId, season, episode, title, ticket). /api/stream/ticket devolveu 403 {\"error\":\"THIS IS NOT AVAILABLE OR BLOCKED\"} e /api/extract devolveu 403 {\"error\":\"Playback ticket required\"} neste ambiente, portanto as URLs de stream nao foram observadas. Provider implementa busca real e tenta ticket+extract, retornando [] quando bloqueado.",
+  "notes": "Site Next.js com catalogo AI publico. /api/search respondeu 200 com items reais (Breaking Bad tmdb-1396); /api/detail respondeu com metadados completos e seasons, mas o campo providers contem apenas servicos pagos (JustWatch), nao streams. O player usa /api/stream/ticket e /api/extract (descobertos no chunk do /embed): neste ambiente ticket respondeu 403 {\"error\":\"THIS IS NOT AVAILABLE OR BLOCKED\"} e extract respondeu 403 {\"error\":\"Playback ticket required\"}. Provider implementa busca real e tenta o fluxo ticket+extract, retornando [] quando bloqueado. Rotas /api/stream, /api/sources, /api/servers e /api/streams retornam HTML da SPA.",
   "version": 1,
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8", "mp4"]

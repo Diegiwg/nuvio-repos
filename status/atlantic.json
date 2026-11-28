@@ -1,0 +1,17 @@
+{
+  "id": "atlantic",
+  "site": "Atlantic",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:44:00.000Z",
+  "domainsTestados": ["atlantic.bz", "fprime.at", "atlantic.st"],
+  "endpoints": [
+    "https://db.hls.lol/3/search/multi?query=<titulo>&page=1&api_key=<chave publica do bundle>",
+    "https://pal.hls.lol/fs/embed?title=<titulo>&year=<ano>&type=movie",
+    "https://pal.hls.lol/fs/embed?title=<titulo>&type=tv&seasonId=<s>&episodeId=<e>",
+    "https://embedsun.cc/embed-<id>.html"
+  ],
+  "notes": "SPA Vite. O bundle expoe o proxy TMDB db.hls.lol/3 (search/multi respondeu JSON real) e a chave publica 1865f43a0549ca50d341dd9ab8b29f49. O site consulta pal.hls.lol/fs/embed?title=&type= (observado com found:true e embeds FileSuN/VOE/Doodstream, tanto para filme quanto para serie). O embed FileSuN (embedsun.cc) continha HLS master.m3u8 direto para Avatar (movie) e Game of Thrones S01E01 (tv), ambos respondendo. fprime.at e um clone SPA sem endpoints proprios distinguishable.",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

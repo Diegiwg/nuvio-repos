@@ -1,0 +1,19 @@
+{
+  "id": "netplay",
+  "site": "NetPlay",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T22:38:00.000Z",
+  "domainsTestados": ["netplayz.icu", "cinelove.live"],
+  "endpoints": [
+    "https://netplayz.icu/",
+    "https://netplayz.icu/_next/static/chunks/pages/watch-bf057dd9a3223900.js",
+    "https://netplayz.icu/_next/static/chunks/pages/search-c51f54eeb519a619.js",
+    "https://api.hwnou.com/film-api/v2.1.2/movie/searchByKeyword?keyword=matrix",
+    "https://api.hwnou.com/film-api/v2.0.7/movie/getVideo2",
+    "https://cdn.kaxate.fun/streaming?id="
+  ],
+  "notes": "Homepage carrega via curl com User-Agent de navegador, mas requisicoes automatizadas recebem challenge Cloudflare (HTTP 403 'Just a moment...'), inclusive para chunks Next.js. Os bundles pages/watch-*.js e pages/search-*.js referenciam APIs de terceiros (api.hwnou.com/film-api/v2.1.2/movie/searchByKeyword, v2.0.7/movie/getVideo2 via POST e cdn.kaxate.fun/streaming?id=). O endpoint searchByKeyword respondeu 200, porem com payload ofuscado que exige o decodificador do bundle; nao foi possivel confirmar um endpoint de busca/player do proprio NetPlay nem observar URLs de stream. Provider e stub seguro que retorna [].",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

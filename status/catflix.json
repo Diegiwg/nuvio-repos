@@ -1,0 +1,21 @@
+{
+  "id": "catflix",
+  "site": "Catflix",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T22:37:51.646Z",
+  "domainsTestados": [
+    { "host": "catflix.mov", "result": "HTTP 200, app SvelteKit" },
+    { "host": "beta.cinecat.eu", "result": "HTTP 200, pagina de aviso redirecionando para catflix.mov" }
+  ],
+  "endpoints": [
+    "GET https://catflix.mov/config.js -> VITE_SOURCES_API_URL=https://edge.catflix.mov, VITE_BACKEND_URL=https://backend.catflix.mov, TMDB_PROXY_URL",
+    "GET https://api.themoviedb.org/3/search/multi?query=...&api_key=1865f43a0549ca50d341dd9ab8b29f49 -> 200 JSON (chave lida do chunk D0Y_1tJn.js)",
+    "GET https://backend.catflix.mov/ -> 200 {\"message\":\"Backend is working as expected (v2.1.5)\"}",
+    "GET https://edge.catflix.mov/sources?tmdbId=1396&type=tv&season=1&episode=1 -> 401 {\"error\":{\"code\":\"cap_required\"}}",
+    "GET https://epfopf2vba.a38106507-edge.workers.dev/3/search/multi -> 429 (rate limit)"
+  ],
+  "notes": "Site acessivel e rota de busca TMDB confirmada, mas o endpoint de sources real exige verificacao humana (cap_required) e nao foi possivel observar dados de player. Provider implementa findMedia via TMDB e getPlayableStreams como seguro ([]), com TODO. Nao se deve inventar endpoints para o token de verificacao.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

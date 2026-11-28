@@ -14,6 +14,23 @@ Cada serviço tem um **provider dedicado** em `providers/<id>.js`, escrito a par
 de `template/provider.js`. Nada de "adapter genérico": a busca e a extração de
 streams são investigadas site a site.
 
+## Ordem de execução (roadmap)
+
+1. Concluir os 70 serviços de **Stream Aggregators** (em andamento).
+2. Concluir os 27 serviços de **Dedicated Server** (`ds-*`).
+3. Depois disso, adicionar a seção
+   [Anime Streaming](https://fmhy.net/video#anime-streaming), com ids prefixados
+   com `anime-` para evitar colisão com os sites de filmes/TV.
+4. Adicionar a seção
+   [TV Streaming](https://fmhy.net/video#tv-streaming), com ids prefixados com
+   `tv-` (ela compartilha alguns nomes com as seções anteriores).
+5. Por fim, adicionar a seção
+   [Multi-Server](https://fmhy.net/video#multi-server), com ids prefixados com
+   `ms-`.
+
+Os lotes são processados com no máximo **3 subagentes simultâneos**; os demais
+ficam em fila e retomam sem perder o trabalho já commitado.
+
 ## Estado atual
 
 `data/reachability.json` registra uma varredura com User-Agent de navegador:

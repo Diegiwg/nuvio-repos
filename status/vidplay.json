@@ -1,0 +1,28 @@
+{
+  "id": "vidplay",
+  "site": "VidPlay",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:42:57Z",
+  "domainsTestados": ["vidplay.to", "api.themoviedb.org", "stream.torrentio.to", "player.videasy.net (referenciado no app)"],
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://api.themoviedb.org/3/search/movie?query=<titulo>&api_key=<chave do bundle>",
+      "observed": "HTTP 200, total_results=5 para 'Shawshank', primeiro resultado The Shawshank Redemption. Chave 3dad22d2c1a95c5a3ae50e086423de85 lida do bundle Expo."
+    },
+    {
+      "method": "GET",
+      "url": "https://api.themoviedb.org/3/search/tv?query=<titulo>&api_key=<chave do bundle>",
+      "observed": "Construido no bundle; mesma chave TMDB do app"
+    },
+    {
+      "method": "GET",
+      "url": "https://stream.torrentio.to/movie/{TMDBID} e /tv/{TMDBID}/{SEASON}/{EPISODE}",
+      "observed": "HTTP 200, pagina de player Video.js (HTML, nao m3u8) — e o template de embed default configurado no app"
+    }
+  ],
+  "notes": "VidPlay e um app Expo que faz a busca diretamente na API TMDB com chave embutida e abre URLs de player configuraveis (default stream.torrentio.to, alternativa player.videasy.net). Nao ha endpoint publico de streams diretos: o provider devolve a URL real do player com format/type 'embed'. `/api/settings`, `/api/watchlist`, etc. exigem token de usuario.",
+  "version": "1.0.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["embed"]
+}

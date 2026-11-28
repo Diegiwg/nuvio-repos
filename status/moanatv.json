@@ -1,0 +1,14 @@
+{
+  "id": "moanatv",
+  "site": "https://lfmx.app/",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:05:00.000Z",
+  "domainsTestados": ["lfmx.app", "moanatv.lfmx.app"],
+  "endpoints": [
+    "GET https://lfmx.app/ -> https://moanatv.lfmx.app/ (403, HTML de desafio Cloudflare)"
+  ],
+  "notes": "Unico dominio do site responde 403 com Cloudflare; nenhum endpoint de busca/player pode ser observado. Provider e stub seguro que retorna []. TODO: reavaliar quando o desafio for resolvido ou o site mudar de dominio.",
+  "version": "0.1.0",
+  "supportedTypes": [],
+  "formats": []
+}

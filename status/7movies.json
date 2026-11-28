@@ -2,17 +2,21 @@
   "id": "7movies",
   "site": "7Movies",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:32:00.000Z",
-  "domainsTestados": ["7movies.ws", "7movies.ac", "7shows.st"],
-  "endpoints": [
-    "https://7movies.ws/api/search?v=5&q=<titulo>",
-    "https://7movies.ws/api/tmdb?path=/movie/<id>",
-    "https://7movies.ws/api/playback-token",
-    "https://vidly.pro/movie/<tmdbId>",
-    "https://vidly.pro/tv/<tmdbId>/<season>/<episode>"
+  "checkedAt": "2026-11-28T22:37:51.646Z",
+  "domainsTestados": [
+    { "host": "7movies.ws", "result": "HTTP 200, HTML Next.js com /api/search" },
+    { "host": "7movies.ac", "result": "HTTP 200, mesmo conteudo canonical 7movies.ws" },
+    { "host": "7shows.st", "result": "HTTP 200, mesmo layout Next.js" }
   ],
-  "notes": "Next.js. /api/search respondeu JSON real (results com id, title, mediaType) para 'avatar' e 'the odyssey'. A pagina /watch usa iframe embed.vidrift.net com token POST /api/playback-token (Origin obrigatorio); entre os mirrors de player presentes no JS, vidly.pro expoe o HLS direto no HTML: movie/19995 -> img.rousav.tech/media/.../index.m3u8 e tv/1399/1/1 -> gzip.rousav.tech/tvshows/.../index.m3u8, ambos com playlist #EXTM3U confirmada via GET. Provider usa busca oficial + embed vidly.pro para extrair o m3u8.",
-  "version": 1,
+  "endpoints": [
+    "GET https://7movies.ws/api/search?v=5&q=<title> -> 200 JSON {results:[{id,title,mediaType,...}]}",
+    "GET https://7movies.ws/api/tmdb?path=/movie/<id> -> 200 JSON (proxy TMDB)",
+    "GET https://7movies.ws/api/discover? -> 200 JSON {items:[...]}",
+    "POST https://7movies.ws/api/playback-token -> usado pelo player via postMessage",
+    "https://player.cinezo.live/embed/movie/<tmdbId> e /embed/tv/<tmdbId>/<s>/<e> (URLs lidas do chunk 3733-0be3ff421791534f.js, HTTP 200)"
+  ],
+  "notes": "Busca verificada com dados reais (ex.: Breaking Bad id 1396, mediaType tv). O site nao expoe m3u8 direto: a reproducao usa iframes de players de terceiros (cinezo.live, vidbolt.xyz, streamrip.fun), cujos URLs estao nos chunks do watch page. O provider devolve essas URLs de player com format=embed; TODO extrair HLS direto se algum player passar a expor.",
+  "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "formats": ["embed"]
 }

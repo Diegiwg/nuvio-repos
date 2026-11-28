@@ -1,0 +1,16 @@
+{
+  "id": "all-about-movies",
+  "site": "All About Movies",
+  "status": "stub",
+  "checkedAt": "2026-11-28T22:38:00.000Z",
+  "domainsTestados": ["allaboutmovies.pages.dev", "allaboutmovies.xyz"],
+  "endpoints": [
+    "https://allaboutmovies.pages.dev/",
+    "https://allaboutmovies.pages.dev/_next/static/chunks/1994-b90c00ac5da708ee.js",
+    "https://allaboutmovies.pages.dev/movie/1423191"
+  ],
+  "notes": "allaboutmovies.pages.dev responde 200 e e um catalogo Next.js que consome TMDB via variaveis de ambiente (TMDB_API_URL/TMDB_API_KEY no chunk 1994-*.js), com links /movie/<id> e /blog/*. A rota /movie/1423191 testada respondeu 404 e nao ha busca publica ou rota de player/HLS observada. O dominio divulgado allaboutmovies.xyz falhou resolucao DNS (EAI_AGAIN). Sem informacao suficiente para implementar busca ou reproducao; provider e stub seguro que retorna [].",
+  "version": 1,
+  "supportedTypes": ["movie"],
+  "formats": []
+}

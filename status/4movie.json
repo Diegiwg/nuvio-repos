@@ -1,0 +1,18 @@
+{
+  "id": "4movie",
+  "site": "4Movie",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:52:00.000Z",
+  "domainsTestados": ["4movie.in", "www.4movie.in", "streak-app.pages.dev"],
+  "endpoints": [
+    "https://4movie.in/api/tmdb/search/multi?query=avatar (200, JSON TMDB com results)",
+    "https://4movie.in/api/tmdb/tv/84958/season/1 (usado no frontend)",
+    "https://4movie.in/api/extract?tmdb_id=19995&type=movie&first=1 (501: extract disabled on Cloudflare Pages - no Chromium)",
+    "https://4movie.in/api/hls-proxy?url=<url> (referenciado nos chunks da pagina /movie/<id>)",
+    "https://4movie.in/modules/community/vidsrc.js (200, modulo que define o contrato de /api/extract)"
+  ],
+  "notes": "Busca real confirmada via proxy TMDB do proprio site. O modulo community vidsrc.js mostra que /api/extract?tmdb_id=&type=&season=&episode=&first=1 deveria devolver results[].hls_url, mas no deploy atual responde 501 (sem Chromium); as alternativas sao iframes de terceiros. Provider implementa busca real e retorna [] ate o backend HLS existir.",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

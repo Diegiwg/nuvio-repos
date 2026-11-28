@@ -1,0 +1,17 @@
+{
+  "id": "bingebang",
+  "site": "BingeBang",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:22:00.000Z",
+  "domainsTestados": ["bingebang.sx (200)", "bingebang.club (citado no site, nao testado como API)"],
+  "endpoints": [
+    "GET https://bingebang.sx/api/search/multi?query=Inception",
+    "GET https://bingebang.sx/api/search/{type}?query={q}",
+    "GET https://bingebang.sx/help?st={timestamp} (renovacao do token)",
+    "GET https://bingebang.sx/api/player/subtitle?id={id}"
+  ],
+  "notes": "Busca confirmada: GET /api/search/multi?query=Inception respondeu 200 com resultados reais quando enviado o header X-BB-Search lido de meta[name=bb-st] na homepage (sem ele: 403 forbidden). Player /movie/play/... carrega player.bundle.min.js com sourcesUrl ofuscado e window.BBSecureFetch; nao foi observado endpoint publico de streams, entao getPlayableStreams retorna [] com TODO.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

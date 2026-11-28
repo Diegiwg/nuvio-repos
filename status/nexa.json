@@ -1,0 +1,18 @@
+{
+  "id": "nexa",
+  "site": "Nexa",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:00:00.000Z",
+  "domainsTestados": ["nexa.mov", "backend.nexa.mov", "providers.nexa.mov", "fallback.nexa.mov"],
+  "endpoints": [
+    "https://nexa.mov/ (200, SPA SvelteKit)",
+    "https://nexa.mov/watch/tmdb-movie/19995 (rota do player no HTML)",
+    "https://backend.nexa.mov/v1/home?anilistShare=0 (200, JSON real)",
+    "https://providers.nexa.mov/v1/runtime/sources.mjs (200, runtime WASM com handshake)",
+    "/v1/meta, /v1/browse, /v1/rail, /v1/session, /v1/playlist (referenciados nos chunks SvelteKit)"
+  ],
+  "notes": "Site e backend vivo, mas nenhum endpoint de busca por titulo ou de stream publico foi confirmado. As fontes de reproducao passam por sources.mjs (WebAssembly) e por /v1/session + /v1/playlist com envelope cifrado; provider stub retorna [] e nao tenta burlar essa protecao.",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "tonitrus",
+  "site": "Tonitrus",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:42:57Z",
+  "domainsTestados": ["tonitrus.online"],
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://tonitrus.online/api/movies?q=<titulo>&page=1&limit=5",
+      "observed": "HTTP 200 {movies:[{id,title,tmdbId,...}]}; 'Shawshank' -> The Shawshank Redemption (tmdbId 278)"
+    },
+    {
+      "method": "GET",
+      "url": "https://tonitrus.online/api/tv?q=<titulo>&page=1&limit=5",
+      "observed": "HTTP 200 {shows:[...]}; 'Breaking Bad' -> id 0b8569a0-..., tmdbId 1396"
+    },
+    {
+      "method": "GET",
+      "url": "https://tonitrus.online/api/movies/<id>/playback",
+      "observed": "HTTP 200 {sourceUnavailable:false,sources:[{type:'direct',url:'/api/movies/<id>/direct',providers:[...]},{type:'hls',url:'/api/movies/<id>/mirrors/.../hls-proxy?u=...master.m3u8...'},{type:'embed',...}]}"
+    },
+    {
+      "method": "GET",
+      "url": "https://tonitrus.online/api/tv/<showId>/seasons/<season>/episodes",
+      "observed": "HTTP 200 {season:{episodes:[{id,episodeNumber,title,...}]}}; 7 episodios na temporada 1 de Breaking Bad"
+    },
+    {
+      "method": "GET",
+      "url": "https://tonitrus.online/api/tv/episodes/<episodeId>",
+      "observed": "HTTP 200 {episode:{mirrors:[{type:'direct',url:'/api/tv/episodes/<id>/direct'}, embeds...], subtitles:[...]}}"
+    }
+  ],
+  "notes": "Busca e playback confirmados para filmes e series. Sources/mirrors com URL relativa recebem o prefixo https://tonitrus.online; entradas type='embed' (primesrc, vidrock) sao ignoradas por nao serem midia direta.",
+  "version": "1.0.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

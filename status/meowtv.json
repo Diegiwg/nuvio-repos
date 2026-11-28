@@ -2,17 +2,16 @@
   "id": "meowtv",
   "site": "MeowTV",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:35:00Z",
-  "domainsTestados": ["meowtv.ru", "flickystream.mov", "api.meowtv.ru"],
+  "checkedAt": "2026-11-28T23:10:00.000Z",
+  "domainsTestados": ["meowtv.ru (200)", "flickystream.mov (200)", "api.meowtv.ru (ticket 200, streams 200/404)"],
   "endpoints": [
-    "https://api.meowtv.ru/streams/ticket (POST -> {ticket}, observado HTTP 200)",
-    "https://api.meowtv.ru/streams/movie/{tmdbId}?s={peak|dcloud|acme|tik|hindi|english} (GET, header x-stream-ticket, observado HTTP 200)",
-    "https://api.meowtv.ru/streams/tv/{tmdbId}/{season}/{episode}?s={source} (GET, observado HTTP 200)",
-    "https://api.meowtv.ru/subs/movie/{tmdbId} (GET, observado HTTP 200 com lista de VTT)",
-    "https://api.themoviedb.org/3/search/multi (GET, observado HTTP 200; chave extraida do bundle do site)"
+    "POST https://api.meowtv.ru/streams/ticket",
+    "GET https://api.meowtv.ru/streams/movie/{tmdbId}?s=acme&list=1",
+    "GET https://api.meowtv.ru/streams/tv/{tmdbId}/{season}/{episode}?s=acme&list=1",
+    "GET https://api.themoviedb.org/3/search/multi (usado pelo site no bundle)"
   ],
-  "notes": "SPA Vite; rotas e fontes extraidas do bundle /assets/index-fr7_11sT.js. Ticket e de uso unico e renovado antes de cada consulta. Sem ticket: HTTP 401 {error: Missing ticket}; reutilizado: HTTP 410. As respostas dos endpoints de stream observadas vieram cifradas como {n,d} (desofuscacao por WebAssembly no browser, com chave derivada do fingerprint), portanto o provider so converte respostas com URL em texto claro; payloads cifrados sao ignorados. /febbox/movie/{id} exige token do usuario (HTTP 400 observado). Espelho flickystream.mov e a mesma aplicacao.",
-  "version": "1.0.0",
+  "notes": "Ticket POST respondeu {ticket}; GET /streams/movie/27205?s=acme&list=1 e /streams/tv/1396/1/1 responderam 200 com payload cifrado {n,d}, exigindo header x-stream-ticket de uso unico. Sem ticket: 401 'Missing ticket'. URLs diretas ainda nao sao devolvidas: o site descriptografa {n,d} com modulo WASM ofuscado (/assets/s-k0..s-k3 + s-p). Provider implementa busca e requisicao reais e normaliza URLs diretas se o payload mudar; deobfuscator WASM fica como TODO.",
+  "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8", "mp4"]
 }

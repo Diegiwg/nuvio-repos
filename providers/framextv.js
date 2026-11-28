@@ -177,7 +177,25 @@
           PROVIDER_NAME + ' • ' + (source.server || data.provider || 'HLS')));
       }
       return streams;
-    }).catch(function () { return []; });
+    }).catch(function () {
+      // Fallback REAL: o bundle usa tambem https://themoviebox.uk/api/resolve,
+      // que respondeu 200 com sources HLS (Vidrock) para tv/1396 s1 e1.
+      var fallback = 'https://themoviebox.uk/api/resolve?id=' + encodeURIComponent(media.id) +
+        '&type=' + (isMovie ? 'movie' : 'tv');
+      if (!isMovie) fallback += '&s=' + encodeURIComponent(season || 1) +
+        '&e=' + encodeURIComponent(episode || 1);
+      return httpJson(fallback).then(function (data) {
+        var rows = data && Array.isArray(data.sources) ? data.sources : [];
+        var streams = [];
+        for (var i = 0; i < rows.length; i++) {
+          var source = rows[i];
+          if (!source || !source.url) continue;
+          streams.push(makeStream(source.url, source.quality || '1080p',
+            PROVIDER_NAME + ' • ' + (source.server || source.provider || 'HLS')));
+        }
+        return streams;
+      }).catch(function () { return []; });
+    });
   }
 
   // ------------------------------------------------------------------

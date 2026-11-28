@@ -1,20 +1,15 @@
 /**
- * MeowTV — provider dedicado.
+ * Provider dedicado para o Nuvio TV — MeowTV (meowtv.ru).
  *
- * Site SPA: https://meowtv.ru/ (espelho: https://flickystream.mov/)
- * API observada no bundle /assets/index-fr7_11sT.js:
- *   https://api.meowtv.ru/streams/ticket  (POST, devolve {ticket})
- *   https://api.meowtv.ru/streams/movie/{tmdbId}?s={source}
- *   https://api.meowtv.ru/streams/tv/{tmdbId}/{season}/{episode}?s={source}
- *   header x-stream-ticket: <ticket> (ticket de uso unico, renovado por request)
- * Fontes vistas no codigo: peak, dcloud, acme, tik, hindi, english (e febbox,
- * que exige token do usuario).
- * Busca: https://api.themoviedb.org/3/search/multi (chave lida do proprio bundle).
+ * Endpoints reais observados no bundle /assets/index-fr7_11sT.js:
+ *   POST https://api.meowtv.ru/streams/ticket   -> { ticket }
+ *   GET  https://api.meowtv.ru/streams/movie/{tmdbId}?s=acme&list=1
+ *   GET  https://api.meowtv.ru/streams/tv/{tmdbId}/{season}/{episode}?s=acme&list=1
+ *        (header x-stream-ticket; ticket de uso unico)
  *
- * ATENCAO: a resposta do endpoint de streams costuma vir cifrada como {n,d},
- * decodificada no navegador por modulo WebAssembly com chave derivada da
- * impressao digital do browser. So URLs em texto claro sao convertidas em
- * stream; payloads cifrados sao ignorados com segurança.
+ * O endpoint de streams responde {n,d}: payload cifrado que o site abre com
+ * um modulo WASM ofuscado carregado de /assets/s-*.js. Quando o site voltar a
+ * entregar URLs diretas (campos url/streams), elas sao normalizadas abaixo.
  */
 (function () {
   'use strict';
@@ -22,6 +17,7 @@
   var PROVIDER_ID = 'meowtv';
   var PROVIDER_NAME = 'MeowTV';
   var BASE = 'https://meowtv.ru';
+  var API = 'https://api.meowtv.ru';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -30,18 +26,6 @@
     'Accept': 'application/json, text/html, */*',
     'Referer': BASE + '/'
   };
-
-  var API = 'https://api.meowtv.ru';
-  var TMDB = 'https://api.themoviedb.org/3';
-  var SITE_TMDB_KEY = 'adc48d20c0956934fb224de5c40bb85d';
-  var SOURCES = [
-    { id: 'peak', label: 'Peak' },
-    { id: 'dcloud', label: 'Dcloud' },
-    { id: 'acme', label: 'Acme' },
-    { id: 'tik', label: 'TCloud' },
-    { id: 'hindi', label: 'Hindi' },
-    { id: 'english', label: 'English' }
-  ];
 
   var TMDB_KEYS = [
     '1865f43a0549ae50d7878097d6244770',
@@ -157,84 +141,86 @@
   // ESPECIFICO DO SITE
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    var kind = isMovie ? 'movie' : 'tv';
-    var url = TMDB + '/search/' + kind + '?api_key=' + SITE_TMDB_KEY +
-      '&language=en-US&query=' + encodeURIComponent(title) +
-      '&page=1&include_adult=false';
-    return httpJson(url).then(function (data) {
-      var rows = (data && data.results) || [];
-      var match = pickByTitle(rows, title, function (row) {
-        return row && (row.title || row.name);
-      });
-      if (!match) return null;
-      return {
-        id: String(match.id),
-        title: match.title || match.name || title
-      };
-    }).catch(function () { return null; });
-  }
+    var wantedType = String(mediaType).toLowerCase().indexOf('tv') !== -1 ? 'tv' : 'movie';
+    var keys = TMDB_KEYS.slice(0);
 
-  function streamsFromPayload(data, label) {
-    var result = [];
-    if (!data || typeof data !== 'object') return result;
-    if (typeof data.url === 'string' && /^https?:\/\//.test(data.url)) {
-      result.push(makeStream(data.url, data.quality || data.label || '1080p',
-        PROVIDER_NAME + ' • ' + label, data.headers));
-      return result;
-    }
-    if (Array.isArray(data.streams)) {
-      for (var i = 0; i < data.streams.length; i++) {
-        var item = data.streams[i];
-        if (item && typeof item.url === 'string' && /^https?:\/\//.test(item.url)) {
-          result.push(makeStream(item.url, item.quality || item.language || '1080p',
-            PROVIDER_NAME + ' • ' + label + (item.language ? ' • ' + item.language : ''),
-            item.headers));
+    function next() {
+      if (!keys.length) return Promise.resolve(null);
+      var key = keys.shift();
+      var url = 'https://api.themoviedb.org/3/search/multi?api_key=' + key +
+        '&query=' + encodeURIComponent(title) + '&include_adult=false&language=en-US';
+      return httpJson(url).then(function (data) {
+        var rows = (data && data.results) || [];
+        var filtered = [];
+        for (var i = 0; i < rows.length; i++) {
+          var row = rows[i];
+          var rowType = row && row.media_type === 'tv' ? 'tv' :
+            (row && row.media_type === 'movie' ? 'movie' : wantedType);
+          if (rowType === wantedType) filtered.push(row);
         }
-      }
+        var best = pickByTitle(filtered, title, function (row) {
+          return (row && (row.title || row.name)) || '';
+        });
+        if (!best) return null;
+        return {
+          id: best.id,
+          title: best.title || best.name || title,
+          type: wantedType
+        };
+      }).catch(function () { return next(); });
     }
-    // TODO: resposta {n,d} e decodificada no browser via WebAssembly com
-    // chave dependente do fingerprint; nao reproduzivel no ambiente Hermes.
-    return result;
-  }
 
-  function fetchSource(id, source, isMovie, season, episode) {
-    return httpJson(API + '/streams/ticket', {
-      method: 'POST',
-      body: '{}',
-      headers: { 'Content-Type': 'application/json' }
-    }).then(function (ticketData) {
-      var ticket = ticketData && ticketData.ticket;
-      if (typeof ticket !== 'string') return [];
-      var path = isMovie ?
-        ('/streams/movie/' + encodeURIComponent(id) + '?s=' + source.id) :
-        ('/streams/tv/' + encodeURIComponent(id) + '/' + encodeURIComponent(season) +
-          '/' + encodeURIComponent(episode) + '?s=' + source.id);
-      return httpJson(API + path, {
-        headers: { 'x-stream-ticket': ticket }
-      }).then(function (data) {
-        return streamsFromPayload(data, source.label);
-      }).catch(function () { return []; });
-    }).catch(function () { return []; });
+    return next();
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    var id = String((media && media.id) || '');
-    if (!/^\d+$/.test(id)) return Promise.resolve([]);
-    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    var result = [];
-    function next(index) {
-      if (index >= SOURCES.length) return Promise.resolve(result);
-      return fetchSource(id, SOURCES[index], isMovie, season, episode).then(function (streams) {
-        result = result.concat(streams);
-        return next(index + 1);
+    var id = media && media.id ? media.id : '';
+    if (!id) return Promise.resolve([]);
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1 ||
+      (media && media.type === 'movie');
+    var path = isMovie ?
+      '/streams/movie/' + encodeURIComponent(id) + '?s=acme&list=1' :
+      '/streams/tv/' + encodeURIComponent(id) + '/' + encodeURIComponent(season || 1) +
+        '/' + encodeURIComponent(episode || 1) + '?s=acme&list=1';
+
+    return httpJson(API + '/streams/ticket', {
+      method: 'POST',
+      body: '{}',
+      headers: { 'Content-Type': 'application/json', 'Origin': BASE }
+    }).then(function (ticketData) {
+      var ticket = ticketData && ticketData.ticket;
+      if (!ticket) throw new Error('sem ticket de stream');
+      return httpJson(API + path, {
+        headers: { 'x-stream-ticket': ticket, 'Origin': BASE }
       });
-    }
-    return next(0);
+    }).then(function (data) {
+      var rows = [];
+      if (data && Array.isArray(data.streams)) rows = data.streams;
+      else if (data && data.url) rows = [data];
+      var streams = [];
+      var headers = {
+        'User-Agent': USER_AGENT,
+        'Referer': BASE + '/',
+        'Origin': BASE
+      };
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        if (!row || !row.url) continue;
+        streams.push(makeStream(row.url, row.quality || row.label || '',
+          row.language || row.label || PROVIDER_NAME, headers));
+      }
+      // TODO: resposta {n,d} e cifrada pelo modulo WASM ofuscado do site
+      // (/assets/s-k0..s-k3 + s-p). Sem esse deobfuscator nao ha URL direta.
+      if (data && data.d && !streams.length) {
+        console.log('[meowtv] payload cifrado recebido; deobfuscator WASM pendente');
+      }
+      return streams;
+    }).catch(function (err) {
+      console.log('[meowtv] ' + (err && err.message ? err.message : String(err)));
+      return [];
+    });
   }
 
-  // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {

@@ -1,0 +1,12 @@
+{
+  "id": "pflix",
+  "site": "PFlix",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T22:42:57Z",
+  "domainsTestados": ["pflix.net"],
+  "endpoints": [],
+  "notes": "https://pflix.net/ responde 403 com pagina 'Just a moment...' do Cloudflare (managed challenge), tambem registrado em data/reachability.json. Nenhum HTML/JS do aplicativo foi obtido, logo nenhum endpoint pode ser confirmado. Provider e um stub seguro que retorna []. TODO: revisitar apos o desafio ser resolvido e inspecionar bundles para busca/reproducao.",
+  "version": "0.1.0-stub",
+  "supportedTypes": [],
+  "formats": []
+}

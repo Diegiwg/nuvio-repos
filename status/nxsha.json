@@ -1,0 +1,38 @@
+{
+  "id": "nxsha",
+  "site": "Nxsha",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:42:57Z",
+  "domainsTestados": ["web.nxsha.app", "nxsha.app"],
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://web.nxsha.app/api/home-feed?tabKey=movies&country=US",
+      "observed": "HTTP 200, JSON {geo,tabKey,sliderItems:[{id,mediaType,title,...}]}, ~311 KB"
+    },
+    {
+      "method": "GET",
+      "url": "https://web.nxsha.app/search?q=Shawshank",
+      "observed": "HTTP 200, HTML SSR com cartoes de resultados e links /movie/278 e /movie/1528678 (poster TMDB correspondente)"
+    },
+    {
+      "method": "GET",
+      "url": "https://web.nxsha.app/watch/movie/<id>",
+      "observed": "HTTP 200, pagina com iframe /embed/movie/<id>"
+    },
+    {
+      "method": "GET",
+      "url": "https://web.nxsha.app/embed/movie/<id>",
+      "observed": "HTTP 200, pagina do player; sem m3u8/mp4 no HTML e nenhum /api/ de sources nos chunks JS"
+    },
+    {
+      "method": "GET",
+      "url": "https://web.nxsha.app/api/search?q=test",
+      "observed": "404"
+    }
+  ],
+  "notes": "Status verified porque /api/home-feed e /search?q= responderam com dados reais (catalogo e resultados). O provider faz a busca por HTML SSR do /search?q= e extrai /movie/<id> ou /tv/<id>. A reproducao e apenas via iframe /embed/...; nenhum endpoint de stream direto foi encontrado, entao getPlayableStreams devolve a URL real do player marcada como 'embed'. TODO: trocar pelo source m3u8 se o site publicar uma API de sources.",
+  "version": "1.0.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["embed"]
+}

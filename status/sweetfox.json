@@ -1,0 +1,20 @@
+{
+  "id": "sweetfox",
+  "site": "SweetFox",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:37:51.646Z",
+  "domainsTestados": [
+    { "host": "sweetfox.st", "result": "HTTP 200, site com /kino.js" },
+    { "host": "sweetfox.app", "result": "HTTP 200, redireciona para sweetfox.st" },
+    { "host": "111flix.net", "result": "HTTP 200, app Next.js separada nao usada pelo provider" }
+  ],
+  "endpoints": [
+    "GET https://sweetfox.st/tmdb/search/multi?query=<title>&include_adult=false&page=1&language=en-US -> 200 JSON (results com id/title/media_type)",
+    "GET https://sweetfox.st/api/segments?tmdbId=<id>&type=movie|tv[&season=&episode=] -> 200 JSON {segments:[]}",
+    "URLs de player em /kino.js: https://player.vidqueen.st/embed/movie/<id>, /embed/tv/<id>/<s>/<e>; tambem vidgold.net, embed.vidrift.net, player.cinezo.live e vsembed.ru"
+  ],
+  "notes": "Busca e endpoint de segmentos verificados com respostas JSON. As paginas dos players nao trazem master.m3u8 no HTML, portanto as streams retornadas sao players (format=embed), nao HLS direto.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["embed"]
+}

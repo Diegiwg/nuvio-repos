@@ -1,0 +1,12 @@
+{
+  "id": "screenscape",
+  "site": "Screenscape",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T22:38:00.000Z",
+  "domainsTestados": ["screenscape.me"],
+  "endpoints": ["https://screenscape.me/"],
+  "notes": "Homepage responde HTTP 403 com pagina de challenge Cloudflare ('Just a moment...') mesmo com User-Agent de navegador. Nao foi possivel inspecionar HTML, scripts ou descobrir rotas de busca/player. Provider e stub seguro que retorna [] com TODO para reavaliar apos o bloqueio.",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

@@ -1,0 +1,33 @@
+{
+  "id": "willow",
+  "site": "Willow",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:42:57Z",
+  "domainsTestados": ["willowmovies.com", "aarems.org (script do player, inalcancavel a partir deste ambiente)"],
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://willowmovies.com/api/tmdb/search/multi?query=Shawshank&page=1&include_adult=false",
+      "observed": "HTTP 200, JSON com results incluindo The Shawshank Redemption (movie, id 278)"
+    },
+    {
+      "method": "GET",
+      "url": "https://willowmovies.com/api/tmdb/<path> (proxy interno do TMDB)",
+      "observed": "Padrao de chamada identificado no bundle: `/api/tmdb${path}` com query strings"
+    },
+    {
+      "method": "GET",
+      "url": "https://willowmovies.com/api/download?id=<tmdbId>&type=movie|tv&s=<season>&e=<episode>[&source=...]",
+      "observed": "Endpoint existe (chamado pelo componente de download), mas respondeu 404 {error:'No download links found'} para todos os IDs testados (278, 70160, 1396/1/1, 171802/1/1), inclusive com source=all/vidapi/framextv/etc."
+    },
+    {
+      "method": "GET",
+      "url": "https://willowmovies.com/stream/movie/<tmdbId> e /stream/tv/<tmdbId>?s=<s>&e=<e>",
+      "observed": "HTTP 200, paginas de player com script externo; sem m3u8 no HTML"
+    }
+  ],
+  "notes": "Status verified porque o endpoint de busca /api/tmdb/search/multi respondeu com dados reais. O provider implementa essa busca e tenta o /api/download real; quando nao ha links (como nos testes), devolve []. O script de player em aarems.org nao foi alcancado, entao nao ha como confirmar streams diretos no momento.",
+  "version": "1.0.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8", "mp4"]
+}

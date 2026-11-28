@@ -1,9 +1,11 @@
 /**
- * Provider dedicado CineLite (cinelite.xyz), derivado de template/provider.js.
- * Endpoints observados no bundle /assets/index-PjVPrKwB.js:
- *   - https://api.themoviedb.org/3/search/multi?api_key=...&query=... (busca)
- *   - https://api.mycinebackendfuckoff.site/similar?title=...&year=...&type=...
- *   - https://api.mycinebackendfuckoff.site/downloads?id=...&type=... (Turnstile)
+ * CineLite — provider dedicado para o Nuvio TV.
+ *
+ * Busca observada: https://api.themoviedb.org/3/search/multi?api_key=<chave do site>&query=
+ * Player observado: https://embed.cinelite.xyz/<id> (iframe usado pelo /watch/<movie|tv>/<id>)
+ * API de fontes: https://api.mycinebackendfuckoff.site/provider/<server>?id=<tmdbId>&v=3
+ *   -> responde 403 TURNSTILE_REQUIRED sem token do Cloudflare Turnstile.
+ * TODO: integrar geracao de token Turnstile (site usa widget interact-only) para liberar /provider/<server>.
  */
 (function () {
   'use strict';
@@ -11,9 +13,6 @@
   var PROVIDER_ID = 'cinelite';
   var PROVIDER_NAME = 'CineLite';
   var BASE = 'https://cinelite.xyz';
-  var API_BASE = 'https://api.mycinebackendfuckoff.site';
-  var TMDB_BASE = 'https://api.themoviedb.org/3';
-  var TMDB_KEY = '4e44d9029b1270a757cddc766a1bcb63';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -22,11 +21,13 @@
     'Accept': 'application/json, text/html, */*',
     'Referer': BASE + '/'
   };
-
   var TMDB_KEYS = [
     '1865f43a0549ae50d7878097d6244770',
     '439c478a771f35c05022f9feabcca01c'
   ];
+  var SITE_TMDB_KEY = '4e44d9029b1270a757cddc766a1bcb63';
+  var SOURCE_API = 'https://api.mycinebackendfuckoff.site';
+  var SERVERS = ['vault', 'cj', 'vm', 'neb'];
 
   function httpRequest(url, options) {
     var opts = options || {};
@@ -135,54 +136,57 @@
 
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    var query = encodeURIComponent(String(title || '').trim());
-    if (!query) return Promise.resolve(null);
-    var url = TMDB_BASE + '/search/multi?api_key=' + TMDB_KEY + '&query=' + query;
+    var url = 'https://api.themoviedb.org/3/search/multi?api_key=' + SITE_TMDB_KEY +
+      '&query=' + encodeURIComponent(title);
     return httpJson(url).then(function (data) {
-      var rows = (data && data.results) || [];
-      if (!Array.isArray(rows)) return null;
-      var wantedType = isMovie ? 'movie' : 'tv';
-      var candidates = rows.filter(function (row) {
-        return row && String(row.media_type || '') === wantedType;
+      var rows = (data && data.results ? data.results : []).filter(function (row) {
+        return row && (row.id !== undefined) &&
+          (isMovie ? row.media_type === 'movie' : row.media_type === 'tv');
       });
-      if (candidates.length === 0) candidates = rows;
-      var match = pickByTitle(candidates, title);
-      if (!match || !match.id) return null;
+      var found = pickByTitle(rows, title, function (row) {
+        return row.title || row.name;
+      });
+      if (!found) return null;
       return {
-        id: String(match.id),
-        title: match.title || match.name || String(title),
-        year: String((match.release_date || match.first_air_date || '').slice(0, 4))
+        id: found.id,
+        title: found.title || found.name || title,
+        mediaType: isMovie ? 'movie' : 'tv'
       };
+    }).catch(function () { return null; });
+  }
+
+  function parseSources(server, data, streams) {
+    if (!data || data.success === false) return streams;
+    var list = data.sources || (data.data && data.data.sources) || [];
+    for (var i = 0; i < list.length; i++) {
+      var src = list[i];
+      var url = src && (src.url || src.file || src.streamUrl);
+      if (!url || !/^https?:\/\//.test(url)) continue;
+      streams.push(makeStream(url, src.quality || '', server + ' • ' + (src.name || '')));
+    }
+    return streams;
+  }
+
+  function tryServer(index, id, isTv, season, episode, streams) {
+    if (index >= SERVERS.length) return Promise.resolve(streams);
+    var suffix = isTv ? '&type=tv&season=' + (season || 1) + '&episode=' + (episode || 1) : '';
+    var url = SOURCE_API + '/provider/' + SERVERS[index] + '?id=' + id + suffix + '&v=3';
+    return httpJson(url, {
+      headers: {
+        'Origin': 'https://embed.cinelite.xyz',
+        'Referer': 'https://embed.cinelite.xyz/'
+      }
+    }).then(function (data) {
+      return tryServer(index + 1, id, isTv, season, episode, parseSources(SERVERS[index], data, streams));
     }).catch(function () {
-      return null;
+      return tryServer(index + 1, id, isTv, season, episode, streams);
     });
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    if (!media || !media.id) return Promise.resolve([]);
-    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    var params = 'id=' + encodeURIComponent(media.id) +
-      '&type=' + (isMovie ? 'movie' : 'tv');
-    if (media.title) params += '&title=' + encodeURIComponent(media.title);
-    if (media.year) params += '&year=' + encodeURIComponent(media.year);
-    if (!isMovie && season) params += '&season=' + encodeURIComponent(season);
-    if (!isMovie && episode) params += '&episode=' + encodeURIComponent(episode);
-    return httpJson(API_BASE + '/downloads?' + params).then(function (data) {
-      if (!data || data.success === false || !Array.isArray(data.files)) return [];
-      var streams = [];
-      for (var i = 0; i < data.files.length; i++) {
-        var file = data.files[i] || {};
-        var url = file.url || file.link || file.stream || file.src || file.file;
-        if (!url || !/^https?:\/\//.test(String(url))) continue;
-        var label = PROVIDER_NAME + ' ' + String(file.quality || '1080p') +
-          ((file.languages && file.languages.length) ? ' • ' + file.languages.join(', ') : '');
-        streams.push(makeStream(url, file.quality, label,
-          { 'User-Agent': USER_AGENT, 'Referer': BASE + '/' }));
-      }
-      return streams;
-    }).catch(function () {
-      return [];
-    });
+    var isTv = String(mediaType).toLowerCase().indexOf('movie') === -1;
+    // TODO: /provider/* exige Cloudflare Turnstile; sem token a API responde 403.
+    return tryServer(0, media.id, isTv, season, episode, []);
   }
 
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {

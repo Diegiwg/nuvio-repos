@@ -1,0 +1,17 @@
+{
+  "id": "ghostflix",
+  "site": "Ghostflix",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:14:00.000Z",
+  "domainsTestados": ["ghostflix.st (200)", "redflix.st (200)", "redflix.ac (200)", "api.ghostflix.st (404 para /api/tmdb/search)"],
+  "endpoints": [
+    "GET https://ghostflix.st/api/tmdb/search/multi?query=Inception",
+    "GET https://ghostflix.st/api/tmdb/trending/all/day?page=1",
+    "GET https://ghostflix.st/api/tmdb/{type}/{id}/images?include_image_language=en,null",
+    "GET https://ghostflix.st/api/trailer?type={type}&id={id}"
+  ],
+  "notes": "Busca confirmada: /api/tmdb/search/multi respondeu 200 com resultados (Inception id 27205). Player (chunks Next.js) usa lista de servidores de embed externos (vidbolt.st, vidcore.net, vidly.pro, embed.vidrift.in, player.videasy.to etc.) montada no cliente; nao foi observado endpoint publico que devolva URL de midia. getPlayableStreams retorna [] com TODO.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

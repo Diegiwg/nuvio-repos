@@ -1,8 +1,12 @@
 /**
- * Provider dedicado Vivarium (vivarium.st / vivarium.cx), derivado do template.
- * Site e Next.js SPA com loader ofuscado (chunk 1e8bd211627ce571.js usa WASM e
- * eval para esconder o codigo). Nenhum endpoint de busca/player foi observado,
- * por isso este provider e um stub seguro que retorna [].
+ * Vivarium — provider STUB (sem streams por enquanto).
+ *
+ * Site acessivel (https://vivarium.st/, 200, sem Cloudflare).
+ * e uma SPA Next.js cujo unico chunk carregado e ofuscado/pacoteado
+ * (/_next/static/chunks/1e8bd211627ce571.js). Nao foi possivel identificar
+ * endpoints de busca nem de reproducao sem executar o bundle ofuscado.
+ * TODO: desofuscar o bundle (ou inspecionar a SPA no navegador) e descobrir
+ *       os endpoints reais de search/player antes de implementar.
  */
 (function () {
   'use strict';
@@ -18,7 +22,6 @@
     'Accept': 'application/json, text/html, */*',
     'Referer': BASE + '/'
   };
-
   var TMDB_KEYS = [
     '1865f43a0549ae50d7878097d6244770',
     '439c478a771f35c05022f9feabcca01c'
@@ -129,15 +132,15 @@
     return next();
   }
 
-  // TODO: endpoint de busca do site nao observado (loader WASM ofuscado).
+  // TODO: descobrir endpoint de busca da SPA ofuscada.
   function findMedia(title, mediaType) {
-    console.log('[' + PROVIDER_ID + '] findMedia sem endpoint verificado (stub)');
+    console.log('[' + PROVIDER_ID + '] findMedia nao implementado (SPA ofuscada)');
     return Promise.resolve(null);
   }
 
-  // TODO: endpoint de player/streams do site nao observado.
+  // TODO: descobrir endpoint de player/stream da SPA ofuscada.
   function getPlayableStreams(media, mediaType, season, episode) {
-    console.log('[' + PROVIDER_ID + '] getPlayableStreams sem endpoint verificado (stub)');
+    console.log('[' + PROVIDER_ID + '] getPlayableStreams nao implementado (SPA ofuscada)');
     return Promise.resolve([]);
   }
 

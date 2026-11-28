@@ -187,16 +187,18 @@
         streams.push(makeStream(source.url, source.quality || '1080p',
           source.label || ('Chillflix • ' + (source.provider || 'server'))));
       }
-      if (!streams.length) {
-        var embed = BASE + '/embed/' + kind + '/' + id +
-          (kind === 'tv' ? '/' + (season || 1) + '/' + (episode || 1) : '');
-        var fallback = makeStream(embed, '1080p', 'Chillflix • player embed');
-        fallback.format = 'embed';
-        fallback.type = 'embed';
-        streams.push(fallback);
-      }
+      if (!streams.length) return embedFallback(kind, id, season, episode);
       return streams;
-    }).catch(function () { return []; });
+    }).catch(function () { return embedFallback(kind, id, season, episode); });
+  }
+
+  function embedFallback(kind, id, season, episode) {
+    var embed = BASE + '/embed/' + kind + '/' + id +
+      (kind === 'tv' ? '/' + (season || 1) + '/' + (episode || 1) : '');
+    var fallback = makeStream(embed, '1080p', 'Chillflix • player embed');
+    fallback.format = 'embed';
+    fallback.type = 'embed';
+    return [fallback];
   }
 
   // ------------------------------------------------------------------

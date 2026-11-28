@@ -1,17 +1,13 @@
 /**
- * MODELO de provider dedicado para o Nuvio TV.
+ * ArrowTV — provider dedicado para o Nuvio TV.
  *
- * Copie este arquivo para providers/<id>.js e implemente APENAS as duas
- * funcoes marcadas com "ESPECIFICO DO SITE":
- *
- *   findMedia(title, mediaType) -> Promise<{ id, title } | null>
- *       id pode ser URL, slug, session etc. — o que o site usar.
- *
- *   getPlayableStreams(media, mediaType, season, episode)
- *       -> Promise<Array<{ name, title, url, quality, headers?, format? }>>
- *
- * Regras: sem async/await, sem optional chaining, sem spread. O provider
- * sempre resolve com um array (nunca rejeita). Use as helpers abaixo.
+ * Busca observada (HTML server-rendered): https://arrowtv.net/search?q=<termo>
+ *   -> cards com href /movie/<tmdbId> e /tv/<tmdbId>
+ * Player observado: https://arrowtv.net/watch/movie/<tmdbId>
+ *   -> iframe https://player.cinezo.live/embed/movie/<tmdbId>
+ * Serie: /watch/tv/<tmdbId>?season=<S>&episode=<E> -> iframe /embed/tv/<id>/<S>/<E>
+ * NOTA: os URLs retornados sao paginas de player (embed), nao HLS direto.
+ * TODO: extrair o HLS direto de player.cinezo.live quando necessario.
  */
 (function () {
   'use strict';
@@ -19,10 +15,6 @@
   var PROVIDER_ID = 'arrowtv';
   var PROVIDER_NAME = 'ArrowTV';
   var BASE = 'https://arrowtv.net';
-  var PLAYER_REFERER = 'https://player.cinezo.live/';
-  var PUNKFLIX = 'https://punkflix.net';
-  var VIDGOLD = 'https://q.vidgold.vip';
-  var YENIME = 'https://proxy.yenime.net';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -31,7 +23,6 @@
     'Accept': 'application/json, text/html, */*',
     'Referer': BASE + '/'
   };
-
   var TMDB_KEYS = [
     '1865f43a0549ae50d7878097d6244770',
     '439c478a771f35c05022f9feabcca01c'
@@ -142,103 +133,51 @@
     return next();
   }
 
-  // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
-  // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    var query = encodeURIComponent(String(title || '').trim());
-    if (!query) return Promise.resolve(null);
-    var url = BASE + '/api/search?q=' + query + '&type=' + (isMovie ? 'movie' : 'tv');
-    return httpJson(url).then(function (rows) {
-      if (!Array.isArray(rows)) return null;
-      var wantedType = isMovie ? 'movie' : 'tv';
-      var candidates = rows.filter(function (row) {
-        return row && String(row.media_type || '') === wantedType;
-      });
-      if (candidates.length === 0) candidates = rows;
-      var match = pickByTitle(candidates, title);
-      if (!match || !match.id) return null;
-      return {
-        id: String(match.id),
-        title: match.title || match.name || String(title),
-        year: String((match.release_date || match.first_air_date || '').slice(0, 4))
-      };
-    }).catch(function () {
-      return null;
-    });
+    var url = BASE + '/search?q=' + encodeURIComponent(title);
+    return httpRequest(url).then(function (html) {
+      var rows = [];
+      var re = /href="\/(movie|tv)\/(\d+)"[\s\S]{0,2200}?<p[^>]*>([^<]+)<\/p>/g;
+      var match;
+      while ((match = re.exec(String(html || ''))) !== null) {
+        var type = match[1];
+        if (isMovie ? type !== 'movie' : type !== 'tv') continue;
+        rows.push({
+          id: match[2],
+          type: type,
+          title: match[3].replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').trim()
+        });
+      }
+      var found = pickByTitle(rows, title, function (row) { return row.title; });
+      if (!found) return null;
+      return { id: found.id, title: found.title, type: found.type };
+    }).catch(function () { return null; });
   }
 
-  function sourceHeaders() {
-    return { 'User-Agent': USER_AGENT, 'Referer': PLAYER_REFERER };
-  }
-
-  function punkflixUrl(media, isMovie, season, episode) {
-    if (isMovie) return PUNKFLIX + '/movie/' + encodeURIComponent(media.id) + '.json';
-    return PUNKFLIX + '/tv/' + encodeURIComponent(media.id) + '/' +
-      encodeURIComponent(season || 1) + '/' + encodeURIComponent(episode || 1) + '.json';
-  }
-
-  function secondaryUrl(base, media, isMovie, season, episode, source) {
-    var params = 'id=' + encodeURIComponent(media.id) + '&mode=json&sources=' + source;
-    if (!isMovie) {
-      params += '&season=' + encodeURIComponent(season || 1) +
-        '&episode=' + encodeURIComponent(episode || 1);
+  function collect(html, streams) {
+    var re = /(?:src|data-embed-url)="(https:\/\/(?:player\.cinezo\.live|vsembed\.su|www\.vidy\.st)[^"]+)"/g;
+    var match;
+    while ((match = re.exec(String(html || ''))) !== null) {
+      var url = match[1].replace(/&amp;/g, '&');
+      var exists = false;
+      for (var i = 0; i < streams.length; i++) {
+        if (streams[i].url === url) exists = true;
+      }
+      if (!exists) streams.push(makeStream(url, '', 'Servidor ' + (streams.length + 1)));
     }
-    return base + (isMovie ? '/movie?' : '/tv?') + params;
-  }
-
-  function addUrl(streams, url, quality, label) {
-    if (!url || !/^https?:\/\//.test(String(url))) return;
-    for (var i = 0; i < streams.length; i++) {
-      if (streams[i].url === url) return;
-    }
-    streams.push(makeStream(url, quality, label, sourceHeaders()));
-  }
-
-  function parsePunkflix(data, streams) {
-    if (!data || !data.stream) return;
-    var quality = data.quality && data.quality.resolution ? data.quality.resolution : '1080p';
-    addUrl(streams, data.stream.hls, quality, PROVIDER_NAME + ' • HLS ' + quality);
-    addUrl(streams, data.stream.original, quality, PROVIDER_NAME + ' • Original ' + quality);
-    addUrl(streams, data.stream.remux, quality, PROVIDER_NAME + ' • Remux ' + quality);
-    if (!data.stream.hls && !data.stream.original && data.url) {
-      addUrl(streams, data.url, quality, PROVIDER_NAME + ' • ' + quality);
-    }
-  }
-
-  function parseSimple(data, streams, label) {
-    if (!data || !data.source || !data.source.url) return;
-    addUrl(streams, data.source.url, '1080p', PROVIDER_NAME + ' • ' + label);
+    return streams;
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    if (!media || !media.id) return Promise.resolve([]);
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    var streams = [];
-    return httpJson(punkflixUrl(media, isMovie, season, episode), {
-      headers: sourceHeaders()
-    }).then(function (data) {
-      parsePunkflix(data, streams);
-      return httpJson(secondaryUrl(VIDGOLD, media, isMovie, season, episode, 's1'), {
-        headers: sourceHeaders()
-      });
-    }).then(function (data) {
-      parseSimple(data, streams, 'Vidgold');
-      return httpJson(secondaryUrl(YENIME, media, isMovie, season, episode, 'scarlet'), {
-        headers: sourceHeaders()
-      });
-    }).then(function (data) {
-      parseSimple(data, streams, 'Scarlet');
-      return streams;
-    }).catch(function () {
-      return streams;
-    });
+    var url = isMovie ? (BASE + '/watch/movie/' + media.id) :
+      (BASE + '/watch/tv/' + media.id + '?season=' + (season || 1) + '&episode=' + (episode || 1));
+    return httpRequest(url).then(function (html) {
+      return collect(html, []);
+    }).catch(function () { return []; });
   }
 
-  // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
-  // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
       if (!title) throw new Error('titulo indisponivel');

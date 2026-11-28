@@ -1,0 +1,17 @@
+{
+  "id": "reelix",
+  "site": "Reelix",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T00:10:00.000Z",
+  "domainsTestados": ["reelix.ac", "coreflix.tv", "vidcore.io"],
+  "endpoints": [
+    "https://reelix.ac/js/reelix.min.js?v=240",
+    "https://reelix.ac/api/search?q=Interstellar",
+    "https://vidcore.io/movie/157336",
+    "https://coreflix.tv/assets/index-ujx_n_as.js"
+  ],
+  "notes": "O bundle reelix.min.js expoe GET /api/search?q= (HTTP 200, JSON real com titles[id,slug,title,type,year]) e rotas /api/home/*, /api/title/tv/<id>/seasons/<n>, /api/session. O player usa iframe https://vidcore.io/movie/<id> (e /tv/<id>/<season>/<episode>), cujo bundle define NEXT_PUBLIC_API_PATH ofuscado (/gacvejtu/t/c2a1f825/...) e carrega sources por protocolo cifrado, sem endpoint de m3u8 observavel. Busca verificada; extracao de streams ainda nao implementada (provider retorna []). coreflix.tv e SPA separada, sem API observada.",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

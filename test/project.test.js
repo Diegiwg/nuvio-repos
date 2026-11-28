@@ -108,8 +108,17 @@ check('providers exportam getStreams', () => {
 const enabled = manifest.providers.filter((entry) => entry.enabled).length;
 const byStatus = {};
 sites.forEach((site) => {
-  const status = JSON.parse(fs.readFileSync(path.join(root, 'status', site.id + '.json'), 'utf8')).status;
-  byStatus[status] = (byStatus[status] || 0) + 1;
+  const file = path.join(root, 'status', site.id + '.json');
+  if (!fs.existsSync(file)) {
+    byStatus.pendente = (byStatus.pendente || 0) + 1;
+    return;
+  }
+  try {
+    const status = JSON.parse(fs.readFileSync(file, 'utf8')).status;
+    byStatus[status] = (byStatus[status] || 0) + 1;
+  } catch (err) {
+    byStatus.invalido = (byStatus.invalido || 0) + 1;
+  }
 });
 
 console.log('\nResumo: ' + sites.length + ' sites, ' + enabled + ' habilitados, status: ' +

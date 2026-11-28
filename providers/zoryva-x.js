@@ -154,14 +154,47 @@
     }).catch(function () { return null; });
   }
 
-  // TODO: endpoint de reproducao do Zoryva X nao identificado.
-  // /api/detail?type=movie&id=tmdb-603 responde com metadados, mas o campo
-  // "providers" contem apenas servicos pagos (JustWatch), nao streams HLS/MP4.
-  // Rotas candidatas testadas (/api/stream, /api/sources, /api/servers,
-  // /api/streams) retornam HTML da SPA, nao JSON. Ao descobrir a rota real do
-  // player (provavelmente protegida por login), implementar aqui usando makeStream.
+  // Endpoints REAIS do player (descobertos no chunk do /embed):
+  //   GET /api/stream/ticket?mediaType=<movie|tv>&id=<externalId>[&season=&episode=]
+  //   GET /api/extract?mediaType=<...>&externalId=<id>&ticket=<ticket>[&season=&episode=]
+  // Neste ambiente /api/stream/ticket responde 403
+  // {"error":"THIS IS NOT AVAILABLE OR BLOCKED"} e /api/extract responde 403
+  // {"error":"Playback ticket required","ticketRequired":true}. O provider
+  // tenta o fluxo real e devolve [] quando o ticket nao e concedido.
   function getPlayableStreams(media, mediaType, season, episode) {
-    return Promise.resolve([]);
+    if (!media) return Promise.resolve([]);
+    var type = media.mediaType || (String(mediaType).toLowerCase().indexOf('movie') !== -1 ?
+      'movie' : 'tv');
+    var isMovie = type === 'movie';
+    var id = media.externalId || media.id;
+    if (!id) return Promise.resolve([]);
+    var suffix = isMovie ? '' : ('&season=' + encodeURIComponent(season || 1) +
+      '&episode=' + encodeURIComponent(episode || 1));
+    var ticketUrl = BASE + '/api/stream/ticket?mediaType=' + encodeURIComponent(type) +
+      '&id=' + encodeURIComponent(id) + suffix;
+    return httpJson(ticketUrl).then(function (data) {
+      var ticket = data && (data.ticket || data.token || data.id ||
+        (data.data && (data.data.ticket || data.data.token)));
+      if (!ticket) return [];
+      var extractUrl = BASE + '/api/extract?mediaType=' + encodeURIComponent(type) +
+        '&externalId=' + encodeURIComponent(id) + '&ticket=' + encodeURIComponent(ticket) + suffix;
+      return httpJson(extractUrl).then(function (result) {
+        var rows = [];
+        if (Array.isArray(result)) rows = result;
+        else if (result && Array.isArray(result.sources)) rows = result.sources;
+        else if (result && Array.isArray(result.streams)) rows = result.streams;
+        var streams = [];
+        for (var i = 0; i < rows.length; i++) {
+          var row = rows[i];
+          if (!row) continue;
+          var url = row.url || row.original_url || row.download_url || row.link;
+          if (!url) continue;
+          streams.push(makeStream(url, row.quality || row.label || '1080p',
+            PROVIDER_NAME + ' • ' + (row.server || row.provider || 'HLS')));
+        }
+        return streams;
+      });
+    }).catch(function () { return []; });
   }
 
   // ------------------------------------------------------------------
