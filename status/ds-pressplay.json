@@ -1,0 +1,18 @@
+{
+  "id": "ds-pressplay",
+  "site": "PressPlay",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:20:00.000Z",
+  "domainsTestados": ["pressplayz.top", "vidnest.pro", "vidsrc.sh", "vidfast.pro"],
+  "endpoints": [
+    "https://pressplayz.top/_astro/app.Co5wEx26.js",
+    "https://pressplayz.top/explore?q=interstellar",
+    "https://pressplayz.top/api/player-servers",
+    "https://pressplayz.top/watch/movie-the-odyssey-0tws8",
+    "https://vidnest.pro/movie/157336?theme=F7BD46"
+  ],
+  "notes": "Site Astro sem API de busca JSON (/api/search, /api/tmdb/search e /api/explore retornaram 404). A busca real e server-rendered em GET /explore?q=interstellar: a island Explore traz searchData com 20 resultados reais do TMDB (Interstellar id 157336). O provider faz parse do props serializado e findMedia('Interstellar','movie') foi executado com sucesso retornando {id:157336}. Player observado em /api/player-servers (templates vidnest.pro, vidsrc.sh, vidfast.pro) e no iframe da pagina /watch/<slug>, mas nenhum embed entregou m3u8/mp4 direto via curl; getPlayableStreams e TODO que retorna [].",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}
