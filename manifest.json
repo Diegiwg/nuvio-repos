@@ -1,14 +1,14 @@
 {
   "manifestVersion": 1,
-  "name": "FMHY Stream Aggregators para Nuvio",
+  "name": "FMHY Stream Aggregators for Nuvio",
   "version": "1.0.0",
-  "description": "Scrapers dedicados dos agregadores FMHY. Sites offline ou invalidos sao marcados em data/manifest-report.json e deixados fora do manifest.",
+  "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
     {
       "id": "7movies",
       "name": "7Movies",
-      "description": "[verified] 7movies.ws. verificado e online",
+      "description": "[verified] 7movies.ws. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -21,12 +21,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=7movies.ws&sz=128"
     },
     {
       "id": "catflix",
       "name": "Catflix",
-      "description": "[verified] catflix.mov. verificado e online",
+      "description": "[verified] catflix.mov. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -39,12 +42,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=catflix.mov&sz=128"
     },
     {
       "id": "atlantic",
       "name": "Atlantic",
-      "description": "[verified] atlantic.bz. verificado e online",
+      "description": "[verified] atlantic.bz. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -57,12 +63,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=atlantic.bz&sz=128"
     },
     {
       "id": "shuttletv",
       "name": "ShuttleTV",
-      "description": "[verified] shuttletv.pk. verificado e online",
+      "description": "[verified] shuttletv.pk. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -75,12 +84,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=shuttletv.pk&sz=128"
     },
     {
       "id": "sweetfox",
       "name": "SweetFox",
-      "description": "[verified] sweetfox.st. verificado e online",
+      "description": "[verified] sweetfox.st. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -92,6 +104,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=sweetfox.st&sz=128"
     },
@@ -111,12 +126,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=flystream.net&sz=128"
     },
     {
       "id": "cinelite",
       "name": "CineLite",
-      "description": "[blocked] cinelite.xyz. blocked: Busca TMDB usada pelo proprio site respondeu com dados reais. A API de fontes do embed exige Cloudflare Turnstile e responde 403 sem token; getPlayableStreams tenta os servidores observados (vault, cj, vm, neb) ",
+      "description": "[blocked] cinelite.xyz. blocked: The TMDB search used by the site itself responded with real data. The embed's sources API requires Cloudflare Turnstile and responds with 403 without a token; getPlayableStreams tries the observed servers (vault",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -128,6 +146,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cinelite.xyz&sz=128"
     },
@@ -147,12 +168,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=vivarium.st&sz=128"
     },
     {
       "id": "arrowtv",
       "name": "ArrowTV",
-      "description": "[verified] arrowtv.net. verificado e online",
+      "description": "[verified] arrowtv.net. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -165,12 +189,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=arrowtv.net&sz=128"
     },
     {
       "id": "movy",
       "name": "Movy",
-      "description": "[verified] movy.sx. verificado e online",
+      "description": "[verified] movy.sx. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -182,6 +209,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=movy.sx&sz=128"
     },
@@ -201,12 +231,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=reelix.ac&sz=128"
     },
     {
       "id": "rive",
       "name": "Rive",
-      "description": "[verified] rivestream.app. verificado e online",
+      "description": "[verified] rivestream.app. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -219,12 +252,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=rivestream.app&sz=128"
     },
     {
       "id": "meowtv",
       "name": "MeowTV",
-      "description": "[verified] meowtv.ru. verificado e online",
+      "description": "[verified] meowtv.ru. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -237,12 +273,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=meowtv.ru&sz=128"
     },
     {
       "id": "flixer",
       "name": "Flixer",
-      "description": "[verified] flixer.gd. verificado e online",
+      "description": "[verified] flixer.gd. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -255,12 +294,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=flixer.gd&sz=128"
     },
     {
       "id": "ghostflix",
       "name": "Ghostflix",
-      "description": "[verified] ghostflix.st. verificado e online",
+      "description": "[verified] ghostflix.st. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -272,6 +314,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=ghostflix.st&sz=128"
     },
@@ -291,12 +336,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=dulo.mov&sz=128"
     },
     {
       "id": "vumeto",
       "name": "Vumeto",
-      "description": "[verified] vumeto.live. verificado e online",
+      "description": "[verified] vumeto.live. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -309,12 +357,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=vumeto.live&sz=128"
     },
     {
       "id": "bingebang",
       "name": "BingeBang",
-      "description": "[verified] bingebang.sx. verificado e online",
+      "description": "[verified] bingebang.sx. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -327,12 +378,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=bingebang.sx&sz=128"
     },
     {
       "id": "chillflix",
       "name": "Chillflix",
-      "description": "[verified] chillflix.lol. verificado e online",
+      "description": "[verified] chillflix.lol. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -344,6 +398,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=chillflix.lol&sz=128"
     },
@@ -363,12 +420,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=lightflix.app&sz=128"
     },
     {
       "id": "bingr",
       "name": "Bingr",
-      "description": "[verified] bingr.st. verificado e online",
+      "description": "[verified] bingr.st. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -380,6 +440,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
     },
@@ -399,6 +462,9 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=sleepy.lat&sz=128"
     },
     {
@@ -416,6 +482,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=reeflix.st&sz=128"
     },
@@ -435,6 +504,9 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=movienig.ht&sz=128"
     },
     {
@@ -453,12 +525,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=moviebite.org&sz=128"
     },
     {
       "id": "thugtv",
       "name": "ThugTV",
-      "description": "[verified] thugtv.st. verificado e online",
+      "description": "[verified] thugtv.st. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -470,6 +545,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=thugtv.st&sz=128"
     },
@@ -489,12 +567,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=svstream.cc&sz=128"
     },
     {
       "id": "moonflix",
       "name": "Moonflix",
-      "description": "[verified] moonflix.website. verificado e online",
+      "description": "[verified] moonflix.website. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -507,12 +588,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=moonflix.website&sz=128"
     },
     {
       "id": "cinema-bz",
       "name": "Cinema (BZ)",
-      "description": "[blocked] cinema.army. blocked: Rotas identificadas, mas exigem X-Stream-Token HMAC-SHA256 e decodificacao XOR/WASM da URL; nao reproduzivel de forma segura no provider.",
+      "description": "[blocked] cinema.army. blocked: Routes identified, but they require an X-Stream-Token HMAC-SHA256 and XOR/WASM decoding of the URL; not safely reproducible in the provider.",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -524,6 +608,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cinema.army&sz=128"
     },
@@ -543,12 +630,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=taroflix.net&sz=128"
     },
     {
       "id": "zenox",
       "name": "Zenox",
-      "description": "[verified] zenox.lol. verificado e online",
+      "description": "[verified] zenox.lol. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -560,6 +650,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=zenox.lol&sz=128"
     },
@@ -579,12 +672,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=nexa.mov&sz=128"
     },
     {
       "id": "4movie",
       "name": "4Movie",
-      "description": "[verified] 4movie.in. verificado e online",
+      "description": "[verified] 4movie.in. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -596,6 +692,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=4movie.in&sz=128"
     },
@@ -615,6 +714,9 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=freekz.to&sz=128"
     },
     {
@@ -633,12 +735,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=watched.cx&sz=128"
     },
     {
       "id": "rivo",
       "name": "RIVO",
-      "description": "[verified] rivo.st. verificado e online",
+      "description": "[verified] rivo.st. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -651,12 +756,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=rivo.st&sz=128"
     },
     {
       "id": "greybox",
       "name": "GreyBox",
-      "description": "[verified] greyboxtv.duckdns.org. verificado e online",
+      "description": "[verified] greyboxtv.duckdns.org. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -669,12 +777,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=greyboxtv.duckdns.org&sz=128"
     },
     {
       "id": "bowd",
       "name": "Bowd",
-      "description": "[unverified] bowdtv.com. unverified: Endpoints reais encontrados no bundle Expo Web. O token anonimo e emitido e /api/v1/vod/playable responde com dados, mas /search/multi e /api/v1/vod/<kind>/<id>/streams respondem 403 ACCOUNT_REQUIRED (escopo ",
+      "description": "[unverified] bowdtv.com. unverified: Real endpoints found in the Expo Web bundle. The anonymous token is issued and /api/v1/vod/playable responds with data, but /search/multi and /api/v1/vod/<kind>/<id>/streams respond with 403 ACCOUNT_REQUIRED ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -687,12 +798,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=bowdtv.com&sz=128"
     },
     {
       "id": "cinemaos",
       "name": "CinemaOS",
-      "description": "[verified] cinemaos.live. verificado e online",
+      "description": "[verified] cinemaos.live. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -704,6 +818,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cinemaos.live&sz=128"
     },
@@ -723,12 +840,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=stellar.rip&sz=128"
     },
     {
       "id": "kaizoku",
       "name": "Kaizoku",
-      "description": "[verified] kaizoku.site. verificado e online",
+      "description": "[verified] kaizoku.site. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -741,12 +861,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=kaizoku.site&sz=128"
     },
     {
       "id": "driftly",
       "name": "driftly",
-      "description": "[verified] driftly.live. verificado e online",
+      "description": "[verified] driftly.live. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -759,12 +882,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=driftly.live&sz=128"
     },
     {
       "id": "plyx",
       "name": "Plyx",
-      "description": "[verified] plyx.cc. verificado e online",
+      "description": "[verified] plyx.cc. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -777,12 +903,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=plyx.cc&sz=128"
     },
     {
       "id": "vaultplayer",
       "name": "VaultPlayer",
-      "description": "[verified] vaultplayer.co.uk. verificado e online",
+      "description": "[verified] vaultplayer.co.uk. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -795,12 +924,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=vaultplayer.co.uk&sz=128"
     },
     {
       "id": "vidplay",
       "name": "VidPlay",
-      "description": "[verified] vidplay.to. verificado e online",
+      "description": "[verified] vidplay.to. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -813,12 +945,36 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=vidplay.to&sz=128"
+    },
+    {
+      "id": "pflix",
+      "name": "PFlix",
+      "description": "[blocked] pflix.net. blocked: https://pflix.net/ responde 403 com pagina 'Just a moment...' do Cloudflare (managed challenge), tambem registrado em data/reachability.json. Nenhum HTML/JS do aplicativo foi obtido, logo nenhum endpoint pode se",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=pflix.net&sz=128"
     },
     {
       "id": "tonitrus",
       "name": "Tonitrus",
-      "description": "[verified] tonitrus.online. verificado e online",
+      "description": "[verified] tonitrus.online. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -830,6 +986,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=tonitrus.online&sz=128"
     },
@@ -849,12 +1008,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=hivex.stream&sz=128"
     },
     {
       "id": "willow",
       "name": "Willow",
-      "description": "[verified] willowmovies.com. verificado e online",
+      "description": "[verified] willowmovies.com. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -867,12 +1029,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=willowmovies.com&sz=128"
     },
     {
       "id": "nxsha",
       "name": "Nxsha",
-      "description": "[verified] web.nxsha.app. verificado e online",
+      "description": "[verified] web.nxsha.app. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -885,12 +1050,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=web.nxsha.app&sz=128"
     },
     {
       "id": "cineruv",
       "name": "cineruv",
-      "description": "[verified] cineruv.website. verificado e online",
+      "description": "[verified] cineruv.website. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -903,12 +1071,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=cineruv.website&sz=128"
     },
     {
       "id": "cinebros",
       "name": "CineBros",
-      "description": "[verified] cinebros.net. verificado e online",
+      "description": "[verified] cinebros.net. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -920,6 +1091,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cinebros.net&sz=128"
     },
@@ -939,12 +1113,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=mapple.fun&sz=128"
     },
     {
       "id": "movienerds",
       "name": "MovieNerds",
-      "description": "[verified] movienerds.site. verificado e online",
+      "description": "[verified] movienerds.site. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -956,6 +1133,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=movienerds.site&sz=128"
     },
@@ -975,12 +1155,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=smashystream.xyz&sz=128"
     },
     {
       "id": "nova",
       "name": "NOVA",
-      "description": "[verified] novahd.cc. verificado e online",
+      "description": "[verified] novahd.cc. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -992,6 +1175,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=novahd.cc&sz=128"
     },
@@ -1011,12 +1197,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=zoryva.me&sz=128"
     },
     {
       "id": "framextv",
       "name": "frameXTV",
-      "description": "[verified] framextv.cc. verificado e online",
+      "description": "[verified] framextv.cc. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1028,6 +1217,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=framextv.cc&sz=128"
     },
@@ -1047,12 +1239,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=kofi.mov&sz=128"
     },
     {
       "id": "all-about-movies",
       "name": "All About Movies",
-      "description": "[stub] allaboutmovies.pages.dev. stub: allaboutmovies.pages.dev responde 200 e e um catalogo Next.js que consome TMDB via variaveis de ambiente (TMDB_API_URL/TMDB_API_KEY no chunk 1994-*.js), com links /movie/<id> e /blog/*. A rota /movie/1423191 testad",
+      "description": "[stub] allaboutmovies.pages.dev. stub: allaboutmovies.pages.dev responds with 200 and is a Next.js catalog that consumes TMDB via environment variables (TMDB_API_URL/TMDB_API_KEY in chunk 1994-*.js), with /movie/<id> and /blog/* links. The tested /movie",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1065,12 +1260,162 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=allaboutmovies.pages.dev&sz=128"
+    },
+    {
+      "id": "ds-cno",
+      "name": "Cno",
+      "description": "[verified] cno.to. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-cno.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cno.to&sz=128"
+    },
+    {
+      "id": "ds-le-movie",
+      "name": "LE MOVIE",
+      "description": "[verified] lemovie.site. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-le-movie.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=lemovie.site&sz=128"
+    },
+    {
+      "id": "ds-pressplay",
+      "name": "PressPlay",
+      "description": "[verified] pressplayz.top. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-pressplay.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=pressplayz.top&sz=128"
+    },
+    {
+      "id": "ds-arc018",
+      "name": "arc018",
+      "description": "[verified] arc018.stream. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-arc018.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=arc018.stream&sz=128"
+    },
+    {
+      "id": "ds-streamingunity",
+      "name": "StreamingUnity",
+      "description": "[verified] streamingunity.day. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-streamingunity.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=streamingunity.day&sz=128"
+    },
+    {
+      "id": "ds-showbox",
+      "name": "ShowBox",
+      "description": "[unverified] showbox.media. unverified: Busca SSR confirmada, mas o botao 'Watch now' exige conta (o FMHY recomenda Gmail descartavel). Nenhum endpoint de fontes de midia foi observado sem login; o ajax de episodios responde 404 para visitantes. Pr",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-showbox.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=showbox.media&sz=128"
+    },
+    {
+      "id": "ds-abibli",
+      "name": "Abibli",
+      "description": "[verified] abibli.com. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-abibli.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=abibli.com&sz=128"
     },
     {
       "id": "ds-filmo",
       "name": "Filmo",
-      "description": "[verified] filmo.to. verificado e online",
+      "description": "[verified] filmo.to. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1083,12 +1428,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=filmo.to&sz=128"
     },
     {
       "id": "ds-play4u",
       "name": "Play4u",
-      "description": "[verified] play4u.org. verificado e online",
+      "description": "[verified] play4u.org. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1100,6 +1448,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=play4u.org&sz=128"
     },
@@ -1119,6 +1470,9 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=onionplay.ae&sz=128"
     },
     {
@@ -1137,12 +1491,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=azmovies.to&sz=128"
     },
     {
       "id": "ds-m4uhd",
       "name": "M4uHD",
-      "description": "[verified] m4uhd.vip. verificado e online",
+      "description": "[verified] m4uhd.vip. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1155,12 +1512,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=m4uhd.vip&sz=128"
     },
     {
       "id": "ds-fsharetv",
       "name": "FshareTV",
-      "description": "[verified] fsharetv.co. verificado e online",
+      "description": "[verified] fsharetv.co. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1173,12 +1533,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=fsharetv.co&sz=128"
     },
     {
       "id": "ds-levidia",
       "name": "Levidia",
-      "description": "[verified] levidia.ch. verificado e online",
+      "description": "[verified] levidia.ch. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1191,12 +1554,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=levidia.ch&sz=128"
     },
     {
       "id": "ds-subsl",
       "name": "SubSL",
-      "description": "[verified] subsl.top. verificado e online",
+      "description": "[verified] subsl.top. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1209,14 +1575,185 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=subsl.top&sz=128"
+    },
+    {
+      "id": "ds-primewire",
+      "name": "PrimeWire",
+      "description": "[blocked] primewire.mov. blocked: O bundle /js/app-*.js revela /api/v1/s (GET com type/tmdb) e /api/v1/l?key= (resolucao do link). GET /api/v1/s?type=movie&tmdb=157336 respondeu HTTP 200 com JSON real (info de Interstellar e 18 servers Filemoon/",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-primewire.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=primewire.mov&sz=128"
+    },
+    {
+      "id": "ds-yesmovie",
+      "name": "YesMovie",
+      "description": "[unverified] ww1.yesmovies.ag. unverified: Busca real descoberta no bundle search.min.*.js: GET /searching?q=<titulo>&limit=40&offset=0 respondeu HTTP 200 com JSON real (ex.: Interstellar -> s=interstellar-1655, d=m, y=2014). findMedia implementado co",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-yesmovie.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=ww1.yesmovies.ag&sz=128"
+    },
+    {
+      "id": "ds-hollymoviehd",
+      "name": "HollyMovieHD",
+      "description": "[verified] hollymoviehd.cc. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-hollymoviehd.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=hollymoviehd.cc&sz=128"
+    },
+    {
+      "id": "ds-downloads-anymovies",
+      "name": "Downloads-Anymovies",
+      "description": "[unverified] downloads-anymovies.co. unverified: O JSON-LD/header1 da home declara SearchAction em /search/search.php?q={termo}. Sem o parametro a rota responde 403 Cloudflare, mas com &suggest=1 respondeu HTTP 200 com JSON real: items[{title,year,url:/movi",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-downloads-anymovies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=downloads-anymovies.co&sz=128"
+    },
+    {
+      "id": "ds-q62",
+      "name": "Q62",
+      "description": "[verified] q62flix.ws. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-q62.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=q62flix.ws&sz=128"
+    },
+    {
+      "id": "ds-moviebox",
+      "name": "MovieBox",
+      "description": "[unverified] movieboxonline.net. unverified: Site Nuxt SSR. Bundle /_nuxt/D-A_zok0.js revela POST /wefeed-h5api-bff/subject/search-suggest (devolve cabecalho x-user com JWT) e POST /subject/search com Authorization: Bearer; ambos testados com HTTP 200 e",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-moviebox.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=movieboxonline.net&sz=128"
+    },
+    {
+      "id": "ds-lookmovie",
+      "name": "LookMovie",
+      "description": "[verified] lookmovie2.to. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-lookmovie.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
+    },
+    {
+      "id": "ds-fusion-movies",
+      "name": "Fusion Movies",
+      "description": "[verified] www4.fusionmovies.to. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-fusion-movies.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
     }
   ],
   "scrapers": [
     {
       "id": "7movies",
       "name": "7Movies",
-      "description": "[verified] 7movies.ws. verificado e online",
+      "description": "[verified] 7movies.ws. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1229,12 +1766,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=7movies.ws&sz=128"
     },
     {
       "id": "catflix",
       "name": "Catflix",
-      "description": "[verified] catflix.mov. verificado e online",
+      "description": "[verified] catflix.mov. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1247,12 +1787,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=catflix.mov&sz=128"
     },
     {
       "id": "atlantic",
       "name": "Atlantic",
-      "description": "[verified] atlantic.bz. verificado e online",
+      "description": "[verified] atlantic.bz. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1265,12 +1808,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=atlantic.bz&sz=128"
     },
     {
       "id": "shuttletv",
       "name": "ShuttleTV",
-      "description": "[verified] shuttletv.pk. verificado e online",
+      "description": "[verified] shuttletv.pk. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1283,12 +1829,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=shuttletv.pk&sz=128"
     },
     {
       "id": "sweetfox",
       "name": "SweetFox",
-      "description": "[verified] sweetfox.st. verificado e online",
+      "description": "[verified] sweetfox.st. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1300,6 +1849,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=sweetfox.st&sz=128"
     },
@@ -1319,12 +1871,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=flystream.net&sz=128"
     },
     {
       "id": "cinelite",
       "name": "CineLite",
-      "description": "[blocked] cinelite.xyz. blocked: Busca TMDB usada pelo proprio site respondeu com dados reais. A API de fontes do embed exige Cloudflare Turnstile e responde 403 sem token; getPlayableStreams tenta os servidores observados (vault, cj, vm, neb) ",
+      "description": "[blocked] cinelite.xyz. blocked: The TMDB search used by the site itself responded with real data. The embed's sources API requires Cloudflare Turnstile and responds with 403 without a token; getPlayableStreams tries the observed servers (vault",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1336,6 +1891,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cinelite.xyz&sz=128"
     },
@@ -1355,12 +1913,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=vivarium.st&sz=128"
     },
     {
       "id": "arrowtv",
       "name": "ArrowTV",
-      "description": "[verified] arrowtv.net. verificado e online",
+      "description": "[verified] arrowtv.net. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1373,12 +1934,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=arrowtv.net&sz=128"
     },
     {
       "id": "movy",
       "name": "Movy",
-      "description": "[verified] movy.sx. verificado e online",
+      "description": "[verified] movy.sx. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1390,6 +1954,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=movy.sx&sz=128"
     },
@@ -1409,12 +1976,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=reelix.ac&sz=128"
     },
     {
       "id": "rive",
       "name": "Rive",
-      "description": "[verified] rivestream.app. verificado e online",
+      "description": "[verified] rivestream.app. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1427,12 +1997,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=rivestream.app&sz=128"
     },
     {
       "id": "meowtv",
       "name": "MeowTV",
-      "description": "[verified] meowtv.ru. verificado e online",
+      "description": "[verified] meowtv.ru. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1445,12 +2018,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=meowtv.ru&sz=128"
     },
     {
       "id": "flixer",
       "name": "Flixer",
-      "description": "[verified] flixer.gd. verificado e online",
+      "description": "[verified] flixer.gd. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1463,12 +2039,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=flixer.gd&sz=128"
     },
     {
       "id": "ghostflix",
       "name": "Ghostflix",
-      "description": "[verified] ghostflix.st. verificado e online",
+      "description": "[verified] ghostflix.st. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1480,6 +2059,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=ghostflix.st&sz=128"
     },
@@ -1499,12 +2081,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=dulo.mov&sz=128"
     },
     {
       "id": "vumeto",
       "name": "Vumeto",
-      "description": "[verified] vumeto.live. verificado e online",
+      "description": "[verified] vumeto.live. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1517,12 +2102,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=vumeto.live&sz=128"
     },
     {
       "id": "bingebang",
       "name": "BingeBang",
-      "description": "[verified] bingebang.sx. verificado e online",
+      "description": "[verified] bingebang.sx. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1535,12 +2123,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=bingebang.sx&sz=128"
     },
     {
       "id": "chillflix",
       "name": "Chillflix",
-      "description": "[verified] chillflix.lol. verificado e online",
+      "description": "[verified] chillflix.lol. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1552,6 +2143,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=chillflix.lol&sz=128"
     },
@@ -1571,12 +2165,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=lightflix.app&sz=128"
     },
     {
       "id": "bingr",
       "name": "Bingr",
-      "description": "[verified] bingr.st. verificado e online",
+      "description": "[verified] bingr.st. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1588,6 +2185,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
     },
@@ -1607,6 +2207,9 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=sleepy.lat&sz=128"
     },
     {
@@ -1624,6 +2227,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=reeflix.st&sz=128"
     },
@@ -1643,6 +2249,9 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=movienig.ht&sz=128"
     },
     {
@@ -1661,12 +2270,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=moviebite.org&sz=128"
     },
     {
       "id": "thugtv",
       "name": "ThugTV",
-      "description": "[verified] thugtv.st. verificado e online",
+      "description": "[verified] thugtv.st. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1678,6 +2290,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=thugtv.st&sz=128"
     },
@@ -1697,12 +2312,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=svstream.cc&sz=128"
     },
     {
       "id": "moonflix",
       "name": "Moonflix",
-      "description": "[verified] moonflix.website. verificado e online",
+      "description": "[verified] moonflix.website. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1715,12 +2333,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=moonflix.website&sz=128"
     },
     {
       "id": "cinema-bz",
       "name": "Cinema (BZ)",
-      "description": "[blocked] cinema.army. blocked: Rotas identificadas, mas exigem X-Stream-Token HMAC-SHA256 e decodificacao XOR/WASM da URL; nao reproduzivel de forma segura no provider.",
+      "description": "[blocked] cinema.army. blocked: Routes identified, but they require an X-Stream-Token HMAC-SHA256 and XOR/WASM decoding of the URL; not safely reproducible in the provider.",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1732,6 +2353,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cinema.army&sz=128"
     },
@@ -1751,12 +2375,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=taroflix.net&sz=128"
     },
     {
       "id": "zenox",
       "name": "Zenox",
-      "description": "[verified] zenox.lol. verificado e online",
+      "description": "[verified] zenox.lol. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1768,6 +2395,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=zenox.lol&sz=128"
     },
@@ -1787,12 +2417,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=nexa.mov&sz=128"
     },
     {
       "id": "4movie",
       "name": "4Movie",
-      "description": "[verified] 4movie.in. verificado e online",
+      "description": "[verified] 4movie.in. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1804,6 +2437,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=4movie.in&sz=128"
     },
@@ -1823,6 +2459,9 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=freekz.to&sz=128"
     },
     {
@@ -1841,12 +2480,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=watched.cx&sz=128"
     },
     {
       "id": "rivo",
       "name": "RIVO",
-      "description": "[verified] rivo.st. verificado e online",
+      "description": "[verified] rivo.st. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1859,12 +2501,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=rivo.st&sz=128"
     },
     {
       "id": "greybox",
       "name": "GreyBox",
-      "description": "[verified] greyboxtv.duckdns.org. verificado e online",
+      "description": "[verified] greyboxtv.duckdns.org. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1877,12 +2522,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=greyboxtv.duckdns.org&sz=128"
     },
     {
       "id": "bowd",
       "name": "Bowd",
-      "description": "[unverified] bowdtv.com. unverified: Endpoints reais encontrados no bundle Expo Web. O token anonimo e emitido e /api/v1/vod/playable responde com dados, mas /search/multi e /api/v1/vod/<kind>/<id>/streams respondem 403 ACCOUNT_REQUIRED (escopo ",
+      "description": "[unverified] bowdtv.com. unverified: Real endpoints found in the Expo Web bundle. The anonymous token is issued and /api/v1/vod/playable responds with data, but /search/multi and /api/v1/vod/<kind>/<id>/streams respond with 403 ACCOUNT_REQUIRED ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1895,12 +2543,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=bowdtv.com&sz=128"
     },
     {
       "id": "cinemaos",
       "name": "CinemaOS",
-      "description": "[verified] cinemaos.live. verificado e online",
+      "description": "[verified] cinemaos.live. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1912,6 +2563,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cinemaos.live&sz=128"
     },
@@ -1931,12 +2585,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=stellar.rip&sz=128"
     },
     {
       "id": "kaizoku",
       "name": "Kaizoku",
-      "description": "[verified] kaizoku.site. verificado e online",
+      "description": "[verified] kaizoku.site. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1949,12 +2606,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=kaizoku.site&sz=128"
     },
     {
       "id": "driftly",
       "name": "driftly",
-      "description": "[verified] driftly.live. verificado e online",
+      "description": "[verified] driftly.live. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1967,12 +2627,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=driftly.live&sz=128"
     },
     {
       "id": "plyx",
       "name": "Plyx",
-      "description": "[verified] plyx.cc. verificado e online",
+      "description": "[verified] plyx.cc. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1985,12 +2648,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=plyx.cc&sz=128"
     },
     {
       "id": "vaultplayer",
       "name": "VaultPlayer",
-      "description": "[verified] vaultplayer.co.uk. verificado e online",
+      "description": "[verified] vaultplayer.co.uk. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2003,12 +2669,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=vaultplayer.co.uk&sz=128"
     },
     {
       "id": "vidplay",
       "name": "VidPlay",
-      "description": "[verified] vidplay.to. verificado e online",
+      "description": "[verified] vidplay.to. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2021,12 +2690,36 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=vidplay.to&sz=128"
+    },
+    {
+      "id": "pflix",
+      "name": "PFlix",
+      "description": "[blocked] pflix.net. blocked: https://pflix.net/ responde 403 com pagina 'Just a moment...' do Cloudflare (managed challenge), tambem registrado em data/reachability.json. Nenhum HTML/JS do aplicativo foi obtido, logo nenhum endpoint pode se",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=pflix.net&sz=128"
     },
     {
       "id": "tonitrus",
       "name": "Tonitrus",
-      "description": "[verified] tonitrus.online. verificado e online",
+      "description": "[verified] tonitrus.online. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2038,6 +2731,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=tonitrus.online&sz=128"
     },
@@ -2057,12 +2753,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=hivex.stream&sz=128"
     },
     {
       "id": "willow",
       "name": "Willow",
-      "description": "[verified] willowmovies.com. verificado e online",
+      "description": "[verified] willowmovies.com. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2075,12 +2774,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=willowmovies.com&sz=128"
     },
     {
       "id": "nxsha",
       "name": "Nxsha",
-      "description": "[verified] web.nxsha.app. verificado e online",
+      "description": "[verified] web.nxsha.app. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2093,12 +2795,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=web.nxsha.app&sz=128"
     },
     {
       "id": "cineruv",
       "name": "cineruv",
-      "description": "[verified] cineruv.website. verificado e online",
+      "description": "[verified] cineruv.website. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2111,12 +2816,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=cineruv.website&sz=128"
     },
     {
       "id": "cinebros",
       "name": "CineBros",
-      "description": "[verified] cinebros.net. verificado e online",
+      "description": "[verified] cinebros.net. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2128,6 +2836,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cinebros.net&sz=128"
     },
@@ -2147,12 +2858,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=mapple.fun&sz=128"
     },
     {
       "id": "movienerds",
       "name": "MovieNerds",
-      "description": "[verified] movienerds.site. verificado e online",
+      "description": "[verified] movienerds.site. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2164,6 +2878,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=movienerds.site&sz=128"
     },
@@ -2183,12 +2900,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=smashystream.xyz&sz=128"
     },
     {
       "id": "nova",
       "name": "NOVA",
-      "description": "[verified] novahd.cc. verificado e online",
+      "description": "[verified] novahd.cc. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2200,6 +2920,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=novahd.cc&sz=128"
     },
@@ -2219,12 +2942,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=zoryva.me&sz=128"
     },
     {
       "id": "framextv",
       "name": "frameXTV",
-      "description": "[verified] framextv.cc. verificado e online",
+      "description": "[verified] framextv.cc. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2236,6 +2962,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=framextv.cc&sz=128"
     },
@@ -2255,12 +2984,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=kofi.mov&sz=128"
     },
     {
       "id": "all-about-movies",
       "name": "All About Movies",
-      "description": "[stub] allaboutmovies.pages.dev. stub: allaboutmovies.pages.dev responde 200 e e um catalogo Next.js que consome TMDB via variaveis de ambiente (TMDB_API_URL/TMDB_API_KEY no chunk 1994-*.js), com links /movie/<id> e /blog/*. A rota /movie/1423191 testad",
+      "description": "[stub] allaboutmovies.pages.dev. stub: allaboutmovies.pages.dev responds with 200 and is a Next.js catalog that consumes TMDB via environment variables (TMDB_API_URL/TMDB_API_KEY in chunk 1994-*.js), with /movie/<id> and /blog/* links. The tested /movie",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2273,12 +3005,162 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=allaboutmovies.pages.dev&sz=128"
+    },
+    {
+      "id": "ds-cno",
+      "name": "Cno",
+      "description": "[verified] cno.to. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-cno.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cno.to&sz=128"
+    },
+    {
+      "id": "ds-le-movie",
+      "name": "LE MOVIE",
+      "description": "[verified] lemovie.site. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-le-movie.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=lemovie.site&sz=128"
+    },
+    {
+      "id": "ds-pressplay",
+      "name": "PressPlay",
+      "description": "[verified] pressplayz.top. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-pressplay.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=pressplayz.top&sz=128"
+    },
+    {
+      "id": "ds-arc018",
+      "name": "arc018",
+      "description": "[verified] arc018.stream. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-arc018.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=arc018.stream&sz=128"
+    },
+    {
+      "id": "ds-streamingunity",
+      "name": "StreamingUnity",
+      "description": "[verified] streamingunity.day. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-streamingunity.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=streamingunity.day&sz=128"
+    },
+    {
+      "id": "ds-showbox",
+      "name": "ShowBox",
+      "description": "[unverified] showbox.media. unverified: Busca SSR confirmada, mas o botao 'Watch now' exige conta (o FMHY recomenda Gmail descartavel). Nenhum endpoint de fontes de midia foi observado sem login; o ajax de episodios responde 404 para visitantes. Pr",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-showbox.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=showbox.media&sz=128"
+    },
+    {
+      "id": "ds-abibli",
+      "name": "Abibli",
+      "description": "[verified] abibli.com. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-abibli.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=abibli.com&sz=128"
     },
     {
       "id": "ds-filmo",
       "name": "Filmo",
-      "description": "[verified] filmo.to. verificado e online",
+      "description": "[verified] filmo.to. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2291,12 +3173,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=filmo.to&sz=128"
     },
     {
       "id": "ds-play4u",
       "name": "Play4u",
-      "description": "[verified] play4u.org. verificado e online",
+      "description": "[verified] play4u.org. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2308,6 +3193,9 @@
       "formats": [
         "m3u8",
         "mp4"
+      ],
+      "contentLanguage": [
+        "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=play4u.org&sz=128"
     },
@@ -2327,6 +3215,9 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=onionplay.ae&sz=128"
     },
     {
@@ -2345,12 +3236,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=azmovies.to&sz=128"
     },
     {
       "id": "ds-m4uhd",
       "name": "M4uHD",
-      "description": "[verified] m4uhd.vip. verificado e online",
+      "description": "[verified] m4uhd.vip. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2363,12 +3257,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=m4uhd.vip&sz=128"
     },
     {
       "id": "ds-fsharetv",
       "name": "FshareTV",
-      "description": "[verified] fsharetv.co. verificado e online",
+      "description": "[verified] fsharetv.co. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2381,12 +3278,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=fsharetv.co&sz=128"
     },
     {
       "id": "ds-levidia",
       "name": "Levidia",
-      "description": "[verified] levidia.ch. verificado e online",
+      "description": "[verified] levidia.ch. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2399,12 +3299,15 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=levidia.ch&sz=128"
     },
     {
       "id": "ds-subsl",
       "name": "SubSL",
-      "description": "[verified] subsl.top. verificado e online",
+      "description": "[verified] subsl.top. verified and online",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2417,7 +3320,178 @@
         "m3u8",
         "mp4"
       ],
+      "contentLanguage": [
+        "en"
+      ],
       "logo": "https://www.google.com/s2/favicons?domain=subsl.top&sz=128"
+    },
+    {
+      "id": "ds-primewire",
+      "name": "PrimeWire",
+      "description": "[blocked] primewire.mov. blocked: O bundle /js/app-*.js revela /api/v1/s (GET com type/tmdb) e /api/v1/l?key= (resolucao do link). GET /api/v1/s?type=movie&tmdb=157336 respondeu HTTP 200 com JSON real (info de Interstellar e 18 servers Filemoon/",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-primewire.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=primewire.mov&sz=128"
+    },
+    {
+      "id": "ds-yesmovie",
+      "name": "YesMovie",
+      "description": "[unverified] ww1.yesmovies.ag. unverified: Busca real descoberta no bundle search.min.*.js: GET /searching?q=<titulo>&limit=40&offset=0 respondeu HTTP 200 com JSON real (ex.: Interstellar -> s=interstellar-1655, d=m, y=2014). findMedia implementado co",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-yesmovie.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=ww1.yesmovies.ag&sz=128"
+    },
+    {
+      "id": "ds-hollymoviehd",
+      "name": "HollyMovieHD",
+      "description": "[verified] hollymoviehd.cc. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-hollymoviehd.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=hollymoviehd.cc&sz=128"
+    },
+    {
+      "id": "ds-downloads-anymovies",
+      "name": "Downloads-Anymovies",
+      "description": "[unverified] downloads-anymovies.co. unverified: O JSON-LD/header1 da home declara SearchAction em /search/search.php?q={termo}. Sem o parametro a rota responde 403 Cloudflare, mas com &suggest=1 respondeu HTTP 200 com JSON real: items[{title,year,url:/movi",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-downloads-anymovies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=downloads-anymovies.co&sz=128"
+    },
+    {
+      "id": "ds-q62",
+      "name": "Q62",
+      "description": "[verified] q62flix.ws. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-q62.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=q62flix.ws&sz=128"
+    },
+    {
+      "id": "ds-moviebox",
+      "name": "MovieBox",
+      "description": "[unverified] movieboxonline.net. unverified: Site Nuxt SSR. Bundle /_nuxt/D-A_zok0.js revela POST /wefeed-h5api-bff/subject/search-suggest (devolve cabecalho x-user com JWT) e POST /subject/search com Authorization: Bearer; ambos testados com HTTP 200 e",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-moviebox.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=movieboxonline.net&sz=128"
+    },
+    {
+      "id": "ds-lookmovie",
+      "name": "LookMovie",
+      "description": "[verified] lookmovie2.to. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-lookmovie.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
+    },
+    {
+      "id": "ds-fusion-movies",
+      "name": "Fusion Movies",
+      "description": "[verified] www4.fusionmovies.to. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-fusion-movies.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
     }
   ]
 }
