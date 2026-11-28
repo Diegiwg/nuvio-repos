@@ -1,0 +1,19 @@
+{
+  "id": "ds-streamingunity",
+  "site": "StreamingUnity",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:18:17Z",
+  "domainsTestados": [
+    "streamingunity.day (200)",
+    "vixcloud.cc (player iframe; sem token valido responde 403/410 ao curl)"
+  ],
+  "endpoints": [
+    "GET https://streamingunity.day/en/search?q=Inception (200, pagina Inertia/JSON com titles; id interno 733 para Inception)",
+    "GET https://streamingunity.day/en/watch/733 (200, props.embedUrl = /en/iframe/733)",
+    "GET https://streamingunity.day/en/iframe/733 (200, iframe https://vixcloud.cc/embed/790935?token=...)"
+  ],
+  "notes": "Clonel Laravel/Inertia: busca server-side confirmada com resultados reais e player iframe observado. O ID do site e interno (diferente do TMDB); o provider usa o id retornado na busca. O embed vixcloud exige token com validade curta e nao expoe URL de midia direta, entao o stream retornado e a URL do player (formato embed). TODO: substituir por HLS se o player publicar manifesto acessivel.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["embed"]
+}

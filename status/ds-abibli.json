@@ -1,0 +1,21 @@
+{
+  "id": "ds-abibli",
+  "site": "Abibli",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:18:17Z",
+  "domainsTestados": [
+    "abibli.com (200)",
+    "rov.funnyotter.xyz (200, pagina do player S5V)",
+    "s5v.lazyrocket.space (200, API de autorizacao e playlist #EXTM3U)"
+  ],
+  "endpoints": [
+    "GET https://abibli.com/search/suggest?q=movie com X-Requested-With (200, JSON items com title/subtitle/href)",
+    "GET https://abibli.com/movie/<slug> (200, HTML com streamPlayer.play('https://rov.funnyotter.xyz/#<id6>'))",
+    "POST https://s5v.lazyrocket.space/mQ7x2P (JSON {video,client} + X-S5V-Client + Origin do player, 200, {playlist,exp,sig})",
+    "GET https://s5v.lazyrocket.space/<id6>/<arquivo>.txt?session=...&exp=...&sig=...&client=... (200, #EXTM3U com variantes 1248x520 etc.)"
+  ],
+  "notes": "Busca sugerida confirmada com itens reais; o detalhe do filme expoe a URL do player e o id de 6 caracteres. A API de autorizacao do player devolve playlist HLS real com assinatura curta; o provider gera um client id por chamada (sem credenciais persistidas) e devolve o master com os headers exigidos. Variantes .txt exigem os mesmos parametros/header e podem ser bloqueadas fora do player; TODO: confirmar reproducao das variantes no Plugin Tester.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

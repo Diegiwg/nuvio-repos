@@ -20,6 +20,7 @@
   var PROVIDER_NAME = 'NEPU';
   var BASE = 'https://nepu.io';
 
+
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
   var HEADERS = {
@@ -141,15 +142,14 @@
   // ------------------------------------------------------------------
   // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
   // ------------------------------------------------------------------
-  // TODO: os tres dominios (nepu.io, nepu.is, nepu.app) respondem 403 com o
-  // desafio "Just a moment..." do Cloudflare para curl com User-Agent de
-  // navegador. Nao ha HTML de catalogo, formulario de busca ou endpoints de
-  // player observaveis sem resolver o desafio. Nenhum endpoint foi inventado.
   function findMedia(title, mediaType) {
+    // TODO: todos os dominios (nepu.io, nepu.is, nepu.app) respondem 403 com
+    // Cloudflare. Nenhum endpoint real de busca foi observado. Stub seguro.
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
+    // TODO: sem acesso ao site nao ha endpoints de player observados.
     return Promise.resolve([]);
   }
 

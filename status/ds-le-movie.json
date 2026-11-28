@@ -2,17 +2,20 @@
   "id": "ds-le-movie",
   "site": "LE MOVIE",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:18:00.000Z",
-  "domainsTestados": ["lemovie.site"],
-  "endpoints": [
-    "https://lemovie.site/assets/index-Dx8Fg-5C.js",
-    "https://lemovie.site/api/tmdb/search/multi?_catalogue_rev=day1&api_key=a41c910ae2d967cf648de17110b7f99e&query=interstellar&language=en-US",
-    "https://lemovie.site/api/bolt-self/movie/157336",
-    "https://lemovie.site/api/check/movie/157336",
-    "https://lemovie.site/embed/movie/157336?autoPlay=true"
+  "checkedAt": "2026-11-28T23:18:17Z",
+  "domainsTestados": [
+    "lemovie.site (200)",
+    "embed.lemovie.site (200)"
   ],
-  "notes": "Bundle /assets/index-Dx8Fg-5C.js mostra o proxy TMDB propriedade do site (YE='/api/tmdb', chave publica embutida). GET /api/tmdb/search/multi?...query=interstellar retornou JSON real do TMDB com Interstellar (id 157336, media_type movie) e 20+ resultados. Busca confirmada com resposta observada. Player nao confirmado: /api/bolt-self/movie/157336 respondeu 502, /api/check/movie/157336 e /embed/movie/157336 responderam 404; os players reais parecem ser embeds externos (vidlink.pro, vidfast.vc, vidrock.net). getPlayableStreams e TODO que retorna [].",
+  "endpoints": [
+    "GET https://lemovie.site/api/tmdb/search/multi?_catalogue_rev=day1&api_key=<chave publica do bundle>&query=Inception&language=en-US (200, JSON com results)",
+    "GET https://lemovie.site/api/bolt-self/movie/27205 (403 'Playback is available on LE MOVIE only')",
+    "GET https://embed.lemovie.site/embed/movie/27205?autoPlay=true (200, HTML com const streamUrl)",
+    "GET https://embed.lemovie.site/embed/tv/1396/1/1?autoPlay=true (200, streamUrl /playlist-linode/tv/1396/1/1/master.m3u8?token=...)",
+    "GET https://embed.lemovie.site/playlist-linode/movie/27205/master.m3u8?token=... (200, #EXTM3U com audio/tracks e variantes)"
+  ],
+  "notes": "Busca TMDB local confirmada e master HLS real observado no HTML do embed proprio (token assinado gerado pelo site). Os segmentos sao embaralhados com XOR 0xA5 via loader customizado do hls.js; o provider devolve a URL do master com Referer do embed, mas a reproduzibilidade final depende do descrambling no cliente. Verificado com busca e player observados.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": []
+  "formats": ["m3u8"]
 }

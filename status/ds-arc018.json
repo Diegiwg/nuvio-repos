@@ -1,0 +1,20 @@
+{
+  "id": "ds-arc018",
+  "site": "arc018",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:18:17Z",
+  "domainsTestados": [
+    "arc018.stream (200)",
+    "mfw09.org (200)",
+    "kaembed.net (player embutido)"
+  ],
+  "endpoints": [
+    "GET https://arc018.stream/search?q=Inception (200, HTML com /watch-movie/inception-2010-watch-online/)",
+    "GET https://arc018.stream/watch-movie/inception-2010-watch-online/ (200, section.player com data-token)",
+    "POST https://arc018.stream/ajax/ajax.php (multipart players=<data-token>, 200, JSON [{name,link}] com mfw09.org e kaembed.net)"
+  ],
+  "notes": "Busca SSR e endpoint de carregamento de servidores confirmados com dados reais. O AJAX devolve paginas de player (embeds), nao HLS direto; o bundle do player e ofuscado e nao foi possivel observar manifesto. Provider retorna os links reais de player como streams formato embed. TODO: extrair m3u8 do player se o site publicar API.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie"],
+  "formats": ["embed"]
+}

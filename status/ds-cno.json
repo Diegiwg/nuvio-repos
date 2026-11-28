@@ -1,19 +1,22 @@
 {
   "id": "ds-cno",
-  "site": "Cno",
+  "site": "Cno (cno.to / beta.cno.to / Flicx)",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:15:00.000Z",
-  "domainsTestados": ["cno.to", "beta.cno.to", "fli.cx"],
-  "endpoints": [
-    "https://cno.to/assets/UI-C3e26jr9.js",
-    "https://cno.to/api/suggest?q=interstellar",
-    "https://cno.to/api/search?q=interstellar&type=movie&page=1",
-    "https://cno.to/api/movie/157336",
-    "https://cno.to/api/tv/1405/episode/1/1",
-    "https://cno.to/api/s/21/movie/157336?v=3"
+  "checkedAt": "2026-11-28T23:18:17Z",
+  "domainsTestados": [
+    "cno.to (200)",
+    "beta.cno.to (200)",
+    "fli.cx (200)"
   ],
-  "notes": "Bundle /assets/UI-C3e26jr9.js revelou o wrapper X() = fetch('/api'+rota). GET /api/suggest?q=interstellar retornou JSON com 7 itens reais e GET /api/search?q=interstellar&type=movie&page=1 retornou {\"totalResults\":27,\"results\":[...]} com Interstellar (id 157336). Player observado: GET /api/movie/157336 devolve sources (HLS proprio /api/s/21/movie/157336?v=3 e embeds vidfast.vc/cinesrc.st); GET /api/tv/1405/episode/1/1 tambem devolve sources. O HLS proprio respondeu 404 {\"error\":\"Not on this server\"} para este IP e os embeds exigem navegador, entao getPlayableStreams e TODO que retorna []. Busca real confirmada com resposta observada.",
+  "endpoints": [
+    "GET https://cno.to/api/search?q=Inception&page=1 (200, JSON com results type/id/title)",
+    "GET https://cno.to/api/movie/27205 (200, JSON com sources: HLS /api/s/21/... e embeds vidfast.vc, cinesrc.st)",
+    "GET https://cno.to/api/tv/1396/episode/1/1 (200, mesma estrutura de sources)",
+    "GET https://cno.to/api/s/21/movie/27205?v=3 (404 'Not on this server' sem o token do gate)",
+    "GET https://cno.to/api/s/21/pass.js?c=<callback>&_=<ts> (200, JS ofuscado que gera o token de acesso ao HLS)"
+  ],
+  "notes": "Busca oficial confirmada (/api/search) e pagina de detalhe com sources reais. A fonte HLS propria e protegida por gate JS ofuscado (/api/s/21/pass.js): ao resolver o desafio em ambiente de navegador o endpoint devolve #EXTM3U com variantes 4k/1080p/720p em v.lumenbox.top, mas o provider nao reimplementa esse anti-bot (risco de quebra e regra do projeto). GetPlayableStreams retorna apenas os players embed publicados pela propria API (vidfast.vc / cinesrc.st), formato embed; TODO: integrar geracao do token do gate para HLS direto.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "formats": ["embed"]
 }

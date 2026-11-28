@@ -1,0 +1,14 @@
+{
+  "id": "ds-flixtrz",
+  "site": "Flixtrz",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:18:17Z",
+  "domainsTestados": [
+    "flixtrz.com (403, HTML de desafio Cloudflare)"
+  ],
+  "endpoints": [],
+  "notes": "Homepage e rotas internas respondem 403 com pagina de desafio Cloudflare mesmo com User-Agent de navegador (confirmado tambem na varredura data/reachability.json). Nenhuma rota de busca ou player pode ser observada. Provider e stub seguro que retorna null/[] com TODO; nao ha como implementar endpoint real sem burlar o bloqueio.",
+  "version": "0.1.0",
+  "supportedTypes": [],
+  "formats": []
+}

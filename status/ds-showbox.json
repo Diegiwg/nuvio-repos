@@ -1,0 +1,19 @@
+{
+  "id": "ds-showbox",
+  "site": "ShowBox",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:18:17Z",
+  "domainsTestados": [
+    "showbox.media (200)",
+    "www.showbox.media (200)"
+  ],
+  "endpoints": [
+    "GET https://showbox.media/search?keyword=Inception (200, HTML com /movie/m-inception-2010)",
+    "GET https://showbox.media/movie/m-inception-2010 (200, detalhe com detail_page-watch data-id)",
+    "GET https://www.showbox.media/ajax/movie/episodes/<id> (404 para visitante anonimo)"
+  ],
+  "notes": "Busca SSR confirmada, mas o botao 'Watch now' exige conta (o FMHY recomenda Gmail descartavel). Nenhum endpoint de fontes de midia foi observado sem login; o ajax de episodios responde 404 para visitantes. Provider implementa apenas a busca e getPlayableStreams e um stub seguro que retorna []. TODO: investigar fluxo autenticado sem persistir credenciais.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}

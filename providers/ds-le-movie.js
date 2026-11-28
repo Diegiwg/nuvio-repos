@@ -19,6 +19,9 @@
   var PROVIDER_ID = 'ds-le-movie';
   var PROVIDER_NAME = 'LE MOVIE';
   var BASE = 'https://lemovie.site';
+  var EMBED = 'https://embed.lemovie.site';
+  var TMDB_KEY = 'a41c910ae2d967cf648de17110b7f99e';
+
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -141,46 +144,40 @@
   // ------------------------------------------------------------------
   // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
   // ------------------------------------------------------------------
-  // Endpoint real descoberto no bundle /assets/index-Dx8Fg-5C.js: o site
-  // usa um proxy TMDB em /api/tmdb/<rota>?api_key=<chave-publica-do-bundle>.
-  // GET /api/tmdb/search/multi?query=<titulo>&language=en-US ->
-  // {"results":[{"id","title"/"name","media_type":"movie"|"tv",...}]}
-  var TMDB_PROXY_KEY = 'a41c910ae2d967cf648de17110b7f99e';
-
   function findMedia(title, mediaType) {
-    var type = String(mediaType).toLowerCase().indexOf('movie') !== -1 ? 'movie' : 'tv';
-    var url = BASE + '/api/tmdb/search/multi?_catalogue_rev=day1' +
-      '&api_key=' + TMDB_PROXY_KEY + '&query=' + encodeURIComponent(title) +
-      '&language=en-US';
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var url = BASE + '/api/tmdb/search/multi?_catalogue_rev=day1&api_key=' +
+      TMDB_KEY + '&query=' + encodeURIComponent(String(title || '')) + '&language=en-US';
     return httpJson(url).then(function (data) {
-      var rows = data && Array.isArray(data.results) ? data.results : [];
-      var wantedType = type;
-      var candidates = rows.filter(function (row) {
-        if (!row || row.media_type !== wantedType) return false;
-        return (wantedType === 'movie' ? (row.title || row.original_title) :
-          (row.name || row.original_name)) ? true : false;
+      var rows = ((data && data.results) || []).filter(function (row) {
+        return row && (row.media_type === 'movie' || row.media_type === 'tv');
       });
-      var found = pickByTitle(candidates, title, function (row) {
-        return wantedType === 'movie' ? (row && (row.title || row.original_title)) :
-          (row && (row.name || row.original_name));
-      });
-      if (!found) return null;
+      var best = pickByTitle(rows, title);
+      if (!best || !best.id) return null;
       return {
-        id: found.id,
-        title: wantedType === 'movie' ? (found.title || found.original_title) :
-          (found.name || found.original_name),
-        type: wantedType
+        id: String(best.id),
+        title: best.title || best.name || String(title),
+        type: best.media_type
       };
     }).catch(function () { return null; });
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: o bundle mostra /api/bolt-self/movie/<id> e /api/bolt-self/tv/<id>
-    // (avaliacao de disponibilidade), /api/check/movie/<id> e os players externos
-    // vidlink.pro, vidfast.vc, vidrock.net e /embed/movie/<id>. Na investigacao,
-    // /api/bolt-self respondeu 502, /api/check 404 e /embed 404. Falta um endpoint
-    // de player que devolva um m3u8/mp4 direto. Nenhum endpoint foi inventado.
-    return Promise.resolve([]);
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var path = isMovie ?
+      '/embed/movie/' + encodeURIComponent(media.id) + '?autoPlay=true' :
+      '/embed/tv/' + encodeURIComponent(media.id) + '/' + encodeURIComponent(season || 1) +
+        '/' + encodeURIComponent(episode || 1) + '?autoPlay=true';
+    var headers = { 'User-Agent': USER_AGENT, 'Referer': EMBED + '/' };
+    return httpRequest(EMBED + path, { headers: headers }).then(function (html) {
+      var match = String(html).match(/const streamUrl\s*=\s*"([^"]+)"/);
+      if (!match || !match[1]) return [];
+      var url = match[1];
+      if (url.charAt(0) === '/') url = EMBED + url;
+      // TODO: os segmentos HLS sao embaralhados com XOR 0xA5 pelo loader customizado
+      // do player; o master.m3u8 e real, mas pode exigir descrambling no cliente.
+      return [makeStream(url, '1080p', media.title + ' • LE MOVIE HLS', headers)];
+    }).catch(function () { return []; });
   }
 
   // ------------------------------------------------------------------

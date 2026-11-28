@@ -20,6 +20,37 @@
   var PROVIDER_NAME = 'Cno';
   var BASE = 'https://cno.to';
 
+  function decodeEntities(value) {
+    return String(value || '')
+      .replace(/&quot;/g, '"')
+      .replace(/&#0?39;/g, "'")
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>');
+  }
+
+  function inertiaPage(html) {
+    var text = String(html || '');
+    var marker = 'data-page="';
+    var start = text.indexOf(marker);
+    if (start < 0) return null;
+    start += marker.length;
+    var end = text.indexOf('"', start);
+    if (end < 0) return null;
+    try { return JSON.parse(decodeEntities(text.slice(start, end))); } catch (e) { return null; }
+  }
+
+  function addStream(streams, url, quality, label, headers, format) {
+    if (!url || !/^https?:\/\//.test(String(url))) return;
+    for (var i = 0; i < streams.length; i++) {
+      if (streams[i].url === url) return;
+    }
+    var stream = makeStream(url, quality, label, headers);
+    if (format) { stream.format = format; stream.type = format; }
+    streams.push(stream);
+  }
+
+
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
   var HEADERS = {
@@ -141,32 +172,48 @@
   // ------------------------------------------------------------------
   // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
   // ------------------------------------------------------------------
-
-  // Endpoint real descoberto no bundle /assets/UI-C3e26jr9.js:
-  // GET /api/search?q=<titulo>&type=movie|tv&page=1 ->
-  // {"results":[{"type","id","title","year",...}],"totalPages":...}
   function findMedia(title, mediaType) {
-    var type = String(mediaType).toLowerCase().indexOf('movie') !== -1 ? 'movie' : 'tv';
-    var url = BASE + '/api/search?q=' + encodeURIComponent(title) +
-      '&type=' + type + '&page=1';
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var wanted = isMovie ? 'movie' : 'tv';
+    var url = BASE + '/api/search?q=' + encodeURIComponent(String(title || '')) + '&page=1';
     return httpJson(url).then(function (data) {
-      var rows = data && Array.isArray(data.results) ? data.results : [];
-      var wantedType = type;
-      var candidates = rows.filter(function (row) {
-        return row && (!row.type || row.type === wantedType);
+      var rows = (data && data.results) || [];
+      var matches = rows.filter(function (row) {
+        return row && String(row.type) === wanted;
       });
-      var found = pickByTitle(candidates, title, function (row) { return row && row.title; });
-      return found ? { id: found.id, title: found.title, type: found.type || type } : null;
+      if (!matches.length) matches = rows;
+      var best = pickByTitle(matches, title);
+      if (!best || !best.id) return null;
+      return {
+        id: String(best.id),
+        title: best.title || String(title),
+        year: String((best.date || '').slice(0, 4)),
+        type: best.type
+      };
     }).catch(function () { return null; });
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: o player real foi observado em /api/movie/<id> e
-    // /api/tv/<id>/episode/<season>/<episode> -> {"sources":[...]}, com um
-    // source HLS proprio (/api/s/21/movie/<id>?v=3) e embeds vidfast.vc /
-    // cinesrc.st. O endpoint HLS respondeu 404 {"error":"Not on this server"}
-    // para este IP e os embeds exigem navegador. Falta obter o m3u8 final.
-    return Promise.resolve([]);
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    var detail = isMovie ?
+      BASE + '/api/movie/' + encodeURIComponent(media.id) :
+      BASE + '/api/tv/' + encodeURIComponent(media.id) + '/episode/' +
+        encodeURIComponent(season || 1) + '/' + encodeURIComponent(episode || 1);
+    return httpJson(detail).then(function (data) {
+      var sources = (data && data.sources) || [];
+      var streams = [];
+      for (var i = 0; i < sources.length; i++) {
+        var src = sources[i];
+        // TODO: a fonte HLS "/api/s/21/..." exige token gerado pelo JS ofuscado em
+        // /api/s/21/pass.js (gate anti-bot); sem esse token a API responde 404.
+        // Por isso somente os players embed publicados pela propria API sao retornados.
+        if (!src || src.kind !== 'embed' || !/^https?:\/\//.test(String(src.url))) continue;
+        addStream(streams, src.url, '1080p',
+          media.title + ' • ' + (src.label || 'Player') + ' • Cno',
+          HEADERS, 'embed');
+      }
+      return streams;
+    }).catch(function () { return []; });
   }
 
   // ------------------------------------------------------------------

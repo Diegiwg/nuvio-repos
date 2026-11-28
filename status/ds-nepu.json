@@ -2,11 +2,15 @@
   "id": "ds-nepu",
   "site": "NEPU",
   "status": "blocked",
-  "checkedAt": "2026-11-28T23:16:00.000Z",
-  "domainsTestados": ["nepu.io", "nepu.is", "nepu.app"],
-  "endpoints": ["https://nepu.io/", "https://nepu.is/", "https://nepu.app/"],
-  "notes": "Os tres dominios do site responderam HTTP 403 com a pagina 'Just a moment...' (desafio de navegador do Cloudflare) mesmo com User-Agent de Chrome. Nao foi possivel observar HTML de catalogo, formulario de busca, bundles JS ou endpoints de player; nenhum endpoint foi inventado. Provider e stub seguro que retorna null/[] com TODO.",
+  "checkedAt": "2026-11-28T23:18:17Z",
+  "domainsTestados": [
+    "nepu.io (403 Cloudflare)",
+    "nepu.is (403 Cloudflare)",
+    "nepu.app (403 Cloudflare)"
+  ],
+  "endpoints": [],
+  "notes": "Os tres dominios listados no FMHY respondem 403 com desafio Cloudflare (confirmado por curl com User-Agent de navegador e por data/reachability.json). Nenhuma rota real de busca/player foi observada. Provider e stub seguro que retorna null/[] com TODO; nao ha informacao suficiente para implementar endpoints sem burlar o bloqueio.",
   "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
+  "supportedTypes": [],
   "formats": []
 }
