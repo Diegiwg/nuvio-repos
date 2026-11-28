@@ -144,6 +144,28 @@
     return httpJson(BASE + '/tmdb_proxy.php?path=' + encodeURIComponent(path));
   }
 
+  // Busca hors-site: guarda o cookie do grant mesmo em runtimes que nao mantem
+  // automaticamente o jar de cookies entre chamadas fetch (ex.: Node).
+  function fetchJsonWithCookie(url, method, cookie) {
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    var headers = Object.assign({}, HEADERS, { 'Accept': 'application/json' });
+    if (cookie) headers.Cookie = cookie;
+    return fetch(url, {
+      method: method || 'GET',
+      headers: headers,
+      credentials: 'include'
+    }).then(function (res) {
+      if (res.ok === false || (res.status && res.status >= 400)) {
+        throw new Error('HTTP ' + res.status);
+      }
+      var setCookie = (res.headers && typeof res.headers.get === 'function') ?
+        (res.headers.get('set-cookie') || '') : '';
+      return res.json().then(function (data) {
+        return { data: data, setCookie: setCookie };
+      });
+    });
+  }
+
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
     var kind = isMovie ? 'movie' : 'tv';
@@ -170,23 +192,20 @@
 
   function getPlayableStreams(media, mediaType, season, episode) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    var grantOptions = {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Accept': 'application/json' }
-    };
     // O site exige um cookie de sessao (vp_playback_grant) para liberar o resolve.
-    return httpJson(BASE + '/playback_grant.php', grantOptions).catch(function () {
-      return null;
-    }).then(function () {
+    var grantCookie = '';
+    return fetchJsonWithCookie(BASE + '/playback_grant.php', 'POST').then(function (grant) {
+      var match = String(grant.setCookie || '').match(/vp_playback_grant=[^;]+/);
+      grantCookie = match ? match[0] : '';
       var url = BASE + '/resolve_stream.php?imdb=' + encodeURIComponent(media.id) +
         '&type=' + (isMovie ? 'movie' : 'tv');
       if (!isMovie) {
         url += '&season=' + encodeURIComponent(String(season || 1)) +
           '&episode=' + encodeURIComponent(String(episode || 1));
       }
-      return httpJson(url, { credentials: 'include' });
-    }).then(function (data) {
+      return fetchJsonWithCookie(url, 'GET', grantCookie);
+    }).then(function (result) {
+      var data = result && result.data;
       var rows = (data && data.streams) || [];
       var streams = [];
       for (var i = 0; i < rows.length; i++) {

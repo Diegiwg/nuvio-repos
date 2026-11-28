@@ -1,10 +1,9 @@
 /**
- * Provider dedicado FlyStream (flystream.net e flystream.pk).
- * Status: blocked. Ambos os dominios respondem HTTP 200 com pagina de desafio
- * Anubis ("Making sure you're not a bot!", v1.27.0), sem HTML do site e sem
- * scripts de aplicacao. TODO: resolver o desafio PoW do Anubis ou encontrar
- * mirror acessivel; entao implementar findMedia/getPlayableStreams com
- * endpoints reais observados.
+ * Provider dedicado FlyStream (Nuvio TV).
+ * Os dominios exibem desafio Anubis ("Making sure you're not a bot!") e as
+ * rotas /api/tmdb e /api/playback-search respondem 403 com aviso explicito
+ * de que acesso automatizado / scraping nao e permitido. Provider seguro
+ * que retorna [] sem tentar burlar a protecao.
  */
 (function () {
   'use strict';
@@ -93,7 +92,7 @@
     return {
       id: PROVIDER_ID + ':' + encodeURIComponent(String(url).slice(0, 180)),
       name: PROVIDER_NAME + ' ' + normalizeQuality(quality),
-      title: label || (PROVIDER_NAME + ' \u2022 ' + normalizeQuality(quality)),
+      title: label || (PROVIDER_NAME + ' • ' + normalizeQuality(quality)),
       url: url,
       quality: normalizeQuality(quality),
       format: /\.m3u8/i.test(String(url)) ? 'm3u8' : 'mp4',
@@ -132,16 +131,15 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // ESPECIFICO DO SITE — acesso automatizado recusado pelo site.
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    // TODO: ambos os dominios servem apenas o desafio Anubis; nenhum
-    // endpoint de busca foi observado. Nao inventar rotas.
+    console.log('[' + PROVIDER_ID + '] acesso automatizado nao permitido');
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: resolver o desafio Anubis e identificar o player real.
+    console.log('[' + PROVIDER_ID + '] nenhum stream disponivel via API publica');
     return Promise.resolve([]);
   }
 

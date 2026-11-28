@@ -2,19 +2,19 @@
   "id": "sweetfox",
   "site": "SweetFox",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:37:51.646Z",
-  "domainsTestados": [
-    { "host": "sweetfox.st", "result": "HTTP 200, site com /kino.js" },
-    { "host": "sweetfox.app", "result": "HTTP 200, redireciona para sweetfox.st" },
-    { "host": "111flix.net", "result": "HTTP 200, app Next.js separada nao usada pelo provider" }
-  ],
+  "checkedAt": "2026-11-28T22:56:00.000Z",
+  "domainsTestados": ["sweetfox.st", "sweetfox.app", "111flix.net"],
   "endpoints": [
-    "GET https://sweetfox.st/tmdb/search/multi?query=<title>&include_adult=false&page=1&language=en-US -> 200 JSON (results com id/title/media_type)",
-    "GET https://sweetfox.st/api/segments?tmdbId=<id>&type=movie|tv[&season=&episode=] -> 200 JSON {segments:[]}",
-    "URLs de player em /kino.js: https://player.vidqueen.st/embed/movie/<id>, /embed/tv/<id>/<s>/<e>; tambem vidgold.net, embed.vidrift.net, player.cinezo.live e vsembed.ru"
+    "https://sweetfox.st/tmdb/search/multi?query=<titulo>&language=en-US",
+    "https://sweetfox.st/tmdb/<movie|tv>/<tmdbId>?language=en-US",
+    "https://player.vidqueen.st/embed/movie/<tmdbId>",
+    "https://vidbolt.pro/movie/<tmdbId>?autoPlay=true",
+    "https://player.cinezo.live/embed/movie/<tmdbId>",
+    "https://vidlink.pro/movie/<tmdbId>?autoplay=true",
+    "https://api.vidqueen.st/movie?id=<tmdbId>&mode=json (410 Gone)"
   ],
-  "notes": "Busca e endpoint de segmentos verificados com respostas JSON. As paginas dos players nao trazem master.m3u8 no HTML, portanto as streams retornadas sao players (format=embed), nao HLS direto.",
-  "version": "0.1.0",
+  "notes": "SPA com catalogo local e kino.js sobrescrevendo liveApi para o proxy proprio /tmdb/...; /tmdb/search/multi?query=avatar respondeu JSON TMDB real. O mesmo arquivo lista os players usados no watch page (VidQueen, VidGold, VidMario, VidBolt, Cinezo, Vidora, Vidlink, Vidup, VsEmbed), todos com paginas HTTP 200 observadas. A API direta api.vidqueen.st/movie?id=19995&mode=json respondeu 410, entao nao ha HLS direto extraivel; provider devolve as URLs dos players (format embed). sweetfox.app redireciona para sweetfox.st; 111flix.net e outro clone Next.js da mesma familia.",
+  "version": 1,
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]
 }

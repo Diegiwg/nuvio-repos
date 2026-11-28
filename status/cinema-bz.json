@@ -1,0 +1,12 @@
+{
+  "id": "cinema-bz",
+  "site": "Cinema (BZ)",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T00:00:00Z",
+  "domainsTestados": ["cinema.army"],
+  "endpoints": ["GET /api/search?query=", "GET /api/<server>/movie/<tmdbId>", "POST /api/cookiebakers/movie/<tmdbId>"],
+  "notes": "Rotas identificadas, mas exigem X-Stream-Token HMAC-SHA256 e decodificacao XOR/WASM da URL; nao reproduzivel de forma segura no provider.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

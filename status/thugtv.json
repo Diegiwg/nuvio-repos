@@ -1,0 +1,12 @@
+{
+  "id": "thugtv",
+  "site": "ThugTV",
+  "status": "verified",
+  "checkedAt": "2026-11-28T00:00:00Z",
+  "domainsTestados": ["thugtv.st"],
+  "endpoints": ["GET /api/tmdb/search?q=", "GET /api/stream/movie/<tmdbId>", "GET /api/stream/tv/<tmdbId>/<s>/<e>"],
+  "notes": "Teste real retornou sources HLS (ex.: img1.hscow.com/.../index.m3u8) com qualidade e variantes.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

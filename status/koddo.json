@@ -1,0 +1,12 @@
+{
+  "id": "koddo",
+  "site": "Koddo",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T00:00:00Z",
+  "domainsTestados": ["koddo.to"],
+  "endpoints": ["GET /v1/movies/<id>?lang=en (metadados/embed_ref)", "POST /api/player-gate/verify"],
+  "notes": "Endpoint de metadados confirmado no bundle; player usa embeds externos e gate de verificacao, sem fonte HLS direta observada. Provider devolve [] com TODO.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

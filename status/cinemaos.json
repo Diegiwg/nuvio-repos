@@ -1,0 +1,12 @@
+{
+  "id": "cinemaos",
+  "site": "CinemaOS",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T00:00:00Z",
+  "domainsTestados": ["cinemaos.live", "cinemaos.tech", "cinemaos.me", "cinemaos.in"],
+  "endpoints": [],
+  "notes": "Dominios retornam desafio Cloudflare 'Just a moment...' para clientes automatizados. Provider stub seguro.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8", "mp4"]
+}

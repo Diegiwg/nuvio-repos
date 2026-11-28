@@ -1,0 +1,12 @@
+{
+  "id": "kaizoku",
+  "site": "Kaizoku",
+  "status": "stub",
+  "checkedAt": "2026-11-28T00:00:00Z",
+  "domainsTestados": ["kaizoku.site"],
+  "endpoints": [],
+  "notes": "Site responde 200, mas nenhum endpoint de busca/stream foi identificado. Provider stub que retorna [].",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8", "mp4"]
+}

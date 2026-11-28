@@ -1,16 +1,19 @@
 {
   "id": "movie-night",
   "site": "Movie Night",
-  "status": "unverified",
-  "checkedAt": "2026-11-28T00:00:00Z",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T22:48:00.000Z",
   "domainsTestados": ["movienig.ht"],
   "endpoints": [
-    "GET /api/servers (200 JSON)",
-    "GET /api/discover/search e /api/discover/query (403 verification_required)",
-    "GET /api/stream/v1/movie/{id} e /api/stream/v1/tv/{id}/{s}/{e} (SSE evento done)"
+    "https://movienig.ht/ (200, SPA Vite)",
+    "https://movienig.ht/api/servers (200, JSON com 11 servidores)",
+    "https://movienig.ht/api/discover/search?q=matrix&limit=30 (403 {error:Playback verification required})",
+    "https://movienig.ht/api/discover/meta/movie/tt0133093 (403 verification_required)",
+    "https://movienig.ht/api/streams/live (403 {error:locked})",
+    "https://movienig.ht/api/stream/access/config (timeout)"
   ],
-  "notes": "Rotas reais mapeadas, mas a busca exige verificacao de playback e o SSE nao entregou sources no ambiente de teste. Provider stub que retorna [].",
+  "notes": "Bundle /assets/index-BCpZx5nK.js revela /api/discover/search, /api/discover/meta/<type>/<id> e /api/stream/ppv/playlist.m3u8, mas todos exigem o gate de verificacao (POST /api/streams/gate/start + Turnstile /api/stream/access/challenge). Sem grant o site responde 403 verification_required. Provider tenta os endpoints reais e devolve [] com TODO; classificado como blocked.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "formats": []
 }

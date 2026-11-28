@@ -1,0 +1,12 @@
+{
+  "id": "moviebite",
+  "site": "MovieBite",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T00:00:00Z",
+  "domainsTestados": ["moviebite.org"],
+  "endpoints": ["GET /api/watch?id=&tmdbId=&type=&season=&episode= (header X-MovieBite-Client: 1)"],
+  "notes": "API respondeu 200, mas sem streams no momento do teste ('all vidy cities down'); provider devolve [] quando nao ha fontes.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

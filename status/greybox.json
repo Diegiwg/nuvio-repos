@@ -1,0 +1,12 @@
+{
+  "id": "greybox",
+  "site": "GreyBox",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T00:00:00Z",
+  "domainsTestados": ["greyboxtv.duckdns.org"],
+  "endpoints": ["GET /movie/watch/<tmdbId> (embedUrl para vidoraplayer.duckdns.org)"],
+  "notes": "Embed externo identificado, mas o player nao respondeu HLS no ambiente de teste; provider tenta extrair embed e devolve [] se falhar.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

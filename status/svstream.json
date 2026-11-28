@@ -1,0 +1,12 @@
+{
+  "id": "svstream",
+  "site": "SvStream",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T00:00:00Z",
+  "domainsTestados": ["svstream.cc", "nomorflix.cc", "diostream.cc"],
+  "endpoints": [],
+  "notes": "SPA React com modulo de API ofuscado (RC4 + array de strings); rotas /api/... testadas devolveram HTML. Provider stub com TODO.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

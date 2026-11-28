@@ -1,0 +1,12 @@
+{
+  "id": "driftly",
+  "site": "driftly",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T00:00:00Z",
+  "domainsTestados": ["driftly.live"],
+  "endpoints": ["GET /api/tmdb/search/multi?query=", "GET /api/stream/resolve?type=&id=&season=&episode=&title="],
+  "notes": "Proxy TMDB e rota de resolve identificados no site; o resolve nao devolveu streams no teste realizado. Provider tenta a rota e devolve [] se falhar.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}

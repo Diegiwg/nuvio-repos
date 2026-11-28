@@ -2,16 +2,14 @@
   "id": "flystream",
   "site": "FlyStream",
   "status": "blocked",
-  "checkedAt": "2026-11-28T22:37:51.646Z",
-  "domainsTestados": [
-    { "host": "flystream.net", "result": "HTTP 200, mas pagina de desafio Anubis v1.27.0 ('Making sure you're not a bot!')" },
-    { "host": "flystream.pk", "result": "HTTP 200, mesmo desafio Anubis" }
-  ],
+  "checkedAt": "2026-11-28T22:58:00.000Z",
+  "domainsTestados": ["flystream.net", "flystream.pk"],
   "endpoints": [
-    "/.within.website/x/cmd/anubis/static/js/main.mjs (proof-of-work do desafio, nao API do site)"
+    "/api/tmdb/search/multi?query=<titulo>&language=en-US (403 Unavailable)",
+    "/api/playback-search?type=movie&viewerId=<id>&tmdbId=<id>&title=<titulo> (403 Playback unavailable)"
   ],
-  "notes": "Nao foi possivel ver o HTML real nem os scripts da aplicacao: ambos os dominios servem apenas o desafio anti-bot. Provider e stub seguro que resolve [] com TODO. Nao ha endpoints inventados.",
-  "version": "0.1.0",
+  "notes": "Ambos os dominios servem o desafio de prova de trabalho Anubis ('Making sure you're not a bot!'). Paginas 404 internas revelaram os scripts /js/config.js, /js/tmdb.js e /js/source.js, com rotas reais /api/tmdb<path> e /api/playback-search, mas ambas respondem HTTP 403 com aviso explicito de que acesso automatizado/scraping nao e permitido e que nao deve ser contornado. Provider stub retornando [], sem tentar burlar a protecao.",
+  "version": 1,
   "supportedTypes": [],
   "formats": []
 }
