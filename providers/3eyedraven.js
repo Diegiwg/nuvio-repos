@@ -1,17 +1,17 @@
 /**
- * MODELO de provider dedicado para o Nuvio TV.
+ * TEMPLATE for a dedicated provider for Nuvio TV.
  *
- * Copie este arquivo para providers/<id>.js e implemente APENAS as duas
- * funcoes marcadas com "ESPECIFICO DO SITE":
+ * Copy this file to providers/<id>.js and implement ONLY the two
+ * functions marked with "SITE-SPECIFIC":
  *
  *   findMedia(title, mediaType) -> Promise<{ id, title } | null>
- *       id pode ser URL, slug, session etc. — o que o site usar.
+ *       id can be a URL, slug, session, etc. — whatever the site uses.
  *
  *   getPlayableStreams(media, mediaType, season, episode)
  *       -> Promise<Array<{ name, title, url, quality, headers?, format? }>>
  *
- * Regras: sem async/await, sem optional chaining, sem spread. O provider
- * sempre resolve com um array (nunca rejeita). Use as helpers abaixo.
+ * Rules: no async/await, no optional chaining, no spread. The provider
+ * always resolves with an array (never rejects). Use the helpers below.
  */
 (function () {
   'use strict';
@@ -35,7 +35,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -139,29 +139,29 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
 
   function findMedia(title, mediaType) {
-    // TODO: o dominio responde 403 com Cloudflare. Quando o acesso for
-    // liberado, inspecionar o HTML/scripts do site para localizar a API de
-    // busca e reprodução.
+    // TODO: the domain responds with 403 via Cloudflare. Once access is
+    // granted, inspect the site's HTML/scripts to locate the search and
+    // playback API.
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: Cloudflare 403 impediu a identificacao de endpoints de player.
+    // TODO: Cloudflare 403 prevented identification of player endpoints.
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

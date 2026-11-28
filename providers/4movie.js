@@ -1,16 +1,16 @@
 /**
- * 4Movie — provider dedicado para o Nuvio TV.
+ * 4Movie — dedicated provider for Nuvio TV.
  *
- * API real observada em 2026-11-28:
+ * Real API observed on 2026-11-28:
  *  - GET https://4movie.in/api/tmdb/search/multi?query=<termo>
- *        -> JSON TMDB com results (id, media_type, title/name)
+ *        -> TMDB JSON with results (id, media_type, title/name)
  *  - GET https://4movie.in/api/extract?tmdb_id=<id>&type=movie|tv&first=1
  *        (tv: &season=<n>&episode=<n>) -> {success,results:{...hls_url...}}
- *        No deploy atual responde 501: "extract disabled on Cloudflare Pages
- *        (no Chromium)" — o front usa apenas iframes de terceiros.
+ *        The current deployment responds with 501: "extract disabled on Cloudflare Pages
+ *        (no Chromium)" — the front end only uses third-party iframes.
  *
- * Sem stream publico confirmado, getPlayableStreams resolve [] com segurança.
- * Sem async/await, optional chaining ou spread. Sempre resolve com um array.
+ * With no confirmed public stream, getPlayableStreams safely resolves to [].
+ * No async/await, optional chaining, or spread. Always resolves with an array.
  */
 (function () {
   'use strict';
@@ -34,7 +34,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -187,18 +187,18 @@
       }
       return result;
     }).catch(function () {
-      // TODO: o deploy Cloudflare Pages desativa /api/extract (HTTP 501) e
-      // o front usa iframes de terceiros. Sem BACKEND_URL configurado nao ha
-      // URL HLS publica; quando houver, este endpoint passa a devolver streams.
+      // TODO: the Cloudflare Pages deployment disables /api/extract (HTTP 501) and
+      // the front end uses only third-party iframes. Without a configured BACKEND_URL there is no
+      // public HLS URL; once available, this endpoint will return streams.
       return [];
     });
   }
 
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

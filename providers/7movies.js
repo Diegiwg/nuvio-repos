@@ -1,8 +1,8 @@
 /**
- * Provider dedicado 7Movies (Nuvio TV).
- * Busca: /api/search?v=5&q= (resposta JSON observada).
- * Player: o site usa iframes de terceiros; o embed vidly.pro expoe o HLS
- * direto no HTML, confirmado com GET no playlist .m3u8.
+ * Dedicated 7Movies provider (Nuvio TV).
+ * Search: /api/search?v=5&q= (observed JSON response).
+ * Player: the site uses third-party iframes; the vidly.pro embed exposes HLS
+ * directly in the HTML, confirmed with a GET on the .m3u8 playlist.
  */
 (function () {
   'use strict';
@@ -27,7 +27,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -131,7 +131,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
@@ -173,13 +173,13 @@
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

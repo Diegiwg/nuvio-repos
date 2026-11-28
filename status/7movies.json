@@ -11,7 +11,7 @@
     "https://vidly.pro/movie/<tmdbId>",
     "https://vidly.pro/tv/<tmdbId>/<season>/<episode>"
   ],
-  "notes": "Next.js. /api/search respondeu JSON real (results com id, title, mediaType) para 'avatar' e 'the odyssey'. A pagina /watch usa iframe embed.vidrift.net com token POST /api/playback-token (Origin obrigatorio); entre os mirrors de player presentes no JS, vidly.pro expoe o HLS direto no HTML: movie/19995 -> img.rousav.tech/media/.../index.m3u8 e tv/1399/1/1 -> gzip.rousav.tech/tvshows/.../index.m3u8, ambos com playlist #EXTM3U confirmada via GET. Provider usa busca oficial + embed vidly.pro para extrair o m3u8.",
+  "notes": "Next.js. /api/search returned real JSON (results with id, title, mediaType) for 'avatar' and 'the odyssey'. The /watch page uses an embed.vidrift.net iframe with a POST token at /api/playback-token (Origin required); among the player mirrors present in the JS, vidly.pro exposes HLS directly in the HTML: movie/19995 -> img.rousav.tech/media/.../index.m3u8 and tv/1399/1/1 -> gzip.rousav.tech/tvshows/.../index.m3u8, both with an #EXTM3U playlist confirmed via GET. The provider uses the official search + vidly.pro embed to extract the m3u8.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]

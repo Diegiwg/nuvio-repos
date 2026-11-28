@@ -9,11 +9,11 @@
     "player.cinezo.live"
   ],
   "endpoints": [
-    "GET https://arrowtv.net/search?q=breaking%20bad (200, HTML com 15 cards /movie/<id> e /tv/<id>)",
+    "GET https://arrowtv.net/search?q=breaking%20bad (200, HTML with 15 /movie/<id> and /tv/<id> cards)",
     "GET https://arrowtv.net/watch/movie/1396 (200, iframe https://player.cinezo.live/embed/movie/1396)",
-    "GET https://arrowtv.net/watch/tv/1396?season=1&episode=1 (200, pagina do player Cinezo)"
+    "GET https://arrowtv.net/watch/tv/1396?season=1&episode=1 (200, Cinezo player page)"
   ],
-  "notes": "Busca server-rendered confirmada com dados; ID usado e o TMDB ID. Player e um iframe Cinezo, entao os streams retornados sao URLs de pagina de player (nao HLS direto).",
+  "notes": "Server-rendered search confirmed with data; the ID used is the TMDB ID. The player is a Cinezo iframe, so the returned streams are player page URLs (not direct HLS).",
   "version": "0.1.0",
   "supportedTypes": [
     "movie",

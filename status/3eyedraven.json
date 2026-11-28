@@ -7,7 +7,7 @@
     "3eyedraven.watch"
   ],
   "endpoints": [],
-  "notes": "Questao de alcance: homepage respondeu 403 com Cloudflare (HTML de desafio). Nenhum endpoint de busca ou player observado; provider e stub que retorna []. Rever se o site sair do Cloudflare.",
+  "notes": "Reachability issue: the homepage responded with 403 via Cloudflare (challenge HTML). No search or player endpoint observed; the provider is a stub that returns []. Revisit if the site leaves Cloudflare.",
   "version": 1,
   "supportedTypes": [
     "movie",
