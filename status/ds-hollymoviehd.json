@@ -1,0 +1,23 @@
+{
+  "id": "ds-hollymoviehd",
+  "site": "HollyMovieHD",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:26:00.000Z",
+  "domainsTestados": ["hollymoviehd.cc", "yeshd.net", "novamovie.net", "nmovies.cc"],
+  "endpoints": [
+    "https://hollymoviehd.cc/",
+    "https://yeshd.net/",
+    "https://novamovie.net/",
+    "https://nmovies.cc/",
+    "https://yeshd.net/wp-json/wp/v2/search?search=inception&per_page=5",
+    "https://yeshd.net/inception-2010",
+    "https://yeshd.net/wp-admin/admin-ajax.php (POST action=ajax_getlinkstream&streamkey=&nonce=&imdbid=&tmdbid=)",
+    "https://goodstream.cc/embed/jJ6FmLOPjG?e=<token> (POST csrf_token=<token>)",
+    "https://goodstream.cc/streamsvr/<id>/0-26?e=<token>",
+    "https://playhydrax.com/?v=<id>"
+  ],
+  "notes": "Dominio principal hollymoviehd.cc responde 403 Cloudflare, mas os tres espelhos respondem 200 e usam o mesmo tema WordPress 'Hollymoviehd'. Busca real confirmada via /wp-json/wp/v2/search?search=inception -> [{'id':6482,'title':'Inception (2010)','url':'https://yeshd.net/inception-2010'}] (linkado pela pagina via rel=api.w.org). A pagina do titulo traz data-streamkey=aU06a79A9Oe287I e data-wpnonce; o bundle theme.script.min.js define POST /wp-admin/admin-ajax.php action=ajax_getlinkstream, que respondeu JSON real com servers_iframe (goodstream.cc/embed/...) e mq com titulo/qualidade. O embed goodstream.cc, via POST com csrf_token, devolveu sources HLS reais (/streamsvr/jJ6FmLOPjG/0-26?e=... e goodstream.cc/pl/...). Os manifests HLS finais responderam 403 Cloudflare no curl, mas a busca e o player foram observados com dados reais; provider implementa a cadeia completa e pode retornar [] se alguma etapa estiver bloqueada.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}
