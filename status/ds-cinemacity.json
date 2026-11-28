@@ -1,0 +1,12 @@
+{
+  "id": "ds-cinemacity",
+  "site": "CinemaCity",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:30:00.000Z",
+  "domainsTestados": ["cinemacity.cc"],
+  "endpoints": [],
+  "notes": "Unico dominio do servico (cinemacity.cc) respondeu HTTP 403 com pagina de desafio Cloudflare ('Just a moment...') tanto em GET / quanto em GET /?s=interstellar, usando User-Agent de navegador. Nenhum endpoint de busca ou player pôde ser observado; provider e stub seguro que retorna []. Revisar se o site sair do Cloudflare.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}
