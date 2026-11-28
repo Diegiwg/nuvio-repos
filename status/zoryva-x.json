@@ -1,0 +1,19 @@
+{
+  "id": "zoryva-x",
+  "site": "Zoryva X",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T22:35:00.000Z",
+  "domainsTestados": ["zoryva.me"],
+  "endpoints": [
+    "https://zoryva.me/.well-known/ai-catalog.json",
+    "https://zoryva.me/api/search?q=oppenheimer",
+    "https://zoryva.me/api/detail?type=movie&id=872585",
+    "https://zoryva.me/api/detail?type=tv&id=1396&season=1",
+    "https://zoryva.me/api/stream/ticket?mediaType=movie&id=872585",
+    "https://zoryva.me/api/extract?mediaType=movie&externalId=872585&ticket=<ticket>"
+  ],
+  "notes": "Site Next.js com ai-catalog publicando /api/search e /api/home. /api/search?q=... respondeu 200 com items reais (Oppenheimer, tmdb-872585); /api/detail respondeu 200 com metadados completos. O player em /embed/movie/<id> carrega o chunk bdfb936652e714ca.js que usa /api/stream/ticket e /api/extract (com parametros mediaType, externalId, season, episode, title, ticket). /api/stream/ticket devolveu 403 {\"error\":\"THIS IS NOT AVAILABLE OR BLOCKED\"} e /api/extract devolveu 403 {\"error\":\"Playback ticket required\"} neste ambiente, portanto as URLs de stream nao foram observadas. Provider implementa busca real e tenta ticket+extract, retornando [] quando bloqueado.",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8", "mp4"]
+}

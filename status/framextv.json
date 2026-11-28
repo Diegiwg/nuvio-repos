@@ -1,0 +1,18 @@
+{
+  "id": "framextv",
+  "site": "frameXTV",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:35:00.000Z",
+  "domainsTestados": ["framextv.cc", "api.framextv.xyz", "api.framextv.cc", "api.framextv.tech", "api.framextv.pro", "themoviebox.uk"],
+  "endpoints": [
+    "https://framextv.cc/",
+    "https://framextv.cc/assets/index-DvMX4GhI.js",
+    "https://api.framextv.xyz/api/search?q=oppenheimer&page=1&per_page=5",
+    "https://themoviebox.uk/api/resolve?id=872585&type=movie",
+    "https://themoviebox.uk/api/resolve?id=1396&type=tv&s=1&e=1"
+  ],
+  "notes": "SPA Vite: o bundle framextv.cc/assets/index-DvMX4GhI.js revelou /api/search e a base de resolucao https://themoviebox.uk/api/resolve. /api/search respondeu 200 com resultados reais (Oppenheimer, id 872585). /api/resolve respondeu 200 com success:false para o filme testado, mas success:true e 5 sources HLS (Vidrock/proxy themoviebox.uk) para Breaking Bad S01E01. Os quatro hosts api.framextv.* respondem a busca; /api/resolve existe apenas em themoviebox.uk (404 nos hosts api.framextv.*).",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8", "mp4"]
+}
