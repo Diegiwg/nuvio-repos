@@ -1,12 +1,18 @@
 {
   "id": "stellar",
   "site": "Stellar",
-  "status": "stub",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["stellar.rip"],
-  "endpoints": [],
-  "notes": "Site responde 200, mas nenhuma API publica de busca ou fontes foi identificada. Provider stub que retorna [].",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T22:49:56Z",
+  "domainsTestados": [
+    "stellar.rip"
+  ],
+  "endpoints": [
+    "https://stellar.rip/api/tmdb/search/movie?query=<titulo>",
+    "https://stellar.rip/api/ui/session",
+    "https://stellar.rip/api/ui/playback"
+  ],
+  "notes": "Homepage e pagina /watch/movie/603 respondem 200, mas todas as APIs respondem 403 {\"code\":\"TURNSTILE_REQUIRED\"}. O bootstrap da pagina exige Cloudflare Turnstile, Worker /pow-worker.js e desafio PoW para gerar o token de playback. Sem navegador resolvendo o captcha nao ha busca ou stream observavel: provider stub seguro retorna [].",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"]
+  "formats": []
 }

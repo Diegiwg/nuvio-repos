@@ -250,10 +250,9 @@
   function decodeStreamUrl(value) {
     if (/^https?:\/\//i.test(String(value))) return String(value);
     var bytes = base64Bytes(value);
-    var key = asciiBytes(XOR_KEY);
     var out = '';
     for (var i = 0; i < bytes.length; i++) {
-      out += String.fromCharCode(bytes[i] ^ key.charCodeAt(i % 64));
+      out += String.fromCharCode(bytes[i] ^ XOR_KEY.charCodeAt(i % 64));
     }
     return out;
   }

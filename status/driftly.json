@@ -1,12 +1,17 @@
 {
   "id": "driftly",
   "site": "driftly",
-  "status": "unverified",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["driftly.live"],
-  "endpoints": ["GET /api/tmdb/search/multi?query=", "GET /api/stream/resolve?type=&id=&season=&episode=&title="],
-  "notes": "Proxy TMDB e rota de resolve identificados no site; o resolve nao devolveu streams no teste realizado. Provider tenta a rota e devolve [] se falhar.",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:49:56Z",
+  "domainsTestados": [
+    "driftly.live"
+  ],
+  "endpoints": [
+    "https://driftly.live/api/tmdb/search/multi?query=<titulo>",
+    "https://driftly.live/api/stream/resolve?type=<movie|tv>&id=<tmdbId>&season=<s>&episode=<e>&title=<titulo>"
+  ],
+  "notes": "Endpoints reais confirmados no bundle Vite/React. /api/tmdb/search/multi?query=The Matrix devolve resultados TMDB (id 603) e /api/stream/resolve com cabecalho X-Driftly:1 devolve array de fontes mp4 (bcdn.hakunaymatata.com) e HLS (.m3u8) com qualidades 1080p/720p/480p/360p. Testado tambem para tv/1396 temporada 1 episodio 1.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "formats": ["m3u8", "mp4"]
 }

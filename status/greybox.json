@@ -1,12 +1,21 @@
 {
   "id": "greybox",
   "site": "GreyBox",
-  "status": "unverified",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["greyboxtv.duckdns.org"],
-  "endpoints": ["GET /movie/watch/<tmdbId> (embedUrl para vidoraplayer.duckdns.org)"],
-  "notes": "Embed externo identificado, mas o player nao respondeu HLS no ambiente de teste; provider tenta extrair embed e devolve [] se falhar.",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:49:56Z",
+  "domainsTestados": [
+    "greyboxtv.duckdns.org",
+    "vidoraplayer.duckdns.org"
+  ],
+  "endpoints": [
+    "https://greyboxtv.duckdns.org/search?q=<titulo>",
+    "https://greyboxtv.duckdns.org/movie/watch/<tmdbId>",
+    "https://greyboxtv.duckdns.org/tv/watch/<tmdbId>/<season>/<episode>",
+    "https://vidoraplayer.duckdns.org/embed/movie/<tmdbId>",
+    "https://vidoraplayer.duckdns.org/embed/tv/<tmdbId>/<season>/<episode>"
+  ],
+  "notes": "Busca SSR observada: /search?q=matrix devolve cartoes <a class=\"gxsp-card\" href=\"/movie/603\"> com titulo. A pagina /movie/watch/603 responde 200 e contem embedUrl=https://vidoraplayer.duckdns.org/embed/movie/603 (tv: /embed/tv/1396/1/1). O player externo demorou/nao respondeu ao teste direto, por isso o provider devolve a URL do player e nao um m3u8 direto.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "formats": ["embed"]
 }

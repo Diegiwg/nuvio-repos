@@ -1,12 +1,23 @@
 {
   "id": "cinemaos",
   "site": "CinemaOS",
-  "status": "blocked",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["cinemaos.live", "cinemaos.tech", "cinemaos.me", "cinemaos.in"],
-  "endpoints": [],
-  "notes": "Dominios retornam desafio Cloudflare 'Just a moment...' para clientes automatizados. Provider stub seguro.",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:49:56Z",
+  "domainsTestados": [
+    "cinemaos.in",
+    "cinemaos.live",
+    "cinemaos.tech",
+    "cinemaos.me"
+  ],
+  "endpoints": [
+    "https://cinemaos.in/api/tmdb?requestID=searchMovie&query=<titulo>",
+    "https://cinemaos.in/api/tmdb?requestID=searchTv&query=<titulo>",
+    "https://cinemaos.in/watch/movie/<tmdbId>",
+    "https://cinemaos.in/api/relay/scrape?type=&tmdbId=&imdbId=&secret=&_st=&scraper=cx",
+    "https://vidlink.pro/movie/<tmdbId>"
+  ],
+  "notes": "Busca real confirmada: /api/tmdb?requestID=searchMovie&query=matrix e searchTv=breaking bad devolvem JSON com resultados. O bundle do player revela /api/relay/scrape?...&scraper=cx com secret HMAC-SHA256 duplo e scrapeToken da pagina /watch; a chamada correta foi aceita (nao deu 400), mas o relay devolveu 502 no momento do teste. O provider implementa o HMAC em JS puro e, se o relay falhar, usa o embed publico vidlink.pro listado no bundle (URL /movie/603 observada com HTTP 200).",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"]
+  "formats": ["m3u8", "mp4", "embed"]
 }

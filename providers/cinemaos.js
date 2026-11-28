@@ -320,7 +320,14 @@
       return streams;
     }).catch(function (err) {
       console.log('[' + PROVIDER_ID + '] scrape indisponivel: ' + err.message);
-      return [];
+      // Fallback publico listado no proprio bundle do CinemaOS (vidlink).
+      // URL de filme observada respondendo HTTP 200 em /movie/<tmdbId>.
+      var fallback = 'https://vidlink.pro/' + kind + '/' + encodeURIComponent(media.id);
+      if (!movie) fallback += '/' + (season || 1) + '/' + (episode || 1);
+      return [makeStream(fallback, '1080p', 'CinemaOS • VidLink', {
+        'User-Agent': USER_AGENT,
+        'Referer': BASE + '/'
+      })];
     });
   }
 

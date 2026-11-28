@@ -1,12 +1,22 @@
 {
   "id": "kaizoku",
   "site": "Kaizoku",
-  "status": "stub",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["kaizoku.site"],
-  "endpoints": [],
-  "notes": "Site responde 200, mas nenhum endpoint de busca/stream foi identificado. Provider stub que retorna [].",
+  "status": "verified",
+  "checkedAt": "2026-11-28T22:49:56Z",
+  "domainsTestados": [
+    "kaizoku.site",
+    "api.kaizoku.site",
+    "movies.kaizoku.site"
+  ],
+  "endpoints": [
+    "https://api.kaizoku.site/api/catalog/search?q=<titulo>",
+    "https://api.kaizoku.site/api/catalog/movie/<tmdbId>",
+    "https://api.kaizoku.site/api/catalog/tv/<tmdbId>",
+    "https://api.kaizoku.site/api/catalog/torrents?kind=<movie|tv>&id=<tmdbId>",
+    "https://movies.kaizoku.site/watch/movie/<tmdbId>"
+  ],
+  "notes": "Busca real confirmada: /api/catalog/search?q=The Matrix devolve 20 resultados com catalog=tmdb; /api/catalog/movie/603 e /api/catalog/tv/1396 devolvem detalhes; /api/catalog/torrents?kind=movie&id=603 devolve 266 torrents (links magnet). Como o Nuvio aceita apenas URLs http(s), o provider usa a pagina de player movies.kaizoku.site/watch/movie/<id> (observada com HTTP 200) quando ha torrents disponiveis.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"]
+  "formats": ["embed", "magnet"]
 }

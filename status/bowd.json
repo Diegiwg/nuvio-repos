@@ -1,12 +1,22 @@
 {
   "id": "bowd",
   "site": "Bowd",
-  "status": "stub",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["bowdtv.com"],
-  "endpoints": [],
-  "notes": "Site responde 200, mas nenhuma API de busca/stream foi identificada. Provider stub que retorna [].",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T22:49:56Z",
+  "domainsTestados": [
+    "bowdtv.com",
+    "api.bowdtv.com",
+    "auth.bowdtv.com"
+  ],
+  "endpoints": [
+    "POST https://auth.bowdtv.com/api/auth/anonymous/token",
+    "https://api.bowdtv.com/api/v1/vod/playable",
+    "https://api.bowdtv.com/api/v1/catalog/home",
+    "https://api.bowdtv.com/search/multi?query=<titulo>&page=1&include_adult=false",
+    "https://api.bowdtv.com/api/v1/vod/<movie|tv>/<tmdbId>/streams?sa=<season>&epi=<episode>"
+  ],
+  "notes": "Endpoints reais encontrados no bundle Expo Web. O token anonimo e emitido e /api/v1/vod/playable responde com dados, mas /search/multi e /api/v1/vod/<kind>/<id>/streams respondem 403 ACCOUNT_REQUIRED (escopo apenas catalog). Sem conta nao foi possivel observar nenhum stream; o provider usa token de usuario se disponivel e retorna [] caso contrario.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"]
+  "formats": []
 }

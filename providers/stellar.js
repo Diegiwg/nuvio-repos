@@ -141,13 +141,17 @@
   // ------------------------------------------------------------------
   // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
   // ------------------------------------------------------------------
+  // TODO: o site protege /api/tmdb, /api/ui/session e /api/ui/playback com
+  // Cloudflare Turnstile (403 TURNSTILE_REQUIRED). A pagina de watch injeta um
+  // bootstrap que exige Worker + desafio PoW para obter o token de stream.
+  // Sem navegador com Turnstile resolvido nao ha como buscar midia ou sources.
   function findMedia(title, mediaType) {
-    console.log('[' + PROVIDER_ID + '] findMedia nao implementado');
+    console.log('[' + PROVIDER_ID + '] bloqueado por Turnstile');
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    console.log('[' + PROVIDER_ID + '] getPlayableStreams nao implementado');
+    console.log('[' + PROVIDER_ID + '] requer token de playback (Turnstile/PoW)');
     return Promise.resolve([]);
   }
 
