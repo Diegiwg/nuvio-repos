@@ -1,15 +1,15 @@
 /**
- * Provider dedicado para o Nuvio TV — MeowTV (meowtv.ru).
+ * Dedicated provider for Nuvio TV — MeowTV (meowtv.ru).
  *
- * Endpoints reais observados no bundle /assets/index-fr7_11sT.js:
+ * Real endpoints observed no bundle /assets/index-fr7_11sT.js:
  *   POST https://api.meowtv.ru/streams/ticket   -> { ticket }
  *   GET  https://api.meowtv.ru/streams/movie/{tmdbId}?s=acme&list=1
  *   GET  https://api.meowtv.ru/streams/tv/{tmdbId}/{season}/{episode}?s=acme&list=1
- *        (header x-stream-ticket; ticket de uso unico)
+ *        (x-stream-ticket header; single-use ticket)
  *
- * O endpoint de streams responde {n,d}: payload cifrado que o site abre com
- * um modulo WASM ofuscado carregado de /assets/s-*.js. Quando o site voltar a
- * entregar URLs diretas (campos url/streams), elas sao normalizadas abaixo.
+ * The streams endpoint responds with {n,d}: an encrypted payload that the site opens with
+ * an obfuscated WASM module loaded from /assets/s-*.js. When the site starts delivering
+ * direct URLs again (url/streams fields), they are normalized below.
  */
 (function () {
   'use strict';
@@ -34,7 +34,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -138,7 +138,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var wantedType = String(mediaType).toLowerCase().indexOf('tv') !== -1 ? 'tv' : 'movie';
@@ -189,7 +189,7 @@
       headers: { 'Content-Type': 'application/json', 'Origin': BASE }
     }).then(function (ticketData) {
       var ticket = ticketData && ticketData.ticket;
-      if (!ticket) throw new Error('sem ticket de stream');
+      if (!ticket) throw new Error('no stream ticket');
       return httpJson(API + path, {
         headers: { 'x-stream-ticket': ticket, 'Origin': BASE }
       });
@@ -209,10 +209,10 @@
         streams.push(makeStream(row.url, row.quality || row.label || '',
           row.language || row.label || PROVIDER_NAME, headers));
       }
-      // TODO: resposta {n,d} e cifrada pelo modulo WASM ofuscado do site
-      // (/assets/s-k0..s-k3 + s-p). Sem esse deobfuscator nao ha URL direta.
+      // TODO: the {n,d} response is encrypted by the site's obfuscated WASM module
+      // (/assets/s-k0..s-k3 + s-p). Without this deobfuscator there is no direct URL.
       if (data && data.d && !streams.length) {
-        console.log('[meowtv] payload cifrado recebido; deobfuscator WASM pendente');
+        console.log('[meowtv] encrypted payload received; WASM deobfuscator pending');
       }
       return streams;
     }).catch(function (err) {
@@ -224,9 +224,9 @@
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

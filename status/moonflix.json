@@ -5,7 +5,7 @@
   "checkedAt": "2026-11-28T00:00:00Z",
   "domainsTestados": ["moonflix.website", "player.moonflix.website"],
   "endpoints": ["GET https://vidb-02at.onrender.com/api/stream?tmdb=<id>&type=movie", "GET ...&s=<season>&e=<episode>"],
-  "notes": "Teste real retornou disponibilidade e sources HLS diretas; busca via TMDB.",
+  "notes": "A real test returned availability and direct HLS sources; search via TMDB.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]

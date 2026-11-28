@@ -1,15 +1,15 @@
 /**
- * Provider dedicated do Nuvio TV — Koddo (https://koddo.to).
+ * Dedicated Nuvio TV provider — Koddo (https://koddo.to).
  *
- * Endpoint REAL confirmado (bundle /_next/static/chunks/356gdrapsnebs.js):
+ * REAL endpoint confirmed (bundle /_next/static/chunks/356gdrapsnebs.js):
  *   GET /v1/search/<query>?lang=en -> { query, results: [{ id, kind, name, ... }] }
- *   GET /v1/movies/<id>?lang=en    -> metadados (inclui embed_ref)
- *   GET /v1/series/<id>/season/<n>?lang=en -> episodios
+ *   GET /v1/movies/<id>?lang=en    -> metadata (includes embed_ref)
+ *   GET /v1/series/<id>/season/<n>?lang=en -> episodes
  *
- * O player monta embeds externos (vidsrc.sh, vidlink.pro, vidnest.fun, ...) e
- * passa por /api/player-gate/verify; nao foi observado endpoint de stream
- * direto aberto. getPlayableStreams devolve [] com TODO seguro.
- * Sem async/await, optional chaining ou spread. Sempre resolve com array.
+ * The player builds external embeds (vidsrc.sh, vidlink.pro, vidnest.fun, ...) and
+ * goes through /api/player-gate/verify; no open direct stream endpoint was
+ * observed. getPlayableStreams returns [] with a safe TODO.
+ * No async/await, optional chaining, or spread. Always resolves with an array.
  */
 (function () {
   'use strict';
@@ -33,7 +33,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -137,7 +137,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var url = BASE + '/v1/search/' + encodeURIComponent(String(title || '')) + '?lang=en';
@@ -155,22 +155,22 @@
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: o player do Koddo usa /api/player-gate/verify (Turnstile) e embeds
-    // externos montados no cliente (/vidsrc.sh/embed/movie/<tmdbId>,
-    // /vidlink.pro/movie/<tmdbId>, etc.) sem endpoint de fonte direta publico.
-    // Quando algum endpoint de playback for confirmado, usar makeStream aqui.
-    console.log('[' + PROVIDER_ID + '] player sem endpoint publico confirmado');
+    // TODO: Koddo's player uses /api/player-gate/verify (Turnstile) and embeds
+    // built client-side (/vidsrc.sh/embed/movie/<tmdbId>,
+    // /vidlink.pro/movie/<tmdbId>, etc.) with no public direct sources endpoint.
+    // Once a playback endpoint is confirmed, use makeStream here.
+    console.log('[' + PROVIDER_ID + '] player with no confirmed public endpoint');
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

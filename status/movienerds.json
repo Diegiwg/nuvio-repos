@@ -11,11 +11,11 @@
     "api.themoviedb.org"
   ],
   "endpoints": [
-    "GET https://api.themoviedb.org/3/search/multi?api_key={key}&query={title} (chave observada no bundle)",
+    "GET https://api.themoviedb.org/3/search/multi?api_key={key}&query={title} (key observed in the bundle)",
     "GET https://api.movienerds.online/api/stream?tmdbId={id}&type=movie|tv&title={title}&season={s}&episode={e}&language=en",
     "GET https://api.movienerds.online/api/stream/subtitles?tmdbId={id}&type=movie|tv"
   ],
-  "notes": "SPA; /api/stream exige headers x-client-app=movienerds e x-app-key=mn_sec_2026_stream_auth (observados no JS). Teste ao vivo: 200 com 11 sources, activeSource e 25 legendas. /api/search sem esses headers respondeu 403; a busca usa TMDB direto com a chave do bundle. Sem tmdbId a API responde 400, por isso findMedia resolved via TMDB.",
+  "notes": "SPA; /api/stream requires x-client-app=movienerds and x-app-key=mn_sec_2026_stream_auth headers (observed in the JS). Live test: 200 with 11 sources, activeSource, and 25 subtitles. /api/search without these headers responded with 403; search uses TMDB directly with the key from the bundle. Without a tmdbId the API responds with 400, so findMedia resolves via TMDB.",
   "version": 1,
   "supportedTypes": [
     "movie",

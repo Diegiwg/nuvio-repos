@@ -1,15 +1,15 @@
 /**
- * Lightflix (lightflix.app) — provider STUB.
+ * Lightflix (lightflix.app) — STUB provider.
  *
- * Site Next.js acessivel. Rota /en/search?q= existe (SearchAction no JSON-LD),
- * mas renderiza os resultados no cliente ("Loading search results"). O unico
- * endpoint de dados encontrado nos chunks e /api/tmdb, protegido por
- * /api/browser-verification (Turnstile). O link "API" do cabecalho aponta
- * para velarium.cc, inalcancavel a partir deste ambiente. Nenhum endpoint
- * publico de busca/player respondendo com dados foi confirmado.
+ * Accessible Next.js site. The /en/search?q= route exists (SearchAction in JSON-LD),
+ * but renders results client-side ("Loading search results"). The only
+ * data endpoint found in the chunks is /api/tmdb, protected by
+ * /api/browser-verification (Turnstile). The "API" link in the header points
+ * to velarium.cc, unreachable from this environment. No public
+ * search/player endpoint responding with data was confirmed.
  *
- * TODO: descobrir como o cliente obtem os resultados (token de verificacao)
- * e a rota que devolve as fontes de reprodução, depois implementar abaixo.
+ * TODO: discover how the client obtains results (verification token)
+ * and the route that returns playback sources, then implement below.
  */
 (function () {
   'use strict';
@@ -33,7 +33,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -137,26 +137,26 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — STUB (API protegida por verificacao do navegador)
+  // SITE-SPECIFIC — STUB (API protected by browser verification)
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    // TODO: encontrar o mecanismo de busca real do cliente (verificacao Turnstile).
+    // TODO: find the client's real search mechanism (Turnstile verification).
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: encontrar a rota que devolve as fontes de reprodução.
+    // TODO: find the route that returns playback sources.
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

@@ -5,7 +5,7 @@
   "checkedAt": "2026-11-28T00:00:00Z",
   "domainsTestados": ["lightflix.app", "afterdusk.app"],
   "endpoints": [],
-  "notes": "SPA Vite protegida por verificacao Turnstile; busca e fontes nao confirmadas sem navegador. Provider stub que retorna [].",
+  "notes": "Vite SPA protected by Turnstile verification; search and sources unconfirmed without a browser. Stub provider that returns [].",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8", "mp4"]

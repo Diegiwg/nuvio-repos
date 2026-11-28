@@ -8,9 +8,9 @@
     "POST https://api.meowtv.ru/streams/ticket",
     "GET https://api.meowtv.ru/streams/movie/{tmdbId}?s=acme&list=1",
     "GET https://api.meowtv.ru/streams/tv/{tmdbId}/{season}/{episode}?s=acme&list=1",
-    "GET https://api.themoviedb.org/3/search/multi (usado pelo site no bundle)"
+    "GET https://api.themoviedb.org/3/search/multi (used by the site in the bundle)"
   ],
-  "notes": "Ticket POST respondeu {ticket}; GET /streams/movie/27205?s=acme&list=1 e /streams/tv/1396/1/1 responderam 200 com payload cifrado {n,d}, exigindo header x-stream-ticket de uso unico. Sem ticket: 401 'Missing ticket'. URLs diretas ainda nao sao devolvidas: o site descriptografa {n,d} com modulo WASM ofuscado (/assets/s-k0..s-k3 + s-p). Provider implementa busca e requisicao reais e normaliza URLs diretas se o payload mudar; deobfuscator WASM fica como TODO.",
+  "notes": "The ticket POST responded with {ticket}; GET /streams/movie/27205?s=acme&list=1 and /streams/tv/1396/1/1 responded with 200 with an encrypted {n,d} payload, requiring a single-use x-stream-ticket header. Without a ticket: 401 'Missing ticket'. Direct URLs are not returned yet: the site decrypts {n,d} with an obfuscated WASM module (/assets/s-k0..s-k3 + s-p). The provider implements real search and requests and normalizes direct URLs if the payload changes; the WASM deobfuscator remains a TODO.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8", "mp4"]

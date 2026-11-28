@@ -1,17 +1,17 @@
 /**
- * MODELO de provider dedicado para o Nuvio TV.
+ * TEMPLATE for a dedicated provider for Nuvio TV.
  *
- * Copie este arquivo para providers/<id>.js e implemente APENAS as duas
- * funcoes marcadas com "ESPECIFICO DO SITE":
+ * Copy this file to providers/<id>.js and implement ONLY the two
+ * functions marked with "SITE-SPECIFIC":
  *
  *   findMedia(title, mediaType) -> Promise<{ id, title } | null>
- *       id pode ser URL, slug, session etc. — o que o site usar.
+ *       id can be a URL, slug, session, etc. — whatever the site uses.
  *
  *   getPlayableStreams(media, mediaType, season, episode)
  *       -> Promise<Array<{ name, title, url, quality, headers?, format? }>>
  *
- * Regras: sem async/await, sem optional chaining, sem spread. O provider
- * sempre resolve com um array (nunca rejeita). Use as helpers abaixo.
+ * Rules: no async/await, no optional chaining, no spread. The provider
+ * always resolves with an array (never rejects). Use the helpers below.
  */
 (function () {
   'use strict';
@@ -37,7 +37,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -141,10 +141,10 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
+  // SITE-SPECIFIC — implement in the provider copied from this template.
   // ------------------------------------------------------------------
-  // API REAL observada no bundle do Kofi (tmdb-*.js):
-  // GET https://api.themoviedb.org/3/search/multi?query=<titulo>&api_key=<chave>&include_adult=false
+  // REAL API observed in the Kofi bundle (tmdb-*.js):
+  // GET https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key>&include_adult=false
   function findMedia(title, mediaType) {
     var url = TMDB + '/search/multi?query=' + encodeURIComponent(title) +
       '&api_key=' + KOFI_TMDB_KEY + '&include_adult=false';
@@ -163,24 +163,24 @@
     }).catch(function () { return null; });
   }
 
-  // TODO: as fontes de reproducao do Kofi vem de um backend Convex
-  // (VITE_CONVEX_URL = https://ceaseless-dragon-567.convex.cloud) e o modulo
-  // /assets/watch._id-*.js recebe "sources" (array com "urls") via loader do
-  // React Router. O nome/argumentos da query Convex que devolve essas urls
-  // nao foi identificado sem autenticacao. Quando descoberto, chamar a query
-  // e converter cada url com makeStream. Nao inventar endpoints.
+  // TODO: Kofi's playback sources come from a Convex backend
+  // (VITE_CONVEX_URL = https://ceaseless-dragon-567.convex.cloud) and the
+  // /assets/watch._id-*.js module receives "sources" (array with "urls") via the
+  // React Router loader. The name/arguments of the Convex query returning these URLs
+  // were not identified without authentication. Once discovered, call the query
+  // and convert each URL with makeStream. Do not invent endpoints.
   function getPlayableStreams(media, mediaType, season, episode) {
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

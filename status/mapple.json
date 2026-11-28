@@ -8,11 +8,11 @@
     "mapple.uk"
   ],
   "endpoints": [
-    "POST https://mapple.fun/api/ui/session (bootstrap de token, observado no HTML)",
-    "POST https://mapple.fun/api/encrypt (observado no chunk, exige endpoint/token)",
-    "POST https://mapple.fun/api/media-session (observado no chunk, exige token)"
+    "POST https://mapple.fun/api/ui/session (token bootstrap, observed in HTML)",
+    "POST https://mapple.fun/api/encrypt (observed in chunk, requires endpoint/token)",
+    "POST https://mapple.fun/api/media-session (observed in chunk, requires token)"
   ],
-  "notes": "Site acessivel (Next.js, paginas /watch/movie/{id} server-rendered). A API de streams e protegida por tokens e criptografia no cliente; nenhum HLS direto observado. Provider e stub seguro que retorna [].",
+  "notes": "Accessible site (Next.js, /watch/movie/{id} pages are server-rendered). The streams API is protected by client-side tokens and encryption; no direct HLS was observed. The provider is a safe stub that returns [].",
   "version": 1,
   "supportedTypes": [
     "movie",

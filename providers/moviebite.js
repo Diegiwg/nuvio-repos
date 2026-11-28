@@ -1,15 +1,15 @@
 /**
- * Provider dedicated do Nuvio TV — MovieBite (https://moviebite.org).
+ * Dedicated Nuvio TV provider — MovieBite (https://moviebite.org).
  *
- * Endpoints reais observados nos bundles:
- *   GET https://api.themoviedb.org/3/search/multi?api_key=<chave do site>&query=...
+ * Real endpoints observed in the bundles:
+ *   GET https://api.themoviedb.org/3/search/multi?api_key=<site key>&query=...
  *   GET /api/watch?id=<tmdbId>&tmdbId=<tmdbId>&type=movie|tv&season=&episode=&ep=&mode=fast&expand=0&sv=19
- *       cabecalho X-MovieBite-Client: 1; resposta { success, results: { streams, servers } }
- *   GET https://api.wecollege.net/seed?mediaId=<tmdbId> (fallback, criptografado)
+ *       X-MovieBite-Client header: 1; response { success, results: { streams, servers } }
+ *   GET https://api.wecollege.net/seed?mediaId=<tmdbId> (fallback, encrypted)
  *
- * O /api/watch respondeu 200 com JSON, mas streams vazios no momento da
- * verificacao ("all vidy cities down"). Por isso o status e unverified.
- * Sem async/await, optional chaining ou spread. Sempre resolve com array.
+ * /api/watch responded with 200 with JSON, but with empty streams at the time of
+ * verification ("all vidy cities down"). Therefore the status is unverified.
+ * No async/await, optional chaining, or spread. Always resolves with an array.
  */
 (function () {
   'use strict';
@@ -35,7 +35,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -139,7 +139,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
@@ -201,21 +201,21 @@
         streams.push(makeStream(url, row.quality || row.label || '',
           row.label || row.name || row.serverName || ''));
       }
-      // TODO: quando /api/watch devolver streams vazios, o site usa as APIs
-      // api.wecollege.net / api.speedracelight.com (/seed + /sources) com
-      // payload RC4/XOR; implementar a decryptagem se esses servicos voltarem.
+      // TODO: when /api/watch returns empty streams, the site uses the APIs
+      // api.wecollege.net / api.speedracelight.com (/seed + /sources) with
+      // RC4/XOR payload; implement decryption if those services come back.
       return streams;
     }).catch(function () { return []; });
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

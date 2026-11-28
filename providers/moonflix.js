@@ -1,13 +1,13 @@
 /**
- * Provider dedicated do Nuvio TV — Moonflix (https://moonflix.website).
+ * Dedicated Nuvio TV provider — Moonflix (https://moonflix.website).
  *
- * Endpoints reais observados no bundle do player (player.moonflix.website):
+ * Real endpoints observed in the player bundle (player.moonflix.website):
  *   GET https://api.themoviedb.org/3/search/multi?api_key=...&query=...&page=1
  *   GET https://vidb-02at.onrender.com/api/stream?tmdb=<id>&type=movie
  *   GET https://vidb-02at.onrender.com/api/stream?tmdb=<id>&s=<season>&e=<episode>
  *
- * Resposta: { available: true, sources: [{ url, quality }], m3u8_path, _base }.
- * Sem async/await, optional chaining ou spread. Sempre resolve com array.
+ * Response: { available: true, sources: [{ url, quality }], m3u8_path, _base }.
+ * No async/await, optional chaining, or spread. Always resolves with an array.
  */
 (function () {
   'use strict';
@@ -34,7 +34,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -138,12 +138,12 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    // IDs TMDB numericos passam direto; otherwise busca no TMDB (a mesma
-    // chave usada pelo frontend moonflix.website).
+    // Numeric TMDB IDs pass through; otherwise search TMDB (using the same
+    // key used by the moonflix.website front end).
     if (/^\d+$/.test(String(title))) {
       return Promise.resolve({ id: String(title), title: String(title) });
     }
@@ -198,13 +198,13 @@
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

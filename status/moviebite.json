@@ -6,13 +6,13 @@
   "domainsTestados": ["moviebite.org", "api.themoviedb.org", "api.wecollege.net", "api.speedracelight.com"],
   "endpoints": [
     "https://moviebite.org/ (200)",
-    "https://moviebite.org/explore?q=matrix (200, HTML da SPA)",
-    "https://api.themoviedb.org/3/search/multi?api_key=d9fa6f599339d23ed1f9c0070105b8dc&query=matrix&page=1 (200, 126 resultados)",
-    "https://moviebite.org/api/watch?id=603&tmdbId=603&type=movie&mediaType=movie&ep=1&episode=1&mode=fast&expand=0&sv=19 (200 com cookies + X-MovieBite-Client:1; {success:true,results:{streams:[]}})",
+    "https://moviebite.org/explore?q=matrix (200, SPA HTML)",
+    "https://api.themoviedb.org/3/search/multi?api_key=d9fa6f599339d23ed1f9c0070105b8dc&query=matrix&page=1 (200, 126 results)",
+    "https://moviebite.org/api/watch?id=603&tmdbId=603&type=movie&mediaType=movie&ep=1&episode=1&mode=fast&expand=0&sv=19 (200 with cookies + X-MovieBite-Client:1; {success:true,results:{streams:[]}})",
     "https://api.wecollege.net/seed?mediaId=603 (200, {seed:'...'})",
     "https://api.speedracelight.com/seed?mediaId=603 (timeout)"
   ],
-  "notes": "Busca via TMDB com chave publica do bundle confirmada. /api/watch e real e responde JSON (success:true) mas, no momento do teste, streams vazios com clientUnlock.reason='all vidy cities down'. O fallback usa /seed + /sources com payload cifrado (RC4/XOR) e nao foi confirmado com stream reproduces. Sem cookie/Origin o mesmo endpoint responde 403 Forbidden. Provider implementa busca e leitura de results.streams/servers, retornando [] enquanto nao houver fontes.",
+  "notes": "Search via TMDB with the public key from the bundle confirmed. /api/watch is real and responds with JSON (success:true) but, at test time, with empty streams and clientUnlock.reason='all vidy cities down'. The fallback uses /seed + /sources with an encrypted payload (RC4/XOR) and was not confirmed with a playable stream. Without cookies/Origin the same endpoint responds with 403 Forbidden. The provider implements search and reading results.streams/servers, returning [] while no sources are available.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8", "mp4"]

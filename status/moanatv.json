@@ -8,9 +8,9 @@
     "moanatv.lfmx.app"
   ],
   "endpoints": [
-    "GET https://lfmx.app/ -> https://moanatv.lfmx.app/ (403, HTML de desafio Cloudflare)"
+    "GET https://lfmx.app/ -> https://moanatv.lfmx.app/ (403, Cloudflare challenge HTML)"
   ],
-  "notes": "Unico dominio do site responde 403 com Cloudflare; nenhum endpoint de busca/player pode ser observado. Provider e stub seguro que retorna []. TODO: reavaliar quando o desafio for resolvido ou o site mudar de dominio.",
+  "notes": "The site's only domain responds with 403 via Cloudflare; no search/player endpoint could be observed. The provider is a safe stub that returns []. TODO: re-evaluate when the challenge is resolved or the site changes domain.",
   "version": "0.1.0",
   "supportedTypes": [],
   "formats": []

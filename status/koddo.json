@@ -5,15 +5,15 @@
   "checkedAt": "2026-11-28T23:00:00.000Z",
   "domainsTestados": ["koddo.to", "www.koddo.to", "123movieshq.click"],
   "endpoints": [
-    "https://koddo.to/ (200 apos redirect /en; reachability.json registrava 403 antigo)",
+    "https://koddo.to/ (200 after redirect to /en; reachability.json recorded an old 403)",
     "https://koddo.to/v1/search/the%20matrix?lang=en (200, {query,results:[{id,kind,name,...}]})",
-    "https://koddo.to/v1/movies/i91dp7ov?lang=en (200, metadados com embed_ref)",
-    "https://koddo.to/v1/series/16hjb32m/season/1?lang=en (200, episodios)",
-    "https://koddo.to/en/watch-movie/i91dp7ov (200, HTML com metadata SSR)",
-    "https://koddo.to/api/player-gate/verify (referenciado no chunk do player)",
-    "https://123movieshq.click/api/site-kit.js (200, script ofuscado carregado pela pagina)"
+    "https://koddo.to/v1/movies/i91dp7ov?lang=en (200, metadata with embed_ref)",
+    "https://koddo.to/v1/series/16hjb32m/season/1?lang=en (200, episodes)",
+    "https://koddo.to/en/watch-movie/i91dp7ov (200, HTML with SSR metadata)",
+    "https://koddo.to/api/player-gate/verify (referenced in the player chunk)",
+    "https://123movieshq.click/api/site-kit.js (200, obfuscated script loaded by the page)"
   ],
-  "notes": "API de busca /v1/search/<query>?lang=en confirmada com dados reais. O player e montado no cliente a partir de embeds externos (vidsrc.sh, vidlink.pro, vidnest.fun, vidfast.pro, moviesapi.to etc.) e passa por /api/player-gate/verify; nao foi observado endpoint publico que devolva HLS/MP4 direto. Provider implementa a busca real e deixa getPlayableStreams como [] com TODO. Status unverified.",
+  "notes": "The /v1/search/<query>?lang=en search API is confirmed with real data. The player is built client-side from external embeds (vidsrc.sh, vidlink.pro, vidnest.fun, vidfast.pro, moviesapi.to, etc.) and goes through /api/player-gate/verify; no public endpoint returning direct HLS/MP4 was observed. The provider implements real search and leaves getPlayableStreams as [] with a TODO. Status unverified.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []
