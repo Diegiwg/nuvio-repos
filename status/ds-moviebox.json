@@ -1,0 +1,16 @@
+{
+  "id": "ds-moviebox",
+  "site": "MovieBox",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:30:00.000Z",
+  "domainsTestados": ["movieboxonline.net", "officialmoviebox.com", "123moviesfree.club", "netnaija.film", "m2box.org", "h5-api.aoneroom.com"],
+  "endpoints": [
+    "https://h5-api.aoneroom.com/wefeed-h5api-bff/subject/search-suggest",
+    "https://h5-api.aoneroom.com/wefeed-h5api-bff/subject/search",
+    "https://h5-api.aoneroom.com/wefeed-h5api-bff/subject/play?subjectId=<id>&se=<s>&ep=<e>&detailPath=<slug>"
+  ],
+  "notes": "Site Nuxt SSR. Bundle /_nuxt/D-A_zok0.js revela POST /wefeed-h5api-bff/subject/search-suggest (devolve cabecalho x-user com JWT) e POST /subject/search com Authorization: Bearer; ambos testados com HTTP 200 e items reais (subjectId, detailPath, titulo). Player: /assets/player-*.js usa GET /subject/play?subjectId=<id>&se=&ep=&detailPath=; a rota responde 200 mas com streams=[], hls=[] e playConfig.maxResolution=480 no navegador (conteudo e liberado no app via window.lookr_navigator.mediaDetectResult2). Provider implementa busca e mapeamento das fontes, mas não ha stream reproduzivel observado na web: status unverified. Revisar se o site passar a servir streams no web.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}
