@@ -1,11 +1,11 @@
 /**
- * Gera manifest.json e data/manifest-report.json.
+ * Generates manifest.json and data/manifest-report.json.
  *
- * So entram no manifest os sites com decisao "enabled" ou "disabled". Sites
- * "off" (offline/dead) e "invalid" (provider ou status ausente/invalido) ficam
- * de fora e sao marcados no relatorio.
+ * Only sites with an "enabled" or "disabled" decision enter the manifest. Sites
+ * that are "off" (offline/dead) or "invalid" (provider or status missing/invalid)
+ * are left out and flagged in the report.
  *
- * Uso: node scripts/build-manifest.js
+ * Usage: node scripts/build-manifest.js
  */
 'use strict';
 
@@ -24,7 +24,7 @@ function buildEntry(entry) {
   const domain = site.domains.length ? site.domains[0].host : '';
   let notes = entry.reason;
   if (entry.decision === 'enabled') {
-    notes = 'verificado e online';
+    notes = 'verified and online';
   }
 
   return {
@@ -48,10 +48,10 @@ report.forEach((entry) => { counts[entry.decision] = (counts[entry.decision] || 
 
 const manifest = {
   manifestVersion: 1,
-  name: 'FMHY Stream Aggregators para Nuvio',
+  name: 'FMHY Stream Aggregators for Nuvio',
   version: '1.0.0',
-  description: 'Scrapers dedicados dos agregadores FMHY. Sites offline ou invalidos ' +
-    'sao marcados em data/manifest-report.json e deixados fora do manifest.',
+  description: 'Dedicated scrapers for FMHY aggregators. Offline or invalid sites ' +
+    'are flagged in data/manifest-report.json and left out of the manifest.',
   author: 'nuvio-stream-aggregators',
   providers: entries,
   scrapers: entries.map((entry) => Object.assign({}, entry))
@@ -68,6 +68,6 @@ fs.writeFileSync(path.join(root, 'data', 'manifest-report.json'), JSON.stringify
   sites: report
 }, null, 2) + '\n');
 
-console.log('Manifest gerado: ' + entries.length + ' entradas, ' +
-  entries.filter((entry) => entry.enabled).length + ' habilitadas, ' +
-  (counts.off || 0) + ' off, ' + (counts.invalid || 0) + ' invalidos');
+console.log('Manifest generated: ' + entries.length + ' entries, ' +
+  entries.filter((entry) => entry.enabled).length + ' enabled, ' +
+  (counts.off || 0) + ' off, ' + (counts.invalid || 0) + ' invalid');

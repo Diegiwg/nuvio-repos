@@ -1,6 +1,6 @@
 /**
- * Servidor estatico para testar o manifest no Plugin Tester do Nuvio.
- * Uso: node scripts/serve.js  (ou PORT=8080 node scripts/serve.js)
+ * Static server for testing the manifest in the Nuvio Plugin Tester.
+ * Usage: node scripts/serve.js  (or PORT=8080 node scripts/serve.js)
  */
 'use strict';
 
@@ -38,7 +38,7 @@ http.createServer((req, res) => {
     res.end(data);
   });
 }).listen(port, () => {
-  console.log('Manifest disponivel em http://localhost:' + port + '/manifest.json');
+  console.log('Manifest available at http://localhost:' + port + '/manifest.json');
   Object.keys(os.networkInterfaces()).forEach((name) => {
     (os.networkInterfaces()[name] || []).forEach((iface) => {
       if (iface.family === 'IPv4' && !iface.internal) {

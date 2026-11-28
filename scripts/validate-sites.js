@@ -1,13 +1,13 @@
 /**
- * Valida cada site do registro e decide se entra no manifest.
+ * Validates each site in the registry and decides whether it enters the manifest.
  *
- * Decisoes:
- *   enabled  - online, provider valido, status "verified"
- *   disabled - online e valido, mas status nao verificado
- *   invalid  - provider/status ausente ou invalido (fora do manifest)
- *   off      - dominio fora do ar ou status "dead" (fora do manifest)
+ * Decisions:
+ *   enabled  - online, valid provider, status "verified"
+ *   disabled - online and valid, but status not verified
+ *   invalid  - provider/status missing or invalid (left out of the manifest)
+ *   off      - domain offline or status "dead" (left out of the manifest)
  *
- * Uso: node scripts/validate-sites.js
+ * Usage: node scripts/validate-sites.js
  */
 'use strict';
 
@@ -43,20 +43,20 @@ function isOnline(site) {
 function validateProvider(site) {
   const relative = 'providers/' + site.id + '.js';
   const file = path.join(root, relative);
-  if (!fs.existsSync(file)) return { ok: false, reason: 'provider ausente' };
+  if (!fs.existsSync(file)) return { ok: false, reason: 'provider missing' };
 
   const check = cp.spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
   if (check.status !== 0) {
-    return { ok: false, reason: 'sintaxe invalida: ' + String(check.stderr || '').slice(0, 160) };
+    return { ok: false, reason: 'invalid syntax: ' + String(check.stderr || '').slice(0, 160) };
   }
 
   const source = fs.readFileSync(file, 'utf8');
   const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
   if (/\basync\s+function\b/.test(code) || /\bawait\b/.test(code)) {
-    return { ok: false, reason: 'async/await nao suportado por Hermes' };
+    return { ok: false, reason: 'async/await not supported by Hermes' };
   }
   if (/\?\./.test(code) || /REPLACE_ME/.test(code)) {
-    return { ok: false, reason: 'optional chaining ou template nao preenchido' };
+    return { ok: false, reason: 'optional chaining or unfilled template' };
   }
 
   try {
@@ -64,25 +64,25 @@ function validateProvider(site) {
     delete require.cache[resolved];
     const api = require(file);
     if (!api || typeof api.getStreams !== 'function') {
-      return { ok: false, reason: 'getStreams nao exportado' };
+      return { ok: false, reason: 'getStreams not exported' };
     }
   } catch (err) {
-    return { ok: false, reason: 'falha ao carregar: ' + err.message.slice(0, 160) };
+    return { ok: false, reason: 'failed to load: ' + err.message.slice(0, 160) };
   }
 
-  return { ok: true, relative, reason: 'provider valido' };
+  return { ok: true, relative, reason: 'valid provider' };
 }
 
 function validateStatus(site) {
   const status = readJson(path.join(root, 'status', site.id + '.json'));
-  if (!status) return { ok: false, status: 'pending', reason: 'status ausente ou invalido' };
+  if (!status) return { ok: false, status: 'pending', reason: 'status missing or invalid' };
   if (ALLOWED_STATUS.indexOf(status.status) === -1) {
-    return { ok: false, status: status.status, reason: 'status desconhecido: ' + status.status };
+    return { ok: false, status: status.status, reason: 'unknown status: ' + status.status };
   }
   if (typeof status.notes !== 'string' || !status.notes.trim()) {
-    return { ok: false, status: status.status, reason: 'notes obrigatorio ausente' };
+    return { ok: false, status: status.status, reason: 'required notes missing' };
   }
-  return { ok: true, status: status.status, notes: status.notes, data: status, reason: 'status valido' };
+  return { ok: true, status: status.status, notes: status.notes, data: status, reason: 'valid status' };
 }
 
 function decide(site) {
@@ -95,14 +95,14 @@ function decide(site) {
 
   if (!online || status.status === 'dead') {
     decision = 'off';
-    reason = !online ? 'nenhum dominio respondeu (offline)' : 'status dead';
+    reason = !online ? 'no domain responded (offline)' : 'dead status';
   } else if (!provider.ok || !status.ok) {
     decision = 'invalid';
     reason = [!provider.ok ? provider.reason : '', !status.ok ? status.reason : '']
       .filter(Boolean).join('; ');
   } else if (status.status === 'verified') {
     decision = 'enabled';
-    reason = 'verificado, online e provider valido';
+    reason = 'verified, online, and valid provider';
   } else {
     decision = 'disabled';
     reason = status.status + ': ' + status.notes;
@@ -131,7 +131,7 @@ if (require.main === module) {
   const report = validateAll();
   const counts = {};
   report.forEach((entry) => { counts[entry.decision] = (counts[entry.decision] || 0) + 1; });
-  console.log('Validacao: ' + registry.sites.length + ' sites ' + JSON.stringify(counts));
+  console.log('Validation: ' + registry.sites.length + ' sites ' + JSON.stringify(counts));
   report.filter((entry) => entry.decision === 'off' || entry.decision === 'invalid')
     .forEach((entry) => console.log('  ' + entry.decision.toUpperCase() + ' ' + entry.id + ' — ' + entry.reason));
 }

@@ -18,10 +18,10 @@ jobs:
         with:
           node-version: 20
 
-      - name: Configurar git
+      - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Validar sites, gerar manifest e publicar
+      - name: Validate sites, generate manifest, and publish
         run: node scripts/auto-manifest.js --refresh --push

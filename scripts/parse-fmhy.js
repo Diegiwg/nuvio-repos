@@ -1,7 +1,7 @@
 /**
- * Extrai os servicos das secoes "Stream Aggregators" e "Dedicated Server" do FMHY
- * para data/sites.json.
- * Uso: node scripts/parse-fmhy.js [/caminho/para/video.html]
+ * Extracts services from the FMHY "Stream Aggregators" and "Dedicated Server"
+ * sections into data/sites.json.
+ * Usage: node scripts/parse-fmhy.js [/path/to/video.html]
  */
 'use strict';
 
@@ -37,7 +37,7 @@ function slug(value) {
 
 function parse(html, sectionId, prefix, sectionName) {
   const start = html.indexOf('id="' + sectionId + '"');
-  if (start === -1) throw new Error('Secao ' + sectionId + ' nao encontrada');
+  if (start === -1) throw new Error('Section ' + sectionId + ' not found');
 
   const after = html.slice(start);
   const nextHeading = after.slice(1).match(/id="[a-z0-9-]+"/);
@@ -88,7 +88,7 @@ function parse(html, sectionId, prefix, sectionName) {
     });
   });
 
-  // A FMHY repete alguns servicos em linhas diferentes: unir dominios.
+  // FMHY repeats some services on different lines: merge their domains.
   const merged = [];
   sites.forEach((site) => {
     const existing = merged.find((entry) => entry.id === site.id);
@@ -118,11 +118,11 @@ fs.writeFileSync(output, JSON.stringify({
   sites
 }, null, 2) + '\n');
 
-console.log('Servicos extraidos:', sites.length);
-console.log('Dominios:', sites.reduce((sum, site) => sum + site.domains.length, 0));
+console.log('Services extracted:', sites.length);
+console.log('Domains:', sites.reduce((sum, site) => sum + site.domains.length, 0));
 sections.forEach((section) => {
   const found = sites.filter((site) => site.section === section.name);
-  console.log('  ' + section.name + ': ' + found.length + ' servicos, ' +
-    found.reduce((sum, site) => sum + site.domains.length, 0) + ' dominios');
+  console.log('  ' + section.name + ': ' + found.length + ' services, ' +
+    found.reduce((sum, site) => sum + site.domains.length, 0) + ' domains');
 });
-console.log('Arquivo:', output);
+console.log('File:', output);

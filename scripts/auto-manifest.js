@@ -1,11 +1,11 @@
 /**
- * Processo automatico: valida sites, gera manifest + relatorio e commita.
+ * Automatic process: validates sites, generates manifest + report, and commits.
  *
- * Uso:
- *   node scripts/auto-manifest.js            # valida, gera e commita
- *   node scripts/auto-manifest.js --refresh  # atualiza reachability antes
- *   node scripts/auto-manifest.js --push     # faz push depois do commit
- *   node scripts/auto-manifest.js --dry-run  # nao commita
+ * Usage:
+ *   node scripts/auto-manifest.js            # validate, generate, and commit
+ *   node scripts/auto-manifest.js --refresh  # refresh reachability first
+ *   node scripts/auto-manifest.js --push     # push after the commit
+ *   node scripts/auto-manifest.js --dry-run  # do not commit
  */
 'use strict';
 
@@ -28,7 +28,7 @@ function run(file, argsList) {
   if (result.stdout) process.stdout.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);
   if (result.status !== 0 && file !== 'test/project.test.js') {
-    throw new Error(file + ' falhou com codigo ' + result.status);
+    throw new Error(file + ' failed with code ' + result.status);
   }
   return result;
 }
@@ -36,7 +36,7 @@ function run(file, argsList) {
 function git(argsList) {
   const result = cp.spawnSync('git', ['-C', root].concat(argsList), { encoding: 'utf8' });
   if (result.status !== 0) {
-    throw new Error('git ' + argsList.join(' ') + ' falhou: ' + String(result.stderr || '').slice(0, 200));
+    throw new Error('git ' + argsList.join(' ') + ' failed: ' + String(result.stderr || '').slice(0, 200));
   }
   return String(result.stdout || '').trim();
 }
@@ -44,31 +44,31 @@ function git(argsList) {
 console.log('=== auto-manifest ===');
 
 if (refresh) {
-  console.log('\n[1/4] Atualizando reachability...');
+  console.log('\n[1/4] Refreshing reachability...');
   run('scripts/check-domains.js');
 } else {
-  console.log('\n[1/4] Reachability existente (use --refresh para atualizar)');
+  console.log('\n[1/4] Existing reachability (use --refresh to update)');
 }
 
-console.log('\n[2/4] Validando sites e gerando manifest...');
+console.log('\n[2/4] Validating sites and generating manifest...');
 run('scripts/build-manifest.js');
 
-console.log('\n[3/4] Rodando validacao estrutural...');
+console.log('\n[3/4] Running structural validation...');
 const tests = run('test/project.test.js');
 if (tests.status !== 0) {
-  console.log('Observacao: teste estrutural apontou pendencias; o manifest gerado ' +
-    'ja exclui sites off/invalidos.');
+  console.log('Note: the structural test reported pending issues; the generated manifest ' +
+    'already excludes off/invalid sites.');
 }
 
 if (dryRun) {
-  console.log('\n[4/4] Dry-run: nenhum commit realizado.');
+  console.log('\n[4/4] Dry-run: no commit was made.');
   process.exit(0);
 }
 
-console.log('\n[4/4] Commitando manifest e relatorio...');
+console.log('\n[4/4] Committing manifest and report...');
 const changed = git(['status', '--porcelain', '--', 'manifest.json', 'data/manifest-report.json']);
 if (!changed) {
-  console.log('Nenhuma mudanca no manifest ou relatorio.');
+  console.log('No changes to the manifest or report.');
   process.exit(0);
 }
 
@@ -79,9 +79,9 @@ const message = 'chore: auto-manifest (enabled ' + report.enabled + ', off ' +
 
 git(['add', 'manifest.json', 'data/manifest-report.json']);
 git(['commit', '-m', message]);
-console.log('Commit criado: ' + message);
+console.log('Commit created: ' + message);
 
 if (push) {
   git(['push']);
-  console.log('Push realizado.');
+  console.log('Push completed.');
 }

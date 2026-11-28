@@ -1,7 +1,7 @@
 /**
- * Checa quais dominios da lista FMHY ainda respondem.
- * Uso: node scripts/check-domains.js
- * Resultado: data/reachability.json
+ * Checks which domains in the FMHY list still respond.
+ * Usage: node scripts/check-domains.js
+ * Output: data/reachability.json
  */
 'use strict';
 
@@ -61,7 +61,7 @@ async function main() {
     alive: Object.values(results).filter((result) => result.alive).length,
     hosts: results
   }, null, 2) + '\n');
-  console.log('\nResultado salvo em ' + output);
+  console.log('\nResult saved to ' + output);
 }
 
 main().catch((err) => {
