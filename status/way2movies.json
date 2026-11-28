@@ -1,0 +1,12 @@
+{
+  "id": "way2movies",
+  "site": "https://way2movies.vip/",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:30:00.000Z",
+  "domainsTestados": ["way2movies.vip", "old.way2movies.vip", "beta.way2movies.live", "way2movies.live"],
+  "endpoints": [],
+  "notes": "Todos os quatro dominios retornaram HTTP 403 com a pagina 'Just a moment...' do Cloudflare (confirmado também em data/reachability.json). Nenhum HTML, script ou endpoint de busca/player pode ser inspecionado. Provider e stub seguro que sempre resolve com []. TODO: levantar rotas reais quando houver espelho acessivel.",
+  "version": 1,
+  "supportedTypes": [],
+  "formats": []
+}

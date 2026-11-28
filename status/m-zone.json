@@ -1,0 +1,12 @@
+{
+  "id": "m-zone",
+  "site": "https://m-zone.cc/",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:30:00.000Z",
+  "domainsTestados": ["m-zone.cc", "m-zone.org"],
+  "endpoints": [],
+  "notes": "m-zone.cc e m-zone.org (redireciona para m-zone.cc) retornaram HTTP 403 com pagina 'Just a moment...' do Cloudflare. Nenhum endpoint de busca ou player observado. Provider e stub seguro que sempre resolve com []. TODO: levantar rotas reais em um espelho acessivel.",
+  "version": 1,
+  "supportedTypes": [],
+  "formats": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "chillflix",
+  "site": "https://www.chillflix.lol/",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:30:00.000Z",
+  "domainsTestados": ["chillflix.lol", "www.chillflix.lol", "toflix.co", "vuflix.co"],
+  "endpoints": [
+    "GET /search?q=<titulo> -> HTML com /movie/<tmdbId> e /tv/<tmdbId> (200, resultados observados)",
+    "GET /movie/<tmdbId> e /tv/<tmdbId>?s=<season>&e=<episode> -> paginas de detalhe (200)",
+    "GET /embed/movie/<tmdbId> e /embed/tv/<tmdbId>/<season>/<episode> -> pagina do player (200)",
+    "GET /api/tmdb/search?q=<titulo> (visto nos chunks /player-static)",
+    "GET /api/cinepro/sources?type=&tmdbId=&season=&episode= (visto nos chunks /player-static)",
+    "GET /api/custom-player/resolve?playerId=&type=&tmdbId=&season=&episode= (visto nos chunks)"
+  ],
+  "notes": "Site e uma instancia do script 'movy'/Toflix. A busca HTML /search?q= respondeu 200 com links reais (/tv/1396 para 'breaking bad'), o que confirma o endpoint de busca. As rotas /api/cinepro/sources e /api/tmdb/search foram lidas dos chunks do player-static, porem responderam HTTP 502 a partir do IP de teste; o provider tenta /api/cinepro/sources e faz fallback para a URL real do embed. toflix.co respondeu 429 e vuflix.co 200. Nenhum endpoint foi inventado.",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8", "mp4", "embed"]
+}
