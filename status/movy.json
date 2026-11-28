@@ -1,25 +1,17 @@
 {
   "id": "movy",
-  "site": "https://www.movy.sx/",
-  "status": "unverified",
-  "checkedAt": "2026-11-28T23:05:00.000Z",
-  "domainsTestados": [
-    "www.movy.sx",
-    "db.wecollege.net",
-    "api.wecollege.net",
-    "www.racz.to"
-  ],
+  "site": "Movy",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:55:00.000Z",
+  "domainsTestados": ["movy.sx", "www.movy.sx", "racz.to", "db.wecollege.net", "api.wecollege.net"],
   "endpoints": [
-    "GET https://db.wecollege.net/3/search/multi?query=breaking%20bad (200, JSON de resultados TMDB)",
-    "GET https://www.movy.sx/movie/1153576?play=true (200, HTML sem URL de midia)",
-    "GET https://api.wecollege.net/miami/sources?title=Street%20Fighter&mediaType=movie&tmdbId=1153576 (403)",
-    "GET https://api.wecollege.net/{miami,boise,seattle,atlanta,phoenix,portland,austin,munich}/sources (rotas vistas nos bundles, nao validadas)"
+    "https://db.wecollege.net/3/search/multi?api_key=64e02e83fd7fa0197b265ec672aab18f&query=Interstellar",
+    "https://api.wecollege.net/seed?mediaId=157336",
+    "https://api.wecollege.net/miami/sources?title=Interstellar&mediaType=movie&year=2014&tmdbId=157336&enc=2&seed=<seed>",
+    "https://www.movy.sx/_next/static/chunks/3be564tl31qqe.js"
   ],
-  "notes": "Busca via proxy TMDB do proprio site confirmada. API de fontes descoberta nos chunks JS mas exige assinatura/parametros nao replicados (403); getPlayableStreams tenta os servers observados e retorna [] quando falha. TODO: resolver o secret/assinatura ou observar as requisicoes de video da pagina ?play=true.",
+  "notes": "Next.js SPA (mesmo codigo em racz.to). Busca observada via proxy TMDB db.wecollege.net/3/search/multi com chave do bundle (HTTP 200). Fontes em api.wecollege.net: GET /seed?mediaId=<tmdbId> responde seed com TTL, GET /miami/sources com enc=2 e seed (com header Origin do site) responde payload cifrado em base64url; o algoritmo de descriptografia foi extraido do chunk 3be564tl31qqe.js e, ao decifrar, revelou sources m3u8 reais (1080p/720p/480p/2160p em moon.goldenkite.top). Provider porta o decodificador sem dependencias; teste local retornou 4 streams.",
   "version": "0.1.0",
-  "supportedTypes": [
-    "movie",
-    "tv"
-  ],
-  "formats": []
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
 }

@@ -4,7 +4,7 @@
  * Endpoints observados:
  *   - /api/search?q=<query>&type=movie|tv (busca, HTTP 200 real)
  *   - /api/media-info?id=<id>&type=movie, /api/tv-episodes?id=<id>&season=<n>
- *   - player.cinezo.live/embed/movie/<id> -> fontes em punkflix.net/<movie|tv>/...json
+ *   - player.cinezo.live/embed/movie/<id> -> fontes em punkflix.net/movie/<id>.json
  */
 (function () {
   'use strict';

@@ -1,9 +1,9 @@
 /**
  * Provider dedicado Rive (rivestream.* / watch.corsflix.*), derivado do template.
  * Endpoints observados no bundle pages/_app-9638c754781958f5.js:
- *   - https://api.themoviedb.org/3/search/multi?query=...&api_key=... (busca)
+ *   - https://api.themoviedb.org/3/search/multi com query e api_key (busca)
  *   - https://scrapper.rivestream.app/api/providers (lista de provedores)
- *   - https://scrapper.rivestream.app/api/provider?provider=<p>&id=<tmdbId>[&season=&episode=]
+ *   - https://scrapper.rivestream.app/api/provider?provider=<p>&id=<tmdbId> (TV: season/episode)
  *     -> { data: { sources: [{ quality, url, source, format }], captions: [] } }
  */
 (function () {

@@ -1,9 +1,9 @@
 /**
  * Provider dedicado Movy (movy.sx / racz.to), derivado de template/provider.js.
  * Endpoints observados nos chunks Next.js:
- *   - https://db.wecollege.net/3/search/multi?api_key=...&query=... (busca)
+ *   - https://db.wecollege.net/3/search/multi com api_key e query (busca)
  *   - https://api.wecollege.net/seed?mediaId=<tmdbId> (seed de descriptografia)
- *   - https://api.wecollege.net/miami/sources?...&enc=2&seed=<seed> (fontes cifradas)
+ *   - https://api.wecollege.net/miami/sources com enc=2 e seed (fontes cifradas)
  * O algoritmo de descriptografia abaixo e o do chunk 3be564tl31qqe.js do site.
  */
 (function () {
