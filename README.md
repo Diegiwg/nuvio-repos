@@ -1,0 +1,91 @@
+# FMHY Stream Aggregators para Nuvio TV
+
+Projeto separado de providers para o Nuvio, cobrindo **apenas a seção
+[Stream Aggregators](https://fmhy.net/video#stream-aggregators)** do FMHY:
+**70 serviços e 112 domínios** (incluindo espelhos), extraídos em `data/sites.json`.
+
+Cada serviço tem um **provider dedicado** em `providers/<id>.js`, escrito a partir
+de `template/provider.js`. Nada de "adapter genérico": a busca e a extração de
+streams são investigadas site a site.
+
+## Estado atual
+
+`data/reachability.json` registra uma varredura com User-Agent de navegador:
+87 domínios devolveram HTTP 200 e 21 apresentaram desafio anti-bot. Isso **não**
+significa que o site está funcional — service real é decidido por
+`status/<id>.json`, onde cada provider é classificado como:
+
+| Status | Significado | Habilitado no manifest? |
+| --- | --- | --- |
+| `verified` | Endpoint de busca ou player observado respondendo com dados reais | sim |
+| `unverified` | Site responde, mas a API/rota não foi confirmada | não |
+| `blocked` | Cloudflare/403 ou outro bloqueio | não |
+| `dead` | Domínio fora do ar | não |
+| `stub` | Sem informação suficiente; provider seguro que retorna `[]` | não |
+
+Só entram habilitados no `manifest.json` os providers `verified` com arquivo
+presente. Os demais continuam listados, desabilitados, com o motivo na descrição.
+
+## Estrutura
+
+```
+nuvio-stream-aggregators/
+├── data/
+│   ├── sites.json          # 70 serviços e seus domínios (extraído do FMHY)
+│   └── reachability.json   # varredura dos 112 domínios
+├── template/provider.js    # modelo Hermes-compatible para providers dedicados
+├── providers/<id>.js       # um provider por serviço
+├── status/<id>.json        # resultado da pesquisa de cada serviço
+├── scripts/
+│   ├── parse-fmhy.js       # reextrai a lista do HTML do FMHY
+│   ├── check-domains.js    # refaz a varredura de domínios
+│   ├── build-manifest.js   # gera manifest.json a partir de sites + status
+│   └── serve.js            # servidor local para o Plugin Tester
+├── manifest.json           # gerado, não editar à mão
+└── test/project.test.js    # validação estrutural
+```
+
+## Comandos
+
+```bash
+node scripts/parse-fmhy.js /caminho/video.html   # atualizar lista de serviços
+node scripts/check-domains.js                    # atualizar reachability
+node scripts/build-manifest.js                   # regenerar manifest.json
+node test/project.test.js                        # validar providers e manifest
+node scripts/serve.js                            # servir manifest na rede local
+```
+
+Sem `npm`: use os comandos `node` acima diretamente.
+
+## Instalação no Nuvio
+
+Depois do push para o GitHub:
+
+```
+https://raw.githubusercontent.com/<seu-usuario>/<seu-repo>/main/manifest.json
+```
+
+Em **Settings → Content & Discovery → Plugins → Add Plugin**. Ative somente os
+providers que você testou no seu dispositivo (o Plugin Tester da versão debug do
+app é o ambiente mais confiável para isso).
+
+## Como adicionar/melhorar um provider
+
+1. Copie `template/provider.js` para `providers/<id>.js`.
+2. Implemente apenas `findMedia(title, mediaType)` e
+   `getPlayableStreams(media, mediaType, season, episode)` com os endpoints
+   reais do site. Use `makeStream()` para normalizar cada stream.
+3. Escreva `status/<id>.json`. Marque `verified` **somente** depois de observar
+   uma resposta real de busca ou player.
+4. Rode `node --check providers/<id>.js`, `node test/project.test.js` e
+   `node scripts/build-manifest.js`.
+
+Regras dos providers: arquivo único, sem `async/await`, sem *optional chaining*,
+sem *spread*, sem dependências externas. `getStreams` sempre resolve com um array
+(nunca rejeita) para não derrubar o app.
+
+## Aviso legal
+
+Este projeto não hospeda nem distribui conteúdo. Sites terceiros podem mudar de
+domínio, exigir login ou bloquear acesso a qualquer momento. Use com
+responsabilidade e apenas onde você tenha direito de acessar o material.

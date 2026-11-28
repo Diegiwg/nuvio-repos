@@ -1,0 +1,1057 @@
+{
+  "source": "https://fmhy.net/video#stream-aggregators",
+  "section": "Stream Aggregators",
+  "total": 70,
+  "sites": [
+    {
+      "id": "7movies",
+      "name": "7Movies",
+      "domains": [
+        {
+          "host": "7movies.ws",
+          "url": "https://7movies.ws/",
+          "label": "7Movies"
+        },
+        {
+          "host": "7movies.ac",
+          "url": "https://7movies.ac/",
+          "label": "2"
+        },
+        {
+          "host": "7shows.st",
+          "url": "https://7shows.st/",
+          "label": "3"
+        }
+      ],
+      "features": "7Movies, 2, 3 - 4K / Dual Audio / External Subs / Ad-Toggle / Mirrors / /"
+    },
+    {
+      "id": "catflix",
+      "name": "Catflix",
+      "domains": [
+        {
+          "host": "catflix.mov",
+          "url": "https://catflix.mov/",
+          "label": "Catflix"
+        },
+        {
+          "host": "beta.cinecat.eu",
+          "url": "https://beta.cinecat.eu/",
+          "label": "2"
+        }
+      ],
+      "features": "CatflixNew, 2 - 4K / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "popcornmovies",
+      "name": "PopcornMovies",
+      "domains": [
+        {
+          "host": "popcornmovies.st",
+          "url": "https://popcornmovies.st/",
+          "label": "PopcornMovies"
+        },
+        {
+          "host": "bingebox.ac",
+          "url": "https://bingebox.ac/",
+          "label": "BingeBox"
+        }
+      ],
+      "features": "PopcornMovies or BingeBox - 4K / External Subs / Ad-Toggle"
+    },
+    {
+      "id": "atlantic",
+      "name": "Atlantic",
+      "domains": [
+        {
+          "host": "atlantic.bz",
+          "url": "https://atlantic.bz/",
+          "label": "Atlantic"
+        },
+        {
+          "host": "fprime.at",
+          "url": "https://fprime.at/",
+          "label": "fprime"
+        }
+      ],
+      "features": "Atlantic or fprime - 4K / Dual Audio / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "shuttletv",
+      "name": "ShuttleTV",
+      "domains": [
+        {
+          "host": "shuttletv.pk",
+          "url": "https://shuttletv.pk/",
+          "label": "ShuttleTV"
+        },
+        {
+          "host": "shuttletv.me",
+          "url": "https://shuttletv.me/",
+          "label": "2"
+        }
+      ],
+      "features": "ShuttleTV, 2 - 4K / Dual Audio / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "sweetfox",
+      "name": "SweetFox",
+      "domains": [
+        {
+          "host": "sweetfox.st",
+          "url": "https://sweetfox.st/",
+          "label": "SweetFox"
+        },
+        {
+          "host": "sweetfox.app",
+          "url": "http://sweetfox.app/",
+          "label": "2"
+        },
+        {
+          "host": "111flix.net",
+          "url": "https://111flix.net/",
+          "label": "111flix"
+        }
+      ],
+      "features": "SweetFox, 2 or 111flixNew - 4K / Dual Audio / External Subs / Ad-Toggle"
+    },
+    {
+      "id": "flystream",
+      "name": "FlyStream",
+      "domains": [
+        {
+          "host": "flystream.net",
+          "url": "https://flystream.net/",
+          "label": "FlyStream"
+        },
+        {
+          "host": "flystream.pk",
+          "url": "https://flystream.pk/",
+          "label": "2"
+        }
+      ],
+      "features": "FlyStream, 2 - 4K / Dual Audio / External Subs / Ad-Toggle / /"
+    },
+    {
+      "id": "cinelite",
+      "name": "CineLite",
+      "domains": [
+        {
+          "host": "cinelite.xyz",
+          "url": "https://cinelite.xyz/",
+          "label": "CineLite"
+        }
+      ],
+      "features": "CineLite - 4K / Dual Audio / Ad-Toggle / Status /"
+    },
+    {
+      "id": "vivarium",
+      "name": "Vivarium",
+      "domains": [
+        {
+          "host": "vivarium.st",
+          "url": "https://vivarium.st/",
+          "label": "Vivarium"
+        },
+        {
+          "host": "vivarium.cx",
+          "url": "https://vivarium.cx/",
+          "label": "2"
+        }
+      ],
+      "features": "Vivarium, 2 - 4K / Dual Audio / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "arrowtv",
+      "name": "ArrowTV",
+      "domains": [
+        {
+          "host": "arrowtv.net",
+          "url": "https://arrowtv.net/",
+          "label": "ArrowTV"
+        },
+        {
+          "host": "arrowtv.st",
+          "url": "https://arrowtv.st/",
+          "label": "2"
+        },
+        {
+          "host": "cinezo.st",
+          "url": "https://www.cinezo.st/",
+          "label": "Cinezo"
+        },
+        {
+          "host": "flikhub.net",
+          "url": "https://www.flikhub.net/",
+          "label": "2"
+        }
+      ],
+      "features": "ArrowTV, 2 or Cinezo, 2 - 4K / Dual Audio / External Subs / Ad-Toggle"
+    },
+    {
+      "id": "movy",
+      "name": "Movy",
+      "domains": [
+        {
+          "host": "movy.sx",
+          "url": "https://www.movy.sx/",
+          "label": "Movy"
+        },
+        {
+          "host": "racz.to",
+          "url": "http://www.racz.to/",
+          "label": "Racz"
+        }
+      ],
+      "features": "Movy or RaczNew - 4K / Dual Audio / External Subs / Ad-Toggle"
+    },
+    {
+      "id": "moanatv",
+      "name": "moanatv.",
+      "domains": [
+        {
+          "host": "lfmx.app",
+          "url": "https://lfmx.app/",
+          "label": "moanatv."
+        }
+      ],
+      "features": "moanatv. - 4K / Dual Audio / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "reelix",
+      "name": "Reelix",
+      "domains": [
+        {
+          "host": "reelix.ac",
+          "url": "https://reelix.ac/",
+          "label": "Reelix"
+        },
+        {
+          "host": "coreflix.tv",
+          "url": "https://coreflix.tv/",
+          "label": "Coreflix"
+        }
+      ],
+      "features": "Reelix or Coreflix - 4K / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "rive",
+      "name": "Rive",
+      "domains": [
+        {
+          "host": "rivestream.app",
+          "url": "https://www.rivestream.app/",
+          "label": "Rive"
+        },
+        {
+          "host": "rivestream.st",
+          "url": "https://rivestream.st/",
+          "label": "2"
+        },
+        {
+          "host": "rivestream.pro",
+          "url": "https://rivestream.pro/",
+          "label": "3"
+        },
+        {
+          "host": "rivestream.cz",
+          "url": "https://rivestream.cz/",
+          "label": "4"
+        },
+        {
+          "host": "watch.corsflix.net",
+          "url": "https://watch.corsflix.net/",
+          "label": "CorsFlix"
+        },
+        {
+          "host": "watch.corsflix.dpdns.org",
+          "url": "https://watch.corsflix.dpdns.org/",
+          "label": "2"
+        }
+      ],
+      "features": "Rive, 2, 3, 4 or CorsFlix, 2 - 4K / Dual Audio / External Subs / Ad-Toggle / Status /"
+    },
+    {
+      "id": "meowtv",
+      "name": "MeowTV",
+      "domains": [
+        {
+          "host": "meowtv.ru",
+          "url": "https://meowtv.ru/",
+          "label": "MeowTV"
+        },
+        {
+          "host": "flickystream.mov",
+          "url": "https://flickystream.mov/",
+          "label": "FlickyStream"
+        }
+      ],
+      "features": "MeowTV or FlickyStream - 1080p / Dual Audio / External Subs / Ad-Toggle"
+    },
+    {
+      "id": "flixer",
+      "name": "Flixer",
+      "domains": [
+        {
+          "host": "flixer.gd",
+          "url": "https://flixer.gd/",
+          "label": "Flixer"
+        },
+        {
+          "host": "flixer.cx",
+          "url": "https://flixer.cx/",
+          "label": "2"
+        },
+        {
+          "host": "hexa.su",
+          "url": "https://hexa.su/",
+          "label": "Hexa"
+        }
+      ],
+      "features": "Flixer, 2 or Hexa - 1080p / Ad-Toggle"
+    },
+    {
+      "id": "ghostflix",
+      "name": "Ghostflix",
+      "domains": [
+        {
+          "host": "ghostflix.st",
+          "url": "https://ghostflix.st/",
+          "label": "Ghostflix"
+        },
+        {
+          "host": "redflix.st",
+          "url": "https://redflix.st/",
+          "label": "2"
+        },
+        {
+          "host": "redflix.ac",
+          "url": "https://redflix.ac/",
+          "label": "3"
+        }
+      ],
+      "features": "Ghostflix, 2, 3 - 1080p / Dual Audio / External Subs / Ad-Toggle / Status / Invite /"
+    },
+    {
+      "id": "dulo",
+      "name": "dulo",
+      "domains": [
+        {
+          "host": "dulo.mov",
+          "url": "https://dulo.mov/",
+          "label": "dulo"
+        }
+      ],
+      "features": "dulo - 4K / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "vumeto",
+      "name": "Vumeto",
+      "domains": [
+        {
+          "host": "vumeto.live",
+          "url": "https://vumeto.live/",
+          "label": "Vumeto"
+        }
+      ],
+      "features": "Vumeto - 4K / Dual Audio / Ad-Toggle"
+    },
+    {
+      "id": "spacedom",
+      "name": "Spacedom",
+      "domains": [
+        {
+          "host": "spacedom.live",
+          "url": "https://spacedom.live/",
+          "label": "Spacedom"
+        }
+      ],
+      "features": "Spacedom - 4K / Dual Audio / Popup + Redirect Free /"
+    },
+    {
+      "id": "bingebang",
+      "name": "BingeBang",
+      "domains": [
+        {
+          "host": "bingebang.sx",
+          "url": "https://bingebang.sx/",
+          "label": "BingeBang"
+        }
+      ],
+      "features": "BingeBang - 4K / External Subs / Popup + Redirect Free / Status /"
+    },
+    {
+      "id": "chillflix",
+      "name": "Chillflix",
+      "domains": [
+        {
+          "host": "chillflix.lol",
+          "url": "https://chillflix.lol/",
+          "label": "Chillflix"
+        },
+        {
+          "host": "toflix.co",
+          "url": "https://toflix.co/",
+          "label": "Toflix"
+        },
+        {
+          "host": "vuflix.co",
+          "url": "https://vuflix.co/",
+          "label": "Vuflix"
+        }
+      ],
+      "features": "Chillflix, Toflix or Vuflix - 4K / Dual Audio / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "way2movies",
+      "name": "Way2Movies",
+      "domains": [
+        {
+          "host": "way2movies.vip",
+          "url": "https://way2movies.vip/",
+          "label": "Way2Movies"
+        },
+        {
+          "host": "old.way2movies.vip",
+          "url": "https://old.way2movies.vip/",
+          "label": "2"
+        },
+        {
+          "host": "beta.way2movies.live",
+          "url": "https://beta.way2movies.live/",
+          "label": "3"
+        },
+        {
+          "host": "way2movies.live",
+          "url": "https://way2movies.live/",
+          "label": "4"
+        }
+      ],
+      "features": "Way2Movies, 2, 3, 4 - 4K / Dual Audio / External Subs / Ad-Toggle / /"
+    },
+    {
+      "id": "lightflix",
+      "name": "Lightflix",
+      "domains": [
+        {
+          "host": "lightflix.app",
+          "url": "https://lightflix.app/",
+          "label": "Lightflix"
+        },
+        {
+          "host": "afterdusk.app",
+          "url": "https://afterdusk.app/",
+          "label": "Afterdusk"
+        }
+      ],
+      "features": "Lightflix or Afterdusk - 4K / Dual Audio / External Subs / Ad-Toggle"
+    },
+    {
+      "id": "bingr",
+      "name": "Bingr",
+      "domains": [
+        {
+          "host": "bingr.st",
+          "url": "https://bingr.st/",
+          "label": "Bingr"
+        }
+      ],
+      "features": "Bingr - 1080p / Dual Audio / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "m-zone",
+      "name": "M-Zone",
+      "domains": [
+        {
+          "host": "m-zone.cc",
+          "url": "https://m-zone.cc/",
+          "label": "M-Zone"
+        },
+        {
+          "host": "m-zone.org",
+          "url": "https://m-zone.org/",
+          "label": "2"
+        }
+      ],
+      "features": "M-Zone, 2 - 1080p / Dual Audio / External Subs / Popup + Redirect Free /"
+    },
+    {
+      "id": "sleepy",
+      "name": "Sleepy",
+      "domains": [
+        {
+          "host": "sleepy.lat",
+          "url": "https://sleepy.lat/",
+          "label": "Sleepy"
+        }
+      ],
+      "features": "Sleepy - 4K / External Subs / Pop up + Redirect Free /"
+    },
+    {
+      "id": "reeflix",
+      "name": "Reeflix",
+      "domains": [
+        {
+          "host": "reeflix.st",
+          "url": "https://reeflix.st/",
+          "label": "Reeflix"
+        }
+      ],
+      "features": "ReeflixNew - 4K / Dual Audio / External Subs / Ad-Toggle / Mirrors /"
+    },
+    {
+      "id": "movie-night",
+      "name": "Movie Night",
+      "domains": [
+        {
+          "host": "movienig.ht",
+          "url": "https://movienig.ht/",
+          "label": "Movie Night"
+        }
+      ],
+      "features": "Movie Night - 1080p / Ad-Toggle /"
+    },
+    {
+      "id": "koddo",
+      "name": "Koddo",
+      "domains": [
+        {
+          "host": "koddo.to",
+          "url": "https://koddo.to/",
+          "label": "Koddo"
+        }
+      ],
+      "features": "Koddo - 4K / Dual Audio / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "moviebite",
+      "name": "MovieBite",
+      "domains": [
+        {
+          "host": "moviebite.org",
+          "url": "https://moviebite.org/",
+          "label": "MovieBite"
+        }
+      ],
+      "features": "MovieBite - 1080p / Ad-Toggle / /"
+    },
+    {
+      "id": "thugtv",
+      "name": "ThugTV",
+      "domains": [
+        {
+          "host": "thugtv.st",
+          "url": "https://thugtv.st/",
+          "label": "ThugTV"
+        }
+      ],
+      "features": "ThugTV - 4K / Dual Audio / Ad-Toggle / /"
+    },
+    {
+      "id": "svstream",
+      "name": "SvStream",
+      "domains": [
+        {
+          "host": "svstream.cc",
+          "url": "https://svstream.cc/",
+          "label": "SvStream"
+        },
+        {
+          "host": "nomorflix.cc",
+          "url": "https://nomorflix.cc/",
+          "label": "2"
+        },
+        {
+          "host": "diostream.cc",
+          "url": "https://diostream.cc/",
+          "label": "3"
+        }
+      ],
+      "features": "SvStream, 2, 3 - 4K / External Subs / Ad-Toggle / Status"
+    },
+    {
+      "id": "moonflix",
+      "name": "Moonflix",
+      "domains": [
+        {
+          "host": "moonflix.website",
+          "url": "https://moonflix.website/",
+          "label": "Moonflix"
+        }
+      ],
+      "features": "Moonflix - 1080p / Dual Audio / Popup + Redirect Free / /"
+    },
+    {
+      "id": "cinema-bz",
+      "name": "Cinema (BZ)",
+      "domains": [
+        {
+          "host": "cinema.army",
+          "url": "https://cinema.army/",
+          "label": "Cinema (BZ)"
+        }
+      ],
+      "features": "Cinema (BZ) - 1080p / Dual Audio / Ad-Toggle /"
+    },
+    {
+      "id": "taroflix",
+      "name": "TaroFlix",
+      "domains": [
+        {
+          "host": "taroflix.net",
+          "url": "https://taroflix.net/",
+          "label": "TaroFlix"
+        },
+        {
+          "host": "cinetaro.to",
+          "url": "https://cinetaro.to/",
+          "label": "Cinetaro"
+        }
+      ],
+      "features": "TaroFlix or Cinetaro - 4K / Dual Audio / Ad-Toggle /"
+    },
+    {
+      "id": "zenox",
+      "name": "Zenox",
+      "domains": [
+        {
+          "host": "zenox.lol",
+          "url": "https://zenox.lol/",
+          "label": "Zenox"
+        }
+      ],
+      "features": "Zenox - 4K / Dual Audio / External Subs / Popup + Redirect Free /"
+    },
+    {
+      "id": "nexa",
+      "name": "Nexa",
+      "domains": [
+        {
+          "host": "nexa.mov",
+          "url": "https://nexa.mov/",
+          "label": "Nexa"
+        }
+      ],
+      "features": "Nexa - 4K / Popup + Redirect Free /"
+    },
+    {
+      "id": "4movie",
+      "name": "4Movie",
+      "domains": [
+        {
+          "host": "4movie.in",
+          "url": "https://4movie.in/",
+          "label": "4Movie"
+        }
+      ],
+      "features": "4Movie - 1080p / Dual Audio / Ad-Toggle / External Subs /"
+    },
+    {
+      "id": "freekz",
+      "name": "Freekz",
+      "domains": [
+        {
+          "host": "freekz.to",
+          "url": "https://freekz.to/",
+          "label": "Freekz"
+        },
+        {
+          "host": "zxcstream.com",
+          "url": "https://zxcstream.com/",
+          "label": "ZXCSTREAM"
+        }
+      ],
+      "features": "Freekz or ZXCSTREAM - 4K / External Subs / Popup + Redirect Free / /"
+    },
+    {
+      "id": "watched",
+      "name": "watched",
+      "domains": [
+        {
+          "host": "watched.cx",
+          "url": "https://watched.cx/",
+          "label": "watched"
+        }
+      ],
+      "features": "watched - 4K / Dual Audio / External Subs / Popup + Redirect Free /"
+    },
+    {
+      "id": "rivo",
+      "name": "RIVO",
+      "domains": [
+        {
+          "host": "rivo.st",
+          "url": "https://rivo.st/",
+          "label": "RIVO"
+        }
+      ],
+      "features": "RIVO - 1080p / Dual Audio / Popup + Redirect Free /"
+    },
+    {
+      "id": "greybox",
+      "name": "GreyBox",
+      "domains": [
+        {
+          "host": "greyboxtv.duckdns.org",
+          "url": "https://greyboxtv.duckdns.org/",
+          "label": "GreyBox"
+        }
+      ],
+      "features": "GreyBox - 1080p / Dual Audio / Popup + Redirect Free /"
+    },
+    {
+      "id": "bowd",
+      "name": "Bowd",
+      "domains": [
+        {
+          "host": "bowdtv.com",
+          "url": "https://bowdtv.com/",
+          "label": "Bowd"
+        }
+      ],
+      "features": "Bowd - 1080p / Dual Audio / Pop up + Redirect Free"
+    },
+    {
+      "id": "cinemaos",
+      "name": "CinemaOS",
+      "domains": [
+        {
+          "host": "cinemaos.live",
+          "url": "https://cinemaos.live/",
+          "label": "CinemaOS"
+        },
+        {
+          "host": "cinemaos.tech",
+          "url": "https://cinemaos.tech/",
+          "label": "2"
+        },
+        {
+          "host": "cinemaos.me",
+          "url": "https://cinemaos.me/",
+          "label": "3"
+        },
+        {
+          "host": "cinemaos.in",
+          "url": "https://cinemaos.in/",
+          "label": "4"
+        }
+      ],
+      "features": "CinemaOS, 2, 3, 4 - 1080p / Dual Audio / External Subs / Ad-Toggle /"
+    },
+    {
+      "id": "stellar",
+      "name": "Stellar",
+      "domains": [
+        {
+          "host": "stellar.rip",
+          "url": "https://stellar.rip/",
+          "label": "Stellar"
+        }
+      ],
+      "features": "Stellar - 4K / External Subs / Popup + Redirect Free"
+    },
+    {
+      "id": "kaizoku",
+      "name": "Kaizoku",
+      "domains": [
+        {
+          "host": "kaizoku.site",
+          "url": "https://kaizoku.site/",
+          "label": "Kaizoku"
+        }
+      ],
+      "features": "KaizokuNew - 4K / Dual Audio / Popup + Redirect Free /"
+    },
+    {
+      "id": "driftly",
+      "name": "driftly",
+      "domains": [
+        {
+          "host": "driftly.live",
+          "url": "https://driftly.live/",
+          "label": "driftly"
+        }
+      ],
+      "features": "driftly - 4K / Pop up + Redirect Free"
+    },
+    {
+      "id": "plyx",
+      "name": "Plyx",
+      "domains": [
+        {
+          "host": "plyx.cc",
+          "url": "https://plyx.cc/",
+          "label": "Plyx"
+        }
+      ],
+      "features": "PlyxNew - 1080p / Dual Audio / External Subs"
+    },
+    {
+      "id": "vaultplayer",
+      "name": "VaultPlayer",
+      "domains": [
+        {
+          "host": "vaultplayer.co.uk",
+          "url": "https://vaultplayer.co.uk/",
+          "label": "VaultPlayer"
+        }
+      ],
+      "features": "VaultPlayer - 1080p / Popup + Redirect Free"
+    },
+    {
+      "id": "vidplay",
+      "name": "VidPlay",
+      "domains": [
+        {
+          "host": "vidplay.to",
+          "url": "https://vidplay.to/",
+          "label": "VidPlay"
+        }
+      ],
+      "features": "VidPlay - 1080p / External Subs / Popup + Redirect Free"
+    },
+    {
+      "id": "pflix",
+      "name": "PFlix",
+      "domains": [
+        {
+          "host": "pflix.net",
+          "url": "https://pflix.net/",
+          "label": "PFlix"
+        }
+      ],
+      "features": "PFlixNew - 1080p / Popup + Redirect Free"
+    },
+    {
+      "id": "tonitrus",
+      "name": "Tonitrus",
+      "domains": [
+        {
+          "host": "tonitrus.online",
+          "url": "https://tonitrus.online/",
+          "label": "Tonitrus"
+        }
+      ],
+      "features": "TonitrusNew - 1080p / Popup + Redirect Free"
+    },
+    {
+      "id": "hivex",
+      "name": "HiveX",
+      "domains": [
+        {
+          "host": "hivex.stream",
+          "url": "https://hivex.stream/",
+          "label": "HiveX"
+        }
+      ],
+      "features": "HiveX - 4K / Dual Audio / External Subs / Ad-Toggle"
+    },
+    {
+      "id": "willow",
+      "name": "Willow",
+      "domains": [
+        {
+          "host": "willowmovies.com",
+          "url": "https://willowmovies.com/",
+          "label": "Willow"
+        }
+      ],
+      "features": "Willow - 1080p / 4K Guide"
+    },
+    {
+      "id": "nxsha",
+      "name": "Nxsha",
+      "domains": [
+        {
+          "host": "web.nxsha.app",
+          "url": "https://web.nxsha.app/",
+          "label": "Nxsha"
+        }
+      ],
+      "features": "Nxsha - 1080p / Dual Audio / External Subs /"
+    },
+    {
+      "id": "cineruv",
+      "name": "cineruv",
+      "domains": [
+        {
+          "host": "cineruv.website",
+          "url": "https://cineruv.website/",
+          "label": "cineruv"
+        }
+      ],
+      "features": "cineruv - 1080p / Dual Audio / External Subs / Popup + Redirect Free"
+    },
+    {
+      "id": "cinebros",
+      "name": "CineBros",
+      "domains": [
+        {
+          "host": "cinebros.net",
+          "url": "https://cinebros.net/",
+          "label": "CineBros"
+        }
+      ],
+      "features": "CineBrosNew - 1080p / Dual Audio / External Subs / Popup + Redirect Free /"
+    },
+    {
+      "id": "3eyedraven",
+      "name": "3eyedraven",
+      "domains": [
+        {
+          "host": "3eyedraven.watch",
+          "url": "https://3eyedraven.watch/",
+          "label": "3eyedraven"
+        }
+      ],
+      "features": "3eyedraven - 1080p / Ad-Toggle"
+    },
+    {
+      "id": "mapple",
+      "name": "Mapple",
+      "domains": [
+        {
+          "host": "mapple.fun",
+          "url": "https://mapple.fun/",
+          "label": "Mapple"
+        }
+      ],
+      "features": "Mapple - 4K / External Subs /"
+    },
+    {
+      "id": "movienerds",
+      "name": "MovieNerds",
+      "domains": [
+        {
+          "host": "movienerds.site",
+          "url": "https://movienerds.site/",
+          "label": "MovieNerds"
+        },
+        {
+          "host": "vidflix.live",
+          "url": "https://vidflix.live/",
+          "label": "2"
+        },
+        {
+          "host": "movieplex.online",
+          "url": "https://movieplex.online/",
+          "label": "3"
+        }
+      ],
+      "features": "MovieNerds, 2, 3 - 1080p / Dual Audio / Popup + Redirect Free"
+    },
+    {
+      "id": "smashystream",
+      "name": "Smashystream",
+      "domains": [
+        {
+          "host": "smashystream.xyz",
+          "url": "https://smashystream.xyz/",
+          "label": "Smashystream"
+        }
+      ],
+      "features": "Smashystream - 1080p / External Subs /"
+    },
+    {
+      "id": "nova",
+      "name": "NOVA",
+      "domains": [
+        {
+          "host": "novahd.cc",
+          "url": "https://novahd.cc/",
+          "label": "NOVA"
+        }
+      ],
+      "features": "NOVA - 1080p / Dual Audio / Popup + Redirect Free"
+    },
+    {
+      "id": "zoryva-x",
+      "name": "Zoryva X",
+      "domains": [
+        {
+          "host": "zoryva.me",
+          "url": "https://zoryva.me/",
+          "label": "Zoryva X"
+        }
+      ],
+      "features": "Zoryva X - 1080p / Dual Audio / External Subs"
+    },
+    {
+      "id": "framextv",
+      "name": "frameXTV",
+      "domains": [
+        {
+          "host": "framextv.cc",
+          "url": "https://framextv.cc/",
+          "label": "frameXTV"
+        }
+      ],
+      "features": "frameXTV - 4K / External Subs /"
+    },
+    {
+      "id": "netplay",
+      "name": "NetPlay",
+      "domains": [
+        {
+          "host": "netplayz.icu",
+          "url": "https://netplayz.icu/",
+          "label": "NetPlay"
+        },
+        {
+          "host": "cinelove.live",
+          "url": "https://cinelove.live/",
+          "label": "Cinelove"
+        }
+      ],
+      "features": "NetPlay or Cinelove - 1080p / External Subs /"
+    },
+    {
+      "id": "kofi",
+      "name": "Kofi",
+      "domains": [
+        {
+          "host": "kofi.mov",
+          "url": "https://kofi.mov/",
+          "label": "Kofi"
+        }
+      ],
+      "features": "Kofi - 720p /"
+    },
+    {
+      "id": "screenscape",
+      "name": "Screenscape",
+      "domains": [
+        {
+          "host": "screenscape.me",
+          "url": "https://screenscape.me/",
+          "label": "Screenscape"
+        }
+      ],
+      "features": "Screenscape - 1080p / Dual Audio / External Subs /"
+    },
+    {
+      "id": "youplex",
+      "name": "Youplex",
+      "domains": [
+        {
+          "host": "youplex.site",
+          "url": "https://youplex.site/",
+          "label": "Youplex"
+        }
+      ],
+      "features": "Youplex - 1080p / Dual Audio /"
+    },
+    {
+      "id": "all-about-movies",
+      "name": "All About Movies",
+      "domains": [
+        {
+          "host": "allaboutmovies.pages.dev",
+          "url": "https://allaboutmovies.pages.dev/",
+          "label": "All About Movies"
+        }
+      ],
+      "features": "All About Movies - 1080p"
+    }
+  ]
+}
