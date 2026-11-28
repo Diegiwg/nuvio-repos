@@ -5,11 +5,11 @@
   "checkedAt": "2026-11-28T00:00:00Z",
   "domainsTestados": ["zenox.lol"],
   "endpoints": [
-    "GET https://zenox.lol/api/search?q=<titulo>",
-    "POST https://zenox.lol/api/v1/playback/session (Referer + Origin obrigatorios)",
+    "GET https://zenox.lol/api/search?q=<title>",
+    "POST https://zenox.lol/api/v1/playback/session (Referer + Origin required)",
     "GET /api/s/primary/movie/<id>?s=...&t=... (HLS #EXTM3U)"
   ],
-  "notes": "Busca com resultados TMDB reais; sessao de playback devolve streamUrl e o manifest HLS respondeu 200 com EXTM3U. Requer Referer e Origin do site.",
+  "notes": "Search with real TMDB results; the playback session returns a streamUrl and the HLS manifest responded with 200 with EXTM3U. Requires the site's Referer and Origin.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]

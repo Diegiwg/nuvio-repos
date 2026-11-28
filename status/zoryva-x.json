@@ -13,7 +13,7 @@
     "https://zoryva.me/api/stream/ticket?mediaType=movie&id=872585",
     "https://zoryva.me/api/extract?mediaType=movie&externalId=872585&ticket=dummy"
   ],
-  "notes": "Site Next.js com catalogo AI publico. /api/search respondeu 200 com items reais (Breaking Bad tmdb-1396); /api/detail respondeu com metadados completos e seasons, mas o campo providers contem apenas servicos pagos (JustWatch), nao streams. O player usa /api/stream/ticket e /api/extract (descobertos no chunk do /embed): neste ambiente ticket respondeu 403 {\"error\":\"THIS IS NOT AVAILABLE OR BLOCKED\"} e extract respondeu 403 {\"error\":\"Playback ticket required\"}. Provider implementa busca real e tenta o fluxo ticket+extract, retornando [] quando bloqueado. Rotas /api/stream, /api/sources, /api/servers e /api/streams retornam HTML da SPA.",
+  "notes": "Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only paid services (JustWatch), not streams. The player uses /api/stream/ticket and /api/extract (discovered in the /embed chunk): in this environment ticket responded with 403 {\"error\":\"THIS IS NOT AVAILABLE OR BLOCKED\"} and extract responded with 403 {\"error\":\"Playback ticket required\"}. The provider implements real search and tries the ticket+extract flow, returning [] when blocked. The /api/stream, /api/sources, /api/servers, and /api/streams routes return SPA HTML.",
   "version": 1,
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8", "mp4"]

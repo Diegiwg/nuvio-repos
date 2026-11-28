@@ -5,7 +5,7 @@
   "checkedAt": "2026-11-28T23:30:00.000Z",
   "domainsTestados": ["way2movies.vip", "old.way2movies.vip", "beta.way2movies.live", "way2movies.live"],
   "endpoints": [],
-  "notes": "Todos os quatro dominios retornaram HTTP 403 com a pagina 'Just a moment...' do Cloudflare (confirmado também em data/reachability.json). Nenhum HTML, script ou endpoint de busca/player pode ser inspecionado. Provider e stub seguro que sempre resolve com []. TODO: levantar rotas reais quando houver espelho acessivel.",
+  "notes": "All four domains returned HTTP 403 with a Cloudflare 'Just a moment...' page (also confirmed in data/reachability.json). No HTML, script, or search/player endpoint could be inspected. The provider is a safe stub that always resolves with []. TODO: discover real routes when an accessible mirror appears.",
   "version": 1,
   "supportedTypes": [],
   "formats": []

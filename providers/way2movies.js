@@ -1,14 +1,14 @@
 /**
  * Way2Movies — provider STUB.
  *
- * Todos os dominios listados em sites.json (way2movies.vip, old.way2movies.vip,
- * beta.way2movies.live, way2movies.live) responderam HTTP 403 com pagina
- * "Just a moment..." do Cloudflare. Nenhum endpoint de busca ou player pôde
- * ser observado. Nao inventar endpoints.
+ * All domains listed in sites.json (way2movies.vip, old.way2movies.vip,
+ * beta.way2movies.live, way2movies.live) responded with HTTP 403 with a
+ * "Just a moment..." Cloudflare page. No search or player endpoint could
+ * be observed. Do not invent endpoints.
  *
- * TODO: quando um dominio espelhado sem Cloudflare aparecer, descobrir a rota
- * de busca (provavelmente /search?q=) e a rota de player, depois implementar
- * findMedia() e getPlayableStreams() abaixo.
+ * TODO: when a mirror domain without Cloudflare appears, discover the search
+ * route (probably /search?q=) and the player route, then implement
+ * findMedia() and getPlayableStreams() below.
  */
 (function () {
   'use strict';
@@ -32,7 +32,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -136,26 +136,26 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — STUB (Cloudflare 403 em todos os dominios)
+  // SITE-SPECIFIC — STUB (Cloudflare 403 on all domains)
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    // TODO: implementar quando houver dominio acessivel e rota de busca confirmada.
+    // TODO: implement when there is an accessible domain and a confirmed search route.
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: implementar quando o endpoint de player/stream for observado.
+    // TODO: implement when a player/stream endpoint is observed.
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {
