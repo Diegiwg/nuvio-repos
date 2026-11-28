@@ -1,0 +1,15 @@
+{
+  "id": "reeflix",
+  "site": "Reeflix",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T00:00:00Z",
+  "domainsTestados": ["reeflix.st"],
+  "endpoints": [
+    "GET /svc/stream/token (captcha)",
+    "GET /stream/<tipo>/<id>?season=&episode= (SSE, evento sources)"
+  ],
+  "notes": "Rotas de stream mapeadas, mas exigem token obtido via captcha; nenhuma URL HLS observada. Provider stub que retorna [].",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8", "mp4"]
+}
