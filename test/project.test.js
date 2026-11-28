@@ -10,7 +10,8 @@ const path = require('path');
 const cp = require('child_process');
 
 const root = path.resolve(__dirname, '..');
-const sites = require(path.join(root, 'data', 'sites.json')).sites;
+const registry = require(path.join(root, 'data', 'sites.json'));
+const sites = registry.sites;
 const reachability = require(path.join(root, 'data', 'reachability.json'));
 const manifest = require(path.join(root, 'manifest.json'));
 
@@ -30,7 +31,19 @@ function check(name, fn) {
 check('lista do FMHY tem ids unicos', () => {
   const ids = sites.map((site) => site.id);
   assert.strictEqual(ids.length, new Set(ids).size);
-  assert.strictEqual(ids.length, 70);
+  assert.strictEqual(ids.length, registry.total);
+});
+
+check('todo site tem section valida', () => {
+  const sections = new Set(registry.sections);
+  sites.forEach((site) => {
+    assert.ok(sections.has(site.section), 'section invalida em ' + site.id + ': ' + site.section);
+    if (site.id.indexOf('ds-') === 0) {
+      assert.strictEqual(site.section, 'Dedicated Server', 'id ds-* fora de Dedicated Server: ' + site.id);
+    } else {
+      assert.strictEqual(site.section, 'Stream Aggregators', 'id sem prefixo fora de Stream Aggregators: ' + site.id);
+    }
+  });
 });
 
 check('varredura de dominios cobre todos os sites', () => {

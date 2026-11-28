@@ -1,8 +1,14 @@
 # FMHY Stream Aggregators para Nuvio TV
 
-Projeto separado de providers para o Nuvio, cobrindo **apenas a seção
-[Stream Aggregators](https://fmhy.net/video#stream-aggregators)** do FMHY:
-**70 serviços e 112 domínios** (incluindo espelhos), extraídos em `data/sites.json`.
+Projeto separado de providers para o Nuvio, cobrindo as seções
+[Stream Aggregators](https://fmhy.net/video#stream-aggregators) e
+[Dedicated Server](https://fmhy.net/video#dedicated-server) do FMHY:
+**97 serviços e 159 domínios** (incluindo espelhos), extraídos em `data/sites.json`.
+
+Os 70 serviços de Stream Aggregators mantêm seus ids originais e o campo
+`section: "Stream Aggregators"`. Os 27 serviços de Dedicated Server usam ids com
+prefixo `ds-` (ex.: `ds-showbox`) e `section: "Dedicated Server"`; o prefixo evita
+colisão com os ids já existentes. `scripts/parse-fmhy.js` reextrai as duas seções.
 
 Cada serviço tem um **provider dedicado** em `providers/<id>.js`, escrito a partir
 de `template/provider.js`. Nada de "adapter genérico": a busca e a extração de
@@ -11,7 +17,7 @@ streams são investigadas site a site.
 ## Estado atual
 
 `data/reachability.json` registra uma varredura com User-Agent de navegador:
-87 domínios devolveram HTTP 200 e 21 apresentaram desafio anti-bot. Isso **não**
+125 domínios devolveram HTTP 200 e 29 apresentaram desafio anti-bot. Isso **não**
 significa que o site está funcional — service real é decidido por
 `status/<id>.json`, onde cada provider é classificado como:
 
@@ -31,8 +37,8 @@ presente. Os demais continuam listados, desabilitados, com o motivo na descriç�
 ```
 nuvio-stream-aggregators/
 ├── data/
-│   ├── sites.json          # 70 serviços e seus domínios (extraído do FMHY)
-│   └── reachability.json   # varredura dos 112 domínios
+│   ├── sites.json          # 97 serviços (70 + 27 ds-*) e seus domínios (extraído do FMHY)
+│   └── reachability.json   # varredura dos 159 domínios
 ├── template/provider.js    # modelo Hermes-compatible para providers dedicados
 ├── providers/<id>.js       # um provider por serviço
 ├── status/<id>.json        # resultado da pesquisa de cada serviço

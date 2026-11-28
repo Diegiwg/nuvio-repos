@@ -1,10 +1,15 @@
 {
   "source": "https://fmhy.net/video#stream-aggregators",
   "section": "Stream Aggregators",
-  "total": 70,
+  "sections": [
+    "Stream Aggregators",
+    "Dedicated Server"
+  ],
+  "total": 97,
   "sites": [
     {
       "id": "7movies",
+      "section": "Stream Aggregators",
       "name": "7Movies",
       "domains": [
         {
@@ -27,6 +32,7 @@
     },
     {
       "id": "catflix",
+      "section": "Stream Aggregators",
       "name": "Catflix",
       "domains": [
         {
@@ -44,6 +50,7 @@
     },
     {
       "id": "popcornmovies",
+      "section": "Stream Aggregators",
       "name": "PopcornMovies",
       "domains": [
         {
@@ -61,6 +68,7 @@
     },
     {
       "id": "atlantic",
+      "section": "Stream Aggregators",
       "name": "Atlantic",
       "domains": [
         {
@@ -78,6 +86,7 @@
     },
     {
       "id": "shuttletv",
+      "section": "Stream Aggregators",
       "name": "ShuttleTV",
       "domains": [
         {
@@ -95,6 +104,7 @@
     },
     {
       "id": "sweetfox",
+      "section": "Stream Aggregators",
       "name": "SweetFox",
       "domains": [
         {
@@ -117,6 +127,7 @@
     },
     {
       "id": "flystream",
+      "section": "Stream Aggregators",
       "name": "FlyStream",
       "domains": [
         {
@@ -134,6 +145,7 @@
     },
     {
       "id": "cinelite",
+      "section": "Stream Aggregators",
       "name": "CineLite",
       "domains": [
         {
@@ -146,6 +158,7 @@
     },
     {
       "id": "vivarium",
+      "section": "Stream Aggregators",
       "name": "Vivarium",
       "domains": [
         {
@@ -163,6 +176,7 @@
     },
     {
       "id": "arrowtv",
+      "section": "Stream Aggregators",
       "name": "ArrowTV",
       "domains": [
         {
@@ -190,6 +204,7 @@
     },
     {
       "id": "movy",
+      "section": "Stream Aggregators",
       "name": "Movy",
       "domains": [
         {
@@ -207,6 +222,7 @@
     },
     {
       "id": "moanatv",
+      "section": "Stream Aggregators",
       "name": "moanatv.",
       "domains": [
         {
@@ -219,6 +235,7 @@
     },
     {
       "id": "reelix",
+      "section": "Stream Aggregators",
       "name": "Reelix",
       "domains": [
         {
@@ -236,6 +253,7 @@
     },
     {
       "id": "rive",
+      "section": "Stream Aggregators",
       "name": "Rive",
       "domains": [
         {
@@ -273,6 +291,7 @@
     },
     {
       "id": "meowtv",
+      "section": "Stream Aggregators",
       "name": "MeowTV",
       "domains": [
         {
@@ -290,6 +309,7 @@
     },
     {
       "id": "flixer",
+      "section": "Stream Aggregators",
       "name": "Flixer",
       "domains": [
         {
@@ -312,6 +332,7 @@
     },
     {
       "id": "ghostflix",
+      "section": "Stream Aggregators",
       "name": "Ghostflix",
       "domains": [
         {
@@ -334,6 +355,7 @@
     },
     {
       "id": "dulo",
+      "section": "Stream Aggregators",
       "name": "dulo",
       "domains": [
         {
@@ -346,6 +368,7 @@
     },
     {
       "id": "vumeto",
+      "section": "Stream Aggregators",
       "name": "Vumeto",
       "domains": [
         {
@@ -358,6 +381,7 @@
     },
     {
       "id": "spacedom",
+      "section": "Stream Aggregators",
       "name": "Spacedom",
       "domains": [
         {
@@ -370,6 +394,7 @@
     },
     {
       "id": "bingebang",
+      "section": "Stream Aggregators",
       "name": "BingeBang",
       "domains": [
         {
@@ -382,6 +407,7 @@
     },
     {
       "id": "chillflix",
+      "section": "Stream Aggregators",
       "name": "Chillflix",
       "domains": [
         {
@@ -404,6 +430,7 @@
     },
     {
       "id": "way2movies",
+      "section": "Stream Aggregators",
       "name": "Way2Movies",
       "domains": [
         {
@@ -431,6 +458,7 @@
     },
     {
       "id": "lightflix",
+      "section": "Stream Aggregators",
       "name": "Lightflix",
       "domains": [
         {
@@ -448,6 +476,7 @@
     },
     {
       "id": "bingr",
+      "section": "Stream Aggregators",
       "name": "Bingr",
       "domains": [
         {
@@ -460,6 +489,7 @@
     },
     {
       "id": "m-zone",
+      "section": "Stream Aggregators",
       "name": "M-Zone",
       "domains": [
         {
@@ -477,6 +507,7 @@
     },
     {
       "id": "sleepy",
+      "section": "Stream Aggregators",
       "name": "Sleepy",
       "domains": [
         {
@@ -489,6 +520,7 @@
     },
     {
       "id": "reeflix",
+      "section": "Stream Aggregators",
       "name": "Reeflix",
       "domains": [
         {
@@ -501,6 +533,7 @@
     },
     {
       "id": "movie-night",
+      "section": "Stream Aggregators",
       "name": "Movie Night",
       "domains": [
         {
@@ -513,6 +546,7 @@
     },
     {
       "id": "koddo",
+      "section": "Stream Aggregators",
       "name": "Koddo",
       "domains": [
         {
@@ -525,6 +559,7 @@
     },
     {
       "id": "moviebite",
+      "section": "Stream Aggregators",
       "name": "MovieBite",
       "domains": [
         {
@@ -537,6 +572,7 @@
     },
     {
       "id": "thugtv",
+      "section": "Stream Aggregators",
       "name": "ThugTV",
       "domains": [
         {
@@ -549,6 +585,7 @@
     },
     {
       "id": "svstream",
+      "section": "Stream Aggregators",
       "name": "SvStream",
       "domains": [
         {
@@ -571,6 +608,7 @@
     },
     {
       "id": "moonflix",
+      "section": "Stream Aggregators",
       "name": "Moonflix",
       "domains": [
         {
@@ -583,6 +621,7 @@
     },
     {
       "id": "cinema-bz",
+      "section": "Stream Aggregators",
       "name": "Cinema (BZ)",
       "domains": [
         {
@@ -595,6 +634,7 @@
     },
     {
       "id": "taroflix",
+      "section": "Stream Aggregators",
       "name": "TaroFlix",
       "domains": [
         {
@@ -612,6 +652,7 @@
     },
     {
       "id": "zenox",
+      "section": "Stream Aggregators",
       "name": "Zenox",
       "domains": [
         {
@@ -624,6 +665,7 @@
     },
     {
       "id": "nexa",
+      "section": "Stream Aggregators",
       "name": "Nexa",
       "domains": [
         {
@@ -636,6 +678,7 @@
     },
     {
       "id": "4movie",
+      "section": "Stream Aggregators",
       "name": "4Movie",
       "domains": [
         {
@@ -648,6 +691,7 @@
     },
     {
       "id": "freekz",
+      "section": "Stream Aggregators",
       "name": "Freekz",
       "domains": [
         {
@@ -665,6 +709,7 @@
     },
     {
       "id": "watched",
+      "section": "Stream Aggregators",
       "name": "watched",
       "domains": [
         {
@@ -677,6 +722,7 @@
     },
     {
       "id": "rivo",
+      "section": "Stream Aggregators",
       "name": "RIVO",
       "domains": [
         {
@@ -689,6 +735,7 @@
     },
     {
       "id": "greybox",
+      "section": "Stream Aggregators",
       "name": "GreyBox",
       "domains": [
         {
@@ -701,6 +748,7 @@
     },
     {
       "id": "bowd",
+      "section": "Stream Aggregators",
       "name": "Bowd",
       "domains": [
         {
@@ -713,6 +761,7 @@
     },
     {
       "id": "cinemaos",
+      "section": "Stream Aggregators",
       "name": "CinemaOS",
       "domains": [
         {
@@ -740,6 +789,7 @@
     },
     {
       "id": "stellar",
+      "section": "Stream Aggregators",
       "name": "Stellar",
       "domains": [
         {
@@ -752,6 +802,7 @@
     },
     {
       "id": "kaizoku",
+      "section": "Stream Aggregators",
       "name": "Kaizoku",
       "domains": [
         {
@@ -764,6 +815,7 @@
     },
     {
       "id": "driftly",
+      "section": "Stream Aggregators",
       "name": "driftly",
       "domains": [
         {
@@ -776,6 +828,7 @@
     },
     {
       "id": "plyx",
+      "section": "Stream Aggregators",
       "name": "Plyx",
       "domains": [
         {
@@ -788,6 +841,7 @@
     },
     {
       "id": "vaultplayer",
+      "section": "Stream Aggregators",
       "name": "VaultPlayer",
       "domains": [
         {
@@ -800,6 +854,7 @@
     },
     {
       "id": "vidplay",
+      "section": "Stream Aggregators",
       "name": "VidPlay",
       "domains": [
         {
@@ -812,6 +867,7 @@
     },
     {
       "id": "pflix",
+      "section": "Stream Aggregators",
       "name": "PFlix",
       "domains": [
         {
@@ -824,6 +880,7 @@
     },
     {
       "id": "tonitrus",
+      "section": "Stream Aggregators",
       "name": "Tonitrus",
       "domains": [
         {
@@ -836,6 +893,7 @@
     },
     {
       "id": "hivex",
+      "section": "Stream Aggregators",
       "name": "HiveX",
       "domains": [
         {
@@ -848,6 +906,7 @@
     },
     {
       "id": "willow",
+      "section": "Stream Aggregators",
       "name": "Willow",
       "domains": [
         {
@@ -860,6 +919,7 @@
     },
     {
       "id": "nxsha",
+      "section": "Stream Aggregators",
       "name": "Nxsha",
       "domains": [
         {
@@ -872,6 +932,7 @@
     },
     {
       "id": "cineruv",
+      "section": "Stream Aggregators",
       "name": "cineruv",
       "domains": [
         {
@@ -884,6 +945,7 @@
     },
     {
       "id": "cinebros",
+      "section": "Stream Aggregators",
       "name": "CineBros",
       "domains": [
         {
@@ -896,6 +958,7 @@
     },
     {
       "id": "3eyedraven",
+      "section": "Stream Aggregators",
       "name": "3eyedraven",
       "domains": [
         {
@@ -908,6 +971,7 @@
     },
     {
       "id": "mapple",
+      "section": "Stream Aggregators",
       "name": "Mapple",
       "domains": [
         {
@@ -920,6 +984,7 @@
     },
     {
       "id": "movienerds",
+      "section": "Stream Aggregators",
       "name": "MovieNerds",
       "domains": [
         {
@@ -942,6 +1007,7 @@
     },
     {
       "id": "smashystream",
+      "section": "Stream Aggregators",
       "name": "Smashystream",
       "domains": [
         {
@@ -954,6 +1020,7 @@
     },
     {
       "id": "nova",
+      "section": "Stream Aggregators",
       "name": "NOVA",
       "domains": [
         {
@@ -966,6 +1033,7 @@
     },
     {
       "id": "zoryva-x",
+      "section": "Stream Aggregators",
       "name": "Zoryva X",
       "domains": [
         {
@@ -978,6 +1046,7 @@
     },
     {
       "id": "framextv",
+      "section": "Stream Aggregators",
       "name": "frameXTV",
       "domains": [
         {
@@ -990,6 +1059,7 @@
     },
     {
       "id": "netplay",
+      "section": "Stream Aggregators",
       "name": "NetPlay",
       "domains": [
         {
@@ -1007,6 +1077,7 @@
     },
     {
       "id": "kofi",
+      "section": "Stream Aggregators",
       "name": "Kofi",
       "domains": [
         {
@@ -1019,6 +1090,7 @@
     },
     {
       "id": "screenscape",
+      "section": "Stream Aggregators",
       "name": "Screenscape",
       "domains": [
         {
@@ -1031,6 +1103,7 @@
     },
     {
       "id": "youplex",
+      "section": "Stream Aggregators",
       "name": "Youplex",
       "domains": [
         {
@@ -1043,6 +1116,7 @@
     },
     {
       "id": "all-about-movies",
+      "section": "Stream Aggregators",
       "name": "All About Movies",
       "domains": [
         {
@@ -1052,6 +1126,457 @@
         }
       ],
       "features": "All About Movies - 1080p"
+    },
+    {
+      "id": "ds-cno",
+      "section": "Dedicated Server",
+      "name": "Cno",
+      "domains": [
+        {
+          "host": "cno.to",
+          "url": "https://cno.to/",
+          "label": "Cno"
+        },
+        {
+          "host": "beta.cno.to",
+          "url": "https://beta.cno.to/",
+          "label": "Beta"
+        },
+        {
+          "host": "fli.cx",
+          "url": "https://fli.cx/",
+          "label": "Flicx"
+        }
+      ],
+      "features": "Cno / Beta or FlicxNew - 4K / External Subs / Pop up + Redirect Free"
+    },
+    {
+      "id": "ds-nepu",
+      "section": "Dedicated Server",
+      "name": "NEPU",
+      "domains": [
+        {
+          "host": "nepu.io",
+          "url": "https://nepu.io/",
+          "label": "NEPU"
+        },
+        {
+          "host": "nepu.is",
+          "url": "https://nepu.is/",
+          "label": "2"
+        },
+        {
+          "host": "nepu.app",
+          "url": "https://nepu.app/",
+          "label": "3"
+        }
+      ],
+      "features": "NEPU, 2, 3 - 4K / Status /"
+    },
+    {
+      "id": "ds-le-movie",
+      "section": "Dedicated Server",
+      "name": "LE MOVIE",
+      "domains": [
+        {
+          "host": "lemovie.site",
+          "url": "https://lemovie.site/",
+          "label": "LE MOVIE"
+        }
+      ],
+      "features": "LE MOVIE - 720p / Dual Audio / Pop up + Redirect Free"
+    },
+    {
+      "id": "ds-pressplay",
+      "section": "Dedicated Server",
+      "name": "PressPlay",
+      "domains": [
+        {
+          "host": "pressplayz.top",
+          "url": "https://pressplayz.top/",
+          "label": "PressPlay"
+        }
+      ],
+      "features": "PressPlay - 1080p / External Subs /"
+    },
+    {
+      "id": "ds-arc018",
+      "section": "Dedicated Server",
+      "name": "arc018",
+      "domains": [
+        {
+          "host": "arc018.stream",
+          "url": "https://arc018.stream/",
+          "label": "arc018"
+        }
+      ],
+      "features": "arc018 - 1080p / Popup + Redirect Free"
+    },
+    {
+      "id": "ds-streamingunity",
+      "section": "Dedicated Server",
+      "name": "StreamingUnity",
+      "domains": [
+        {
+          "host": "streamingunity.day",
+          "url": "https://streamingunity.day/",
+          "label": "StreamingUnity"
+        }
+      ],
+      "features": "StreamingUnity - 720p / Dual Audio / Popup + Redirect Free"
+    },
+    {
+      "id": "ds-showbox",
+      "section": "Dedicated Server",
+      "name": "ShowBox",
+      "domains": [
+        {
+          "host": "showbox.media",
+          "url": "https://www.showbox.media/",
+          "label": "ShowBox"
+        }
+      ],
+      "features": "ShowBox - 4K / Dual Audio / External Subs / Popup + Redirect Free / Use Throwaway Gmail"
+    },
+    {
+      "id": "ds-flixtrz",
+      "section": "Dedicated Server",
+      "name": "Flixtrz",
+      "domains": [
+        {
+          "host": "flixtrz.com",
+          "url": "https://flixtrz.com/",
+          "label": "Flixtrz"
+        }
+      ],
+      "features": "Flixtrz - 720p / Dual Audio / Ad-Toggle"
+    },
+    {
+      "id": "ds-abibli",
+      "section": "Dedicated Server",
+      "name": "Abibli",
+      "domains": [
+        {
+          "host": "abibli.com",
+          "url": "https://abibli.com/",
+          "label": "Abibli"
+        }
+      ],
+      "features": "Abibli - 720p / Dual Audio / Popup + Redirect Free"
+    },
+    {
+      "id": "ds-ridomovies",
+      "section": "Dedicated Server",
+      "name": "RidoMovies",
+      "domains": [
+        {
+          "host": "ridomovie.to",
+          "url": "https://ridomovie.to/",
+          "label": "RidoMovies"
+        }
+      ],
+      "features": "RidoMovies - 1080p / External Subs"
+    },
+    {
+      "id": "ds-filmo",
+      "section": "Dedicated Server",
+      "name": "Filmo",
+      "domains": [
+        {
+          "host": "filmo.to",
+          "url": "https://filmo.to/",
+          "label": "Filmo"
+        }
+      ],
+      "features": "Filmo - 720p / Dual Audio / Popup + Redirect Free / Mirrors"
+    },
+    {
+      "id": "ds-play4u",
+      "section": "Dedicated Server",
+      "name": "Play4u",
+      "domains": [
+        {
+          "host": "play4u.org",
+          "url": "https://play4u.org/",
+          "label": "Play4u"
+        }
+      ],
+      "features": "Play4u - 1080p / Dual Audio / Popup + Redirect Free"
+    },
+    {
+      "id": "ds-onionplay",
+      "section": "Dedicated Server",
+      "name": "OnionPlay",
+      "domains": [
+        {
+          "host": "onionplay.ae",
+          "url": "https://onionplay.ae/",
+          "label": "OnionPlay"
+        }
+      ],
+      "features": "OnionPlay - 1080p / Switch to Dedicated First Player /"
+    },
+    {
+      "id": "ds-azmovies",
+      "section": "Dedicated Server",
+      "name": "AZMovies",
+      "domains": [
+        {
+          "host": "azmovies.to",
+          "url": "https://azmovies.to/",
+          "label": "AZMovies"
+        }
+      ],
+      "features": "AZMovies - 720p / External Subs / Some 3rd Party Hosts"
+    },
+    {
+      "id": "ds-m4uhd",
+      "section": "Dedicated Server",
+      "name": "M4uHD",
+      "domains": [
+        {
+          "host": "m4uhd.vip",
+          "url": "https://m4uhd.vip/",
+          "label": "M4uHD"
+        }
+      ],
+      "features": "M4uHD - 1080p / Popup + Redirect Free / Clones"
+    },
+    {
+      "id": "ds-fsharetv",
+      "section": "Dedicated Server",
+      "name": "FshareTV",
+      "domains": [
+        {
+          "host": "fsharetv.co",
+          "url": "https://fsharetv.co/",
+          "label": "FshareTV"
+        }
+      ],
+      "features": "FshareTV - 1080p"
+    },
+    {
+      "id": "ds-levidia",
+      "section": "Dedicated Server",
+      "name": "Levidia",
+      "domains": [
+        {
+          "host": "levidia.ch",
+          "url": "https://www.levidia.ch/",
+          "label": "Levidia"
+        },
+        {
+          "host": "supernova.to",
+          "url": "https://supernova.to/",
+          "label": "2"
+        },
+        {
+          "host": "ww1.goojara.to",
+          "url": "https://ww1.goojara.to/",
+          "label": "3"
+        }
+      ],
+      "features": "Levidia, 2, 3 - 720p"
+    },
+    {
+      "id": "ds-subsl",
+      "section": "Dedicated Server",
+      "name": "SubSL",
+      "domains": [
+        {
+          "host": "subsl.top",
+          "url": "https://subsl.top/",
+          "label": "SubSL"
+        }
+      ],
+      "features": "SubSL - 1080p /"
+    },
+    {
+      "id": "ds-primewire",
+      "section": "Dedicated Server",
+      "name": "PrimeWire",
+      "domains": [
+        {
+          "host": "primewire.mov",
+          "url": "https://www.primewire.mov/",
+          "label": "PrimeWire"
+        },
+        {
+          "host": "primewire.zip",
+          "url": "https://primewire.zip/",
+          "label": "2"
+        },
+        {
+          "host": "primewire.pw",
+          "url": "https://primewire.pw/",
+          "label": "3"
+        }
+      ],
+      "features": "PrimeWire, 2, 3 - 1080p / Mostly 3rd Party Hosts / Status / Mirrors"
+    },
+    {
+      "id": "ds-yesmovie",
+      "section": "Dedicated Server",
+      "name": "YesMovie",
+      "domains": [
+        {
+          "host": "ww1.yesmovies.ag",
+          "url": "https://ww1.yesmovies.ag/",
+          "label": "YesMovie"
+        }
+      ],
+      "features": "YesMovie - 720p"
+    },
+    {
+      "id": "ds-hollymoviehd",
+      "section": "Dedicated Server",
+      "name": "HollyMovieHD",
+      "domains": [
+        {
+          "host": "hollymoviehd.cc",
+          "url": "https://hollymoviehd.cc/",
+          "label": "HollyMovieHD"
+        },
+        {
+          "host": "yeshd.net",
+          "url": "https://yeshd.net/",
+          "label": "2"
+        },
+        {
+          "host": "novamovie.net",
+          "url": "https://novamovie.net/",
+          "label": "3"
+        },
+        {
+          "host": "nmovies.cc",
+          "url": "https://nmovies.cc/",
+          "label": "4"
+        }
+      ],
+      "features": "HollyMovieHD, 2, 3, 4 - 1080p"
+    },
+    {
+      "id": "ds-downloads-anymovies",
+      "section": "Dedicated Server",
+      "name": "Downloads-Anymovies",
+      "domains": [
+        {
+          "host": "downloads-anymovies.co",
+          "url": "https://www.downloads-anymovies.co/",
+          "label": "Downloads-Anymovies"
+        }
+      ],
+      "features": "Downloads-Anymovies - 1080p"
+    },
+    {
+      "id": "ds-q62",
+      "section": "Dedicated Server",
+      "name": "Q62",
+      "domains": [
+        {
+          "host": "q62flix.ws",
+          "url": "https://q62flix.ws/",
+          "label": "Q62"
+        }
+      ],
+      "features": "Q62 - 1080p / Dual Audio / Popup + Redirect Free"
+    },
+    {
+      "id": "ds-moviebox",
+      "section": "Dedicated Server",
+      "name": "MovieBox",
+      "domains": [
+        {
+          "host": "movieboxonline.net",
+          "url": "https://movieboxonline.net/",
+          "label": "MovieBox"
+        },
+        {
+          "host": "officialmoviebox.com",
+          "url": "https://officialmoviebox.com/",
+          "label": "2"
+        },
+        {
+          "host": "123moviesfree.club",
+          "url": "https://123moviesfree.club/",
+          "label": "3"
+        },
+        {
+          "host": "netnaija.film",
+          "url": "https://netnaija.film/",
+          "label": "4"
+        },
+        {
+          "host": "m2box.org",
+          "url": "https://m2box.org/",
+          "label": "5"
+        }
+      ],
+      "features": "MovieBox, 2, 3, 4, 5 - 1080p / Popup + Redirect Free / Mirrors"
+    },
+    {
+      "id": "ds-lookmovie",
+      "section": "Dedicated Server",
+      "name": "LookMovie",
+      "domains": [
+        {
+          "host": "lookmovie2.to",
+          "url": "https://lookmovie2.to/",
+          "label": "LookMovie"
+        },
+        {
+          "host": "lookmovie2.la",
+          "url": "https://lookmovie2.la/",
+          "label": "2"
+        },
+        {
+          "host": "lookmovie0.to",
+          "url": "https://lookmovie0.to/",
+          "label": "3"
+        },
+        {
+          "host": "lookmovie4.to",
+          "url": "https://lookmovie4.to/",
+          "label": "4"
+        },
+        {
+          "host": "lookmovie5.to",
+          "url": "https://lookmovie5.to/",
+          "label": "5"
+        },
+        {
+          "host": "lookmovie6.to",
+          "url": "https://lookmovie6.to/",
+          "label": "6"
+        }
+      ],
+      "features": "LookMovie, 2, 3, 4, 5, 6 - 480p / External Subs / Popup + Redirect Free"
+    },
+    {
+      "id": "ds-cinemacity",
+      "section": "Dedicated Server",
+      "name": "CinemaCity",
+      "domains": [
+        {
+          "host": "cinemacity.cc",
+          "url": "https://cinemacity.cc/",
+          "label": "CinemaCity"
+        }
+      ],
+      "features": "CinemaCity - 480p / Dual Audio / Popup + Redirect Free / Signup Required /"
+    },
+    {
+      "id": "ds-fusion-movies",
+      "section": "Dedicated Server",
+      "name": "Fusion Movies",
+      "domains": [
+        {
+          "host": "www4.fusionmovies.to",
+          "url": "https://www4.fusionmovies.to/",
+          "label": "Fusion Movies"
+        }
+      ],
+      "features": "Fusion Movies - 480p"
     }
   ]
 }

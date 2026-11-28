@@ -1,5 +1,6 @@
 /**
- * Extrai os servicos da secao "Stream Aggregators" do FMHY para data/sites.json.
+ * Extrai os servicos das secoes "Stream Aggregators" e "Dedicated Server" do FMHY
+ * para data/sites.json.
  * Uso: node scripts/parse-fmhy.js [/caminho/para/video.html]
  */
 'use strict';
@@ -9,6 +10,11 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const input = process.argv[2] || path.join(root, 'data', 'fmhy-video.html');
+
+const sections = [
+  { id: 'stream-aggregators', name: 'Stream Aggregators', prefix: '' },
+  { id: 'dedicated-server', name: 'Dedicated Server', prefix: 'ds-' }
+];
 
 function decode(value) {
   return String(value || '')
@@ -29,9 +35,9 @@ function slug(value) {
     .replace(/^-+|-+$/g, '') || 'site';
 }
 
-function parse(html) {
-  const start = html.indexOf('id="stream-aggregators"');
-  if (start === -1) throw new Error('Secao stream-aggregators nao encontrada');
+function parse(html, sectionId, prefix, sectionName) {
+  const start = html.indexOf('id="' + sectionId + '"');
+  if (start === -1) throw new Error('Secao ' + sectionId + ' nao encontrada');
 
   const after = html.slice(start);
   const nextHeading = after.slice(1).match(/id="[a-z0-9-]+"/);
@@ -74,7 +80,8 @@ function parse(html) {
 
     if (!domains.length) return;
     sites.push({
-      id: slug(name),
+      id: prefix + slug(name),
+      section: sectionName,
       name,
       domains,
       features: decode(body).replace(/^[^>]*>/, '').slice(0, 200)
@@ -100,15 +107,22 @@ function parse(html) {
 }
 
 const html = fs.readFileSync(input, 'utf8');
-const sites = parse(html);
+const sites = sections.flatMap((section) =>
+  parse(html, section.id, section.prefix, section.name));
 const output = path.join(root, 'data', 'sites.json');
 fs.writeFileSync(output, JSON.stringify({
   source: 'https://fmhy.net/video#stream-aggregators',
   section: 'Stream Aggregators',
+  sections: sections.map((section) => section.name),
   total: sites.length,
   sites
 }, null, 2) + '\n');
 
 console.log('Servicos extraidos:', sites.length);
 console.log('Dominios:', sites.reduce((sum, site) => sum + site.domains.length, 0));
+sections.forEach((section) => {
+  const found = sites.filter((site) => site.section === section.name);
+  console.log('  ' + section.name + ': ' + found.length + ' servicos, ' +
+    found.reduce((sum, site) => sum + site.domains.length, 0) + ' dominios');
+});
 console.log('Arquivo:', output);
