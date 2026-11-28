@@ -1,0 +1,21 @@
+{
+  "id": "ds-primewire",
+  "site": "PrimeWire",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:12:00.000Z",
+  "domainsTestados": ["primewire.mov", "www.primewire.mov", "primewire.zip", "primewire.pw"],
+  "endpoints": [
+    "https://primewire.mov/",
+    "https://primewire.mov/movies",
+    "https://primewire.mov/filter?s=<termo>&type=movie",
+    "https://primewire.mov/movie/<id>-<slug>",
+    "https://primewire.mov/embed/movie?s_id=<id>&tmdb_id=",
+    "https://primewire.mov/api/v1/s?type=movie&tmdb=27205",
+    "https://primewire.mov/api/v1/l?key=<key>",
+    "https://primewire.mov/links/go/<key>"
+  ],
+  "notes": "Homepage e /movies respondem 200. O formulario de busca real (action=/filter, campo s) responde 401 Unauthorized mesmo com cookies de sessao e nos 3 dominios. O bundle /js/app-*.js revelou a API /api/v1/s?type=&tmdb=&imdb=&s_id=&season=&episode=, que responde JSON real com metadados e lista de servers (Filemoon, Voe, Dood, Streamtape etc.) para tmdb=27205. Porem a resolucao final do server (/api/v1/l?key= e /links/go/<key>) retorna 403 com desafio Cloudflare Turnstile em todos os dominios; /links/gos/<key> e apenas a pagina do widget de redirecionamento. Nenhum URL m3u8/mp4 reproduzivel foi observado. Provider e stub seguro que retorna [] com TODO documentado.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}
