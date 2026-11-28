@@ -1,143 +1,143 @@
-# FMHY Stream Aggregators para Nuvio TV
+# FMHY Stream Aggregators for Nuvio TV
 
-Projeto separado de providers para o Nuvio, cobrindo as seções
-[Stream Aggregators](https://fmhy.net/video#stream-aggregators) e
-[Dedicated Server](https://fmhy.net/video#dedicated-server) do FMHY:
-**97 serviços e 159 domínios** (incluindo espelhos), extraídos em `data/sites.json`.
+A separate provider project for Nuvio, covering the
+[Stream Aggregators](https://fmhy.net/video#stream-aggregators) and
+[Dedicated Server](https://fmhy.net/video#dedicated-server) sections of FMHY:
+**97 services and 159 domains** (including mirrors), extracted into `data/sites.json`.
 
-Os 70 serviços de Stream Aggregators mantêm seus ids originais e o campo
-`section: "Stream Aggregators"`. Os 27 serviços de Dedicated Server usam ids com
-prefixo `ds-` (ex.: `ds-showbox`) e `section: "Dedicated Server"`; o prefixo evita
-colisão com os ids já existentes. `scripts/parse-fmhy.js` reextrai as duas seções.
+The 70 Stream Aggregators services keep their original ids and the field
+`section: "Stream Aggregators"`. The 27 Dedicated Server services use ids with a
+`ds-` prefix (e.g. `ds-showbox`) and `section: "Dedicated Server"`; the prefix avoids
+collisions with existing ids. `scripts/parse-fmhy.js` re-extracts both sections.
 
-Cada serviço tem um **provider dedicado** em `providers/<id>.js`, escrito a partir
-de `template/provider.js`. Nada de "adapter genérico": a busca e a extração de
-streams são investigadas site a site.
+Each service has a **dedicated provider** in `providers/<id>.js`, written from
+`template/provider.js`. No "generic adapter": search and stream extraction are
+investigated site by site.
 
-## Ordem de execução (roadmap)
+## Execution order (roadmap)
 
-1. Concluir os 70 serviços de **Stream Aggregators** (em andamento).
-2. Concluir os 27 serviços de **Dedicated Server** (`ds-*`).
-3. Depois disso, adicionar a seção
-   [Anime Streaming](https://fmhy.net/video#anime-streaming), com ids prefixados
-   com `anime-` para evitar colisão com os sites de filmes/TV.
-4. Adicionar a seção
-   [TV Streaming](https://fmhy.net/video#tv-streaming), com ids prefixados com
-   `tv-` (ela compartilha alguns nomes com as seções anteriores).
-5. Por fim, adicionar a seção
-   [Multi-Server](https://fmhy.net/video#multi-server), com ids prefixados com
+1. Complete the 70 **Stream Aggregators** services (in progress).
+2. Complete the 27 **Dedicated Server** services (`ds-*`).
+3. After that, add the
+   [Anime Streaming](https://fmhy.net/video#anime-streaming) section, with ids
+   prefixed with `anime-` to avoid collisions with movie/TV sites.
+4. Add the
+   [TV Streaming](https://fmhy.net/video#tv-streaming) section, with ids prefixed with
+   `tv-` (it shares some names with the previous sections).
+5. Finally, add the
+   [Multi-Server](https://fmhy.net/video#multi-server) section, with ids prefixed with
    `ms-`.
 
-Os lotes são processados com no máximo **3 subagentes simultâneos**; os demais
-ficam em fila e retomam sem perder o trabalho já commitado.
+Batches are processed with at most **3 concurrent subagents**; the rest stay in a
+queue and resume without losing work already committed.
 
-## Estado atual
+## Current status
 
-`data/reachability.json` registra uma varredura com User-Agent de navegador:
-125 domínios devolveram HTTP 200 e 29 apresentaram desafio anti-bot. Isso **não**
-significa que o site está funcional — service real é decidido por
-`status/<id>.json`, onde cada provider é classificado como:
+`data/reachability.json` records a scan performed with a browser User-Agent:
+125 domains returned HTTP 200 and 29 presented an anti-bot challenge. This **does not**
+mean the site is functional — the real service status is decided by
+`status/<id>.json`, where each provider is classified as:
 
-| Status | Significado | Habilitado no manifest? |
+| Status | Meaning | Enabled in the manifest? |
 | --- | --- | --- |
-| `verified` | Endpoint de busca ou player observado respondendo com dados reais | sim |
-| `unverified` | Site responde, mas a API/rota não foi confirmada | não |
-| `blocked` | Cloudflare/403 ou outro bloqueio | não |
-| `dead` | Domínio fora do ar | não |
-| `stub` | Sem informação suficiente; provider seguro que retorna `[]` | não |
+| `verified` | Search or player endpoint observed responding with real data | yes |
+| `unverified` | Site responds, but the API/route was not confirmed | no |
+| `blocked` | Cloudflare/403 or another block | no |
+| `dead` | Domain is offline | no |
+| `stub` | Not enough information; safe provider that returns `[]` | no |
 
-Só entram habilitados no `manifest.json` os providers `verified` com arquivo
-presente. Os demais continuam listados, desabilitados, com o motivo na descrição.
+Only `verified` providers with a present file are enabled in `manifest.json`.
+The rest remain listed but disabled, with the reason in the description.
 
-## Processo automático de manifest
+## Automatic manifest process
 
-`scripts/auto-manifest.js` valida **todos** os sites, gera `manifest.json` e
-`data/manifest-report.json`, roda os testes e commita o resultado:
+`scripts/auto-manifest.js` validates **all** sites, generates `manifest.json` and
+`data/manifest-report.json`, runs the tests, and commits the result:
 
 ```bash
-node scripts/auto-manifest.js            # valida + gera + commita
-node scripts/auto-manifest.js --refresh  # atualiza reachability antes
-node scripts/auto-manifest.js --push     # envia o commit para o GitHub
-node scripts/auto-manifest.js --dry-run  # só simula
+node scripts/auto-manifest.js            # validate + generate + commit
+node scripts/auto-manifest.js --refresh  # refresh reachability first
+node scripts/auto-manifest.js --push     # push the commit to GitHub
+node scripts/auto-manifest.js --dry-run  # simulate only
 ```
 
-Decisões possíveis para cada site (todas registradas no relatório):
+Possible decisions for each site (all recorded in the report):
 
-| Decisão | Entrada no manifest? | Significado |
+| Decision | In the manifest? | Meaning |
 | --- | --- | --- |
-| `enabled` | sim, `enabled: true` | online, provider/status válidos e `verified` |
-| `disabled` | sim, `enabled: false` | online e válido, mas ainda não verificado |
-| `invalid` | **não** | provider/status ausente ou inválido |
-| `off` | **não** | nenhum domínio respondeu ou status `dead` |
+| `enabled` | yes, `enabled: true` | online, valid provider/status and `verified` |
+| `disabled` | yes, `enabled: false` | online and valid, but not verified yet |
+| `invalid` | **no** | provider/status missing or invalid |
+| `off` | **no** | no domain responded or status `dead` |
 
-Sites `off` ficam marcados como `off` em `data/manifest-report.json` e são
-removidos do manifest. O mesmo vale para `invalid`, para evitar referências a
-arquivos inexistentes.
+Sites marked `off` are flagged as `off` in `data/manifest-report.json` and removed
+from the manifest. The same applies to `invalid`, to avoid references to
+non-existent files.
 
-O repositório também tem `.github/workflows/auto-manifest.yml`: roda diariamente
-e pode ser disparado manualmente em **Actions → Auto manifest → Run workflow**.
-Ele atualiza a reachability e faz commit/push automáticos.
+The repository also has `.github/workflows/auto-manifest.yml`: it runs daily and
+can be triggered manually in **Actions → Auto manifest → Run workflow**.
+It refreshes reachability and commits/pushes automatically.
 
-## Estrutura
+## Structure
 
 ```
 nuvio-stream-aggregators/
 ├── data/
-│   ├── sites.json          # 97 serviços (70 + 27 ds-*) e seus domínios (extraído do FMHY)
-│   └── reachability.json   # varredura dos 159 domínios
-├── template/provider.js    # modelo Hermes-compatible para providers dedicados
-├── providers/<id>.js       # um provider por serviço
-├── status/<id>.json        # resultado da pesquisa de cada serviço
+│   ├── sites.json          # 97 services (70 + 27 ds-*) and their domains (extracted from FMHY)
+│   └── reachability.json   # scan of the 159 domains
+├── template/provider.js    # Hermes-compatible template for dedicated providers
+├── providers/<id>.js       # one provider per service
+├── status/<id>.json        # research result for each service
 ├── scripts/
-│   ├── parse-fmhy.js       # reextrai a lista do HTML do FMHY
-│   ├── check-domains.js    # refaz a varredura de domínios
-│   ├── build-manifest.js   # gera manifest.json a partir de sites + status
-│   └── serve.js            # servidor local para o Plugin Tester
-├── manifest.json           # gerado, não editar à mão
-└── test/project.test.js    # validação estrutural
+│   ├── parse-fmhy.js       # re-extracts the list from the FMHY HTML
+│   ├── check-domains.js    # re-runs the domain scan
+│   ├── build-manifest.js   # generates manifest.json from sites + status
+│   └── serve.js            # local server for the Plugin Tester
+├── manifest.json           # generated; do not edit by hand
+└── test/project.test.js    # structural validation
 ```
 
-## Comandos
+## Commands
 
 ```bash
-node scripts/parse-fmhy.js /caminho/video.html   # atualizar lista de serviços
-node scripts/check-domains.js                    # atualizar reachability
-node scripts/build-manifest.js                   # regenerar manifest.json
-node test/project.test.js                        # validar providers e manifest
-node scripts/serve.js                            # servir manifest na rede local
+node scripts/parse-fmhy.js /path/to/video.html   # update the service list
+node scripts/check-domains.js                    # refresh reachability
+node scripts/build-manifest.js                   # regenerate manifest.json
+node test/project.test.js                        # validate providers and manifest
+node scripts/serve.js                            # serve the manifest on the local network
 ```
 
-Sem `npm`: use os comandos `node` acima diretamente.
+Without `npm`: use the `node` commands above directly.
 
-## Instalação no Nuvio
+## Installing in Nuvio
 
-Depois do push para o GitHub:
+After pushing to GitHub:
 
 ```
 https://raw.githubusercontent.com/Diegiwg/nuvio-repos/main/manifest.json
 ```
 
-Em **Settings → Content & Discovery → Plugins → Add Plugin**. Ative somente os
-providers que você testou no seu dispositivo (o Plugin Tester da versão debug do
-app é o ambiente mais confiável para isso).
+In **Settings → Content & Discovery → Plugins → Add Plugin**. Only enable the
+providers you have tested on your device (the Plugin Tester in the debug build of
+the app is the most reliable environment for this).
 
-## Como adicionar/melhorar um provider
+## How to add/improve a provider
 
-1. Copie `template/provider.js` para `providers/<id>.js`.
-2. Implemente apenas `findMedia(title, mediaType)` e
-   `getPlayableStreams(media, mediaType, season, episode)` com os endpoints
-   reais do site. Use `makeStream()` para normalizar cada stream.
-3. Escreva `status/<id>.json`. Marque `verified` **somente** depois de observar
-   uma resposta real de busca ou player.
-4. Rode `node --check providers/<id>.js`, `node test/project.test.js` e
+1. Copy `template/provider.js` to `providers/<id>.js`.
+2. Implement only `findMedia(title, mediaType)` and
+   `getPlayableStreams(media, mediaType, season, episode)` with the real site
+   endpoints. Use `makeStream()` to normalize each stream.
+3. Write `status/<id>.json`. Mark it `verified` **only** after observing a real
+   search or player response.
+4. Run `node --check providers/<id>.js`, `node test/project.test.js`, and
    `node scripts/build-manifest.js`.
 
-Regras dos providers: arquivo único, sem `async/await`, sem *optional chaining*,
-sem *spread*, sem dependências externas. `getStreams` sempre resolve com um array
-(nunca rejeita) para não derrubar o app.
+Provider rules: single file, no `async/await`, no optional chaining, no spread,
+no external dependencies. `getStreams` always resolves with an array
+(never rejects) so it cannot crash the app.
 
-## Aviso legal
+## Legal notice
 
-Este projeto não hospeda nem distribui conteúdo. Sites terceiros podem mudar de
-domínio, exigir login ou bloquear acesso a qualquer momento. Use com
-responsabilidade e apenas onde você tenha direito de acessar o material.
+This project does not host or distribute content. Third-party sites may change
+domains, require login, or block access at any time. Use responsibly and only
+where you have the right to access the material.

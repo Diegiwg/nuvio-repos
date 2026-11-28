@@ -1,70 +1,70 @@
 # AGENTS.md — Nuvio Stream Aggregators
 
-Instruções para qualquer agente (humano ou automático) que trabalhe neste
-repositório. Leia isso **antes** de criar ou editar providers.
+Instructions for any agent (human or automated) working in this repository.
+Read this **before** creating or editing providers.
 
-## 1. O que é este projeto
+## 1. What this project is
 
-Repositório de **providers JavaScript dedicados para o Nuvio TV**, construídos a
-partir de listas do [FMHY](https://fmhy.net/video). Cada serviço da lista tem um
-arquivo próprio em `providers/<id>.js` que encontra streams reproduzíveis para
-um filme, série ou episódio identificado pelo TMDB.
+A repository of **dedicated JavaScript providers for Nuvio TV**, built from
+[FMHY](https://fmhy.net/video) lists. Each service in the list has its own file in
+`providers/<id>.js` that finds playable streams for a movie, series, or episode
+identified by TMDB.
 
-Não existe "adapter genérico": a busca e a extração de stream são investigadas
-**site a site**. Isso é mais trabalhoso, mas evita que um site quebrado derrube
-todos os outros providers.
+There is no "generic adapter": search and stream extraction are investigated
+**site by site**. This is more work, but it prevents a broken site from taking
+down all the other providers.
 
-### Escopo e ordem (roadmap)
+### Scope and order (roadmap)
 
-1. **Stream Aggregators** — seção `#stream-aggregators` (70 serviços, ids sem prefixo).
-2. **Dedicated Server** — seção `#dedicated-server` (27 serviços, ids `ds-*`).
-3. **Anime Streaming** — seção `#anime-streaming` (ids `anime-*`), **depois** das duas acima.
-4. **TV Streaming** — seção `#tv-streaming` (ids `tv-*`).
-5. **Multi-Server** — seção `#multi-server` (ids `ms-*`), por fim.
+1. **Stream Aggregators** — `#stream-aggregators` section (70 services, ids without a prefix).
+2. **Dedicated Server** — `#dedicated-server` section (27 services, `ds-*` ids).
+3. **Anime Streaming** — `#anime-streaming` section (`anime-*` ids), **after** the two above.
+4. **TV Streaming** — `#tv-streaming` section (`tv-*` ids).
+5. **Multi-Server** — `#multi-server` section (`ms-*` ids), last.
 
-Prefixos existem porque os mesmos nomes aparecem em várias seções. Nunca
-renomeie um id já existente: os arquivos e o manifest dependem dele.
+Prefixes exist because the same names appear in several sections. Never rename an
+existing id: files and the manifest depend on it.
 
-## 2. Estrutura
+## 2. Structure
 
-| Caminho | Papel |
+| Path | Role |
 | --- | --- |
-| `data/sites.json` | registro canônico: id, nome, seção, domínios; **gerado/validado por scripts** |
-| `data/reachability.json` | varredura dos domínios (HTTP, Cloudflare, erros) |
-| `template/provider.js` | modelo obrigatório para novos providers |
-| `providers/<id>.js` | um provider dedicado por serviço, arquivo único |
-| `status/<id>.json` | resultado da pesquisa/site e classificação de confiança |
-| `manifest.json` | **gerado**; nunca editar à mão |
-| `scripts/parse-fmhy.js` | extrai seções do HTML do FMHY para `sites.json` |
-| `scripts/check-domains.js` | atualiza `reachability.json` |
-| `scripts/build-manifest.js` | gera `manifest.json` a partir de sites + status |
-| `scripts/serve.js` | servidor local para o Plugin Tester do Nuvio |
-| `test/project.test.js` | validação estrutural e de compatibilidade |
-| `scripts/validate-sites.js` | classifica cada site como enabled/disabled/invalid/off |
-| `data/manifest-report.json` | relatório gerado com a decisão de cada site |
-| `scripts/auto-manifest.js` | valida, gera, commita (e opcionalmente faz push) |
+| `data/sites.json` | canonical registry: id, name, section, domains; **generated/validated by scripts** |
+| `data/reachability.json` | domain scan (HTTP, Cloudflare, errors) |
+| `template/provider.js` | required template for new providers |
+| `providers/<id>.js` | one dedicated provider per service, single file |
+| `status/<id>.json` | site/research result and trust classification |
+| `manifest.json` | **generated**; never edit by hand |
+| `scripts/parse-fmhy.js` | extracts sections from the FMHY HTML into `sites.json` |
+| `scripts/check-domains.js` | refreshes `reachability.json` |
+| `scripts/build-manifest.js` | generates `manifest.json` from sites + status |
+| `scripts/serve.js` | local server for the Nuvio Plugin Tester |
+| `test/project.test.js` | structural and compatibility validation |
+| `scripts/validate-sites.js` | classifies each site as enabled/disabled/invalid/off |
+| `data/manifest-report.json` | generated report with each site's decision |
+| `scripts/auto-manifest.js` | validates, generates, commits (and optionally pushes) |
 
-## 3. Contrato do provider
+## 3. Provider contract
 
-Todo `providers/<id>.js` deve:
+Every `providers/<id>.js` must:
 
-- ser um **arquivo único e autônomo** (o Nuvio carrega o arquivo direto);
-- exportar `getStreams(tmdbId, mediaType, season, episode, userConfig)` via
-  `module.exports`, `globalThis.getStreams` e `global.getStreams`;
-- **sempre resolver com um array** (nunca rejeitar a Promise), mesmo em erro de rede;
-- usar **ES5-friendly / Hermes-compatible**: nada de `async`, `await`, `?.`, `...`
-  (spread), classes, `import`/`require` externo;
-- implementar a busca e a extração com endpoints **reais**, descobertos no site;
-- usar `makeStream()` do template para normalizar a saída.
+- be a **single, self-contained file** (Nuvio loads the file directly);
+- export `getStreams(tmdbId, mediaType, season, episode, userConfig)` via
+  `module.exports`, `globalThis.getStreams`, and `global.getStreams`;
+- **always resolve with an array** (never reject the Promise), even on a network error;
+- use **ES5-friendly / Hermes-compatible** code: no `async`, `await`, `?.`, `...`
+  (spread), classes, or external `import`/`require`;
+- implement search and extraction with **real** endpoints discovered on the site;
+- use the template's `makeStream()` to normalize the output.
 
-Formato mínimo do stream retornado:
+Minimum returned stream format:
 
 ```js
 {
-  id: "<provider>:<identificador-unico>",
-  name: "NomeDoProvider 1080p",
-  title: "Titulo • Ep 2 • 1080p • NomeDoProvider",
-  url: "https://.../master.m3u8",   // http(s), m3u8 ou mp4
+  id: "<provider>:<unique-identifier>",
+  name: "ProviderName 1080p",
+  title: "Title • Ep 2 • 1080p • ProviderName",
+  url: "https://.../master.m3u8",   // http(s), m3u8 or mp4
   quality: "1080p",                  // 4k, 1080p, 720p, 480p, 360p
   format: "m3u8",
   type: "m3u8",
@@ -73,110 +73,109 @@ Formato mínimo do stream retornado:
 }
 ```
 
-`findMedia(title, mediaType)` deve devolver `{ id, title, ... }` ou `null`.
-`getPlayableStreams(media, mediaType, season, episode)` deve devolver a lista de
-streams. Quando o site não permite, devolva `[]` com comentário `TODO` explicando
-o que falta.
+`findMedia(title, mediaType)` must return `{ id, title, ... }` or `null`.
+`getPlayableStreams(media, mediaType, season, episode)` must return the list of
+streams. When the site does not allow it, return `[]` with a `TODO` comment
+explaining what is missing.
 
-## 4. Regras de pesquisa (importantíssimas)
+## 4. Research rules (very important)
 
-1. **Nunca invente endpoint.** Use `curl -sSL -A "Mozilla/5.0 ..."`, `webfetch`
-   e inspeção de bundles JS para encontrar rotas reais.
-2. Teste a rota antes de escrever o provider: observe uma resposta HTTP real
-   (JSON com resultados, manifest `#EXTM3U`, etc.).
-3. Respeite o limite de tempo: se um site não renderiza ou exige navegador,
-   classifique como `blocked`/`unverified` e escreva um stub seguro.
-4. Sites protegidos por Cloudflare, Turnstile, captcha, WebAssembly ou streaming
-   SSE não precisam ser forçados. Documente o bloqueio no `status` e siga em frente.
-5. Chaves TMDB embutidas em bundles são públicas e podem mudar; o provider aceita
-   `userConfig.tmdbApiKey` como alternativa.
-6. Não persista segredos, tokens de sessão ou cookies de usuário nos arquivos.
+1. **Never invent an endpoint.** Use `curl -sSL -A "Mozilla/5.0 ..."`, `webfetch`,
+   and JS bundle inspection to find real routes.
+2. Test a route before writing the provider: observe a real HTTP response
+   (JSON with results, an `#EXTM3U` manifest, etc.).
+3. Respect the time limit: if a site does not render or requires a browser,
+   classify it as `blocked`/`unverified` and write a safe stub.
+4. Sites protected by Cloudflare, Turnstile, captcha, WebAssembly, or SSE streaming
+   do not need to be forced. Document the block in `status` and move on.
+5. TMDB keys embedded in bundles are public and may change; the provider accepts
+   `userConfig.tmdbApiKey` as an alternative.
+6. Do not persist secrets, session tokens, or user cookies in files.
 
-## 5. Regras de status
+## 5. Status rules
 
-Cada `status/<id>.json` **deve** conter:
+Each `status/<id>.json` **must** contain:
 
 ```json
 {
   "id": "<id>",
-  "site": "Nome",
+  "site": "Name",
   "status": "verified | unverified | blocked | dead | stub | error",
   "checkedAt": "ISO-8601",
   "domainsTestados": ["..."],
   "endpoints": ["..."],
-  "notes": "motivo da classificação (obrigatório)",
+  "notes": "reason for the classification (required)",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8", "mp4"]
 }
 ```
 
-Significado:
+Meanings:
 
-- `verified`: você **observou** uma busca ou player respondendo com dados reais;
-- `unverified`: site responde, mas a API/player não foi confirmada;
-- `blocked`: Cloudflare/403/captcha/verificação;
-- `dead`: domínio fora do ar;
-- `stub`: sem informação suficiente;
-- `error`: falha inesperada ao investigar.
+- `verified`: you **observed** a search or player responding with real data;
+- `unverified`: the site responds, but the API/player was not confirmed;
+- `blocked`: Cloudflare/403/captcha/verification;
+- `dead`: domain is offline;
+- `stub`: not enough information;
+- `error`: unexpected failure during the investigation.
 
-Somente `verified` entra habilitado no manifest — e apenas se o provider existir.
-Todos os outros ficam listados com `enabled: false` e o motivo na descrição.
+Only `verified` is enabled in the manifest — and only if the provider exists.
+All others remain listed with `enabled: false` and the reason in the description.
 
-## 6. Fluxo de trabalho
+## 6. Workflow
 
-Para cada site:
+For each site:
 
-1. Pesquise e valide os endpoints.
-2. Copie `template/provider.js` para `providers/<id>.js` e implemente as duas
-   funções específicas.
-3. Escreva `status/<id>.json`.
-4. Rode `node --check providers/<id>.js`.
-5. Faça commit **somente dos seus arquivos** (use pathspec explícito no `git add`).
-6. Ao final da leva, rode `node scripts/auto-manifest.js`. Ele valida cada site,
-   gera `manifest.json` + `data/manifest-report.json` e commita apenas esses
-   arquivos. Use `--refresh` para atualizar a reachability e `--push` para
-   publicar. Sites `off`/`invalid` ficam **fora** do manifest, com o motivo no
-   relatório; nunca reinsira esses sites manualmente.
+1. Research and validate the endpoints.
+2. Copy `template/provider.js` to `providers/<id>.js` and implement the two
+   specific functions.
+3. Write `status/<id>.json`.
+4. Run `node --check providers/<id>.js`.
+5. Commit **only your own files** (use an explicit pathspec with `git add`).
+6. At the end of the batch, run `node scripts/auto-manifest.js`. It validates each
+   site, generates `manifest.json` + `data/manifest-report.json`, and commits only
+   those files. Use `--refresh` to refresh reachability and `--push` to publish.
+   `off`/`invalid` sites stay **out** of the manifest, with the reason in the
+   report; never reinsert those sites manually.
 
-Regras de colaboração:
+Collaboration rules:
 
-- **Máximo de 3 subagentes simultâneos.** O restante fica em fila e é retomado
-  depois; trabalho parcial deve ser commitado antes de pausar.
-- Nunca edite `manifest.json` à mão — regenere com `scripts/build-manifest.js`.
-- Nunca altere providers/status de outro agente. Se precisar corrigir, mencione
-  no relatório para o coordenador.
-- Ao receber ordem de parar: pare imediatamente, commite o que já tem e informe
-  o que ficou pendente e os achados parciais. Isso evita perda de trabalho.
+- **At most 3 concurrent subagents.** The rest stay queued and are resumed later;
+  partial work must be committed before pausing.
+- Never edit `manifest.json` by hand — regenerate it with `scripts/build-manifest.js`.
+- Never alter another agent's providers/status. If a fix is needed, mention it in
+  the report to the coordinator.
+- When told to stop: stop immediately, commit what you have, and report what is
+  pending and your partial findings. This avoids lost work.
 
-## 7. Comandos
+## 7. Commands
 
 ```bash
-node scripts/parse-fmhy.js /caminho/video.html   # reextrai seções do FMHY
-node scripts/check-domains.js                    # atualiza reachability
-node scripts/build-manifest.js                   # regenera manifest.json
-node test/project.test.js                        # valida providers e manifest
-node scripts/serve.js                            # serve o manifest na rede local
+node scripts/parse-fmhy.js /path/to/video.html   # re-extract FMHY sections
+node scripts/check-domains.js                    # refresh reachability
+node scripts/build-manifest.js                   # regenerate manifest.json
+node test/project.test.js                        # validate providers and manifest
+node scripts/serve.js                            # serve the manifest on the local network
 ```
 
-Se `npm` não existir, use `node` diretamente. Se o shell da sessão principal
-falhar com `SIGTRAP`, delegue os comandos a um subagentes e preserve o trabalho
-em commits pequenos.
+If `npm` is unavailable, use `node` directly. If the main session's shell fails
+with `SIGTRAP`, delegate commands to a subagent and preserve work in small commits.
 
-## 8. Definição de "pronto"
+## 8. Definition of "done"
 
-Um serviço só está pronto quando:
+A service is only done when:
 
-- `providers/<id>.js` existe, passa em `node --check` e exporta `getStreams`;
-- `status/<id>.json` existe com `notes` preenchido e status honesto;
-- `node test/project.test.js` passa para aquele site;
-- `manifest.json` foi regenerado depois das mudanças.
+- `providers/<id>.js` exists, passes `node --check`, and exports `getStreams`;
+- `status/<id>.json` exists with `notes` filled in and an honest status;
+- `node test/project.test.js` passes for that site;
+- `manifest.json` was regenerated after the changes.
 
-Um provider `verified` ainda deve passar pelo Plugin Tester da versão debug do
-Nuvio antes de ser recomendado ao usuário final.
+A `verified` provider should still pass the Plugin Tester in the debug build of
+Nuvio before being recommended to end users.
 
-## 9. Aviso legal
+## 9. Legal notice
 
-Este projeto não hospeda nem distribui conteúdo. Sites mudam de domínio, exigem
-login ou bloqueiam acesso a qualquer momento. Use com responsabilidade e apenas
-onde você tenha direito de acessar o material.
+This project does not host or distribute content. Sites may change domains,
+require login, or block access at any time. Use responsibly and only where you
+have the right to access the material.
