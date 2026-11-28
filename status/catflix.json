@@ -5,12 +5,12 @@
   "checkedAt": "2026-11-28T22:38:00.000Z",
   "domainsTestados": ["catflix.mov", "beta.cinecat.eu"],
   "endpoints": [
-    "https://api.themoviedb.org/3/search/multi?api_key=<chave publica do bundle>&query=<titulo>",
+    "https://api.themoviedb.org/3/search/multi?api_key=<public key from bundle>&query=<title>",
     "https://zcdn1.chandlerjaramillojxcs.workers.dev/cdn?tmdb=<tmdbId>&type=movie",
     "https://zcdn1.chandlerjaramillojxcs.workers.dev/cdn?tmdb=<tmdbId>&type=tv&season=<s>&episode=<e>",
     "https://zcdn1.chandlerjaramillojxcs.workers.dev/play/<token>"
   ],
-  "notes": "App SvelteKit (fork movie-web). config.js expoe VITE_SOURCES_API_URL=https://edge.catflix.mov (sources exige cap_required), TMDB_PROXY_URL e VITE_ZCDN_URL. A chave TMDB publica 1865f43a0549ca50d341dd9ab8b29f49 foi extraida do bundle MF2rT9FS.js; /3/search/multi respondeu JSON real. A rota real usada pelo app para o CDN e ZCDN_URL + /cdn?tmdb=&type=; respondeu ready:true com url /play/<token>, cujo GET devolveu playlist #EXTM3U com variantes 2160p/1080p (content-type application/vnd.apple.mpegurl), para filme e episodio. Provider usa busca TMDB + /cdn para obter HLS direto. beta.cinecat.eu apenas redireciona para catflix.mov.",
+  "notes": "SvelteKit app (movie-web fork). config.js exposes VITE_SOURCES_API_URL=https://edge.catflix.mov (sources requires cap_required), TMDB_PROXY_URL, and VITE_ZCDN_URL. The public TMDB key 1865f43a0549ca50d341dd9ab8b29f49 was extracted from the MF2rT9FS.js bundle; /3/search/multi returned real JSON. The real route used by the app for the CDN is ZCDN_URL + /cdn?tmdb=&type=; it responded with ready:true and a /play/<token> URL, whose GET returned an #EXTM3U playlist with 2160p/1080p variants (content-type application/vnd.apple.mpegurl), for both movies and episodes. The provider uses TMDB search + /cdn to obtain direct HLS. beta.cinecat.eu only redirects to catflix.mov.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]

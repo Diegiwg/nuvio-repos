@@ -1,13 +1,13 @@
 /**
- * Provider dedicado para o Nuvio TV — BingeBang (bingebang.sx).
+ * Dedicated provider for Nuvio TV — BingeBang (bingebang.sx).
  *
- * Endpoint de busca real (observado respondendo JSON com resultados):
+ * Real search endpoint (observed responding with JSON results):
  *   GET https://bingebang.sx/api/search/multi?query=...
- * Exige header X-BB-Search com o token do meta name="bb-st" da homepage
- * (token renovavel tambem em GET /help?st=<timestamp>).
+ * Requires the X-BB-Search header with the token from the homepage meta name="bb-st"
+ * (the token can also be renewed via GET /help?st=<timestamp>).
  *
- * O player carrega "streaming servers" via configuracao ofuscada e
- * window.BBSecureFetch; nao foi observado endpoint publico de m3u8.
+ * The player loads "streaming servers" via obfuscated configuration and
+ * window.BBSecureFetch; no public m3u8 endpoint was observed.
  */
 (function () {
   'use strict';
@@ -31,7 +31,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -135,7 +135,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     return httpRequest(BASE + '/').then(function (html) {
@@ -159,17 +159,17 @@
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: player.bundle.min.js usa sourcesUrl ofuscado + BBSecureFetch e
-    // /api/player/subtitle. Nao ha endpoint de fontes publico observado.
+    // TODO: player.bundle.min.js uses an obfuscated sourcesUrl + BBSecureFetch and
+    // /api/player/subtitle. No public sources endpoint was observed.
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

@@ -1,16 +1,16 @@
 /**
- * Bingr (bingr.st) — provider dedicado para Nuvio TV.
+ * Bingr (bingr.st) — dedicated provider for Nuvio TV.
  *
- * Endpoints reais observados:
- *   GET https://api.bingr.one/api/search?q=<titulo>   -> JSON com results[]
+ * Real endpoints observed:
+ *   GET https://api.bingr.one/api/search?q=<title>   -> JSON with results[]
  *   GET https://api.bingr.one/api/details/<movie|tv>/<id>  -> JSON
  *   GET https://api.bingr.one/api/episodes/<id>/<season>    -> JSON
- *   Player oficial linkado no rodape do site: https://vidly.pro
+ *   Official player linked in the site's footer: https://vidly.pro
  *     GET /movie/<tmdbId>, GET /tv/<tmdbId>/<season>/<episode>
- *     (rotas documentadas na pagina inicial do Vidly, sem chave de API)
+ *     (routes documented on Vidly's home page, no API key)
  *
- * Nao ha endpoint publico de fontes HLS/MP4 na API do Bingr; o player
- * Vidly e usado como stream embeddable.
+ * There is no public HLS/MP4 sources endpoint in Bingr's API; the
+ * Vidly player is used as an embeddable stream.
  */
 (function () {
   'use strict';
@@ -36,7 +36,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -140,7 +140,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
@@ -176,13 +176,13 @@
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

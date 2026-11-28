@@ -5,13 +5,13 @@
   "checkedAt": "2026-11-28T23:30:00.000Z",
   "domainsTestados": ["bingr.st", "api.bingr.one", "api.bingr.st", "vidly.pro"],
   "endpoints": [
-    "GET https://api.bingr.one/api/search?q=<titulo> -> JSON {page,total_pages,results[]} (200, 'breaking bad' -> id 1396, type tv)",
+    "GET https://api.bingr.one/api/search?q=<title> -> JSON {page,total_pages,results[]} (200, 'breaking bad' -> id 1396, type tv)",
     "GET https://api.bingr.one/api/details/<movie|tv>/<id> -> JSON (200)",
     "GET https://api.bingr.one/api/episodes/<id>/<season> -> JSON (200)",
-    "GET https://vidly.pro/movie/<tmdbId> -> player embeddable documentado",
-    "GET https://vidly.pro/tv/<tmdbId>/<season>/<episode> -> player embeddable documentado"
+    "GET https://vidly.pro/movie/<tmdbId> -> documented embeddable player",
+    "GET https://vidly.pro/tv/<tmdbId>/<season>/<episode> -> documented embeddable player"
   ],
-  "notes": "API de busca confirmada com dados reais. O site nao expoe um endpoint publico de fontes HLS/MP4: tentativas /api/sources, /api/watch, /api/servers retornaram 404. O rodape do Bingr linka 'API' para https://vidly.pro, cuja pagina documenta as rotas de embed /movie/{tmdb_id} e /tv/{tmdb_id}/{season}/{episode} sem chave; o provider emite essa URL como stream do tipo embed. api.bingr.st tambem respondeu 200. Na ha URLs de midia diretas inventadas.",
+  "notes": "Search API confirmed with real data. The site does not expose a public HLS/MP4 sources endpoint: attempts at /api/sources, /api/watch, and /api/servers returned 404. Bingr's footer links 'API' to https://vidly.pro, whose page documents the embed routes /movie/{tmdb_id} and /tv/{tmdb_id}/{season}/{episode} without a key; the provider emits that URL as an embed-type stream. api.bingr.st also responded with 200. No direct media URLs were invented.",
   "version": 1,
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]

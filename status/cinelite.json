@@ -9,14 +9,14 @@
     "api.mycinebackendfuckoff.site"
   ],
   "endpoints": [
-    "GET https://api.themoviedb.org/3/search/multi?api_key=4e44d9029b1270a757cddc766a1bcb63&query=<termo> (200, results JSON)",
-    "GET https://cinelite.xyz/assets/index-PjVPrKwB.js (bundle com chave TMDB e rotas /watch/:id)",
+    "GET https://api.themoviedb.org/3/search/multi?api_key=4e44d9029b1270a757cddc766a1bcb63&query=<term> (200, results JSON)",
+    "GET https://cinelite.xyz/assets/index-PjVPrKwB.js (bundle with TMDB key and /watch/:id routes)",
     "GET https://cinelite.xyz/assets/WatchPage-VOrPJAv1.js (iframe https://embed.cinelite.xyz/<id>[/<season>/<episode>])",
     "GET https://api.mycinebackendfuckoff.site/servers (403 TURNSTILE_REQUIRED)",
     "GET https://api.mycinebackendfuckoff.site/provider/vault?id=1396&v=3 (403 TURNSTILE_REQUIRED)",
     "GET https://api.mycinebackendfuckoff.site/provider/cj?id=1396&v=3 (403 TURNSTILE_REQUIRED)"
   ],
-  "notes": "Busca TMDB usada pelo proprio site respondeu com dados reais. A API de fontes do embed exige Cloudflare Turnstile e responde 403 sem token; getPlayableStreams tenta os servidores observados (vault, cj, vm, neb) e retorna [] quando bloqueado. Player e iframe, nao HLS direto.",
+  "notes": "The TMDB search used by the site itself responded with real data. The embed's sources API requires Cloudflare Turnstile and responds with 403 without a token; getPlayableStreams tries the observed servers (vault, cj, vm, neb) and returns [] when blocked. The player is an iframe, not direct HLS.",
   "version": "0.1.0",
   "supportedTypes": [
     "movie",

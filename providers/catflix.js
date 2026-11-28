@@ -1,9 +1,9 @@
 /**
- * Provider dedicado Catflix (Nuvio TV).
- * Busca: TMDB /search/multi com a chave publica encontrada no bundle do site.
- * Player: o app consulta ZCDN_URL + /cdn?tmdb=&type= e recebe uma URL /play/
- * que serve playlist HLS #EXTM3U (observado em filme e episodio).
- * O endpoint edge.catflix.mov/sources exige verificacao humana (cap_required).
+ * Dedicated Catflix provider (Nuvio TV).
+ * Search: TMDB /search/multi with the public key found in the site's bundle.
+ * Player: the app queries ZCDN_URL + /cdn?tmdb=&type= and receives a /play/ URL
+ * that serves an #EXTM3U HLS playlist (observed on movies and episodes).
+ * The edge.catflix.mov/sources endpoint requires human verification (cap_required).
  */
 (function () {
   'use strict';
@@ -22,14 +22,14 @@
     'Referer': BASE + '/'
   };
 
-  // Chave de leitura publica encontrada no bundle da aplicacao Catflix.
+  // Public read key found in the Catflix app bundle.
   var TMDB_KEYS = [
     '1865f43a0549ca50d341dd9ab8b29f49'
   ];
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -133,7 +133,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
@@ -174,7 +174,7 @@
         'Referer': BASE + '/',
         'Accept': 'application/vnd.apple.mpegurl,application/json,*/*'
       });
-      // A URL /play/ nao termina em .m3u8, mas o endpoint serve um playlist HLS.
+      // The /play/ URL does not end in .m3u8, but the endpoint serves an HLS playlist.
       stream.format = 'm3u8';
       stream.type = 'm3u8';
       return [stream];
@@ -182,13 +182,13 @@
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

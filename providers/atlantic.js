@@ -1,8 +1,8 @@
 /**
- * Provider dedicado Atlantic (Nuvio TV).
- * Busca: proxy TMDB proprio do site (db.hls.lol/3/search/multi).
- * Player: pal.hls.lol/fs/embed devolve os embeds; o embed FileSuN contem
- * o HLS master.m3u8 direto (observado em filmes e episodios).
+ * Dedicated Atlantic provider (Nuvio TV).
+ * Search: the site's own TMDB proxy (db.hls.lol/3/search/multi).
+ * Player: pal.hls.lol/fs/embed returns the embeds; the FileSuN embed contains
+ * the direct HLS master.m3u8 (observed on movies and episodes).
  */
 (function () {
   'use strict';
@@ -21,12 +21,12 @@
     'Referer': BASE + '/'
   };
 
-  // Chave publica encontrada no bundle do site.
+  // Public key found in the site's bundle.
   var TMDB_KEYS = ['1865f43a0549ca50d341dd9ab8b29f49'];
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -130,7 +130,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
@@ -193,13 +193,13 @@
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

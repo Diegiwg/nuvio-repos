@@ -1,15 +1,15 @@
 /**
- * Provider dedicated do Nuvio TV — Cinema (BZ) / cinema.army.
+ * Dedicated Nuvio TV provider — Cinema (BZ) / cinema.army.
  *
- * Endpoints reais observados no bundle /assets/index-Kgag5SQH.js:
- *   GET  /api/search?query=<titulo>&language=en-US   -> resultados TMDB
- *   GET  /api/ngcloud/movie/<tmdbId>  (e tcloud/ipcloud/dcloud/cookiebakers)
+ * Real endpoints observed in the /assets/index-Kgag5SQH.js bundle:
+ *   GET  /api/search?query=<title>&language=en-US   -> TMDB results
+ *   GET  /api/ngcloud/movie/<tmdbId>  (and tcloud/ipcloud/dcloud/cookiebakers)
  *   POST /api/cookiebakers/movie/<tmdbId>
  *   GET  /api/<server>/tv/<tmdbId>/<season>/<episode>
- * Cabecalho X-Stream-Token = HMAC-SHA256(secret, "<tmdbId>:<minuto>") em hex.
- * stream.url do JSON vem em base64 XOR com uma chave de 64 bytes.
+ * X-Stream-Token header = HMAC-SHA256(secret, "<tmdbId>:<minute>") in hex.
+ * stream.url from the JSON is base64 XOR with a 64-byte key.
  *
- * Sem async/await, optional chaining ou spread. Sempre resolve com array.
+ * No async/await, optional chaining, or spread. Always resolves with an array.
  */
 (function () {
   'use strict';
@@ -36,7 +36,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -139,7 +139,7 @@
     return next();
   }
 
-  // ---- SHA-256 / HMAC puro JS (sem modulos externos) -----------------
+  // ---- Pure JS SHA-256 / HMAC (no external modules) -----------------
   var K_SHA = [
     0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
     0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
@@ -258,7 +258,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var url = API + '/search?query=' + encodeURIComponent(String(title || '')) +
@@ -323,13 +323,13 @@
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {
