@@ -1,0 +1,16 @@
+{
+  "id": "cineruv",
+  "site": "cineruv",
+  "status": "verified",
+  "checkedAt": "2026-11-28T23:10:00.000Z",
+  "domainsTestados": ["cineruv.website", "api.cineruv.website", "api.movenerds.space"],
+  "endpoints": [
+    "https://api.cineruv.website/api/media/search?q=<termo>",
+    "https://api.cineruv.website/api/stream?tmdbId=<id>&type=movie|tv&title=<titulo>&season=<s>&episode=<e>&language=en",
+    "https://api.cineruv.website/api/proxy/master.m3u8?url=<m3u8>&headers=<json>&exp=<ts>&sig=<hash>"
+  ],
+  "notes": "SPA React; bundle /assets/index-CHfnWnr4.js expoe o backend api.cineruv.website. /api/media/search?q=breaking%20bad respondeu 200 com results (TMDB ids, type movie/tv). /api/stream?tmdbId=1396&type=tv&season=1&episode=1 respondeu success=true com 6 primarySources HLS via proxy assinado (vidrock). api.movenerds.space serve o mesmo backend. Dominio cineruv.website so serve o SPA (sem /api).",
+  "version": "1.0.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}
