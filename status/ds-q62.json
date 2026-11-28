@@ -1,0 +1,21 @@
+{
+  "id": "ds-q62",
+  "site": "Q62",
+  "checkedAt": "2026-11-28T23:30:00.000Z",
+  "status": "verified",
+  "domainsTestados": ["q62flix.ws", "api.q62flix.ws", "proxy.7movie.ws"],
+  "endpoints": [
+    "https://api.q62flix.ws/movie?q=Interstellar&page=0&size=20",
+    "https://api.q62flix.ws/tvshow/<id>/season",
+    "https://api.q62flix.ws/season/<sid>/episode",
+    "https://api.q62flix.ws/movie/<id>/releases",
+    "https://api.q62flix.ws/movie/<id>/release?releaseId=<rid>",
+    "https://api.q62flix.ws/season/<sid>/episode/<eid>/releases",
+    "https://api.q62flix.ws/season/<sid>/episode/<eid>/release?releaseId=<rid>",
+    "https://proxy.7movie.ws/stream/.../vod/master.m3u8?token=<token>&expires=<ts>&prefix=..."
+  ],
+  "notes": "Site Next.js; window.__Q62_ENV__ no HTML da home revela apiBaseUrl=https://api.q62flix.ws e streamProxyBaseUrl=https://proxy.7movie.ws. Chunk 1863-93d08f10e2cf0825.js mostra /movie?q=&page=&size= (paginacao 0-based: page=0 devolve resultados, page=1 vazio). Busca real confirmada: Interstellar -> id 0RQMT8EY0SJ54, titulo em translations['en-US'].title. /movie/<id>/releases e /movie/<id>/release?releaseId= responderam JSON real com m3u8Url relativo e streamToken; ao prefixar com streamProxyBaseUrl o manifest respondeu HTTP 200 com #EXTM3U e variantes de audio/qualidade. Para TV os endpoints /tvshow/<id>/season e /season/<sid>/episode/<eid>/release?releaseId= tambem responderam 200. Provider implementa busca e player para movie e tv.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": ["m3u8"]
+}
