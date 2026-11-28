@@ -3,14 +3,14 @@
   "site": "Flixer",
   "status": "verified",
   "checkedAt": "2026-11-28T23:12:00.000Z",
-  "domainsTestados": ["flixer.gd (200)", "flixer.cx (redireciona para flixer.gd)", "hexa.su (200)", "plsdontscrapemelove.flixer.su (200)"],
+  "domainsTestados": ["flixer.gd (200)", "flixer.cx (redirects to flixer.gd)", "hexa.su (200)", "plsdontscrapemelove.flixer.su (200)"],
   "endpoints": [
     "GET https://plsdontscrapemelove.flixer.su/api/tmdb/search/multi?query=Inception",
     "GET https://plsdontscrapemelove.flixer.su/api/tmdb/movie/{tmdbId}/images",
     "GET https://plsdontscrapemelove.flixer.su/api/tmdb/tv/{tmdbId}/season/{s}/episode/{e}/images",
     "GET https://plsdontscrapemelove.flixer.su/api/time?t={ms}"
   ],
-  "notes": "Busca confirmada: /api/tmdb/search/multi?query=Inception respondeu 200 com resultados TMDB reais. Endpoint de fontes /images respondeu 403 'no sources found' sem as assinaturas HMAC; o player gera X-Api-Key (64 chars) via WASM (assets/client/tmdb-image-enhancer.js) e envia X-Request-Timestamp/Nonce/Signature/Client-Fingerprint. Sem essa chave nao ha como obter m3u8, entao getPlayableStreams retorna [] com TODO.",
+  "notes": "Search confirmed: /api/tmdb/search/multi?query=Inception responded with 200 with real TMDB results. The /images sources endpoint responded with 403 'no sources found' without the HMAC signatures; the player generates X-Api-Key (64 chars) via WASM (assets/client/tmdb-image-enhancer.js) and sends X-Request-Timestamp/Nonce/Signature/Client-Fingerprint. Without this key there is no way to obtain m3u8, so getPlayableStreams returns [] with a TODO.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []

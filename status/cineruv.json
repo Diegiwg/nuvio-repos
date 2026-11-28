@@ -11,9 +11,9 @@
   "endpoints": [
     "GET https://api.cineruv.website/api/media/search?q={title}",
     "GET https://api.cineruv.website/api/stream?tmdbId={id}&type=movie|tv&title={title}&season={s}&episode={e}&language=en",
-    "GET https://api.cineruv.website/api/proxy/master.m3u8?url=... (URLs devolvidas pelo /api/stream)"
+    "GET https://api.cineruv.website/api/proxy/master.m3u8?url=... (URLs returned by /api/stream)"
   ],
-  "notes": "React SPA. Backend compartilhado com movenerds.space: ambos api.cineruv.website e api.movenerds.space responderam /api/media/search com os mesmos dados. /api/stream respondeu 200 com 14 primarySources HLS via proxy (ex.: VidRock). usei api.cineruv.website como BASE.",
+  "notes": "React SPA. Backend shared with movenerds.space: both api.cineruv.website and api.movenerds.space responded to /api/media/search with the same data. /api/stream responded with 200 with 14 HLS primarySources via proxy (e.g. VidRock). I used api.cineruv.website as BASE.",
   "version": 1,
   "supportedTypes": [
     "movie",

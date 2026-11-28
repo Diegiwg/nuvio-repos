@@ -5,10 +5,10 @@
   "checkedAt": "2026-11-28T22:58:00.000Z",
   "domainsTestados": ["flystream.net", "flystream.pk"],
   "endpoints": [
-    "/api/tmdb/search/multi?query=<titulo>&language=en-US (403 Unavailable)",
-    "/api/playback-search?type=movie&viewerId=<id>&tmdbId=<id>&title=<titulo> (403 Playback unavailable)"
+    "/api/tmdb/search/multi?query=<title>&language=en-US (403 Unavailable)",
+    "/api/playback-search?type=movie&viewerId=<id>&tmdbId=<id>&title=<title> (403 Playback unavailable)"
   ],
-  "notes": "Ambos os dominios servem o desafio de prova de trabalho Anubis ('Making sure you're not a bot!'). Paginas 404 internas revelaram os scripts /js/config.js, /js/tmdb.js e /js/source.js, com rotas reais /api/tmdb<path> e /api/playback-search, mas ambas respondem HTTP 403 com aviso explicito de que acesso automatizado/scraping nao e permitido e que nao deve ser contornado. Provider stub retornando [], sem tentar burlar a protecao.",
+  "notes": "Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> and /api/playback-search, but both respond with HTTP 403 with an explicit warning that automated access/scraping is not permitted and must not be bypassed. Stub provider returning [], without attempting to bypass the protection.",
   "version": 1,
   "supportedTypes": [],
   "formats": []

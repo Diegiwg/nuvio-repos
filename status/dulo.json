@@ -5,7 +5,7 @@
   "checkedAt": "2026-11-28T23:16:00.000Z",
   "domainsTestados": ["dulo.mov (200)", "dulo-config.js (200)"],
   "endpoints": [],
-  "notes": "Site no ar, mas o JavaScript servido (chunk /_app/immutable/chunks/R1vqtjd2.js) contem aviso explicito de que o codigo nao e open source e proibe scraping/reuso por assistentes de IA e scrapers. O provider e deliberadamente um stub seguro que retorna null/[]; nenhum endpoint de busca ou de fontes foi documentado/publicado para uso externo. Nao ha implementacao sem autorizacao do detentor.",
+  "notes": "The site is online, but the served JavaScript (chunk /_app/immutable/chunks/R1vqtjd2.js) contains an explicit notice that the code is not open source and prohibits scraping/reuse by AI assistants and scrapers. The provider is deliberately a safe stub that returns null/[]; no search or sources endpoints have been documented/published for external use. No implementation without the rights holder's authorization.",
   "version": "0.1.0",
   "supportedTypes": [],
   "formats": []

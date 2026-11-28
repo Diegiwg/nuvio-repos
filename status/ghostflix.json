@@ -10,7 +10,7 @@
     "GET https://ghostflix.st/api/tmdb/{type}/{id}/images?include_image_language=en,null",
     "GET https://ghostflix.st/api/trailer?type={type}&id={id}"
   ],
-  "notes": "Busca confirmada: /api/tmdb/search/multi respondeu 200 com resultados (Inception id 27205). Player (chunks Next.js) usa lista de servidores de embed externos (vidbolt.st, vidcore.net, vidly.pro, embed.vidrift.in, player.videasy.to etc.) montada no cliente; nao foi observado endpoint publico que devolva URL de midia. getPlayableStreams retorna [] com TODO.",
+  "notes": "Search confirmed: /api/tmdb/search/multi responded with 200 with results (Inception id 27205). The player (Next.js chunks) uses a client-side list of external embed servers (vidbolt.st, vidcore.net, vidly.pro, embed.vidrift.in, player.videasy.to, etc.); no public endpoint returning a media URL was observed. getPlayableStreams returns [] with a TODO.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []

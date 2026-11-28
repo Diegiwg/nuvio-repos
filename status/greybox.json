@@ -8,13 +8,13 @@
     "vidoraplayer.duckdns.org"
   ],
   "endpoints": [
-    "https://greyboxtv.duckdns.org/search?q=<titulo>",
+    "https://greyboxtv.duckdns.org/search?q=<title>",
     "https://greyboxtv.duckdns.org/movie/watch/<tmdbId>",
     "https://greyboxtv.duckdns.org/tv/watch/<tmdbId>/<season>/<episode>",
     "https://vidoraplayer.duckdns.org/embed/movie/<tmdbId>",
     "https://vidoraplayer.duckdns.org/embed/tv/<tmdbId>/<season>/<episode>"
   ],
-  "notes": "Busca SSR observada: /search?q=matrix devolve cartoes <a class=\"gxsp-card\" href=\"/movie/603\"> com titulo. A pagina /movie/watch/603 responde 200 e contem embedUrl=https://vidoraplayer.duckdns.org/embed/movie/603 (tv: /embed/tv/1396/1/1). O player externo demorou/nao respondeu ao teste direto, por isso o provider devolve a URL do player e nao um m3u8 direto.",
+  "notes": "SSR search observed: /search?q=matrix returns <a class=\"gxsp-card\" href=\"/movie/603\"> cards with a title. The /movie/watch/603 page responds with 200 and contains embedUrl=https://vidoraplayer.duckdns.org/embed/movie/603 (tv: /embed/tv/1396/1/1). The external player was slow/did not respond to the direct test, so the provider returns the player URL rather than a direct m3u8.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]

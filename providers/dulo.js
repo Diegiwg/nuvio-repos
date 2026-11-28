@@ -1,12 +1,12 @@
 /**
- * Provider dedicado para o Nuvio TV — dulo (dulo.mov).
+ * Dedicated provider for Nuvio TV — dulo (dulo.mov).
  *
- * Site acessivel, mas o codigo servido (/dulo-config.js e chunks SvelteKit)
- * declara explicitamente que nao e open source e proibe scraping / reuso por
- * assistentes de IA. Por isso este provider e um stub seguro.
+ * The site is accessible, but the served code (/dulo-config.js and SvelteKit chunks)
+ * explicitly states that it is not open source and prohibits scraping / reuse by
+ * AI assistants. Therefore this provider is a safe stub.
  *
- * TODO se houver autorizacao do detentor: documentar publicamente os endpoints
- * de busca e de fontes e entao implementar findMedia/getPlayableStreams.
+ * TODO if the rights holder grants authorization: publicly document the endpoints
+ * for search and sources, then implement findMedia/getPlayableStreams.
  */
 (function () {
   'use strict';
@@ -30,7 +30,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -134,24 +134,24 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — stub intencional (veja cabecalho).
+  // SITE-SPECIFIC — intentional stub (see header).
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    // TODO: endpoint de busca autorizado pelo site (nao implementado).
+    // TODO: search endpoint authorized by the site (not implemented).
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: endpoint de fontes autorizado pelo site (nao implementado).
+    // TODO: sources endpoint authorized by the site (not implemented).
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

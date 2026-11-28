@@ -3,17 +3,17 @@
   "site": "HiveX",
   "status": "unverified",
   "checkedAt": "2026-11-28T22:42:57Z",
-  "domainsTestados": ["hivex.stream", "vidhive.lol", "lcyfnxvpnnhubwzcvuno.supabase.co (config lida no bundle)"],
+  "domainsTestados": ["hivex.stream", "vidhive.lol", "lcyfnxvpnnhubwzcvuno.supabase.co (config read from bundle)"],
   "endpoints": [
     {
       "method": "GET",
       "url": "https://hivex.stream/api/stream/list",
-      "observed": "HTTP 200, JSON [{name:'rift',url:'HiveX Servers'}, ...] — apenas nomes de servidores, nao streams"
+      "observed": "HTTP 200, JSON [{name:'rift',url:'HiveX Servers'}, ...] — only server names, not streams"
     },
     {
       "method": "POST",
       "url": "https://hivex.stream/api/auth/validate",
-      "observed": "Chamada encontrada no bundle (valida userId/premium/admin); nao testada sem usuario"
+      "observed": "Call found in the bundle (validates userId/premium/admin); not tested without a user"
     },
     {
       "method": "GET",
@@ -21,7 +21,7 @@
       "observed": "404"
     }
   ],
-  "notes": "Site acessivel (200), mas o catalogo/search e o player sao client-side (Next.js + Supabase) e nao foi identificado endpoint publico que devolva titulos ou URLs de midia. /api/stream/list so lista nomes de servidores. Provider e um stub seguro que retorna []. TODO: determinar como o frontend resolve titulos (Supabase/vidhive.lol) e entao implementar findMedia/getPlayableStreams.",
+  "notes": "The site is accessible (200), but the catalog/search and player are client-side (Next.js + Supabase) and no public endpoint returning titles or media URLs was identified. /api/stream/list only lists server names. The provider is a safe stub that returns []. TODO: determine how the frontend resolves titles (Supabase/vidhive.lol) and then implement findMedia/getPlayableStreams.",
   "version": "0.1.0-stub",
   "supportedTypes": [],
   "formats": []

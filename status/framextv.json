@@ -12,7 +12,7 @@
     "https://api.framextv.cc/api/stream?type=tv&id=1396&season=1&episode=1",
     "https://themoviebox.uk/api/resolve?id=1396&type=tv&s=1&e=1"
   ],
-  "notes": "SPA Vite. O bundle revelou as bases api.framextv.cc/.xyz/.tech/.pro e as rotas /api/search, /api/details, /api/stream e /api/proxy. /api/search respondeu 200 com resultados reais (The Matrix, id 603); /api/details respondeu com metadados; /api/stream respondeu 200 com success:true, provider vidly e sources HLS reais (frappe/crap.hybrows.workers.dev e api.framextv.cc/api/proxy) para filme e para Breaking Bad S01E01. Fallback real observado no bundle: https://themoviebox.uk/api/resolve responde 200 com 5 sources HLS (Vidrock) para tv/1396 s1 e1. /api/stream em framextv.cc (origem da SPA) devolve HTML, e /api/resolve nos hosts api.framextv.* devolve 404.",
+  "notes": "Vite SPA. The bundle revealed the api.framextv.cc/.xyz/.tech/.pro bases and the /api/search, /api/details, /api/stream, and /api/proxy routes. /api/search responded with 200 with real results (The Matrix, id 603); /api/details responded with metadata; /api/stream responded with 200 with success:true, provider vidly, and real HLS sources (frappe/crap.hybrows.workers.dev and api.framextv.cc/api/proxy) for movies and for Breaking Bad S01E01. Real fallback observed in the bundle: https://themoviebox.uk/api/resolve returns 200 with 5 HLS sources (Vidrock) for tv/1396 s1 e1. /api/stream on framextv.cc (the SPA origin) returns HTML, and /api/resolve on the api.framextv.* hosts returns 404.",
   "version": 1,
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]

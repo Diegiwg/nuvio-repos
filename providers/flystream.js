@@ -1,9 +1,9 @@
 /**
- * Provider dedicado FlyStream (Nuvio TV).
- * Os dominios exibem desafio Anubis ("Making sure you're not a bot!") e as
- * rotas /api/tmdb e /api/playback-search respondem 403 com aviso explicito
- * de que acesso automatizado / scraping nao e permitido. Provider seguro
- * que retorna [] sem tentar burlar a protecao.
+ * Dedicated FlyStream provider (Nuvio TV).
+ * The domains display an Anubis challenge ("Making sure you're not a bot!") and the
+ * /api/tmdb and /api/playback-search routes respond with 403 and an explicit warning
+ * that automated access / scraping is not permitted. Safe provider
+ * that returns [] without trying to bypass the protection.
  */
 (function () {
   'use strict';
@@ -27,7 +27,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -131,26 +131,26 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — acesso automatizado recusado pelo site.
+  // SITE-SPECIFIC — automated access refused by the site.
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    console.log('[' + PROVIDER_ID + '] acesso automatizado nao permitido');
+    console.log('[' + PROVIDER_ID + '] automated access not permitted');
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    console.log('[' + PROVIDER_ID + '] nenhum stream disponivel via API publica');
+    console.log('[' + PROVIDER_ID + '] no stream available via public API');
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {
