@@ -1,0 +1,13 @@
+{
+  "name": "nuvio-repos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dedicated Nuvio providers for FMHY and Brazilian streaming sites",
+  "scripts": {
+    "build": "bun scripts/build.js",
+    "test": "bun test/project.test.js",
+    "auto-manifest": "bun scripts/auto-manifest.js",
+    "serve": "bun scripts/serve.js"
+  },
+  "license": "GPL-3.0-or-later"
+}
