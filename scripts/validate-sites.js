@@ -41,8 +41,12 @@ function isOnline(site) {
 }
 
 function validateProvider(site) {
-  const relative = 'providers/' + site.id + '.js';
-  const file = path.join(root, relative);
+  const builtRelative = 'build/providers/' + site.id + '.js';
+  const builtFile = path.join(root, builtRelative);
+  const legacyRelative = 'providers/' + site.id + '.js';
+  const legacyFile = path.join(root, legacyRelative);
+  const relative = fs.existsSync(builtFile) ? builtRelative : legacyRelative;
+  const file = fs.existsSync(builtFile) ? builtFile : legacyFile;
   if (!fs.existsSync(file)) return { ok: false, reason: 'provider missing' };
 
   const check = cp.spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });

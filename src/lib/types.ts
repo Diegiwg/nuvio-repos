@@ -15,6 +15,14 @@ export interface Stream {
   audio?: string;
   subtitles?: any[];
   latency?: string;
+  description?: string;
+  poster?: string;
+  year?: string;
+  overview?: string;
+  genres?: string[];
+  rating?: number | null;
+  runtime?: number | null;
+  cast?: string[];
 }
 
 export interface ProviderConfig {
@@ -32,6 +40,14 @@ export interface Media {
   title: string;
   year?: number | null;
   imdbId?: string | null;
+  overview?: string;
+  poster?: string;
+  backdrop?: string;
+  rating?: number | null;
+  genres?: string[];
+  runtime?: number | null;
+  cast?: string[];
+  source?: string;
 }
 
 export interface ProviderModule {

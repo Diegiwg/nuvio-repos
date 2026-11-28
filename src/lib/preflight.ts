@@ -40,19 +40,14 @@ function qualityFromManifest(body: string): string {
 function enrich(stream: Stream, result: ProbeResult): Stream {
   const isHls = result.body.indexOf('#EXTM3U') !== -1;
   const detail = qualityFromManifest(result.body) || stream.quality;
-  const server = result.status + ' • ' + result.latency + 'ms';
-  return {
-    id: stream.id,
-    name: stream.name + ' • ' + server,
-    title: stream.title + ' • pre-checked (' + result.latency + 'ms)',
-    url: stream.url,
-    quality: detail,
-    format: isHls ? 'm3u8' : stream.format,
-    type: isHls ? 'm3u8' : stream.type,
-    headers: stream.headers,
-    provider: stream.provider,
-    latency: result.latency + 'ms'
-  };
+  const updated = Object.assign({}, stream) as Stream;
+  updated.title = stream.title + ' • checked in ' + result.latency + 'ms';
+  updated.description = (stream.description || '') + ' — pre-flight OK (' + result.latency + 'ms)';
+  updated.quality = detail;
+  updated.format = isHls ? 'm3u8' : stream.format;
+  updated.type = isHls ? 'm3u8' : stream.type;
+  updated.latency = result.latency + 'ms';
+  return updated;
 }
 
 export function preflightStreams(streams: Stream[], config: ProviderConfig): Promise<Stream[]> {

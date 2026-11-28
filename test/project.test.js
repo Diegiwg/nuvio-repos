@@ -71,7 +71,7 @@ check('report covers every site with a decision and a reason', () => {
 
 check('included sites have a valid provider and status', () => {
   included.forEach((entry) => {
-    assert.ok(fs.existsSync(path.join(root, 'providers', entry.id + '.js')),
+    assert.ok(entry.provider && fs.existsSync(path.join(root, entry.provider)),
       'missing provider: ' + entry.id);
     assert.ok(fs.existsSync(path.join(root, 'status', entry.id + '.json')),
       'missing status: ' + entry.id);
@@ -101,9 +101,8 @@ check('off and invalid sites stay out of the manifest', () => {
 });
 
 check('providers have valid syntax and Hermes compatibility', () => {
-  sites.filter((site) => fs.existsSync(path.join(root, 'providers', site.id + '.js')))
-    .forEach((site) => {
-      const file = path.join(root, 'providers', site.id + '.js');
+  sites.filter((site) => byId[site.id].provider).forEach((site) => {
+      const file = path.join(root, byId[site.id].provider);
       const source = fs.readFileSync(file, 'utf8');
       const code = source
         .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -118,9 +117,8 @@ check('providers have valid syntax and Hermes compatibility', () => {
 });
 
 check('providers export getStreams', () => {
-  sites.filter((site) => fs.existsSync(path.join(root, 'providers', site.id + '.js')))
-    .forEach((site) => {
-      const api = require(path.join(root, 'providers', site.id + '.js'));
+  sites.filter((site) => byId[site.id].provider).forEach((site) => {
+      const api = require(path.join(root, byId[site.id].provider));
       assert.strictEqual(typeof api.getStreams, 'function', site.id);
     });
 });
