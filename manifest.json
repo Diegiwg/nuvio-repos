@@ -1,0 +1,2531 @@
+{
+  "manifestVersion": 1,
+  "name": "FMHY Stream Aggregators para Nuvio",
+  "version": "1.0.0",
+  "description": "Scrapers dedicados para os Stream Aggregators listados no FMHY. Entradas nao verificadas ficam desabilitadas.",
+  "author": "nuvio-stream-aggregators",
+  "providers": [
+    {
+      "id": "7movies",
+      "name": "7Movies",
+      "description": "[pending] 7movies.ws. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/7movies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=7movies.ws&sz=128"
+    },
+    {
+      "id": "catflix",
+      "name": "Catflix",
+      "description": "[pending] catflix.mov. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/catflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=catflix.mov&sz=128"
+    },
+    {
+      "id": "popcornmovies",
+      "name": "PopcornMovies",
+      "description": "[pending] popcornmovies.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/popcornmovies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=popcornmovies.st&sz=128"
+    },
+    {
+      "id": "atlantic",
+      "name": "Atlantic",
+      "description": "[pending] atlantic.bz. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/atlantic.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=atlantic.bz&sz=128"
+    },
+    {
+      "id": "shuttletv",
+      "name": "ShuttleTV",
+      "description": "[pending] shuttletv.pk. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/shuttletv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=shuttletv.pk&sz=128"
+    },
+    {
+      "id": "sweetfox",
+      "name": "SweetFox",
+      "description": "[pending] sweetfox.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/sweetfox.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=sweetfox.st&sz=128"
+    },
+    {
+      "id": "flystream",
+      "name": "FlyStream",
+      "description": "[pending] flystream.net. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/flystream.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=flystream.net&sz=128"
+    },
+    {
+      "id": "cinelite",
+      "name": "CineLite",
+      "description": "[pending] cinelite.xyz. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinelite.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinelite.xyz&sz=128"
+    },
+    {
+      "id": "vivarium",
+      "name": "Vivarium",
+      "description": "[pending] vivarium.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vivarium.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vivarium.st&sz=128"
+    },
+    {
+      "id": "arrowtv",
+      "name": "ArrowTV",
+      "description": "[pending] arrowtv.net. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/arrowtv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=arrowtv.net&sz=128"
+    },
+    {
+      "id": "movy",
+      "name": "Movy",
+      "description": "[pending] movy.sx. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/movy.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=movy.sx&sz=128"
+    },
+    {
+      "id": "moanatv",
+      "name": "moanatv.",
+      "description": "[pending] lfmx.app. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/moanatv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=lfmx.app&sz=128"
+    },
+    {
+      "id": "reelix",
+      "name": "Reelix",
+      "description": "[pending] reelix.ac. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/reelix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=reelix.ac&sz=128"
+    },
+    {
+      "id": "rive",
+      "name": "Rive",
+      "description": "[pending] rivestream.app. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/rive.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=rivestream.app&sz=128"
+    },
+    {
+      "id": "meowtv",
+      "name": "MeowTV",
+      "description": "[pending] meowtv.ru. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/meowtv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=meowtv.ru&sz=128"
+    },
+    {
+      "id": "flixer",
+      "name": "Flixer",
+      "description": "[pending] flixer.gd. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/flixer.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=flixer.gd&sz=128"
+    },
+    {
+      "id": "ghostflix",
+      "name": "Ghostflix",
+      "description": "[pending] ghostflix.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ghostflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=ghostflix.st&sz=128"
+    },
+    {
+      "id": "dulo",
+      "name": "dulo",
+      "description": "[pending] dulo.mov. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/dulo.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=dulo.mov&sz=128"
+    },
+    {
+      "id": "vumeto",
+      "name": "Vumeto",
+      "description": "[pending] vumeto.live. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vumeto.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vumeto.live&sz=128"
+    },
+    {
+      "id": "spacedom",
+      "name": "Spacedom",
+      "description": "[pending] spacedom.live. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/spacedom.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=spacedom.live&sz=128"
+    },
+    {
+      "id": "bingebang",
+      "name": "BingeBang",
+      "description": "[pending] bingebang.sx. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/bingebang.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=bingebang.sx&sz=128"
+    },
+    {
+      "id": "chillflix",
+      "name": "Chillflix",
+      "description": "[pending] chillflix.lol. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/chillflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=chillflix.lol&sz=128"
+    },
+    {
+      "id": "way2movies",
+      "name": "Way2Movies",
+      "description": "[pending] way2movies.vip. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/way2movies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=way2movies.vip&sz=128"
+    },
+    {
+      "id": "lightflix",
+      "name": "Lightflix",
+      "description": "[pending] lightflix.app. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/lightflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=lightflix.app&sz=128"
+    },
+    {
+      "id": "bingr",
+      "name": "Bingr",
+      "description": "[pending] bingr.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/bingr.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
+    },
+    {
+      "id": "m-zone",
+      "name": "M-Zone",
+      "description": "[pending] m-zone.cc. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/m-zone.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=m-zone.cc&sz=128"
+    },
+    {
+      "id": "sleepy",
+      "name": "Sleepy",
+      "description": "[pending] sleepy.lat. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/sleepy.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=sleepy.lat&sz=128"
+    },
+    {
+      "id": "reeflix",
+      "name": "Reeflix",
+      "description": "[pending] reeflix.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/reeflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=reeflix.st&sz=128"
+    },
+    {
+      "id": "movie-night",
+      "name": "Movie Night",
+      "description": "[pending] movienig.ht. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/movie-night.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=movienig.ht&sz=128"
+    },
+    {
+      "id": "koddo",
+      "name": "Koddo",
+      "description": "[pending] koddo.to. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/koddo.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=koddo.to&sz=128"
+    },
+    {
+      "id": "moviebite",
+      "name": "MovieBite",
+      "description": "[pending] moviebite.org. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/moviebite.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=moviebite.org&sz=128"
+    },
+    {
+      "id": "thugtv",
+      "name": "ThugTV",
+      "description": "[pending] thugtv.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/thugtv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=thugtv.st&sz=128"
+    },
+    {
+      "id": "svstream",
+      "name": "SvStream",
+      "description": "[pending] svstream.cc. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/svstream.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=svstream.cc&sz=128"
+    },
+    {
+      "id": "moonflix",
+      "name": "Moonflix",
+      "description": "[pending] moonflix.website. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/moonflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=moonflix.website&sz=128"
+    },
+    {
+      "id": "cinema-bz",
+      "name": "Cinema (BZ)",
+      "description": "[pending] cinema.army. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinema-bz.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinema.army&sz=128"
+    },
+    {
+      "id": "taroflix",
+      "name": "TaroFlix",
+      "description": "[pending] taroflix.net. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/taroflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=taroflix.net&sz=128"
+    },
+    {
+      "id": "zenox",
+      "name": "Zenox",
+      "description": "[pending] zenox.lol. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/zenox.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=zenox.lol&sz=128"
+    },
+    {
+      "id": "nexa",
+      "name": "Nexa",
+      "description": "[pending] nexa.mov. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nexa.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=nexa.mov&sz=128"
+    },
+    {
+      "id": "4movie",
+      "name": "4Movie",
+      "description": "[pending] 4movie.in. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/4movie.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=4movie.in&sz=128"
+    },
+    {
+      "id": "freekz",
+      "name": "Freekz",
+      "description": "[pending] freekz.to. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/freekz.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=freekz.to&sz=128"
+    },
+    {
+      "id": "watched",
+      "name": "watched",
+      "description": "[pending] watched.cx. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/watched.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=watched.cx&sz=128"
+    },
+    {
+      "id": "rivo",
+      "name": "RIVO",
+      "description": "[pending] rivo.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/rivo.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=rivo.st&sz=128"
+    },
+    {
+      "id": "greybox",
+      "name": "GreyBox",
+      "description": "[pending] greyboxtv.duckdns.org. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/greybox.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=greyboxtv.duckdns.org&sz=128"
+    },
+    {
+      "id": "bowd",
+      "name": "Bowd",
+      "description": "[pending] bowdtv.com. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/bowd.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=bowdtv.com&sz=128"
+    },
+    {
+      "id": "cinemaos",
+      "name": "CinemaOS",
+      "description": "[pending] cinemaos.live. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinemaos.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinemaos.live&sz=128"
+    },
+    {
+      "id": "stellar",
+      "name": "Stellar",
+      "description": "[pending] stellar.rip. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/stellar.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=stellar.rip&sz=128"
+    },
+    {
+      "id": "kaizoku",
+      "name": "Kaizoku",
+      "description": "[pending] kaizoku.site. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/kaizoku.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=kaizoku.site&sz=128"
+    },
+    {
+      "id": "driftly",
+      "name": "driftly",
+      "description": "[pending] driftly.live. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/driftly.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=driftly.live&sz=128"
+    },
+    {
+      "id": "plyx",
+      "name": "Plyx",
+      "description": "[pending] plyx.cc. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/plyx.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=plyx.cc&sz=128"
+    },
+    {
+      "id": "vaultplayer",
+      "name": "VaultPlayer",
+      "description": "[pending] vaultplayer.co.uk. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vaultplayer.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vaultplayer.co.uk&sz=128"
+    },
+    {
+      "id": "vidplay",
+      "name": "VidPlay",
+      "description": "[pending] vidplay.to. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vidplay.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vidplay.to&sz=128"
+    },
+    {
+      "id": "pflix",
+      "name": "PFlix",
+      "description": "[pending] pflix.net. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=pflix.net&sz=128"
+    },
+    {
+      "id": "tonitrus",
+      "name": "Tonitrus",
+      "description": "[pending] tonitrus.online. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/tonitrus.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=tonitrus.online&sz=128"
+    },
+    {
+      "id": "hivex",
+      "name": "HiveX",
+      "description": "[pending] hivex.stream. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hivex.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=hivex.stream&sz=128"
+    },
+    {
+      "id": "willow",
+      "name": "Willow",
+      "description": "[pending] willowmovies.com. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/willow.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=willowmovies.com&sz=128"
+    },
+    {
+      "id": "nxsha",
+      "name": "Nxsha",
+      "description": "[pending] web.nxsha.app. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nxsha.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=web.nxsha.app&sz=128"
+    },
+    {
+      "id": "cineruv",
+      "name": "cineruv",
+      "description": "[pending] cineruv.website. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cineruv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cineruv.website&sz=128"
+    },
+    {
+      "id": "cinebros",
+      "name": "CineBros",
+      "description": "[pending] cinebros.net. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinebros.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinebros.net&sz=128"
+    },
+    {
+      "id": "3eyedraven",
+      "name": "3eyedraven",
+      "description": "[pending] 3eyedraven.watch. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/3eyedraven.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=3eyedraven.watch&sz=128"
+    },
+    {
+      "id": "mapple",
+      "name": "Mapple",
+      "description": "[pending] mapple.fun. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/mapple.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=mapple.fun&sz=128"
+    },
+    {
+      "id": "movienerds",
+      "name": "MovieNerds",
+      "description": "[pending] movienerds.site. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/movienerds.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=movienerds.site&sz=128"
+    },
+    {
+      "id": "smashystream",
+      "name": "Smashystream",
+      "description": "[pending] smashystream.xyz. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/smashystream.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=smashystream.xyz&sz=128"
+    },
+    {
+      "id": "nova",
+      "name": "NOVA",
+      "description": "[pending] novahd.cc. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nova.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=novahd.cc&sz=128"
+    },
+    {
+      "id": "zoryva-x",
+      "name": "Zoryva X",
+      "description": "[pending] zoryva.me. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/zoryva-x.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=zoryva.me&sz=128"
+    },
+    {
+      "id": "framextv",
+      "name": "frameXTV",
+      "description": "[pending] framextv.cc. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/framextv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=framextv.cc&sz=128"
+    },
+    {
+      "id": "netplay",
+      "name": "NetPlay",
+      "description": "[pending] netplayz.icu. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/netplay.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=netplayz.icu&sz=128"
+    },
+    {
+      "id": "kofi",
+      "name": "Kofi",
+      "description": "[pending] kofi.mov. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/kofi.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=kofi.mov&sz=128"
+    },
+    {
+      "id": "screenscape",
+      "name": "Screenscape",
+      "description": "[pending] screenscape.me. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/screenscape.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=screenscape.me&sz=128"
+    },
+    {
+      "id": "youplex",
+      "name": "Youplex",
+      "description": "[pending] youplex.site. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/youplex.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=youplex.site&sz=128"
+    },
+    {
+      "id": "all-about-movies",
+      "name": "All About Movies",
+      "description": "[pending] allaboutmovies.pages.dev. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/all-about-movies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=allaboutmovies.pages.dev&sz=128"
+    }
+  ],
+  "scrapers": [
+    {
+      "id": "7movies",
+      "name": "7Movies",
+      "description": "[pending] 7movies.ws. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/7movies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=7movies.ws&sz=128"
+    },
+    {
+      "id": "catflix",
+      "name": "Catflix",
+      "description": "[pending] catflix.mov. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/catflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=catflix.mov&sz=128"
+    },
+    {
+      "id": "popcornmovies",
+      "name": "PopcornMovies",
+      "description": "[pending] popcornmovies.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/popcornmovies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=popcornmovies.st&sz=128"
+    },
+    {
+      "id": "atlantic",
+      "name": "Atlantic",
+      "description": "[pending] atlantic.bz. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/atlantic.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=atlantic.bz&sz=128"
+    },
+    {
+      "id": "shuttletv",
+      "name": "ShuttleTV",
+      "description": "[pending] shuttletv.pk. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/shuttletv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=shuttletv.pk&sz=128"
+    },
+    {
+      "id": "sweetfox",
+      "name": "SweetFox",
+      "description": "[pending] sweetfox.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/sweetfox.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=sweetfox.st&sz=128"
+    },
+    {
+      "id": "flystream",
+      "name": "FlyStream",
+      "description": "[pending] flystream.net. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/flystream.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=flystream.net&sz=128"
+    },
+    {
+      "id": "cinelite",
+      "name": "CineLite",
+      "description": "[pending] cinelite.xyz. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinelite.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinelite.xyz&sz=128"
+    },
+    {
+      "id": "vivarium",
+      "name": "Vivarium",
+      "description": "[pending] vivarium.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vivarium.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vivarium.st&sz=128"
+    },
+    {
+      "id": "arrowtv",
+      "name": "ArrowTV",
+      "description": "[pending] arrowtv.net. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/arrowtv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=arrowtv.net&sz=128"
+    },
+    {
+      "id": "movy",
+      "name": "Movy",
+      "description": "[pending] movy.sx. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/movy.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=movy.sx&sz=128"
+    },
+    {
+      "id": "moanatv",
+      "name": "moanatv.",
+      "description": "[pending] lfmx.app. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/moanatv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=lfmx.app&sz=128"
+    },
+    {
+      "id": "reelix",
+      "name": "Reelix",
+      "description": "[pending] reelix.ac. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/reelix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=reelix.ac&sz=128"
+    },
+    {
+      "id": "rive",
+      "name": "Rive",
+      "description": "[pending] rivestream.app. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/rive.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=rivestream.app&sz=128"
+    },
+    {
+      "id": "meowtv",
+      "name": "MeowTV",
+      "description": "[pending] meowtv.ru. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/meowtv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=meowtv.ru&sz=128"
+    },
+    {
+      "id": "flixer",
+      "name": "Flixer",
+      "description": "[pending] flixer.gd. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/flixer.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=flixer.gd&sz=128"
+    },
+    {
+      "id": "ghostflix",
+      "name": "Ghostflix",
+      "description": "[pending] ghostflix.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ghostflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=ghostflix.st&sz=128"
+    },
+    {
+      "id": "dulo",
+      "name": "dulo",
+      "description": "[pending] dulo.mov. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/dulo.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=dulo.mov&sz=128"
+    },
+    {
+      "id": "vumeto",
+      "name": "Vumeto",
+      "description": "[pending] vumeto.live. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vumeto.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vumeto.live&sz=128"
+    },
+    {
+      "id": "spacedom",
+      "name": "Spacedom",
+      "description": "[pending] spacedom.live. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/spacedom.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=spacedom.live&sz=128"
+    },
+    {
+      "id": "bingebang",
+      "name": "BingeBang",
+      "description": "[pending] bingebang.sx. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/bingebang.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=bingebang.sx&sz=128"
+    },
+    {
+      "id": "chillflix",
+      "name": "Chillflix",
+      "description": "[pending] chillflix.lol. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/chillflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=chillflix.lol&sz=128"
+    },
+    {
+      "id": "way2movies",
+      "name": "Way2Movies",
+      "description": "[pending] way2movies.vip. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/way2movies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=way2movies.vip&sz=128"
+    },
+    {
+      "id": "lightflix",
+      "name": "Lightflix",
+      "description": "[pending] lightflix.app. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/lightflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=lightflix.app&sz=128"
+    },
+    {
+      "id": "bingr",
+      "name": "Bingr",
+      "description": "[pending] bingr.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/bingr.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
+    },
+    {
+      "id": "m-zone",
+      "name": "M-Zone",
+      "description": "[pending] m-zone.cc. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/m-zone.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=m-zone.cc&sz=128"
+    },
+    {
+      "id": "sleepy",
+      "name": "Sleepy",
+      "description": "[pending] sleepy.lat. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/sleepy.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=sleepy.lat&sz=128"
+    },
+    {
+      "id": "reeflix",
+      "name": "Reeflix",
+      "description": "[pending] reeflix.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/reeflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=reeflix.st&sz=128"
+    },
+    {
+      "id": "movie-night",
+      "name": "Movie Night",
+      "description": "[pending] movienig.ht. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/movie-night.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=movienig.ht&sz=128"
+    },
+    {
+      "id": "koddo",
+      "name": "Koddo",
+      "description": "[pending] koddo.to. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/koddo.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=koddo.to&sz=128"
+    },
+    {
+      "id": "moviebite",
+      "name": "MovieBite",
+      "description": "[pending] moviebite.org. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/moviebite.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=moviebite.org&sz=128"
+    },
+    {
+      "id": "thugtv",
+      "name": "ThugTV",
+      "description": "[pending] thugtv.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/thugtv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=thugtv.st&sz=128"
+    },
+    {
+      "id": "svstream",
+      "name": "SvStream",
+      "description": "[pending] svstream.cc. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/svstream.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=svstream.cc&sz=128"
+    },
+    {
+      "id": "moonflix",
+      "name": "Moonflix",
+      "description": "[pending] moonflix.website. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/moonflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=moonflix.website&sz=128"
+    },
+    {
+      "id": "cinema-bz",
+      "name": "Cinema (BZ)",
+      "description": "[pending] cinema.army. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinema-bz.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinema.army&sz=128"
+    },
+    {
+      "id": "taroflix",
+      "name": "TaroFlix",
+      "description": "[pending] taroflix.net. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/taroflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=taroflix.net&sz=128"
+    },
+    {
+      "id": "zenox",
+      "name": "Zenox",
+      "description": "[pending] zenox.lol. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/zenox.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=zenox.lol&sz=128"
+    },
+    {
+      "id": "nexa",
+      "name": "Nexa",
+      "description": "[pending] nexa.mov. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nexa.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=nexa.mov&sz=128"
+    },
+    {
+      "id": "4movie",
+      "name": "4Movie",
+      "description": "[pending] 4movie.in. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/4movie.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=4movie.in&sz=128"
+    },
+    {
+      "id": "freekz",
+      "name": "Freekz",
+      "description": "[pending] freekz.to. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/freekz.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=freekz.to&sz=128"
+    },
+    {
+      "id": "watched",
+      "name": "watched",
+      "description": "[pending] watched.cx. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/watched.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=watched.cx&sz=128"
+    },
+    {
+      "id": "rivo",
+      "name": "RIVO",
+      "description": "[pending] rivo.st. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/rivo.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=rivo.st&sz=128"
+    },
+    {
+      "id": "greybox",
+      "name": "GreyBox",
+      "description": "[pending] greyboxtv.duckdns.org. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/greybox.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=greyboxtv.duckdns.org&sz=128"
+    },
+    {
+      "id": "bowd",
+      "name": "Bowd",
+      "description": "[pending] bowdtv.com. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/bowd.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=bowdtv.com&sz=128"
+    },
+    {
+      "id": "cinemaos",
+      "name": "CinemaOS",
+      "description": "[pending] cinemaos.live. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinemaos.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinemaos.live&sz=128"
+    },
+    {
+      "id": "stellar",
+      "name": "Stellar",
+      "description": "[pending] stellar.rip. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/stellar.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=stellar.rip&sz=128"
+    },
+    {
+      "id": "kaizoku",
+      "name": "Kaizoku",
+      "description": "[pending] kaizoku.site. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/kaizoku.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=kaizoku.site&sz=128"
+    },
+    {
+      "id": "driftly",
+      "name": "driftly",
+      "description": "[pending] driftly.live. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/driftly.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=driftly.live&sz=128"
+    },
+    {
+      "id": "plyx",
+      "name": "Plyx",
+      "description": "[pending] plyx.cc. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/plyx.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=plyx.cc&sz=128"
+    },
+    {
+      "id": "vaultplayer",
+      "name": "VaultPlayer",
+      "description": "[pending] vaultplayer.co.uk. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vaultplayer.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vaultplayer.co.uk&sz=128"
+    },
+    {
+      "id": "vidplay",
+      "name": "VidPlay",
+      "description": "[pending] vidplay.to. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vidplay.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vidplay.to&sz=128"
+    },
+    {
+      "id": "pflix",
+      "name": "PFlix",
+      "description": "[pending] pflix.net. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=pflix.net&sz=128"
+    },
+    {
+      "id": "tonitrus",
+      "name": "Tonitrus",
+      "description": "[pending] tonitrus.online. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/tonitrus.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=tonitrus.online&sz=128"
+    },
+    {
+      "id": "hivex",
+      "name": "HiveX",
+      "description": "[pending] hivex.stream. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hivex.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=hivex.stream&sz=128"
+    },
+    {
+      "id": "willow",
+      "name": "Willow",
+      "description": "[pending] willowmovies.com. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/willow.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=willowmovies.com&sz=128"
+    },
+    {
+      "id": "nxsha",
+      "name": "Nxsha",
+      "description": "[pending] web.nxsha.app. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nxsha.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=web.nxsha.app&sz=128"
+    },
+    {
+      "id": "cineruv",
+      "name": "cineruv",
+      "description": "[pending] cineruv.website. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cineruv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cineruv.website&sz=128"
+    },
+    {
+      "id": "cinebros",
+      "name": "CineBros",
+      "description": "[pending] cinebros.net. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinebros.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinebros.net&sz=128"
+    },
+    {
+      "id": "3eyedraven",
+      "name": "3eyedraven",
+      "description": "[pending] 3eyedraven.watch. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/3eyedraven.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=3eyedraven.watch&sz=128"
+    },
+    {
+      "id": "mapple",
+      "name": "Mapple",
+      "description": "[pending] mapple.fun. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/mapple.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=mapple.fun&sz=128"
+    },
+    {
+      "id": "movienerds",
+      "name": "MovieNerds",
+      "description": "[pending] movienerds.site. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/movienerds.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=movienerds.site&sz=128"
+    },
+    {
+      "id": "smashystream",
+      "name": "Smashystream",
+      "description": "[pending] smashystream.xyz. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/smashystream.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=smashystream.xyz&sz=128"
+    },
+    {
+      "id": "nova",
+      "name": "NOVA",
+      "description": "[pending] novahd.cc. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nova.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=novahd.cc&sz=128"
+    },
+    {
+      "id": "zoryva-x",
+      "name": "Zoryva X",
+      "description": "[pending] zoryva.me. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/zoryva-x.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=zoryva.me&sz=128"
+    },
+    {
+      "id": "framextv",
+      "name": "frameXTV",
+      "description": "[pending] framextv.cc. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/framextv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=framextv.cc&sz=128"
+    },
+    {
+      "id": "netplay",
+      "name": "NetPlay",
+      "description": "[pending] netplayz.icu. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/netplay.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=netplayz.icu&sz=128"
+    },
+    {
+      "id": "kofi",
+      "name": "Kofi",
+      "description": "[pending] kofi.mov. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/kofi.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=kofi.mov&sz=128"
+    },
+    {
+      "id": "screenscape",
+      "name": "Screenscape",
+      "description": "[pending] screenscape.me. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/screenscape.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=screenscape.me&sz=128"
+    },
+    {
+      "id": "youplex",
+      "name": "Youplex",
+      "description": "[pending] youplex.site. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/youplex.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=youplex.site&sz=128"
+    },
+    {
+      "id": "all-about-movies",
+      "name": "All About Movies",
+      "description": "[pending] allaboutmovies.pages.dev. sem pesquisa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/all-about-movies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=allaboutmovies.pages.dev&sz=128"
+    }
+  ]
+}
