@@ -1,0 +1,19 @@
+{
+  "id": "taroflix",
+  "site": "TaroFlix",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:05:00.000Z",
+  "domainsTestados": ["taroflix.net", "cinetaro.to", "starkio.cyou"],
+  "endpoints": [
+    "https://taroflix.net/ (200, Next.js)",
+    "https://taroflix.net/watch/<tmdbId>?media_type=movie|tv (200)",
+    "https://api.themoviedb.org/3/search/multi?api_key=61e2290429798c561450eb56b26de19b&query=<q> (200, usado pelo JS do site)",
+    "https://starkio.cyou/api/cinero/movie/<tmdbId> (200, HTML do player)",
+    "https://starkio.cyou/api/cinero/tv/<tmdbId>/<season>/<episode> (200, HTML do player)",
+    "https://starkio.cyou/api/proxy?server=Vimo&tmdb=1003596&type=movie (200, apenas JSON cifrado {enc:...})"
+  ],
+  "notes": "Site vivo, busca via TMDB API com chave publica embutida no chunk 0mmvdn6-7h3zu.js. Player terceirizado starkio.cyou lista servidores (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), mas /api/proxy devolve apenas payload 'enc' cifrado (decrypt.wasm) e aviso explicito proibindo scraping automatico/extracao de streams. Sem URL m3u8/mp4 observada em texto claro; provider stub que retorna [].",
+  "version": 1,
+  "supportedTypes": ["movie", "tv"],
+  "formats": []
+}
