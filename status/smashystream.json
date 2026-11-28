@@ -11,12 +11,12 @@
     "anyembed.xyz"
   ],
   "endpoints": [
-    "GET https://api.themoviedb.org/3/search/multi?api_key={key}&query={title} (chave observada no bundle, respondendo 200)",
-    "GET https://player.smashystream.com/movie/{id} (HTML do player, sem fontes)",
-    "GET https://player.smashystream.com/tv/{id}?s={s}&e={e} (HTML do player, sem fontes)",
-    "GET https://anime.smashystream.com/meta/anilist/... (DNS falhou)"
+    "GET https://api.themoviedb.org/3/search/multi?api_key={key}&query={title} (key observed in the bundle, responding 200)",
+    "GET https://player.smashystream.com/movie/{id} (player HTML, no sources)",
+    "GET https://player.smashystream.com/tv/{id}?s={s}&e={e} (player HTML, no sources)",
+    "GET https://anime.smashystream.com/meta/anilist/... (DNS lookup failed)"
   ],
-  "notes": "Busca TMDB usada pelo site respondeu com dados. Porem o player e uma SPA AnyEmbed cujo bundle redireciona para anyembed.xyz com HTTP 451, e o subdominio de anime nao resolve. Nenhum endpoint de reproducao com streams diretos confirmado; provider retorna [] ate o player voltar.",
+  "notes": "The TMDB search used by the site responded with data. However, the player is an AnyEmbed SPA whose bundle redirects to anyembed.xyz with HTTP 451, and the anime subdomain does not resolve. No playback endpoint with direct streams was confirmed; the provider returns [] until the player comes back.",
   "version": 1,
   "supportedTypes": [
     "movie",

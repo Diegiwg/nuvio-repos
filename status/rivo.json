@@ -5,12 +5,12 @@
   "checkedAt": "2026-11-28T23:12:00.000Z",
   "domainsTestados": ["rivo.st", "mom.rivo.st", "layla.wtf"],
   "endpoints": [
-    "https://rivo.st/api/search?q=avatar&type=movie (200, JSON com media[].id/title/type)",
-    "https://rivo.st/api/tv/1396/season/1/episode/1 (200, JSON do episodio)",
+    "https://rivo.st/api/search?q=avatar&type=movie (200, JSON with media[].id/title/type)",
+    "https://rivo.st/api/tv/1396/season/1/episode/1 (200, episode JSON)",
     "https://rivo.st/api/site (200, {\"christmas\":false})",
-    "https://rivo.st/movie/19995-avatar (403 Cloudflare na pagina de reproducao)"
+    "https://rivo.st/movie/19995-avatar (403 Cloudflare on the playback page)"
   ],
-  "notes": "Busca real confirmada (endpoint /api/search?q=&type=). A pagina de player esta protegida por Cloudflare e nenhum endpoint de stream publico aparece nos chunks accessiveis; provider implementa busca real e retorna [] na funcao de streams ate que uma rota seja observada.",
+  "notes": "Real search confirmed (endpoint /api/search?q=&type=). The player page is protected by Cloudflare and no public stream endpoint appears in the accessible chunks; the provider implements real search and returns [] in the stream function until a route is observed.",
   "version": 1,
   "supportedTypes": ["movie", "tv"],
   "formats": []

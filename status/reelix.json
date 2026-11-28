@@ -14,7 +14,7 @@
     "https://vidcore.io/movie/157336",
     "https://coreflix.tv/assets/index-ujx_n_as.js"
   ],
-  "notes": "O bundle reelix.min.js expoe GET /api/search?q= (HTTP 200, JSON real com titles[id,slug,title,type,year]) e rotas /api/home/*, /api/title/tv/<id>/seasons/<n>, /api/session. O player usa iframe https://vidcore.io/movie/<id> (e /tv/<id>/<season>/<episode>), cujo bundle define NEXT_PUBLIC_API_PATH ofuscado (/gacvejtu/t/c2a1f825/...) e carrega sources por protocolo cifrado, sem endpoint de m3u8 observavel. Busca verificada; extracao de streams ainda nao implementada (provider retorna []). coreflix.tv e SPA separada, sem API observada.",
+  "notes": "The reelix.min.js bundle exposes GET /api/search?q= (HTTP 200, real JSON with titles[id,slug,title,type,year]) and the /api/home/*, /api/title/tv/<id>/seasons/<n>, and /api/session routes. The player uses an https://vidcore.io/movie/<id> iframe (and /tv/<id>/<season>/<episode>), whose bundle defines an obfuscated NEXT_PUBLIC_API_PATH (/gacvejtu/t/c2a1f825/...) and loads sources via an encrypted protocol, with no observable m3u8 endpoint. Search verified; stream extraction not yet implemented (provider returns []). coreflix.tv is a separate SPA with no observed API.",
   "version": "0.1.0",
   "supportedTypes": [
     "movie",

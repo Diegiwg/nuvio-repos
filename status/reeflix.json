@@ -6,9 +6,9 @@
   "domainsTestados": ["reeflix.st"],
   "endpoints": [
     "GET /svc/stream/token (captcha)",
-    "GET /stream/<tipo>/<id>?season=&episode= (SSE, evento sources)"
+    "GET /stream/<type>/<id>?season=&episode= (SSE, sources event)"
   ],
-  "notes": "Rotas de stream mapeadas, mas exigem token obtido via captcha; nenhuma URL HLS observada. Provider stub que retorna [].",
+  "notes": "Stream routes mapped, but they require a token obtained via captcha; no HLS URL observed. Stub provider that returns [].",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8", "mp4"]

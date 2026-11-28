@@ -1,15 +1,15 @@
 /**
  * Sleepy (sleepy.lat) — provider STUB.
  *
- * App Vite/React acessivel. O bundle principal mostra que a busca usa a API
- * do TMDB (https://api.themoviedb.org/3/) com uma chave de leitura fornecida
- * pelo usuario (TMDB_READ_API_KEY) e que as fontes vem de scrapers de
- * terceiros acessados via proxy/extensao desktop ("Default setup" tem menos
- * fontes; a extensao e necessaria para varias delas). Nao ha endpoint publico
- * de busca/stream do proprio site confirmado.
+ * Accessible Vite/React app. The main bundle shows that search uses the TMDB API
+ * (https://api.themoviedb.org/3/) with a read key provided
+ * by the user (TMDB_READ_API_KEY) and that sources come from third-party
+ * scrapers accessed via a desktop proxy/extension ("Default setup" has fewer
+ * sources; the extension is required for many of them). No public
+ * search/stream endpoint of the site itself was confirmed.
  *
- * TODO: identificar um endpoint de proxy publico (ou documentado) que devolva
- * as fontes para um titulo, depois implementar findMedia()/getPlayableStreams().
+ * TODO: identify a public (or documented) proxy endpoint that returns
+ * sources for a title, then implement findMedia()/getPlayableStreams().
  */
 (function () {
   'use strict';
@@ -33,7 +33,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -137,26 +137,26 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — STUB (sem API publica confirmada)
+  // SITE-SPECIFIC — STUB (no confirmed public API)
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    // TODO: usar a rota de busca real quando um proxy publico for identificado.
+    // TODO: use the real search route when a public proxy is identified.
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: usar o endpoint de fontes real quando identificado.
+    // TODO: use the real sources endpoint once identified.
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

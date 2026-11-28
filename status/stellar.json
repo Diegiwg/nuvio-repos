@@ -7,11 +7,11 @@
     "stellar.rip"
   ],
   "endpoints": [
-    "https://stellar.rip/api/tmdb/search/movie?query=<titulo>",
+    "https://stellar.rip/api/tmdb/search/movie?query=<title>",
     "https://stellar.rip/api/ui/session",
     "https://stellar.rip/api/ui/playback"
   ],
-  "notes": "Homepage e pagina /watch/movie/603 respondem 200, mas todas as APIs respondem 403 {\"code\":\"TURNSTILE_REQUIRED\"}. O bootstrap da pagina exige Cloudflare Turnstile, Worker /pow-worker.js e desafio PoW para gerar o token de playback. Sem navegador resolvendo o captcha nao ha busca ou stream observavel: provider stub seguro retorna [].",
+  "notes": "The homepage and the /watch/movie/603 page respond with 200, but all APIs respond with 403 {\"code\":\"TURNSTILE_REQUIRED\"}. The page bootstrap requires Cloudflare Turnstile, the Worker /pow-worker.js, and a PoW challenge to generate the playback token. Without a browser solving the captcha there is no observable search or stream: the safe stub provider returns [].",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []

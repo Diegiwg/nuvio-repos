@@ -1,19 +1,19 @@
 /**
  * Reeflix (reeflix.st) — provider STUB.
  *
- * Site Next.js acessivel e rota /search?q= existe, mas os resultados sao
- * renderizados no cliente. Nos chunks do player foi observado o endpoint real
- * de fontes:
+ * Accessible Next.js site and the /search?q= route exists, but results are
+ * renderizados no cliente. The player chunks revealed the real
+ * sources endpoint:
  *   GET /stream/<tipo>/<id>?season=<s>&episode=<e>  (Server-Sent Events,
  *       evento "sources")
- *   GET /svc/stream/token                          (token de reprodução)
+ *   GET /svc/stream/token                          (playback token)
  *   GET /stream/proxy?url=<url>
- * Porem /stream/movie/1396 e /stream/tv/1396?season=1&episode=1 responderam
+ * However, /stream/movie/1396 and /stream/tv/1396?season=1&episode=1 responded
  * HTTP 403 {"error":"Complete verification to load streams",
- * "code":"CAPTCHA_REQUIRED"} a partir deste ambiente. Sem token nao ha fontes.
+ * "code":"CAPTCHA_REQUIRED"} from this environment. Without a token there are no sources.
  *
- * TODO: quando o fluxo de verificacao (captcha) puder ser resolvido, usar a
- * rota SSE /stream/... e normalizar o evento "sources" em makeStream().
+ * TODO: when the verification flow (captcha) can be solved, use the
+ * SSE route /stream/... and normalize the "sources" event with makeStream().
  */
 (function () {
   'use strict';
@@ -37,7 +37,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -141,28 +141,28 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — STUB (stream endpoint exige captcha/token)
+  // SITE-SPECIFIC — STUB (stream endpoint requires captcha/token)
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    // TODO: usar a rota de busca real do site quando os resultados puderem
-    // ser lidos sem renderizacao no navegador.
+    // TODO: use the site's real search route when results can be
+    // read without browser rendering.
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: GET /stream/<tipo>/<id>?season=&episode= (SSE, evento "sources")
-    // apos obter token valido em GET /svc/stream/token (captcha).
+    // TODO: GET /stream/<type>/<id>?season=&episode= (SSE, "sources" event)
+    // after obtaining a valid token via GET /svc/stream/token (captcha).
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

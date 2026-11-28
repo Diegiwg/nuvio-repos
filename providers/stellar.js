@@ -1,17 +1,17 @@
 /**
- * MODELO de provider dedicado para o Nuvio TV.
+ * TEMPLATE for a dedicated provider for Nuvio TV.
  *
- * Copie este arquivo para providers/<id>.js e implemente APENAS as duas
- * funcoes marcadas com "ESPECIFICO DO SITE":
+ * Copy this file to providers/<id>.js and implement ONLY the two
+ * functions marked with "SITE-SPECIFIC":
  *
  *   findMedia(title, mediaType) -> Promise<{ id, title } | null>
- *       id pode ser URL, slug, session etc. — o que o site usar.
+ *       id can be a URL, slug, session, etc. — whatever the site uses.
  *
  *   getPlayableStreams(media, mediaType, season, episode)
  *       -> Promise<Array<{ name, title, url, quality, headers?, format? }>>
  *
- * Regras: sem async/await, sem optional chaining, sem spread. O provider
- * sempre resolve com um array (nunca rejeita). Use as helpers abaixo.
+ * Rules: no async/await, no optional chaining, no spread. The provider
+ * always resolves with an array (never rejects). Use the helpers below.
  */
 (function () {
   'use strict';
@@ -35,7 +35,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -139,30 +139,30 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
+  // SITE-SPECIFIC — implement in the provider copied from this template.
   // ------------------------------------------------------------------
-  // TODO: o site protege /api/tmdb, /api/ui/session e /api/ui/playback com
-  // Cloudflare Turnstile (403 TURNSTILE_REQUIRED). A pagina de watch injeta um
-  // bootstrap que exige Worker + desafio PoW para obter o token de stream.
-  // Sem navegador com Turnstile resolvido nao ha como buscar midia ou sources.
+  // TODO: the site protects /api/tmdb, /api/ui/session, and /api/ui/playback with
+  // Cloudflare Turnstile (403 TURNSTILE_REQUIRED). The watch page injects a
+  // bootstrap that requires a Worker + PoW challenge to obtain the stream token.
+  // Without a browser with Turnstile solved there is no way to search for media or sources.
   function findMedia(title, mediaType) {
-    console.log('[' + PROVIDER_ID + '] bloqueado por Turnstile');
+    console.log('[' + PROVIDER_ID + '] blocked by Turnstile');
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    console.log('[' + PROVIDER_ID + '] requer token de playback (Turnstile/PoW)');
+    console.log('[' + PROVIDER_ID + '] requires a playback token (Turnstile/PoW)');
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

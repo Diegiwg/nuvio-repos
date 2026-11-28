@@ -5,12 +5,12 @@
   "checkedAt": "2026-11-28T22:49:00.000Z",
   "domainsTestados": ["shuttletv.pk", "shuttletv.me"],
   "endpoints": [
-    "https://api.themoviedb.org/3/search/multi?query=<titulo>&api_key=<chave do bundle>&language=en",
+    "https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key from bundle>&language=en",
     "https://cinesrc.st/embed/movie/<tmdbId>?back=close&subtitles=off",
     "https://cinesrc.st/embed/tv/<tmdbId>?s=<season>&e=<episode>&back=close&subtitles=off",
     "https://cinesrc.st/api/q0sbvslkjwk6"
   ],
-  "notes": "App Next.js/Turbopack. Chave TMDB publica ea021b3b0775c8531592713ab727f254 extraida do chunk 10fbf00f1ca686b7.js; /search/multi respondeu resultados reais. A pagina /watch/<id> monta iframe em cinesrc.st/embed/movie/<id> ou /embed/tv/<id>?s=&e= (ambos HTTP 200 observados). A extracao de HLS direto exige desafio WASM (/api/c/bootstrap, /api/c/issue, /api/c/stage2/issue) antes de /api/q0sbvslkjwk6; nao reproduzido no provider, que devolve a URL do player real. shuttletv.me esta sob Cloudflare 403.",
+  "notes": "Next.js/Turbopack app. Public TMDB key ea021b3b0775c8531592713ab727f254 extracted from chunk 10fbf00f1ca686b7.js; /search/multi returned real results. The /watch/<id> page builds an iframe at cinesrc.st/embed/movie/<id> or /embed/tv/<id>?s=&e= (both observed with HTTP 200). Direct HLS extraction requires a WASM challenge (/api/c/bootstrap, /api/c/issue, /api/c/stage2/issue) before /api/q0sbvslkjwk6; not reproduced in the provider, which returns the real player URL. shuttletv.me is under Cloudflare 403.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]

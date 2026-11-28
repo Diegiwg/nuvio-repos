@@ -1,9 +1,9 @@
 /**
- * Provider dedicado ShuttleTV (Nuvio TV).
- * Busca: TMDB /search/multi com a chave publica do bundle do site.
- * Player: o site abre https://cinesrc.st/embed/<movie|tv>/<tmdbId> em iframe.
- * A API de streams do CineSrc exige um desafio WASM, por isso o provider
- * devolve a URL real do player (observada respondendo HTTP 200).
+ * Dedicated ShuttleTV provider (Nuvio TV).
+ * Search: TMDB /search/multi with the public key from the site's bundle.
+ * Player: the site opens https://cinesrc.st/embed/<movie|tv>/<tmdbId> in an iframe.
+ * CineSrc's streams API requires a WASM challenge, so the provider
+ * returns the real player URL (observed responding with HTTP 200).
  */
 (function () {
   'use strict';
@@ -22,12 +22,12 @@
     'Referer': BASE + '/'
   };
 
-  // Chave publica encontrada no chunk 10fbf00f1ca686b7.js.
+  // Public key found in chunk 10fbf00f1ca686b7.js.
   var TMDB_KEYS = ['ea021b3b0775c8531592713ab727f254'];
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -131,7 +131,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
@@ -175,13 +175,13 @@
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {

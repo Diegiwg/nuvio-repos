@@ -20,7 +20,7 @@
     "https://scrapper.rivestream.app/api/provider?provider=primevids&id=157336",
     "https://scrapper.rivestream.app/api/provider?provider=riven&id=84773&season=1&episode=1"
   ],
-  "notes": "SPA Next.js identica nos quatro dominios rivestream.* e nos dois CorsFlix. O bundle expoe a API real https://scrapper.rivestream.app: /api/providers respondeu 200 com 35 nomes; /api/provider?provider=<nome>&id=<tmdbId> (com season/episode para TV) respondeu 200 com data.sources contendo URLs m3u8 reais (riven via proxy cors.corsflix.net, primevids via cdn*.ngcloud.app). Busca via TMDB search/multi com a chave do bundle respondeu 200. Provider consulta ate 8 provedores e normaliza cada fonte com makeStream.",
+  "notes": "An identical Next.js SPA on the four rivestream.* domains and the two CorsFlix ones. The bundle exposes the real API https://scrapper.rivestream.app: /api/providers responded with 200 with 35 names; /api/provider?provider=<name>&id=<tmdbId> (with season/episode for TV) responded with 200 with data.sources containing real m3u8 URLs (riven via the cors.corsflix.net proxy, primevids via cdn*.ngcloud.app). Search via TMDB search/multi with the key from the bundle responded with 200. The provider queries up to 8 providers and normalizes each source with makeStream.",
   "version": "0.1.0",
   "supportedTypes": [
     "movie",

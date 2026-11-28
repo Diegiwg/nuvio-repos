@@ -1,17 +1,17 @@
 /**
- * MODELO de provider dedicado para o Nuvio TV.
+ * TEMPLATE for a dedicated provider for Nuvio TV.
  *
- * Copie este arquivo para providers/<id>.js e implemente APENAS as duas
- * funcoes marcadas com "ESPECIFICO DO SITE":
+ * Copy this file to providers/<id>.js and implement ONLY the two
+ * functions marked with "SITE-SPECIFIC":
  *
  *   findMedia(title, mediaType) -> Promise<{ id, title } | null>
- *       id pode ser URL, slug, session etc. — o que o site usar.
+ *       id can be a URL, slug, session, etc. — whatever the site uses.
  *
  *   getPlayableStreams(media, mediaType, season, episode)
  *       -> Promise<Array<{ name, title, url, quality, headers?, format? }>>
  *
- * Regras: sem async/await, sem optional chaining, sem spread. O provider
- * sempre resolve com um array (nunca rejeita). Use as helpers abaixo.
+ * Rules: no async/await, no optional chaining, no spread. The provider
+ * always resolves with an array (never rejects). Use the helpers below.
  */
 (function () {
   'use strict';
@@ -35,7 +35,7 @@
 
   function httpRequest(url, options) {
     var opts = options || {};
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch indisponivel'));
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
     return fetch(url, {
       method: opts.method || 'GET',
       headers: Object.assign({}, HEADERS, opts.headers || {}),
@@ -139,7 +139,7 @@
   }
 
   // ------------------------------------------------------------------
-  // ESPECIFICO DO SITE
+  // SITE-SPECIFIC
   // ------------------------------------------------------------------
   var TMDB_SEARCH_KEY = '4e44d9029b1270a757cddc766a1bcb63';
 
@@ -172,23 +172,23 @@
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    // TODO: o player e uma SPA "AnyEmbed" em player.smashystream.com
-    // (/movie/{id}, /tv/{id}?s=&e=, /anime?anilist=&e=). O bundle do player
-    // redireciona para anyembed.xyz e responde 451 (error code 1026), e
-    // anime.smashystream.com nao resolve DNS. Nenhum endpoint de stream
-    // direto foi confirmado: nao inventar URLs. Verificar novamente quando
-    // o player voltar e extrair a API de fontes do AnyEmbed.
+    // TODO: the player is an "AnyEmbed" SPA at player.smashystream.com
+    // (/movie/{id}, /tv/{id}?s=&e=, /anime?anilist=&e=). The player bundle
+    // redirects to anyembed.xyz and responds with 451 (error code 1026), and
+    // anime.smashystream.com does not resolve DNS. No direct stream
+    // endpoint was confirmed: do not invent URLs. Check again when the
+    // player returns and extract the AnyEmbed sources API.
     return Promise.resolve([]);
   }
 
   // ------------------------------------------------------------------
-  // Entrada chamada pelo Nuvio — nao alterar.
+  // Entry point called by Nuvio — do not change.
   // ------------------------------------------------------------------
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return getMediaTitle(tmdbId, mediaType, userConfig).then(function (title) {
-      if (!title) throw new Error('titulo indisponivel');
+      if (!title) throw new Error('title unavailable');
       return findMedia(title, mediaType).then(function (media) {
-        if (!media) throw new Error('midia nao encontrada: ' + title);
+        if (!media) throw new Error('media not found: ' + title);
         return getPlayableStreams(media, mediaType, season, episode);
       });
     }).then(function (streams) {
