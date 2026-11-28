@@ -1,15 +1,10 @@
 /**
- * Movy — provider dedicado para o Nuvio TV.
- *
- * Busca observada (proxy TMDB usado pelo proprio site):
- *   https://db.wecollege.net/3/search/multi?query=<termo>   (sem api_key)
- * Rotas observadas: /movie/<tmdbId>?play=true e /watch/movie/<tmdbId>
- * API de fontes descoberta nos bundles do site:
- *   https://api.wecollege.net/<server>/sources?title=&mediaType=&year=&tmdbId=&imdbId=
- *   (servers: miami, boise, seattle, atlanta, phoenix, portland, austin, munich)
- *   -> responde 403 sem a assinatura/parametros usados pelo cliente do site.
- * TODO: replicar assinatura do cliente e/ou resolver as fontes anunciadas na pagina ?play=true
- *       (o app oficial observa as requisicoes de video num WebView oculto).
+ * Provider dedicado Movy (movy.sx / racz.to), derivado de template/provider.js.
+ * Endpoints observados nos chunks Next.js:
+ *   - https://db.wecollege.net/3/search/multi?api_key=...&query=... (busca)
+ *   - https://api.wecollege.net/seed?mediaId=<tmdbId> (seed de descriptografia)
+ *   - https://api.wecollege.net/miami/sources?...&enc=2&seed=<seed> (fontes cifradas)
+ * O algoritmo de descriptografia abaixo e o do chunk 3be564tl31qqe.js do site.
  */
 (function () {
   'use strict';
@@ -17,21 +12,23 @@
   var PROVIDER_ID = 'movy';
   var PROVIDER_NAME = 'Movy';
   var BASE = 'https://www.movy.sx';
+  var SEARCH_API = 'https://db.wecollege.net/3';
+  var STREAM_API = 'https://api.wecollege.net';
+  var SEARCH_KEY = '64e02e83fd7fa0197b265ec672aab18f';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
   var HEADERS = {
     'User-Agent': USER_AGENT,
-    'Accept': 'application/json, text/html, */*',
-    'Referer': BASE + '/'
+    'Accept': 'application/json, text/plain, */*',
+    'Referer': BASE + '/',
+    'Origin': BASE
   };
+
   var TMDB_KEYS = [
     '1865f43a0549ae50d7878097d6244770',
     '439c478a771f35c05022f9feabcca01c'
   ];
-  var CATALOG = 'https://db.wecollege.net/3';
-  var STREAM_API = 'https://api.wecollege.net';
-  var SERVERS = ['miami', 'boise', 'seattle', 'atlanta', 'phoenix', 'portland', 'austin'];
 
   function httpRequest(url, options) {
     var opts = options || {};
@@ -138,59 +135,182 @@
     return next();
   }
 
+  // --- descriptografia dos sources (algoritmo observado no bundle do Movy) ---
+  var CRYPTO_D = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1,
+    0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+    0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174
+  ];
+  var CRYPTO_MAGIC = [109, 118, 109, 49];
+
+  function cryptoParity(e) { return (e * (e + 1) & 1) === 0; }
+
+  function cryptoMix(e) {
+    e = e >>> 0;
+    e = e ^ (e >>> 16);
+    e = Math.imul(e, 0x85ebca6b) >>> 0;
+    e = e ^ (e >>> 13);
+    e = Math.imul(e, 0xc2b2ae35) >>> 0;
+    return (e ^ (e >>> 16)) >>> 0;
+  }
+
+  function cryptoRot(e, a) {
+    e = e >>> 0;
+    a = a & 31;
+    if (a === 0) return e >>> 0;
+    return (e << a | e >>> (32 - a)) >>> 0;
+  }
+
+  function cryptoKeygen(seed, mediaId) {
+    var n = 0;
+    var t = seed.length;
+    if (((t * (t + 1)) & 1) === 1) {
+      var box = [];
+      for (var k = 0; k < 256; k++) box[k] = k;
+      var j = 0;
+      for (var q = 0; q < 256; q++) {
+        j = (j + box[q] + seed.charCodeAt(q % seed.length)) & 255;
+        var tmp = box[q];
+        box[q] = box[j];
+        box[j] = tmp;
+      }
+      var acc = 0x67452301;
+      for (var w = 0; w < seed.length; w++) {
+        acc = cryptoRot((acc ^ Math.imul(seed.charCodeAt(w), CRYPTO_D[15 & w])) >>> 0, 5);
+      }
+      return { S: box, acc: cryptoMix(acc) };
+    }
+    var hash = 0x811c9dc5;
+    for (var h = 0; h < seed.length; h++) {
+      hash = Math.imul(hash ^ seed.charCodeAt(h), 0x1000193) >>> 0;
+    }
+    n = cryptoMix((cryptoMix(hash) ^ cryptoMix((Number(mediaId) >>> 0) ^ 0x9e3779b9)) >>> 0) >>> 0;
+    var table = new Array(61);
+    for (var b = 0; b < 8; b++) {
+      if (cryptoParity(b)) {
+        var idx = n % 61;
+        n = cryptoRot((n + 0x9e3779b9) >>> 0, 7 + (7 & b));
+        table[idx] = (n ^ cryptoMix(n)) >>> 0;
+        n = cryptoMix((n + idx) >>> 0);
+      } else {
+        table[b] = CRYPTO_D[15 & b];
+      }
+    }
+    return { S: table, acc: cryptoMix((0xa5a5a5a5 ^ n) >>> 0) >>> 0 };
+  }
+
+  function cryptoNext(state, count) {
+    var n = state.S;
+    var l = state.acc;
+    var idx = l % 61;
+    var missing = 0 - Number(idx in n);
+    var value = n[idx] >>> 0;
+    var c = Math.imul(0x9e3779b9, count + 1) >>> 0;
+    var xor = (value ^ c) >>> 0;
+    var b = ((((l ^ xor) >>> 0) | (((l & xor) & missing) >>> 0))) >>> 0;
+    var mixed = (cryptoRot((b + l) >>> 0, 31 & idx) ^
+      cryptoRot(l, 31 & Math.imul(idx, 7))) >>> 0;
+    l = cryptoMix((mixed + 0x9e3779b9) >>> 0);
+    n[idx] = l >>> 0;
+    state.acc = l;
+    return l >>> 0;
+  }
+
+  function cryptoKeystream(state, length) {
+    var bytes = new Uint8Array(length);
+    var pos = 0;
+    var counter = 0;
+    while (pos < length) {
+      var word = cryptoNext(state, counter++);
+      bytes[pos++] = 255 & word;
+      if (pos < length) bytes[pos++] = (word >>> 8) & 255;
+      if (pos < length) bytes[pos++] = (word >>> 16) & 255;
+      if (pos < length) bytes[pos++] = (word >>> 24) & 255;
+    }
+    return bytes;
+  }
+
+  function cryptoBase64(text) {
+    var clean = String(text).replace(/-/g, '+').replace(/_/g, '/');
+    clean = clean.trim();
+    while (clean.length % 4 !== 0) clean += '=';
+    var binary = atob(clean);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  function decryptSources(payload, seed, mediaId) {
+    var bytes = cryptoBase64(payload);
+    var keystream = cryptoKeystream(cryptoKeygen(seed, mediaId), bytes.length);
+    for (var i = 0; i < bytes.length; i++) bytes[i] = bytes[i] ^ keystream[i];
+    for (var j = 0; j < CRYPTO_MAGIC.length; j++) {
+      if (bytes[j] !== CRYPTO_MAGIC[j]) throw new Error('decrypt failed: bad seed');
+    }
+    var plain = '';
+    for (var k = CRYPTO_MAGIC.length; k < bytes.length; k++) {
+      plain += String.fromCharCode(bytes[k]);
+    }
+    return JSON.parse(plain);
+  }
+
   function findMedia(title, mediaType) {
     var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
-    var url = CATALOG + '/search/multi?query=' + encodeURIComponent(title);
+    var query = encodeURIComponent(String(title || '').trim());
+    if (!query) return Promise.resolve(null);
+    var url = SEARCH_API + '/search/multi?api_key=' + SEARCH_KEY + '&query=' + query;
     return httpJson(url).then(function (data) {
-      var rows = (data && data.results ? data.results : []).filter(function (row) {
-        return row && row.id !== undefined &&
-          (isMovie ? row.media_type === 'movie' : row.media_type === 'tv');
+      var rows = (data && data.results) || [];
+      if (!Array.isArray(rows)) return null;
+      var wantedType = isMovie ? 'movie' : 'tv';
+      var candidates = rows.filter(function (row) {
+        return row && String(row.media_type || '') === wantedType;
       });
-      var found = pickByTitle(rows, title, function (row) { return row.title || row.name; });
-      if (!found) return null;
+      if (candidates.length === 0) candidates = rows;
+      var match = pickByTitle(candidates, title);
+      if (!match || !match.id) return null;
       return {
-        id: found.id,
-        title: found.title || found.name || title,
-        type: isMovie ? 'movie' : 'tv',
-        imdbId: ''
+        id: String(match.id),
+        title: match.title || match.name || String(title),
+        year: String((match.release_date || match.first_air_date || '').slice(0, 4))
       };
-    }).catch(function () { return null; });
-  }
-
-  function parseSources(server, data, streams) {
-    if (!data || data.success === false) return streams;
-    var list = data.sources || (data.data && data.data.sources) || [];
-    for (var i = 0; i < list.length; i++) {
-      var src = list[i];
-      var url = src && (src.url || src.file || src.streamUrl);
-      if (!url || !/^https?:\/\//.test(url)) continue;
-      streams.push(makeStream(url, src.quality || '', server + ' • ' + (src.name || '')));
-    }
-    return streams;
-  }
-
-  function tryServer(index, media, isTv, season, episode, streams) {
-    if (index >= SERVERS.length) return Promise.resolve(streams);
-    var params = '?title=' + encodeURIComponent(media.title) +
-      '&mediaType=' + (isTv ? 'tv' : 'movie') +
-      '&tmdbId=' + encodeURIComponent(media.id);
-    if (media.imdbId) params += '&imdbId=' + encodeURIComponent(media.imdbId);
-    if (isTv) params += '&season=' + (season || 1) + '&episode=' + (episode || 1);
-    var url = STREAM_API + '/' + SERVERS[index] + '/sources' + params;
-    return httpJson(url, { headers: { 'Origin': BASE, 'Referer': BASE + '/' } })
-      .then(function (data) {
-        return tryServer(index + 1, media, isTv, season, episode,
-          parseSources(SERVERS[index], data, streams));
-      })
-      .catch(function () {
-        return tryServer(index + 1, media, isTv, season, episode, streams);
-      });
+    }).catch(function () {
+      return null;
+    });
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    var isTv = String(mediaType).toLowerCase().indexOf('movie') === -1;
-    // TODO: /<server>/sources exige assinatura do cliente; hoje responde 403.
-    return tryServer(0, media, isTv, season, episode, []);
+    if (!media || !media.id) return Promise.resolve([]);
+    var isMovie = String(mediaType).toLowerCase().indexOf('movie') !== -1;
+    return httpJson(STREAM_API + '/seed?mediaId=' + encodeURIComponent(media.id))
+      .then(function (info) {
+        var seed = info && info.seed;
+        if (!seed) throw new Error('seed indisponivel');
+        var params = 'title=' + encodeURIComponent(media.title || '') +
+          '&mediaType=' + (isMovie ? 'movie' : 'tv') +
+          '&year=' + encodeURIComponent(media.year || '') +
+          '&tmdbId=' + encodeURIComponent(media.id);
+        if (!isMovie) {
+          params += '&season=' + encodeURIComponent(season || 1) +
+            '&episode=' + encodeURIComponent(episode || 1);
+        }
+        params += '&enc=2&seed=' + encodeURIComponent(seed);
+        return httpRequest(STREAM_API + '/miami/sources?' + params).then(function (payload) {
+          var data = decryptSources(String(payload), String(seed), String(media.id));
+          var sources = (data && data.sources) || [];
+          var streams = [];
+          for (var i = 0; i < sources.length; i++) {
+            var source = sources[i] || {};
+            if (!source.url || !/^https?:\/\//.test(String(source.url))) continue;
+            streams.push(makeStream(source.url, source.quality || '1080p',
+              PROVIDER_NAME + ' Miami ' + (source.quality || '1080p'),
+              { 'User-Agent': USER_AGENT, 'Referer': BASE + '/' }));
+          }
+          return streams;
+        });
+      }).catch(function () {
+        return [];
+      });
   }
 
   function getStreams(tmdbId, mediaType, season, episode, userConfig) {

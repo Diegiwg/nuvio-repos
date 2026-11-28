@@ -16,9 +16,11 @@
 (function () {
   'use strict';
 
-  var PROVIDER_ID = 'REPLACE_ME';
-  var PROVIDER_NAME = 'Replace Me';
-  var BASE = 'https://example.com';
+  var PROVIDER_ID = 'kaizoku';
+  var PROVIDER_NAME = 'Kaizoku';
+  var BASE = 'https://kaizoku.site';
+  var API_BASE = 'https://api.kaizoku.site';
+  var MOVIES_BASE = 'https://movies.kaizoku.site';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -141,14 +143,66 @@
   // ------------------------------------------------------------------
   // ESPECIFICO DO SITE — implementar no provider copiado deste modelo.
   // ------------------------------------------------------------------
-  function findMedia(title, mediaType) {
-    console.log('[' + PROVIDER_ID + '] findMedia nao implementado');
-    return Promise.resolve(null);
+  function isMovieType(mediaType) {
+    return String(mediaType || '').toLowerCase().indexOf('movie') !== -1;
   }
 
+  function rowName(row) {
+    if (!row) return '';
+    if (typeof row.title === 'string') return row.title;
+    if (row.title && row.title.primary) return row.title.primary;
+    if (row.title && row.title.english) return row.title.english;
+    if (row.title && row.title.romaji) return row.title.romaji;
+    return row.name || '';
+  }
+
+  // GET https://api.kaizoku.site/api/catalog/search?q=<titulo>
+  function findMedia(title, mediaType) {
+    var wantedMovie = isMovieType(mediaType);
+    var url = API_BASE + '/api/catalog/search?q=' + encodeURIComponent(title);
+    return httpJson(url).then(function (payload) {
+      if (!payload || !payload.data || !Array.isArray(payload.data.results)) return null;
+      var rows = [];
+      for (var i = 0; i < payload.data.results.length; i++) {
+        var row = payload.data.results[i];
+        if (!row || row.catalog !== 'tmdb') continue;
+        if ((wantedMovie && row.kind !== 'movie') || (!wantedMovie && row.kind !== 'tv')) continue;
+        rows.push({ id: row.id, kind: row.kind, name: rowName(row) });
+      }
+      var picked = pickByTitle(rows, title, function (row) { return row.name; });
+      if (!picked) return null;
+      return { id: picked.id, kind: picked.kind, title: picked.name };
+    }).catch(function (err) {
+      console.log('[' + PROVIDER_ID + '] busca falhou: ' + err.message);
+      return null;
+    });
+  }
+
+  // /api/catalog/torrents?kind=<movie|tv>&id=<tmdbId> devolve torrents
+  // (links magnet, nao reproduziveis pelo Nuvio). O player HTTP do site fica
+  // em movies.kaizoku.site/watch/movie/<id> ou /watch/show/<id>.
   function getPlayableStreams(media, mediaType, season, episode) {
-    console.log('[' + PROVIDER_ID + '] getPlayableStreams nao implementado');
-    return Promise.resolve([]);
+    if (!media || !media.id) return Promise.resolve([]);
+    var movie = media.kind === 'movie' || isMovieType(mediaType);
+    var kind = movie ? 'movie' : 'tv';
+    var torrentsUrl = API_BASE + '/api/catalog/torrents?kind=' + kind +
+      '&id=' + encodeURIComponent(media.id);
+    if (!movie) torrentsUrl += '&season=' + (season || 1) + '&episode=' + (episode || 1);
+    return httpJson(torrentsUrl).then(function (payload) {
+      var list = payload && payload.data && Array.isArray(payload.data.torrents) ?
+        payload.data.torrents : [];
+      if (!list.length) return [];
+      var player = MOVIES_BASE + '/watch/' + (movie ? 'movie' : 'show') + '/' +
+        encodeURIComponent(media.id);
+      if (!movie) player += '?s=' + (season || 1) + '&e=' + (episode || 1);
+      return [makeStream(player, '1080p', 'Kaizoku • Player', {
+        'User-Agent': USER_AGENT,
+        'Referer': BASE + '/'
+      })];
+    }).catch(function (err) {
+      console.log('[' + PROVIDER_ID + '] torrents falharam: ' + err.message);
+      return [];
+    });
   }
 
   // ------------------------------------------------------------------

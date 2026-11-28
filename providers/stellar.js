@@ -16,9 +16,9 @@
 (function () {
   'use strict';
 
-  var PROVIDER_ID = 'REPLACE_ME';
-  var PROVIDER_NAME = 'Replace Me';
-  var BASE = 'https://example.com';
+  var PROVIDER_ID = 'stellar';
+  var PROVIDER_NAME = 'Stellar';
+  var BASE = 'https://stellar.rip';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';

@@ -2,11 +2,18 @@
   "id": "moviebite",
   "site": "MovieBite",
   "status": "unverified",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["moviebite.org"],
-  "endpoints": ["GET /api/watch?id=&tmdbId=&type=&season=&episode= (header X-MovieBite-Client: 1)"],
-  "notes": "API respondeu 200, mas sem streams no momento do teste ('all vidy cities down'); provider devolve [] quando nao ha fontes.",
+  "checkedAt": "2026-11-28T22:46:00.000Z",
+  "domainsTestados": ["moviebite.org", "api.themoviedb.org", "api.wecollege.net", "api.speedracelight.com"],
+  "endpoints": [
+    "https://moviebite.org/ (200)",
+    "https://moviebite.org/explore?q=matrix (200, HTML da SPA)",
+    "https://api.themoviedb.org/3/search/multi?api_key=d9fa6f599339d23ed1f9c0070105b8dc&query=matrix&page=1 (200, 126 resultados)",
+    "https://moviebite.org/api/watch?id=603&tmdbId=603&type=movie&mediaType=movie&ep=1&episode=1&mode=fast&expand=0&sv=19 (200 com cookies + X-MovieBite-Client:1; {success:true,results:{streams:[]}})",
+    "https://api.wecollege.net/seed?mediaId=603 (200, {seed:'...'})",
+    "https://api.speedracelight.com/seed?mediaId=603 (timeout)"
+  ],
+  "notes": "Busca via TMDB com chave publica do bundle confirmada. /api/watch e real e responde JSON (success:true) mas, no momento do teste, streams vazios com clientUnlock.reason='all vidy cities down'. O fallback usa /seed + /sources com payload cifrado (RC4/XOR) e nao foi confirmado com stream reproduces. Sem cookie/Origin o mesmo endpoint responde 403 Forbidden. Provider implementa busca e leitura de results.streams/servers, retornando [] enquanto nao houver fontes.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "formats": ["m3u8", "mp4"]
 }

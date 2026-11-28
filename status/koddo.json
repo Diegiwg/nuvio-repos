@@ -2,11 +2,19 @@
   "id": "koddo",
   "site": "Koddo",
   "status": "unverified",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["koddo.to"],
-  "endpoints": ["GET /v1/movies/<id>?lang=en (metadados/embed_ref)", "POST /api/player-gate/verify"],
-  "notes": "Endpoint de metadados confirmado no bundle; player usa embeds externos e gate de verificacao, sem fonte HLS direta observada. Provider devolve [] com TODO.",
+  "checkedAt": "2026-11-28T23:00:00.000Z",
+  "domainsTestados": ["koddo.to", "www.koddo.to", "123movieshq.click"],
+  "endpoints": [
+    "https://koddo.to/ (200 apos redirect /en; reachability.json registrava 403 antigo)",
+    "https://koddo.to/v1/search/the%20matrix?lang=en (200, {query,results:[{id,kind,name,...}]})",
+    "https://koddo.to/v1/movies/i91dp7ov?lang=en (200, metadados com embed_ref)",
+    "https://koddo.to/v1/series/16hjb32m/season/1?lang=en (200, episodios)",
+    "https://koddo.to/en/watch-movie/i91dp7ov (200, HTML com metadata SSR)",
+    "https://koddo.to/api/player-gate/verify (referenciado no chunk do player)",
+    "https://123movieshq.click/api/site-kit.js (200, script ofuscado carregado pela pagina)"
+  ],
+  "notes": "API de busca /v1/search/<query>?lang=en confirmada com dados reais. O player e montado no cliente a partir de embeds externos (vidsrc.sh, vidlink.pro, vidnest.fun, vidfast.pro, moviesapi.to etc.) e passa por /api/player-gate/verify; nao foi observado endpoint publico que devolva HLS/MP4 direto. Provider implementa a busca real e deixa getPlayableStreams como [] com TODO. Status unverified.",
   "version": "0.1.0",
   "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "formats": []
 }
