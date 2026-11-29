@@ -1,10 +1,10 @@
 {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "name": "51 of 91 - Diegiwg Provider's",
-  "commit": "369756ef2f247d3cfb684ecc43b5433d28cfada9",
-  "shortCommit": "369756e",
+  "commit": "dec225ff746418e44ed49ea243c90558b310a108",
+  "shortCommit": "dec225f",
   "stableManifest": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@main/manifest.json",
-  "pinnedRaw": "https://raw.githubusercontent.com/Diegiwg/nuvio-repos/369756ef2f247d3cfb684ecc43b5433d28cfada9/manifest.json",
-  "pinnedJsDelivr": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@369756ef2f247d3cfb684ecc43b5433d28cfada9/manifest.json",
-  "updatedAt": "2026-11-29T00:51:06.136Z"
+  "pinnedRaw": "https://raw.githubusercontent.com/Diegiwg/nuvio-repos/dec225ff746418e44ed49ea243c90558b310a108/manifest.json",
+  "pinnedJsDelivr": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@dec225ff746418e44ed49ea243c90558b310a108/manifest.json",
+  "updatedAt": "2026-11-29T00:59:16.072Z"
 }
