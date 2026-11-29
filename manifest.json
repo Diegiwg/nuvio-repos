@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
-  "name": "30 of 89 - Diegiwg Provider's",
-  "version": "1.16.0",
+  "name": "28 of 89 - Diegiwg Provider's",
+  "version": "1.17.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -1127,15 +1127,15 @@
     {
       "id": "ds-pressplay",
       "name": "PressPlay",
-      "description": "[verified] pressplayz.top. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] pressplayz.top. unverified: Downgraded from verified to unverified during the TypeScript migration: search is real and was reproduced live, but no direct media was observed. The Astro site has no JSON search API (/api/search, /api/tmdb/",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-pressplay.js",
-      "enabled": true,
+      "filename": "build/providers/ds-pressplay.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -1619,7 +1619,7 @@
     {
       "id": "willow",
       "name": "Willow",
-      "description": "[verified] willowmovies.com. verified and online",
+      "description": "[unverified] willowmovies.com. unverified: Downgraded from verified to unverified: the search endpoint is real but no playable HTTP media was ever observed. /api/tmdb/search/multi?query=Shawshank answered 200 with The Shawshank Redemption (movie, id 2",
       "version": "1.0.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1627,7 +1627,7 @@
         "tv"
       ],
       "filename": "build/providers/willow.js",
-      "enabled": true,
+      "enabled": false,
       "formats": [
         "m3u8",
         "mp4"
@@ -2821,15 +2821,15 @@
     {
       "id": "ds-pressplay",
       "name": "PressPlay",
-      "description": "[verified] pressplayz.top. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] pressplayz.top. unverified: Downgraded from verified to unverified during the TypeScript migration: search is real and was reproduced live, but no direct media was observed. The Astro site has no JSON search API (/api/search, /api/tmdb/",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-pressplay.js",
-      "enabled": true,
+      "filename": "build/providers/ds-pressplay.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -3313,7 +3313,7 @@
     {
       "id": "willow",
       "name": "Willow",
-      "description": "[verified] willowmovies.com. verified and online",
+      "description": "[unverified] willowmovies.com. unverified: Downgraded from verified to unverified: the search endpoint is real but no playable HTTP media was ever observed. /api/tmdb/search/multi?query=Shawshank answered 200 with The Shawshank Redemption (movie, id 2",
       "version": "1.0.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -3321,7 +3321,7 @@
         "tv"
       ],
       "filename": "build/providers/willow.js",
-      "enabled": true,
+      "enabled": false,
       "formats": [
         "m3u8",
         "mp4"
