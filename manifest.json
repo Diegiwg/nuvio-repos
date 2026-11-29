@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "FMHY Stream Aggregators for Nuvio",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -51,7 +51,7 @@
       "id": "atlantic",
       "name": "Atlantic",
       "description": "[verified] atlantic.bz. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -93,7 +93,7 @@
       "id": "sweetfox",
       "name": "SweetFox",
       "description": "[verified] sweetfox.st. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -114,7 +114,7 @@
       "id": "flystream",
       "name": "FlyStream",
       "description": "[blocked] flystream.net. blocked: Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> an",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -387,7 +387,7 @@
       "id": "chillflix",
       "name": "Chillflix",
       "description": "[verified] chillflix.lol. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -429,7 +429,7 @@
       "id": "bingr",
       "name": "Bingr",
       "description": "[verified] bingr.st. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -618,7 +618,7 @@
       "id": "taroflix",
       "name": "TaroFlix",
       "description": "[blocked] taroflix.net. blocked: Live site, search via TMDB API with a public key embedded in chunk 0mmvdn6-7h3zu.js. The third-party player starkio.cyou lists servers (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), b",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -660,7 +660,7 @@
       "id": "nexa",
       "name": "Nexa",
       "description": "[unverified] nexa.mov. unverified: The site and backend are live, but no public title-search or stream endpoint was confirmed. Playback sources go through sources.mjs (WebAssembly) and /v1/session + /v1/playlist with an encrypted envelope; the",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -681,7 +681,7 @@
       "id": "4movie",
       "name": "4Movie",
       "description": "[verified] 4movie.in. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -702,7 +702,7 @@
       "id": "freekz",
       "name": "Freekz",
       "description": "[blocked] freekz.to. blocked: Main domain blocked by Cloudflare (403). The ZXCSTREAM alias is accessible but uses the same stack as TaroFlix: TMDB search and encrypted third-party streams, with no confirmed public m3u8/mp4 URL. Stub provider",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -723,7 +723,7 @@
       "id": "watched",
       "name": "watched",
       "description": "[unverified] watched.cx. unverified: The site is accessible and title pages respond, but no search/player endpoint with data was confirmed: search is via a server action and streams require clearance. Stub provider that returns [], without inven",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -744,7 +744,7 @@
       "id": "rivo",
       "name": "RIVO",
       "description": "[verified] rivo.st. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1059,7 +1059,7 @@
       "id": "cineruv",
       "name": "cineruv",
       "description": "[verified] cineruv.website. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1080,7 +1080,7 @@
       "id": "cinebros",
       "name": "CineBros",
       "description": "[verified] cinebros.net. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1101,7 +1101,7 @@
       "id": "mapple",
       "name": "Mapple",
       "description": "[unverified] mapple.fun. unverified: Accessible site (Next.js, /watch/movie/{id} pages are server-rendered). The streams API is protected by client-side tokens and encryption; no direct HLS was observed. The provider is a safe stub that returns ",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1122,7 +1122,7 @@
       "id": "movienerds",
       "name": "MovieNerds",
       "description": "[verified] movienerds.site. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1143,7 +1143,7 @@
       "id": "smashystream",
       "name": "Smashystream",
       "description": "[unverified] smashystream.xyz. unverified: The TMDB search used by the site responded with data. However, the player is an AnyEmbed SPA whose bundle redirects to anyembed.xyz with HTTP 451, and the anime subdomain does not resolve. No playback endpoin",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1164,7 +1164,7 @@
       "id": "nova",
       "name": "NOVA",
       "description": "[verified] novahd.cc. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1185,7 +1185,7 @@
       "id": "zoryva-x",
       "name": "Zoryva X",
       "description": "[unverified] zoryva.me. unverified: Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only ",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1206,7 +1206,7 @@
       "id": "framextv",
       "name": "frameXTV",
       "description": "[verified] framextv.cc. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1227,7 +1227,7 @@
       "id": "kofi",
       "name": "Kofi",
       "description": "[unverified] kofi.mov. unverified: React Router SPA. The tmdb-CvG5zJnh.js bundle revealed the real search used by the site: GET https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key from bundle>&include_adult=false, which respon",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1248,7 +1248,7 @@
       "id": "all-about-movies",
       "name": "All About Movies",
       "description": "[stub] allaboutmovies.pages.dev. stub: allaboutmovies.pages.dev responds with 200 and is a Next.js catalog that consumes TMDB via environment variables (TMDB_API_URL/TMDB_API_KEY in chunk 1994-*.js), with /movie/<id> and /blog/* links. The tested /movie",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1964,7 +1964,7 @@
       "id": "atlantic",
       "name": "Atlantic",
       "description": "[verified] atlantic.bz. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2006,7 +2006,7 @@
       "id": "sweetfox",
       "name": "SweetFox",
       "description": "[verified] sweetfox.st. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2027,7 +2027,7 @@
       "id": "flystream",
       "name": "FlyStream",
       "description": "[blocked] flystream.net. blocked: Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> an",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2300,7 +2300,7 @@
       "id": "chillflix",
       "name": "Chillflix",
       "description": "[verified] chillflix.lol. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2342,7 +2342,7 @@
       "id": "bingr",
       "name": "Bingr",
       "description": "[verified] bingr.st. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2531,7 +2531,7 @@
       "id": "taroflix",
       "name": "TaroFlix",
       "description": "[blocked] taroflix.net. blocked: Live site, search via TMDB API with a public key embedded in chunk 0mmvdn6-7h3zu.js. The third-party player starkio.cyou lists servers (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), b",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2573,7 +2573,7 @@
       "id": "nexa",
       "name": "Nexa",
       "description": "[unverified] nexa.mov. unverified: The site and backend are live, but no public title-search or stream endpoint was confirmed. Playback sources go through sources.mjs (WebAssembly) and /v1/session + /v1/playlist with an encrypted envelope; the",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2594,7 +2594,7 @@
       "id": "4movie",
       "name": "4Movie",
       "description": "[verified] 4movie.in. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2615,7 +2615,7 @@
       "id": "freekz",
       "name": "Freekz",
       "description": "[blocked] freekz.to. blocked: Main domain blocked by Cloudflare (403). The ZXCSTREAM alias is accessible but uses the same stack as TaroFlix: TMDB search and encrypted third-party streams, with no confirmed public m3u8/mp4 URL. Stub provider",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2636,7 +2636,7 @@
       "id": "watched",
       "name": "watched",
       "description": "[unverified] watched.cx. unverified: The site is accessible and title pages respond, but no search/player endpoint with data was confirmed: search is via a server action and streams require clearance. Stub provider that returns [], without inven",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2657,7 +2657,7 @@
       "id": "rivo",
       "name": "RIVO",
       "description": "[verified] rivo.st. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2972,7 +2972,7 @@
       "id": "cineruv",
       "name": "cineruv",
       "description": "[verified] cineruv.website. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -2993,7 +2993,7 @@
       "id": "cinebros",
       "name": "CineBros",
       "description": "[verified] cinebros.net. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -3014,7 +3014,7 @@
       "id": "mapple",
       "name": "Mapple",
       "description": "[unverified] mapple.fun. unverified: Accessible site (Next.js, /watch/movie/{id} pages are server-rendered). The streams API is protected by client-side tokens and encryption; no direct HLS was observed. The provider is a safe stub that returns ",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -3035,7 +3035,7 @@
       "id": "movienerds",
       "name": "MovieNerds",
       "description": "[verified] movienerds.site. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -3056,7 +3056,7 @@
       "id": "smashystream",
       "name": "Smashystream",
       "description": "[unverified] smashystream.xyz. unverified: The TMDB search used by the site responded with data. However, the player is an AnyEmbed SPA whose bundle redirects to anyembed.xyz with HTTP 451, and the anime subdomain does not resolve. No playback endpoin",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -3077,7 +3077,7 @@
       "id": "nova",
       "name": "NOVA",
       "description": "[verified] novahd.cc. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -3098,7 +3098,7 @@
       "id": "zoryva-x",
       "name": "Zoryva X",
       "description": "[unverified] zoryva.me. unverified: Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only ",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -3119,7 +3119,7 @@
       "id": "framextv",
       "name": "frameXTV",
       "description": "[verified] framextv.cc. verified and online",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -3140,7 +3140,7 @@
       "id": "kofi",
       "name": "Kofi",
       "description": "[unverified] kofi.mov. unverified: React Router SPA. The tmdb-CvG5zJnh.js bundle revealed the real search used by the site: GET https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key from bundle>&include_adult=false, which respon",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -3161,7 +3161,7 @@
       "id": "all-about-movies",
       "name": "All About Movies",
       "description": "[stub] allaboutmovies.pages.dev. stub: allaboutmovies.pages.dev responds with 200 and is a Next.js catalog that consumes TMDB via environment variables (TMDB_API_URL/TMDB_API_KEY in chunk 1994-*.js), with /movie/<id> and /blog/* links. The tested /movie",
-      "version": 1,
+      "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
