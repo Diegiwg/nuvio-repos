@@ -2,17 +2,34 @@
   "id": "bingr",
   "site": "https://bingr.st/",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:30:00.000Z",
-  "domainsTestados": ["bingr.st", "api.bingr.one", "api.bingr.st", "vidly.pro"],
-  "endpoints": [
-    "GET https://api.bingr.one/api/search?q=<title> -> JSON {page,total_pages,results[]} (200, 'breaking bad' -> id 1396, type tv)",
-    "GET https://api.bingr.one/api/details/<movie|tv>/<id> -> JSON (200)",
-    "GET https://api.bingr.one/api/episodes/<id>/<season> -> JSON (200)",
-    "GET https://vidly.pro/movie/<tmdbId> -> documented embeddable player",
-    "GET https://vidly.pro/tv/<tmdbId>/<season>/<episode> -> documented embeddable player"
+  "checkedAt": "2026-11-29T01:41:55.000Z",
+  "domainsTestados": [
+    "bingr.st",
+    "api.bingr.one",
+    "api.bingr.st",
+    "vidly.pro",
+    "img.rousav.tech",
+    "gzip.rousav.tech"
   ],
-  "notes": "Search API confirmed with real data. The site does not expose a public HLS/MP4 sources endpoint: attempts at /api/sources, /api/watch, and /api/servers returned 404. Bingr's footer links 'API' to https://vidly.pro, whose page documents the embed routes /movie/{tmdb_id} and /tv/{tmdb_id}/{season}/{episode} without a key; the provider emits that URL as an embed-type stream. api.bingr.st also responded with 200. No direct media URLs were invented.",
-  "version": "1.0.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["embed"]
+  "endpoints": [
+    "GET https://api.bingr.one/api/search?q=breaking%20bad -> JSON {page,total_pages,results[]} (HTTP 200; 'breaking bad' -> id 1396, type tv; movie rows also returned)",
+    "GET https://api.bingr.one/api/details/movie/603 -> JSON {title,year,genres,cast,runtime,certification,imdb_id,spoken_languages,seasons,trailer} (HTTP 200)",
+    "GET https://api.bingr.one/api/details/tv/1396 -> JSON with seasons, imdb_id and spoken_languages (HTTP 200)",
+    "GET https://api.bingr.one/api/episodes/1396/1 -> JSON {season,episodes[{episode,title,overview,still,air_date,rating}]} (HTTP 200, 7 episodes)",
+    "GET https://vidly.pro/movie/<tmdbId> and https://vidly.pro/tv/<tmdbId>/<season>/<episode> -> documented embeddable player (HTTP 200); its server-rendered Next.js HTML contains the real master HLS URL in a :HL[...] preload",
+    "GET https://img.rousav.tech/media/5ac28633da75406dcaba/index.m3u8 (The Matrix) -> HTTP 200 application/vnd.apple.mpegurl, real #EXTM3U master with English/Hindi audio, English subtitles, 1080p/720p/480p variants",
+    "GET https://gzip.rousav.tech/tvshows/afe8c1475da4885935a8/index.m3u8 (Breaking Bad S01E01) -> HTTP 200 real #EXTM3U master with multilingual audio/subtitles"
+  ],
+  "notes": "TypeScript migration with studied metadata. This provider uses only endpoints observed in the legacy provider, this status file and live responses: /api/search, /api/details/<movie|tv>/<id>, /api/episodes/<id>/<season> and the vidly.pro player routes. Search for 'breaking bad' returned id 1396 with type 'tv' alongside movie rows, and the details routes for tv/1396 and movie/603 returned real genres, cast, runtime, certification, imdb_id, spoken_languages and seasons; /api/episodes/1396/1 returned seven titled episodes with air dates and ratings. supportedTypes ['movie','tv'] is therefore observed in the API type field and the separate movie/TV detail routes, not copied. Both bingr.st and vidly.pro ship <html lang=\"en\"> and the search/details text is English; spoken_languages such as English/German/Spanish and the many HLS audio/subtitle tracks are per-title or per-track data, not the catalogue language, so contentLanguage is ['en']. No /api/sources, /api/watch or /api/servers route exists (all 404), and no MP4 playlist was observed, so formats is ['m3u8'] only. Unlike the legacy provider, the player page is never returned as an embed stream: its server-rendered HTML yields a title-bound master HLS URL on img/gzip.rousav.tech, confirmed by HTTP 200 with a real #EXTM3U manifest for The Matrix and Breaking Bad S01E01/S02E01, with different URLs per episode and no stream at all for a nonexistent movie id. Those HLS URLs carry no Expires/Signature token and repeated GETs return 200, so allow_pre_fetch is true and preflight reads the real resolution, audio tracks, subtitles, bitrate and 73-496ms latency into the rich name; the custom enricher maps the observed server host, measured player latency, certification, spoken languages and episode title/date into the stream, while quality stays honest 'auto' until the manifest is probed. No invented endpoint, eval, fake quality or embed-as-stream is used. Live getStreams('Breaking Bad','tv',1,1), getStreams('1396','tv',2,1), getStreams('The Matrix','movie') and getStreams('603','movie') each returned one real HLS stream; a nonexistent title returned []. node --check passed and the built module exports getStreams, config and enrichMetadata.",
+  "version": "1.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
