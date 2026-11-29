@@ -1,0 +1,29 @@
+{
+  "id": "anime-animex",
+  "site": "AnimeX",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T18:00:00.000Z",
+  "domainsTestados": [
+    "animex.one"
+  ],
+  "endpoints": [
+    "https://animex.one/opensearch.xml",
+    "https://animex.one/catalog?search=<q>",
+    "https://animex.one/anime/<slug>",
+    "https://animex.one/watch/<slug>-episode-<n>",
+    "https://animex.one/watch/<slug>-episode-<n>/__data.json",
+    "https://flixcloud.cc/e/<id>?v=<n>"
+  ],
+  "notes": "SvelteKit site. /opensearch.xml confirms /catalog?search=<q> and the watch page's __data.json contains a real player_url on flixcloud.cc (verified with https://flixcloud.cc/e/g7n6j2obh2x2?v=1, HTTP 200). The embed shell keeps the media URL in AES-256-CBC obfuscated_crypto_data with a per-embed obfuscation_seed; no plaintext HLS/mp4 URL was observed. TODO: implement the documented decryption from the player bundle and verify a #EXTM3U response before enabling. Embeds are not returned as streams.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ]
+}
