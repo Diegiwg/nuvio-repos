@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "46 of 90 - Diegiwg Provider's",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -49,13 +49,13 @@
       "id": "ds-abibli",
       "name": "Abibli",
       "description": "[verified] abibli.com. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-abibli.js",
+      "filename": "build/providers/ds-abibli.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -101,13 +101,12 @@
       "id": "ds-arc018",
       "name": "arc018",
       "description": "[verified] arc018.stream. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
-      "filename": "providers/ds-arc018.js",
+      "filename": "build/providers/ds-arc018.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1098,12 +1097,13 @@
       "id": "ds-play4u",
       "name": "Play4u",
       "description": "[verified] play4u.org. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie"
+        "movie",
+        "tv"
       ],
-      "filename": "providers/ds-play4u.js",
+      "filename": "build/providers/ds-play4u.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1770,13 +1770,13 @@
       "id": "ds-abibli",
       "name": "Abibli",
       "description": "[verified] abibli.com. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-abibli.js",
+      "filename": "build/providers/ds-abibli.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1822,13 +1822,12 @@
       "id": "ds-arc018",
       "name": "arc018",
       "description": "[verified] arc018.stream. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
-      "filename": "providers/ds-arc018.js",
+      "filename": "build/providers/ds-arc018.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -2819,12 +2818,13 @@
       "id": "ds-play4u",
       "name": "Play4u",
       "description": "[verified] play4u.org. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie"
+        "movie",
+        "tv"
       ],
-      "filename": "providers/ds-play4u.js",
+      "filename": "build/providers/ds-play4u.js",
       "enabled": true,
       "formats": [
         "m3u8"
