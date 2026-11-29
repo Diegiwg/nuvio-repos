@@ -2,7 +2,7 @@
   "id": "movienerds",
   "site": "https://movienerds.site",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:34:46.000Z",
+  "checkedAt": "2026-11-29T02:06:00.000Z",
   "domainsTestados": [
     "movienerds.site",
     "vidflix.live",
@@ -12,14 +12,17 @@
   ],
   "endpoints": [
     "GET https://api.themoviedb.org/3/search/multi?api_key={key}&query={title} (key observed in the bundle)",
-    "GET https://api.movienerds.online/api/stream?tmdbId={id}&type=movie|tv&title={title}&season={s}&episode={e}&language=en",
+    "GET https://api.movienerds.online/api/stream?tmdbId={id}&type=movie|tv&title={title}&season={s}&episode={e}&language=en (x-client-app + x-app-key required)",
     "GET https://api.movienerds.online/api/stream/subtitles?tmdbId={id}&type=movie|tv"
   ],
-  "notes": "SPA; /api/stream requires x-client-app=movienerds and x-app-key=mn_sec_2026_stream_auth headers (observed in the JS). Live test: 200 with 11 sources, activeSource, and 25 subtitles. /api/search without these headers responded with 403; search uses TMDB directly with the key from the bundle. Without a tmdbId the API responds with 400, so findMedia resolves via TMDB.",
-  "version": "1.0.0",
+  "notes": "TypeScript migration checked against live endpoints. GET /api/stream requires x-client-app=movienerds and x-app-key=mn_sec_2026_stream_auth (403 without them); /api/search also returns 403, so search uses TMDB /search/multi with the public key observed in the site bundle (userConfig.tmdbApiKey can override it). Real tests: Inception (TMDB 27205, movie) returned success:true, metadata.originalLanguage=en, defaultLanguage=en, 11 HLS sources and 25 subtitle rows; Breaking Bad (TMDB 1396, tv) S01E01 returned 8 HLS sources and 24 subtitles. That is the evidence for supportedTypes [movie, tv] and contentLanguage [en]: Portuguese/Spanish/Arabic entries are subtitle tracks or dubbed variants, not the site's content language. Every observed source has type hls and an .m3u8 URL (proxy.m3u8?b64=... or a direct phim1280 host), so formats is [m3u8]; no mp4 source was returned. getStreams('27205','movie',1,1) yielded 9 unique streams after deduplicating repeated proxy URLs, and getStreams('1396','tv',1,1) yielded 5; the first stream of each call was fetched live and returned HTTP 200 with a #EXTM3U playlist. The /api/stream response is cached only max-age=15 (CDN 30s) and rawUrl contains an Expires= signature roughly two hours out, so allow_pre_fetch is false and those signed URLs are never pre-probed. The upstream Origin (vidrock.net) carried in source headers must be dropped or the proxy returns 403 'Unauthorized origin'; the provider sends app-origin headers instead. Stream names expose real providerName, quality, audio language, API latency, TTL from Expires and subtitle labels; cast/genres/rating stay in title and description. Classification stays verified because real playable HLS manifests were observed.",
+  "version": "1.1.0",
   "supportedTypes": [
     "movie",
     "tv"
+  ],
+  "contentLanguage": [
+    "en"
   ],
   "formats": [
     "m3u8"
