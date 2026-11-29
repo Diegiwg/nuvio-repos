@@ -1,6 +1,6 @@
 /**
- * Extracts services from the FMHY "Stream Aggregators" and "Dedicated Server"
- * sections into data/sites.json.
+ * Extracts services from the FMHY "Stream Aggregators", "Dedicated Server",
+ * and "Anime Streaming" sections into data/sites.json.
  * Usage: bun scripts/parse-fmhy.ts [/path/to/video.html]
  */
 'use strict';
@@ -13,7 +13,13 @@ const input = process.argv[2] || path.join(root, 'data', 'fmhy-video.html');
 
 const sections = [
   { id: 'stream-aggregators', name: 'Stream Aggregators', prefix: '' },
-  { id: 'dedicated-server', name: 'Dedicated Server', prefix: 'ds-' }
+  { id: 'dedicated-server', name: 'Dedicated Server', prefix: 'ds-' },
+  {
+    id: 'anime-streaming',
+    name: 'Anime Streaming',
+    prefix: 'anime-',
+    contentLanguage: ['ja', 'en']
+  }
 ];
 
 function decode(value) {
@@ -107,22 +113,41 @@ function parse(html, sectionId, prefix, sectionName) {
 }
 
 const html = fs.readFileSync(input, 'utf8');
-const sites = sections.flatMap((section) =>
-  parse(html, section.id, section.prefix, section.name));
+const parsed = sections.flatMap((section) => {
+  const found = parse(html, section.id, section.prefix, section.name);
+  return section.contentLanguage
+    ? found.map((site) => ({ ...site, contentLanguage: section.contentLanguage }))
+    : found;
+});
+
+// Existing records are authoritative: never rename or drop an id that a
+// provider, a status file, or the manifest may already depend on. Sections
+// outside FMHY (e.g. Pirataria.link BR) are kept as-is. Only Anime Streaming
+// accepts newly discovered ids; Stream Aggregators and Dedicated Server are
+// frozen at the ids already registered.
 const output = path.join(root, 'data', 'sites.json');
+const registry = JSON.parse(fs.readFileSync(output, 'utf8'));
+const existingIds = new Set(registry.sites.map((site) => site.id));
+const added = parsed.filter((site) =>
+  site.section === 'Anime Streaming' && !existingIds.has(site.id));
+const sites = registry.sites.concat(added);
+const sectionNames = sections.map((section) => section.name)
+  .concat(registry.sections.filter((name) => !sections.some((section) => section.name === name)));
+
 fs.writeFileSync(output, JSON.stringify({
-  source: 'https://fmhy.net/video#stream-aggregators',
-  section: 'Stream Aggregators',
-  sections: sections.map((section) => section.name),
+  source: registry.source,
+  section: registry.section,
+  sections: sectionNames,
   total: sites.length,
   sites
 }, null, 2) + '\n');
 
-console.log('Services extracted:', sites.length);
-console.log('Domains:', sites.reduce((sum, site) => sum + site.domains.length, 0));
+console.log('Services extracted:', parsed.length);
+console.log('Domains:', parsed.reduce((sum, site) => sum + site.domains.length, 0));
 sections.forEach((section) => {
-  const found = sites.filter((site) => site.section === section.name);
+  const found = parsed.filter((site) => site.section === section.name);
   console.log('  ' + section.name + ': ' + found.length + ' services, ' +
     found.reduce((sum, site) => sum + site.domains.length, 0) + ' domains');
 });
+console.log('New services registered:', added.length);
 console.log('File:', output);

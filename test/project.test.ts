@@ -40,6 +40,8 @@ check('every site has a valid section', () => {
     assert.ok(sections.has(site.section), 'invalid section on ' + site.id + ': ' + site.section);
     if (site.id.indexOf('ds-') === 0) {
       assert.strictEqual(site.section, 'Dedicated Server', 'ds-* id outside Dedicated Server: ' + site.id);
+    } else if (site.id.indexOf('anime-') === 0) {
+      assert.strictEqual(site.section, 'Anime Streaming', 'anime-* id outside Anime Streaming: ' + site.id);
     } else if (site.id.indexOf('br-') === 0) {
       assert.strictEqual(site.section, 'Pirataria.link BR', 'br-* id outside Pirataria.link BR: ' + site.id);
     } else {

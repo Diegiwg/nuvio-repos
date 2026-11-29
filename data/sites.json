@@ -4,9 +4,10 @@
   "sections": [
     "Stream Aggregators",
     "Dedicated Server",
+    "Anime Streaming",
     "Pirataria.link BR"
   ],
-  "total": 132,
+  "total": 200,
   "sites": [
     {
       "id": "7movies",
@@ -2152,6 +2153,1287 @@
       "section": "Pirataria.link BR",
       "contentLanguage": [
         "pt-BR"
+      ]
+    },
+    {
+      "id": "anime-everythingmoe",
+      "section": "Anime Streaming",
+      "name": "EverythingMoe",
+      "domains": [
+        {
+          "host": "everythingmoe.com",
+          "url": "https://everythingmoe.com/",
+          "label": "EverythingMoe"
+        }
+      ],
+      "features": "EverythingMoe - Anime Site Index / /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-wotaku",
+      "section": "Anime Streaming",
+      "name": "Wotaku",
+      "domains": [
+        {
+          "host": "wotaku.wiki",
+          "url": "https://wotaku.wiki/",
+          "label": "Wotaku"
+        }
+      ],
+      "features": "Wotaku - Anime Site Index / /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-the-index",
+      "section": "Anime Streaming",
+      "name": "The Index",
+      "domains": [
+        {
+          "host": "theindex.moe",
+          "url": "https://theindex.moe/",
+          "label": "The Index"
+        },
+        {
+          "host": "thewiki.moe",
+          "url": "https://thewiki.moe/",
+          "label": "Wiki"
+        }
+      ],
+      "features": "The Index - Anime Site Index / Wiki /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-justindex",
+      "section": "Anime Streaming",
+      "name": "⁠JustIndex",
+      "domains": [
+        {
+          "host": "justindex.cc",
+          "url": "https://justindex.cc/",
+          "label": "⁠JustIndex"
+        }
+      ],
+      "features": "⁠JustIndex - Anime Site Index / Mirrors / /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animepahe",
+      "section": "Anime Streaming",
+      "name": "animepahe",
+      "domains": [
+        {
+          "host": "animepahe.pw",
+          "url": "https://animepahe.pw/",
+          "label": "animepahe"
+        },
+        {
+          "host": "update.greasyfork.org",
+          "url": "https://update.greasyfork.org/",
+          "label": "Enhancements"
+        }
+      ],
+      "features": "animepahe - Hard Sub / Dub / Some NSFW / Enhancements / Downloader",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-kotoplay",
+      "section": "Anime Streaming",
+      "name": "KotoPlay",
+      "domains": [
+        {
+          "host": "kotoplay.to",
+          "url": "https://kotoplay.to/",
+          "label": "KotoPlay"
+        },
+        {
+          "host": "animesuge.cz",
+          "url": "https://animesuge.cz/",
+          "label": "Anisuge"
+        },
+        {
+          "host": "anikoto.site",
+          "url": "https://anikoto.site/",
+          "label": "Backups"
+        },
+        {
+          "host": "animesuge.bid",
+          "url": "https://animesuge.bid/",
+          "label": "2"
+        }
+      ],
+      "features": "KotoPlay or Anisuge - Sub / Dub / Auto-Next / Backups, 2 / / /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-re-anime",
+      "section": "Anime Streaming",
+      "name": "Re:ANIME",
+      "domains": [
+        {
+          "host": "reanime.cz",
+          "url": "https://reanime.cz/",
+          "label": "Re:ANIME"
+        },
+        {
+          "host": "reanime.wtf",
+          "url": "https://reanime.wtf/",
+          "label": "2"
+        },
+        {
+          "host": "anidream.to",
+          "url": "https://anidream.to/",
+          "label": "AniDream"
+        },
+        {
+          "host": "reindex.to",
+          "url": "https://reindex.to/",
+          "label": "Index"
+        }
+      ],
+      "features": "Re:ANIME, 2 or AniDream - Sub / Dub / Auto-Next / Index / Status /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-miruro",
+      "section": "Anime Streaming",
+      "name": "Miruro",
+      "domains": [
+        {
+          "host": "miruro.cx",
+          "url": "https://miruro.cx/",
+          "label": "Miruro"
+        },
+        {
+          "host": "anivault.tv",
+          "url": "https://anivault.tv/",
+          "label": "AniVault"
+        }
+      ],
+      "features": "Miruro or AniVault - Hard Subs / Soft Subs / Dub / Auto-Next / Status /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-gotaku",
+      "section": "Anime Streaming",
+      "name": "⁠Gotaku",
+      "domains": [
+        {
+          "host": "gotaku.to",
+          "url": "https://gotaku.to/",
+          "label": "⁠Gotaku"
+        },
+        {
+          "host": "gotaku.ch",
+          "url": "https://gotaku.ch/",
+          "label": "2"
+        },
+        {
+          "host": "gotaku.li",
+          "url": "https://gotaku.li/",
+          "label": "3"
+        }
+      ],
+      "features": "⁠Gotaku, 2, 3 - Sub / Dub / Auto-Next / Mirrors",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-mkissa",
+      "section": "Anime Streaming",
+      "name": "MKissa",
+      "domains": [
+        {
+          "host": "mkissa.to",
+          "url": "https://mkissa.to/",
+          "label": "MKissa"
+        },
+        {
+          "host": "allmanga.to",
+          "url": "https://allmanga.to/",
+          "label": "All Manga"
+        }
+      ],
+      "features": "MKissa or All Manga - Sub / Dub /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-ani-pm",
+      "section": "Anime Streaming",
+      "name": "Ani.pm",
+      "domains": [
+        {
+          "host": "anipm.pk",
+          "url": "https://anipm.pk/",
+          "label": "Ani.pm"
+        },
+        {
+          "host": "ani.nz",
+          "url": "https://ani.nz/",
+          "label": "2"
+        },
+        {
+          "host": "ani.vg",
+          "url": "https://ani.vg/",
+          "label": "3"
+        },
+        {
+          "host": "anipm.tv",
+          "url": "https://anipm.tv/",
+          "label": "4"
+        },
+        {
+          "host": "ani.pm",
+          "url": "https://ani.pm/",
+          "label": "5"
+        }
+      ],
+      "features": "Ani.pm, 2, 3, 4, 5 - Sub / Dub / Status /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animex",
+      "section": "Anime Streaming",
+      "name": "AnimeX",
+      "domains": [
+        {
+          "host": "animex.one",
+          "url": "https://animex.one/",
+          "label": "AnimeX"
+        }
+      ],
+      "features": "AnimeX - Sub / Dub / Auto-Next /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anilight",
+      "section": "Anime Streaming",
+      "name": "AniLight",
+      "domains": [
+        {
+          "host": "anilight.live",
+          "url": "https://anilight.live/",
+          "label": "AniLight"
+        }
+      ],
+      "features": "AniLight - Sub / Dub / Auto-Next /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-nekowatch",
+      "section": "Anime Streaming",
+      "name": "⁠NekoWatch",
+      "domains": [
+        {
+          "host": "nekowatch.xyz",
+          "url": "https://nekowatch.xyz/",
+          "label": "⁠NekoWatch"
+        }
+      ],
+      "features": "⁠NekoWatch - Sub / Dub / Auto-Next /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anidap",
+      "section": "Anime Streaming",
+      "name": "Anidap",
+      "domains": [
+        {
+          "host": "anidap.lol",
+          "url": "https://anidap.lol/",
+          "label": "Anidap"
+        }
+      ],
+      "features": "Anidap - Sub / Dub / Auto-Next /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anixo",
+      "section": "Anime Streaming",
+      "name": "⁠AniXo",
+      "domains": [
+        {
+          "host": "anixo.live",
+          "url": "https://anixo.live/",
+          "label": "⁠AniXo"
+        },
+        {
+          "host": "anixo.cfd",
+          "url": "https://anixo.cfd/",
+          "label": "2"
+        }
+      ],
+      "features": "⁠AniXo, 2 - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anistream",
+      "section": "Anime Streaming",
+      "name": "⁠Anistream",
+      "domains": [
+        {
+          "host": "anistream.one",
+          "url": "https://anistream.one/",
+          "label": "⁠Anistream"
+        }
+      ],
+      "features": "⁠Anistream - Sub / Dub / Auto-Next /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-weebtube",
+      "section": "Anime Streaming",
+      "name": "WeebTube",
+      "domains": [
+        {
+          "host": "weebtube.cc",
+          "url": "https://weebtube.cc/",
+          "label": "WeebTube"
+        },
+        {
+          "host": "jjba.lol",
+          "url": "https://jjba.lol/",
+          "label": "JJBA.lol"
+        }
+      ],
+      "features": "WeebTube or JJBA.lol - Sub / Dub / Auto-Next / Status /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-justanime",
+      "section": "Anime Streaming",
+      "name": "⁠JustAnime",
+      "domains": [
+        {
+          "host": "justanime.to",
+          "url": "https://justanime.to/",
+          "label": "⁠JustAnime"
+        }
+      ],
+      "features": "⁠JustAnime - Sub / Dub / Auto-Next / Mirrors / /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-kickassanime",
+      "section": "Anime Streaming",
+      "name": "KickAssAnime",
+      "domains": [
+        {
+          "host": "kaa.lt",
+          "url": "https://kaa.lt/",
+          "label": "KickAssAnime"
+        }
+      ],
+      "features": "KickAssAnime - Sub / Dub / Auto-Next / /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anime-nexus",
+      "section": "Anime Streaming",
+      "name": "⁠Anime Nexus",
+      "domains": [
+        {
+          "host": "anime.nexus",
+          "url": "https://anime.nexus/",
+          "label": "⁠Anime Nexus"
+        }
+      ],
+      "features": "⁠Anime Nexus - Sub / Dub / Auto-Next /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-zanix",
+      "section": "Anime Streaming",
+      "name": "Zanix",
+      "domains": [
+        {
+          "host": "zanix.tr",
+          "url": "https://zanix.tr/",
+          "label": "Zanix"
+        }
+      ],
+      "features": "Zanix - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-kuroko",
+      "section": "Anime Streaming",
+      "name": "Kuroko",
+      "domains": [
+        {
+          "host": "kuroko.cc",
+          "url": "https://kuroko.cc/",
+          "label": "Kuroko"
+        }
+      ],
+      "features": "Kuroko - Sub / Dub / Auto-Next /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anv",
+      "section": "Anime Streaming",
+      "name": "⁠anv",
+      "domains": [
+        {
+          "host": "anv.to",
+          "url": "https://anv.to/",
+          "label": "⁠anv"
+        }
+      ],
+      "features": "⁠anv - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animey",
+      "section": "Anime Streaming",
+      "name": "⁠animeY",
+      "domains": [
+        {
+          "host": "animey.to",
+          "url": "https://animey.to/",
+          "label": "⁠animeY"
+        }
+      ],
+      "features": "⁠animeY - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-aniwave",
+      "section": "Anime Streaming",
+      "name": "Aniwave",
+      "domains": [
+        {
+          "host": "aniwaves.tv",
+          "url": "https://aniwaves.tv/",
+          "label": "Aniwave"
+        },
+        {
+          "host": "hianimes.ru",
+          "url": "https://hianimes.ru/",
+          "label": "2"
+        },
+        {
+          "host": "123animehub.cc",
+          "url": "https://123animehub.cc/",
+          "label": "123anime"
+        }
+      ],
+      "features": "Aniwave, 2 or 123anime - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anizone",
+      "section": "Anime Streaming",
+      "name": "AniZone",
+      "domains": [
+        {
+          "host": "anizone.to",
+          "url": "https://anizone.to/",
+          "label": "AniZone"
+        }
+      ],
+      "features": "AniZone - Sub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-lunar",
+      "section": "Anime Streaming",
+      "name": "⁠Lunar",
+      "domains": [
+        {
+          "host": "lunarx.to",
+          "url": "https://lunarx.to/",
+          "label": "⁠Lunar"
+        }
+      ],
+      "features": "⁠Lunar - Sub / Dub /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anisnatch",
+      "section": "Anime Streaming",
+      "name": "AniSnatch",
+      "domains": [
+        {
+          "host": "anisnatch.cz",
+          "url": "https://anisnatch.cz/",
+          "label": "AniSnatch"
+        },
+        {
+          "host": "anisnatch.site",
+          "url": "https://anisnatch.site/",
+          "label": "2"
+        }
+      ],
+      "features": "AniSnatch, 2 - Sub / Dub / /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animestream",
+      "section": "Anime Streaming",
+      "name": "AnimeStream",
+      "domains": [
+        {
+          "host": "anime.uniquestream.net",
+          "url": "https://anime.uniquestream.net/",
+          "label": "AnimeStream"
+        }
+      ],
+      "features": "AnimeStream - Sub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anigato",
+      "section": "Anime Streaming",
+      "name": "⁠AniGato",
+      "domains": [
+        {
+          "host": "anigato.lol",
+          "url": "https://anigato.lol/",
+          "label": "⁠AniGato"
+        }
+      ],
+      "features": "⁠AniGatoNew - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-meguanimes",
+      "section": "Anime Streaming",
+      "name": "⁠MeguAnimes",
+      "domains": [
+        {
+          "host": "meguanime.com",
+          "url": "https://meguanime.com/",
+          "label": "⁠MeguAnimes"
+        }
+      ],
+      "features": "⁠MeguAnimes - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-banime",
+      "section": "Anime Streaming",
+      "name": "⁠bAnime",
+      "domains": [
+        {
+          "host": "banime.top",
+          "url": "https://banime.top/",
+          "label": "⁠bAnime"
+        }
+      ],
+      "features": "⁠bAnime - Sub / Dub / Auto-Next / Status /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-yumezone",
+      "section": "Anime Streaming",
+      "name": "⁠YumeZone",
+      "domains": [
+        {
+          "host": "yumezone.live",
+          "url": "https://yumezone.live/",
+          "label": "⁠YumeZone"
+        }
+      ],
+      "features": "⁠YumeZone - Hard Subs / Soft Subs / Dub / Auto-Next /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anichan",
+      "section": "Anime Streaming",
+      "name": "⁠AniChan",
+      "domains": [
+        {
+          "host": "anichan.to",
+          "url": "https://anichan.to/",
+          "label": "⁠AniChan"
+        }
+      ],
+      "features": "⁠AniChan - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animotvslash",
+      "section": "Anime Streaming",
+      "name": "⁠AnimoTVSlash",
+      "domains": [
+        {
+          "host": "animotvslash.org",
+          "url": "https://animotvslash.org/",
+          "label": "⁠AnimoTVSlash"
+        }
+      ],
+      "features": "⁠AnimoTVSlash - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-yenime",
+      "section": "Anime Streaming",
+      "name": "Yenime",
+      "domains": [
+        {
+          "host": "yenime.net",
+          "url": "https://yenime.net/",
+          "label": "Yenime"
+        }
+      ],
+      "features": "Yenime - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animetvplus",
+      "section": "Anime Streaming",
+      "name": "animeTVplus",
+      "domains": [
+        {
+          "host": "animetvplus.xyz",
+          "url": "https://animetvplus.xyz/",
+          "label": "animeTVplus"
+        },
+        {
+          "host": "anihosts.xyz",
+          "url": "https://anihosts.xyz/",
+          "label": "AniHost"
+        }
+      ],
+      "features": "animeTVplus or AniHost - Sub / Dub /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-2dhive",
+      "section": "Anime Streaming",
+      "name": "⁠2Dhive",
+      "domains": [
+        {
+          "host": "2dhive.com",
+          "url": "https://2dhive.com/",
+          "label": "⁠2Dhive"
+        }
+      ],
+      "features": "⁠2Dhive - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anikura",
+      "section": "Anime Streaming",
+      "name": "Anikura",
+      "domains": [
+        {
+          "host": "anikura.club",
+          "url": "https://anikura.club/",
+          "label": "Anikura"
+        },
+        {
+          "host": "x.com",
+          "url": "https://x.com/",
+          "label": "main"
+        }
+      ],
+      "features": "Anikura - Sub / Dub / /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animeparadise",
+      "section": "Anime Streaming",
+      "name": "AnimeParadise",
+      "domains": [
+        {
+          "host": "animeparadise.moe",
+          "url": "https://www.animeparadise.moe/",
+          "label": "AnimeParadise"
+        }
+      ],
+      "features": "AnimeParadise - Sub / Dub /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anify",
+      "section": "Anime Streaming",
+      "name": "Anify",
+      "domains": [
+        {
+          "host": "anify.to",
+          "url": "https://anify.to/",
+          "label": "Anify"
+        }
+      ],
+      "features": "Anify - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-tsukuyomi",
+      "section": "Anime Streaming",
+      "name": "Tsukuyomi",
+      "domains": [
+        {
+          "host": "tsukuyomi.tv",
+          "url": "https://tsukuyomi.tv/",
+          "label": "Tsukuyomi"
+        }
+      ],
+      "features": "Tsukuyomi - Sub / Dub / Auto-Next /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-kyren",
+      "section": "Anime Streaming",
+      "name": "⁠Kyren",
+      "domains": [
+        {
+          "host": "kyren.moe",
+          "url": "https://kyren.moe/",
+          "label": "⁠Kyren"
+        }
+      ],
+      "features": "⁠Kyren - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-watchanimex",
+      "section": "Anime Streaming",
+      "name": "⁠WatchAnimeX",
+      "domains": [
+        {
+          "host": "watchanimez.me",
+          "url": "https://watchanimez.me/",
+          "label": "⁠WatchAnimeX"
+        }
+      ],
+      "features": "⁠WatchAnimeX - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-shonen",
+      "section": "Anime Streaming",
+      "name": "⁠Shonen",
+      "domains": [
+        {
+          "host": "shonen.to",
+          "url": "https://shonen.to/",
+          "label": "⁠Shonen"
+        }
+      ],
+      "features": "⁠Shonen - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-way2movies-anime",
+      "section": "Anime Streaming",
+      "name": "⁠Way2Movies Anime",
+      "domains": [
+        {
+          "host": "anime.way2movies.vip",
+          "url": "https://anime.way2movies.vip/",
+          "label": "⁠Way2Movies Anime"
+        }
+      ],
+      "features": "⁠Way2Movies AnimeNew - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-tatakai",
+      "section": "Anime Streaming",
+      "name": "⁠Tatakai",
+      "domains": [
+        {
+          "host": "tatakai.me",
+          "url": "https://tatakai.me/",
+          "label": "⁠Tatakai"
+        }
+      ],
+      "features": "⁠Tatakai - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-aniclover",
+      "section": "Anime Streaming",
+      "name": "⁠Aniclover",
+      "domains": [
+        {
+          "host": "aniclover.cc",
+          "url": "https://aniclover.cc/",
+          "label": "⁠Aniclover"
+        }
+      ],
+      "features": "⁠Aniclover - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animedex",
+      "section": "Anime Streaming",
+      "name": "AnimeDex",
+      "domains": [
+        {
+          "host": "animedex.fun",
+          "url": "https://animedex.fun/",
+          "label": "AnimeDex"
+        }
+      ],
+      "features": "AnimeDex - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-enma",
+      "section": "Anime Streaming",
+      "name": "Enma",
+      "domains": [
+        {
+          "host": "enma.lol",
+          "url": "https://www.enma.lol/",
+          "label": "Enma"
+        }
+      ],
+      "features": "Enma - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anikage",
+      "section": "Anime Streaming",
+      "name": "⁠Anikage",
+      "domains": [
+        {
+          "host": "anikage.cc",
+          "url": "https://anikage.cc/",
+          "label": "⁠Anikage"
+        }
+      ],
+      "features": "⁠Anikage - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-pahenime",
+      "section": "Anime Streaming",
+      "name": "⁠Pahenime",
+      "domains": [
+        {
+          "host": "pahenime.com",
+          "url": "https://pahenime.com/",
+          "label": "⁠Pahenime"
+        }
+      ],
+      "features": "⁠Pahenime - Sub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animeonsen",
+      "section": "Anime Streaming",
+      "name": "AnimeOnsen",
+      "domains": [
+        {
+          "host": "animeonsen.xyz",
+          "url": "https://animeonsen.xyz/",
+          "label": "AnimeOnsen"
+        }
+      ],
+      "features": "AnimeOnsen - Sub / 720p /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-yomi",
+      "section": "Anime Streaming",
+      "name": "Yomi",
+      "domains": [
+        {
+          "host": "yomi.to",
+          "url": "https://yomi.to/",
+          "label": "Yomi"
+        },
+        {
+          "host": "sakusaku.to",
+          "url": "https://sakusaku.to/",
+          "label": "sakusaku"
+        }
+      ],
+      "features": "Yomi or sakusaku - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-anihq",
+      "section": "Anime Streaming",
+      "name": "⁠AniHQ",
+      "domains": [
+        {
+          "host": "anihq.cc",
+          "url": "https://anihq.cc/",
+          "label": "⁠AniHQ"
+        }
+      ],
+      "features": "⁠AniHQ - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-kototv",
+      "section": "Anime Streaming",
+      "name": "KoToTV",
+      "domains": [
+        {
+          "host": "kototv.to",
+          "url": "https://kototv.to/",
+          "label": "KoToTV"
+        }
+      ],
+      "features": "KoToTV - Sub / Dub / Auto-Next / Mirrors /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-zenbu",
+      "section": "Anime Streaming",
+      "name": "⁠Zenbu",
+      "domains": [
+        {
+          "host": "zen-bu.cc",
+          "url": "https://zen-bu.cc/",
+          "label": "⁠Zenbu"
+        }
+      ],
+      "features": "⁠Zenbu - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-kawaii-anime",
+      "section": "Anime Streaming",
+      "name": "Kawaii Anime",
+      "domains": [
+        {
+          "host": "kawaiianime.cc",
+          "url": "https://kawaiianime.cc/",
+          "label": "Kawaii Anime"
+        }
+      ],
+      "features": "Kawaii Anime - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-9anime",
+      "section": "Anime Streaming",
+      "name": "⁠9anime",
+      "domains": [
+        {
+          "host": "9animstv.to",
+          "url": "https://9animstv.to/",
+          "label": "⁠9anime"
+        }
+      ],
+      "features": "⁠9anime - Sub / Dub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-kuroiru",
+      "section": "Anime Streaming",
+      "name": "Kuroiru",
+      "domains": [
+        {
+          "host": "kuroiru.co",
+          "url": "https://kuroiru.co/",
+          "label": "Kuroiru"
+        },
+        {
+          "host": "cse.google.com",
+          "url": "https://cse.google.com/",
+          "label": "Anime Streaming CSE"
+        }
+      ],
+      "features": "Kuroiru / / or Anime Streaming CSE - Multi-Site Anime Search",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animexin",
+      "section": "Anime Streaming",
+      "name": "AnimeXin",
+      "domains": [
+        {
+          "host": "animexin.dev",
+          "url": "https://animexin.dev/",
+          "label": "AnimeXin"
+        }
+      ],
+      "features": "AnimeXin - Donghua / Sub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-lucifer-donghua",
+      "section": "Anime Streaming",
+      "name": "Lucifer Donghua",
+      "domains": [
+        {
+          "host": "luciferdonghua.in",
+          "url": "https://luciferdonghua.in/",
+          "label": "Lucifer Donghua"
+        }
+      ],
+      "features": "Lucifer Donghua - Donghua / Sub /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-lmanime",
+      "section": "Anime Streaming",
+      "name": "LMANIME",
+      "domains": [
+        {
+          "host": "lmanime.com",
+          "url": "https://lmanime.com/",
+          "label": "LMANIME"
+        }
+      ],
+      "features": "LMANIME - Donghua / Sub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-donghuastream",
+      "section": "Anime Streaming",
+      "name": "⁠DonghuaStream",
+      "domains": [
+        {
+          "host": "donghuastream.org",
+          "url": "https://donghuastream.org/",
+          "label": "⁠DonghuaStream"
+        }
+      ],
+      "features": "⁠DonghuaStream - Donghua / Sub",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-cksub",
+      "section": "Anime Streaming",
+      "name": "CKSub",
+      "domains": [
+        {
+          "host": "donghua4k.net",
+          "url": "https://donghua4k.net/",
+          "label": "CKSub"
+        }
+      ],
+      "features": "CKSub - Donghua / Sub /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-animekhor",
+      "section": "Anime Streaming",
+      "name": "AnimeKhor",
+      "domains": [
+        {
+          "host": "animekhor.org",
+          "url": "https://animekhor.org/",
+          "label": "AnimeKhor"
+        }
+      ],
+      "features": "AnimeKhor - Donghua / Sub /",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-crimson-subs",
+      "section": "Anime Streaming",
+      "name": "Crimson Subs",
+      "domains": [
+        {
+          "host": "crimsonfansubs.com",
+          "url": "https://crimsonfansubs.com/",
+          "label": "Crimson Subs"
+        }
+      ],
+      "features": "Crimson Subs - Donghua / Sub /",
+      "contentLanguage": [
+        "ja",
+        "en"
       ]
     }
   ]
