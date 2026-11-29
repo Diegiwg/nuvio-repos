@@ -1,23 +1,27 @@
 {
   "id": "cineruv",
-  "site": "https://cineruv.website",
+  "site": "Cineruv",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:34:46.000Z",
+  "checkedAt": "2026-11-29T01:32:57.000Z",
   "domainsTestados": [
     "cineruv.website",
     "api.cineruv.website",
     "api.movenerds.space"
   ],
   "endpoints": [
-    "GET https://api.cineruv.website/api/media/search?q={title}",
-    "GET https://api.cineruv.website/api/stream?tmdbId={id}&type=movie|tv&title={title}&season={s}&episode={e}&language=en",
-    "GET https://api.cineruv.website/api/proxy/master.m3u8?url=... (URLs returned by /api/stream)"
+    "GET https://api.cineruv.website/api/media/search?q={title} (200; JSON results with id, title, originalTitle, type movie|tv, year, posterUrl, overview, rating)",
+    "GET https://api.cineruv.website/api/stream?tmdbId={id}&type=movie|tv&title={title}[&year={y}][&season={s}&episode={e}] (200; JSON success, activeProvider, primarySources, allProviders, subtitles, season/episode for TV)",
+    "GET https://api.cineruv.website/api/proxy/master.m3u8?url=...&headers=...&exp=...&sig=... (200, #EXTM3U; upstream Referer/Origin/User-Agent are inside the signed query)",
+    "GET https://cineruv.website/ and /assets/index-CHfnWnr4.js (React SPA, html lang=en, calls to /api/media/search and /api/stream)"
   ],
-  "notes": "React SPA. Backend shared with movenerds.space: both api.cineruv.website and api.movenerds.space responded to /api/media/search with the same data. /api/stream responded with 200 with 14 HLS primarySources via proxy (e.g. VidRock). I used api.cineruv.website as BASE.",
-  "version": "1.0.0",
+  "notes": "TypeScript migration using only observed endpoints. /api/media/search?q=interstellar returned 30 results including Interstellar (157336, type movie) and 'breaking bad' returned Breaking Bad (1396, type tv); /api/stream answered HTTP 200 for both with primarySources, allProviders and subtitles, and includes season/episode in TV responses. cineruv.website serves <html lang=\"en\"> with an English UI and English TMDB search rows, so contentLanguage is ['en']; the response 'language' field is the title's original language (ko for Parasite, ja for Attack on Titan) and per-source values (english/en/hindi/tamil/korean/japanese) label audio renditions, all exposed as track metadata rather than catalogue locales. Search rows only use type=movie|tv (anime such as Attack on Titan is a tv row), hence supportedTypes ['movie','tv']. Every primarySource is type=hls with requiresProxy=true and an exp/sig-signed /api/proxy/master.m3u8 URL; a real getStreams('157336','movie') returned 6 unique HLS URLs (8 API sources, 2 exact duplicate URLs under alternate provider labels) and getStreams('1396','tv',1,1) returned 3, with the first URLs answering HTTP 200 #EXTM3U through the proxy. The proxy embeds the upstream Referer/Origin/User-Agent in its signed query and answers 403 'Forbidden: Origin not authorized' when the source's Origin is also sent as a request header, so only Cineruv player headers are used. All playable URLs are HLS and no mp4 was observed, so formats is ['m3u8']; iframe/embed pages are never returned as streams. Signed exp/sig URLs are time-limited tickets, so allow_pre_fetch is false and no ticket is pre-fetched; remaining TTL is read from exp and shown in the rich name. Quality prefers the resolution segment in the encoded upstream URL (the API's '1080p Ultra FHD' label also appears on 480p/720p renditions), otherwise the API's own quality field is used and the raw label is kept in the description. enrichMetadata maps providerName to server, source id, audio language, quality, bitrate parsed from the API name, subtitle labels (subtitles was [] in every observed response; the site's separate /api/subtitles route is deliberately not used), original language, season/episode and measured API latency into formatName(). No invented endpoint, eval or embed-as-stream is used.",
+  "version": "1.1.0",
   "supportedTypes": [
     "movie",
     "tv"
+  ],
+  "contentLanguage": [
+    "en"
   ],
   "formats": [
     "m3u8"
