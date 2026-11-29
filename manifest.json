@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
-  "name": "48 of 90 - Diegiwg Provider's",
-  "version": "1.9.0",
+  "name": "47 of 90 - Diegiwg Provider's",
+  "version": "1.10.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -197,16 +197,16 @@
       "id": "bingr",
       "name": "Bingr",
       "description": "[verified] bingr.st. verified and online",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/bingr.js",
+      "filename": "build/providers/bingr.js",
       "enabled": true,
       "formats": [
-        "embed"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1038,19 +1038,20 @@
     {
       "id": "nova",
       "name": "NOVA",
-      "description": "[verified] novahd.cc. verified and online",
-      "version": "1.0.0",
+      "description": "[unverified] novahd.cc. unverified: Downgraded to unverified: a deliberately bogus e= token served the same playlist, so a playable HLS URL does not prove the video matches the requested title. Search/language research remains valid for future ",
+      "version": "1.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/nova.js",
-      "enabled": true,
+      "filename": "build/providers/nova.js",
+      "enabled": false,
       "formats": [
         "m3u8"
       ],
       "contentLanguage": [
+        "pt-BR",
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=novahd.cc&sz=128"
@@ -1511,13 +1512,13 @@
       "id": "thugtv",
       "name": "ThugTV",
       "description": "[verified] thugtv.st. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/thugtv.js",
+      "filename": "build/providers/thugtv.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1914,16 +1915,16 @@
       "id": "bingr",
       "name": "Bingr",
       "description": "[verified] bingr.st. verified and online",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/bingr.js",
+      "filename": "build/providers/bingr.js",
       "enabled": true,
       "formats": [
-        "embed"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2755,19 +2756,20 @@
     {
       "id": "nova",
       "name": "NOVA",
-      "description": "[verified] novahd.cc. verified and online",
-      "version": "1.0.0",
+      "description": "[unverified] novahd.cc. unverified: Downgraded to unverified: a deliberately bogus e= token served the same playlist, so a playable HLS URL does not prove the video matches the requested title. Search/language research remains valid for future ",
+      "version": "1.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/nova.js",
-      "enabled": true,
+      "filename": "build/providers/nova.js",
+      "enabled": false,
       "formats": [
         "m3u8"
       ],
       "contentLanguage": [
+        "pt-BR",
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=novahd.cc&sz=128"
@@ -3228,13 +3230,13 @@
       "id": "thugtv",
       "name": "ThugTV",
       "description": "[verified] thugtv.st. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/thugtv.js",
+      "filename": "build/providers/thugtv.js",
       "enabled": true,
       "formats": [
         "m3u8"
