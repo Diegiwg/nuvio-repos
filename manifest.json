@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
-  "name": "51 of 91 - Diegiwg Provider's",
-  "version": "1.5.0",
+  "name": "51 of 90 - Diegiwg Provider's",
+  "version": "1.6.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -147,7 +147,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/atlantic.js",
+      "filename": "build/providers/atlantic.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -255,13 +255,13 @@
       "id": "catflix",
       "name": "Catflix",
       "description": "[verified] catflix.mov. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/catflix.js",
+      "filename": "build/providers/catflix.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1090,21 +1090,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=onionplay.ae&sz=128"
-    },
-    {
-      "id": "pflix",
-      "name": "PFlix",
-      "description": "[blocked] pflix.net. blocked: https://pflix.net/ responds with 403 with a Cloudflare 'Just a moment...' page (managed challenge), also recorded in data/reachability.json. No application HTML/JS was obtained, so no endpoint could be confirmed",
-      "version": "0.1.0-stub",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/pflix.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=pflix.net&sz=128"
     },
     {
       "id": "ds-play4u",
@@ -1879,7 +1864,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/atlantic.js",
+      "filename": "build/providers/atlantic.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1987,13 +1972,13 @@
       "id": "catflix",
       "name": "Catflix",
       "description": "[verified] catflix.mov. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/catflix.js",
+      "filename": "build/providers/catflix.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -2822,21 +2807,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=onionplay.ae&sz=128"
-    },
-    {
-      "id": "pflix",
-      "name": "PFlix",
-      "description": "[blocked] pflix.net. blocked: https://pflix.net/ responds with 403 with a Cloudflare 'Just a moment...' page (managed challenge), also recorded in data/reachability.json. No application HTML/JS was obtained, so no endpoint could be confirmed",
-      "version": "0.1.0-stub",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/pflix.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=pflix.net&sz=128"
     },
     {
       "id": "ds-play4u",
