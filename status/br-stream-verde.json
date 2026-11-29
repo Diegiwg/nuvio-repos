@@ -1,0 +1,23 @@
+{
+  "id": "br-stream-verde",
+  "site": "Stream Verde",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:56:20.000Z",
+  "domainsTestados": [
+    "streamverde.net",
+    "superflixapi.boats"
+  ],
+  "endpoints": [
+    "GET https://streamverde.net/?s=<query>",
+    "GET https://streamverde.net/movie/<slug>/",
+    "GET https://superflixapi.boats/filme/<imdbId>?vast=<params>"
+  ],
+  "notes": "Status unverified with a safe embed-only stub: the WordPress search (/?s=<query>) and movie detail pages answered with real content, and the player iframe points to the SuperFlixAPI embed (https://superflixapi.boats/filme/<imdbId>?vast=...). The third party answers with a captcha 'Verificacao' page and its /filme/<id>.json route returned Not Found for the tested ids, so no direct HLS/mp4 was ever confirmed. The JWS StreamVid plugin JS contains no stream extraction logic. No direct stream could be verified, so the provider returns [] with a TODO and never returns the iframe URL as a stream url. allow_pre_fetch is false. Rich metadata (year, synopsis, poster via og:image, genres, rating, duration, audio/subtitles) could not be fully collected because playback metadata lives behind the captcha-gated player.",
+  "version": "0.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [],
+  "allow_pre_fetch": false
+}
