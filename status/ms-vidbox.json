@@ -1,0 +1,35 @@
+{
+  "id": "ms-vidbox",
+  "site": "Vidbox",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T14:20:00.000Z",
+  "domainsTestados": [
+    "vidbox.wtf",
+    "cinehd.vc",
+    "vidbox.cc",
+    "vidbox.to",
+    "streamed.st"
+  ],
+  "endpoints": [
+    "https://vidbox.wtf/api/search/suggest?q=<title>",
+    "https://vidbox.wtf/movie/<tmdbId>",
+    "https://vidbox.wtf/tv/<tmdbId>",
+    "https://vidbox.wtf/search?type=movie|tv",
+    "https://vidbox.wtf/search/anime",
+    "https://vidbox.wtf/api/hdmovies/embed?type=movie&id=<imdbId>",
+    "https://nxsha.space/embed/movie/<tmdbId>?lang=en&autoplay=true&sub=en",
+    "https://streamed.st/api/stream/<source>/<id>"
+  ],
+  "notes": "Both domains answer HTTP 200. The real search endpoint /api/search/suggest?q=avatar returned {success:true,data:[...]} with genuine TMDB rows (Avatar id 19995). HTML and the common Next.js bundle confirm /movie/<tmdbId> and /tv/<tmdbId> routes, movie/tv/anime search filters and roughly 46 player templates (nxsha.space, vidnest.fun, vidrock.net, vidfast.vc, vidlink.pro, play.xpass.top and others). The page includes a Cloudflare Turnstile script and the player is selected in client-side code; neither /movie/19995 HTML nor any bundle string contains a direct m3u8/mp4 URL, and /api/stream/<source>/<id> belongs to the live-sports module (streamed.st), not to movie playback. No playable media was observed, so the provider implements search and returns [] with a TODO; pre-fetch disabled. No embed/iframe is returned as a stream.",
+  "version": "0.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv",
+    "anime"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ],
+  "allow_pre_fetch": false
+}
