@@ -91,6 +91,21 @@ Semantic versioning is enforced:
 
 Current release: `1.1.0`. New providers start at `0.1.0`.
 
+## Release channels
+
+Every published manifest produces `data/latest.json` and a GitHub Release:
+
+- stable install URL (cache-busted via jsDelivr):
+  `https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@main/manifest.json`
+- immutable manifest pinned to the release commit:
+  `https://raw.githubusercontent.com/Diegiwg/nuvio-repos/<commit>/manifest.json`
+- release metadata:
+  `https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@main/data/latest.json`
+
+`scripts/release.ts` writes these URLs and creates the GitHub Release. The
+workflow also runs on pushes to `main` (with a guard against bot loops), so
+each new commit is announced as a release.
+
 ## Structure
 
 ```

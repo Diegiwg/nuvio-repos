@@ -84,4 +84,8 @@ console.log('Commit created: ' + message);
 if (push) {
   git(['push']);
   console.log('Push completed.');
+  console.log('\n[5/5] Publishing release metadata...');
+  run('scripts/release.ts');
+  git(['push']);
+  console.log('Release metadata pushed.');
 }
