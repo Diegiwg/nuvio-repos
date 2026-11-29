@@ -37,6 +37,10 @@ below is true.
       `version` as a **string**.
 - [ ] Status is honest: `verified` only with observed media; otherwise
       `unverified`, `blocked`, `dead` or `stub` with a TODO.
+- [ ] `supportedTypes` and `contentLanguage` were **studied per site** from
+      real search/player responses — never copy/paste `["movie","tv"]` or
+      `["en"]` without evidence. TV-only sites use `["tv"]`, anime-first sites
+      use `["anime"]`, Brazilian sites use `["pt-BR"]`, etc.
 - [ ] `bun scripts/version.ts provider <id> <patch|minor|major> --reason "..."`
       was run.
 

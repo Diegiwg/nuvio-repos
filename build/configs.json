@@ -72,5 +72,41 @@
     "allow_pre_fetch": true,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "catflix": {
+    "id": "catflix",
+    "name": "Catflix",
+    "base": "https://catflix.mov",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "atlantic": {
+    "id": "atlantic",
+    "name": "Atlantic",
+    "base": "https://atlantic.bz",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }

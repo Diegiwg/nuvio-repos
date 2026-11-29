@@ -95,6 +95,19 @@ check('manifest contains only eligible sites', () => {
   });
 });
 
+check('manifest copies studied per-provider fields', () => {
+  manifest.providers.forEach((entry) => {
+    const file = path.join(root, 'status', entry.id + '.json');
+    if (!fs.existsSync(file)) return;
+    const status = JSON.parse(fs.readFileSync(file, 'utf8'));
+    ['supportedTypes', 'contentLanguage', 'formats'].forEach((field) => {
+      if (status[field] === undefined) return;
+      assert.deepStrictEqual(entry[field], status[field],
+        field + ' mismatch for ' + entry.id);
+    });
+  });
+});
+
 check('off and invalid sites stay out of the manifest', () => {
   report.filter((entry) => entry.decision === 'off' || entry.decision === 'invalid')
     .forEach((entry) => {

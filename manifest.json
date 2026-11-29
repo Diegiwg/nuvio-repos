@@ -18,8 +18,7 @@
       "filename": "providers/4movie.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -39,8 +38,7 @@
       "filename": "build/providers/7movies.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -60,8 +58,7 @@
       "filename": "providers/ds-abibli.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -74,16 +71,10 @@
       "description": "[blocked] rentry.co. blocked: The frontend is alive, but the pstream scraper backend and its CORS proxy fallbacks all answer HTTP 403 with a Cloudflare challenge, and backend calls require an auth challenge (JWT or Turnstile) before scraping",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/br-aether.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -96,15 +87,11 @@
       "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/all-about-movies.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -123,8 +110,7 @@
       "filename": "providers/ds-arc018.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -144,8 +130,7 @@
       "filename": "providers/arrowtv.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -165,8 +150,7 @@
       "filename": "providers/atlantic.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -180,15 +164,11 @@
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/ds-azmovies.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -206,10 +186,7 @@
       ],
       "filename": "providers/bingebang.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -228,8 +205,7 @@
       "filename": "providers/bingr.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -248,10 +224,7 @@
       ],
       "filename": "providers/bowd.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -291,8 +264,7 @@
       "filename": "providers/catflix.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -313,7 +285,8 @@
       "enabled": true,
       "formats": [
         "m3u8",
-        "mp4"
+        "mp4",
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -333,8 +306,7 @@
       "filename": "providers/cinebros.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -354,8 +326,7 @@
       "filename": "providers/cinelite.js",
       "enabled": false,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -375,8 +346,7 @@
       "filename": "providers/cinema-bz.js",
       "enabled": false,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -397,7 +367,8 @@
       "enabled": true,
       "formats": [
         "m3u8",
-        "mp4"
+        "mp4",
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -417,8 +388,7 @@
       "filename": "providers/cineruv.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -438,8 +408,7 @@
       "filename": "providers/ds-cno.js",
       "enabled": false,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -458,10 +427,7 @@
       ],
       "filename": "providers/ds-downloads-anymovies.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -494,16 +460,10 @@
       "description": "[stub] dulo.mov. stub: The site is online, but the served JavaScript (chunk /_app/immutable/chunks/R1vqtjd2.js) contains an explicit notice that the code is not open source and prohibits scraping/reuse by AI assistants and scrapers. The ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/dulo.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -516,15 +476,11 @@
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/ds-filmo.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -542,10 +498,7 @@
       ],
       "filename": "providers/flixer.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -557,16 +510,10 @@
       "description": "[blocked] flystream.net. blocked: Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> an",
       "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/flystream.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -585,8 +532,7 @@
       "filename": "providers/framextv.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -605,10 +551,7 @@
       ],
       "filename": "providers/freekz.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -621,15 +564,11 @@
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/ds-fsharetv.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -648,7 +587,6 @@
       "filename": "providers/ds-fusion-movies.js",
       "enabled": true,
       "formats": [
-        "m3u8",
         "mp4"
       ],
       "contentLanguage": [
@@ -668,10 +606,7 @@
       ],
       "filename": "providers/ghostflix.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -690,8 +625,7 @@
       "filename": "providers/greybox.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -704,16 +638,10 @@
       "description": "[unverified] hivex.stream. unverified: The site is accessible (200), but the catalog/search and player are client-side (Next.js + Supabase) and no public endpoint returning titles or media URLs was identified. /api/stream/list only lists server na",
       "version": "0.1.0-stub",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/hivex.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -732,8 +660,7 @@
       "filename": "providers/ds-hollymoviehd.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -746,16 +673,10 @@
       "description": "[unverified] hypetvbr.com. unverified: The site responds normally but is an Xtream Codes frontend: the catalog comes from a user server list loaded through /api/lists and consumed via the server player_api.php endpoints. /api/lists answered with a",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/br-hypetv.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -795,8 +716,8 @@
       "filename": "providers/kaizoku.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed",
+        "magnet"
       ],
       "contentLanguage": [
         "en"
@@ -816,8 +737,7 @@
       "filename": "providers/kofi.js",
       "enabled": false,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -837,8 +757,7 @@
       "filename": "providers/ds-le-movie.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -857,10 +776,7 @@
       ],
       "filename": "providers/ds-levidia.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -900,8 +816,7 @@
       "filename": "providers/ds-lookmovie.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -920,10 +835,7 @@
       ],
       "filename": "providers/ds-m4uhd.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -941,10 +853,7 @@
       ],
       "filename": "providers/mapple.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -984,8 +893,7 @@
       "filename": "providers/moonflix.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1004,10 +912,7 @@
       ],
       "filename": "providers/movie-night.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1046,10 +951,7 @@
       ],
       "filename": "providers/ds-moviebox.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1068,8 +970,7 @@
       "filename": "providers/movienerds.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1089,8 +990,7 @@
       "filename": "providers/movy.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1109,10 +1009,7 @@
       ],
       "filename": "providers/br-netcine.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -1130,10 +1027,7 @@
       ],
       "filename": "providers/nexa.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1152,8 +1046,7 @@
       "filename": "providers/nova.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1173,8 +1066,7 @@
       "filename": "providers/nxsha.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -1193,10 +1085,7 @@
       ],
       "filename": "providers/ds-onionplay.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1208,16 +1097,10 @@
       "description": "[blocked] pflix.net. blocked: https://pflix.net/ responds with 403 with a Cloudflare 'Just a moment...' page (managed challenge), also recorded in data/reachability.json. No application HTML/JS was obtained, so no endpoint could be confirmed",
       "version": "0.1.0-stub",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/pflix.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1230,14 +1113,12 @@
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/ds-play4u.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1257,8 +1138,7 @@
       "filename": "providers/plyx.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -1277,10 +1157,7 @@
       ],
       "filename": "providers/br-pomfy.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -1298,10 +1175,7 @@
       ],
       "filename": "providers/ds-pressplay.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1319,10 +1193,7 @@
       ],
       "filename": "providers/ds-primewire.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1341,8 +1212,7 @@
       "filename": "providers/ds-q62.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1382,10 +1252,7 @@
       ],
       "filename": "providers/reelix.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1404,8 +1271,7 @@
       "filename": "build/providers/rive.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1424,10 +1290,7 @@
       ],
       "filename": "providers/rivo.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1440,15 +1303,11 @@
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
         "tv"
       ],
       "filename": "providers/br-seu-seriado.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -1466,10 +1325,7 @@
       ],
       "filename": "providers/ds-showbox.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1488,8 +1344,7 @@
       "filename": "providers/shuttletv.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -1529,10 +1384,7 @@
       ],
       "filename": "providers/smashystream.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1550,10 +1402,7 @@
       ],
       "filename": "providers/stellar.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1571,10 +1420,7 @@
       ],
       "filename": "providers/br-stream-verde.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -1593,8 +1439,7 @@
       "filename": "providers/ds-streamingunity.js",
       "enabled": false,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -1614,7 +1459,6 @@
       "filename": "providers/ds-subsl.js",
       "enabled": true,
       "formats": [
-        "m3u8",
         "mp4"
       ],
       "contentLanguage": [
@@ -1634,10 +1478,7 @@
       ],
       "filename": "providers/svstream.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1656,8 +1497,7 @@
       "filename": "providers/sweetfox.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -1676,10 +1516,7 @@
       ],
       "filename": "providers/taroflix.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1698,8 +1535,7 @@
       "filename": "providers/thugtv.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1719,8 +1555,7 @@
       "filename": "providers/tonitrus.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1740,8 +1575,7 @@
       "filename": "providers/vaultplayer.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1761,8 +1595,7 @@
       "filename": "providers/vidplay.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -1775,16 +1608,10 @@
       "description": "[unverified] vivarium.st. unverified: The site is online and has no Cloudflare, but it is an SPA with an obfuscated/packed bundle. No search or player endpoint could be observed. The provider is a safe stub that returns []. TODO: deobfuscate the ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/vivarium.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1803,8 +1630,7 @@
       "filename": "providers/vumeto.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1823,10 +1649,7 @@
       ],
       "filename": "providers/watched.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1865,10 +1688,7 @@
       ],
       "filename": "providers/ds-yesmovie.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1887,8 +1707,7 @@
       "filename": "providers/zenox.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1931,8 +1750,7 @@
       "filename": "providers/4movie.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1952,8 +1770,7 @@
       "filename": "build/providers/7movies.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1973,8 +1790,7 @@
       "filename": "providers/ds-abibli.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -1987,16 +1803,10 @@
       "description": "[blocked] rentry.co. blocked: The frontend is alive, but the pstream scraper backend and its CORS proxy fallbacks all answer HTTP 403 with a Cloudflare challenge, and backend calls require an auth challenge (JWT or Turnstile) before scraping",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/br-aether.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -2009,15 +1819,11 @@
       "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/all-about-movies.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2036,8 +1842,7 @@
       "filename": "providers/ds-arc018.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2057,8 +1862,7 @@
       "filename": "providers/arrowtv.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -2078,8 +1882,7 @@
       "filename": "providers/atlantic.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2093,15 +1896,11 @@
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/ds-azmovies.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2119,10 +1918,7 @@
       ],
       "filename": "providers/bingebang.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2141,8 +1937,7 @@
       "filename": "providers/bingr.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -2161,10 +1956,7 @@
       ],
       "filename": "providers/bowd.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2204,8 +1996,7 @@
       "filename": "providers/catflix.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2226,7 +2017,8 @@
       "enabled": true,
       "formats": [
         "m3u8",
-        "mp4"
+        "mp4",
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -2246,8 +2038,7 @@
       "filename": "providers/cinebros.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2267,8 +2058,7 @@
       "filename": "providers/cinelite.js",
       "enabled": false,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -2288,8 +2078,7 @@
       "filename": "providers/cinema-bz.js",
       "enabled": false,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2310,7 +2099,8 @@
       "enabled": true,
       "formats": [
         "m3u8",
-        "mp4"
+        "mp4",
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -2330,8 +2120,7 @@
       "filename": "providers/cineruv.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2351,8 +2140,7 @@
       "filename": "providers/ds-cno.js",
       "enabled": false,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -2371,10 +2159,7 @@
       ],
       "filename": "providers/ds-downloads-anymovies.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2407,16 +2192,10 @@
       "description": "[stub] dulo.mov. stub: The site is online, but the served JavaScript (chunk /_app/immutable/chunks/R1vqtjd2.js) contains an explicit notice that the code is not open source and prohibits scraping/reuse by AI assistants and scrapers. The ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/dulo.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2429,15 +2208,11 @@
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/ds-filmo.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2455,10 +2230,7 @@
       ],
       "filename": "providers/flixer.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2470,16 +2242,10 @@
       "description": "[blocked] flystream.net. blocked: Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> an",
       "version": "1.0.0",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/flystream.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2498,8 +2264,7 @@
       "filename": "providers/framextv.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2518,10 +2283,7 @@
       ],
       "filename": "providers/freekz.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2534,15 +2296,11 @@
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/ds-fsharetv.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2561,7 +2319,6 @@
       "filename": "providers/ds-fusion-movies.js",
       "enabled": true,
       "formats": [
-        "m3u8",
         "mp4"
       ],
       "contentLanguage": [
@@ -2581,10 +2338,7 @@
       ],
       "filename": "providers/ghostflix.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2603,8 +2357,7 @@
       "filename": "providers/greybox.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -2617,16 +2370,10 @@
       "description": "[unverified] hivex.stream. unverified: The site is accessible (200), but the catalog/search and player are client-side (Next.js + Supabase) and no public endpoint returning titles or media URLs was identified. /api/stream/list only lists server na",
       "version": "0.1.0-stub",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/hivex.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2645,8 +2392,7 @@
       "filename": "providers/ds-hollymoviehd.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2659,16 +2405,10 @@
       "description": "[unverified] hypetvbr.com. unverified: The site responds normally but is an Xtream Codes frontend: the catalog comes from a user server list loaded through /api/lists and consumed via the server player_api.php endpoints. /api/lists answered with a",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/br-hypetv.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -2708,8 +2448,8 @@
       "filename": "providers/kaizoku.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed",
+        "magnet"
       ],
       "contentLanguage": [
         "en"
@@ -2729,8 +2469,7 @@
       "filename": "providers/kofi.js",
       "enabled": false,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2750,8 +2489,7 @@
       "filename": "providers/ds-le-movie.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2770,10 +2508,7 @@
       ],
       "filename": "providers/ds-levidia.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2813,8 +2548,7 @@
       "filename": "providers/ds-lookmovie.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2833,10 +2567,7 @@
       ],
       "filename": "providers/ds-m4uhd.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2854,10 +2585,7 @@
       ],
       "filename": "providers/mapple.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2897,8 +2625,7 @@
       "filename": "providers/moonflix.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -2917,10 +2644,7 @@
       ],
       "filename": "providers/movie-night.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2959,10 +2683,7 @@
       ],
       "filename": "providers/ds-moviebox.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2981,8 +2702,7 @@
       "filename": "providers/movienerds.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -3002,8 +2722,7 @@
       "filename": "providers/movy.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -3022,10 +2741,7 @@
       ],
       "filename": "providers/br-netcine.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -3043,10 +2759,7 @@
       ],
       "filename": "providers/nexa.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3065,8 +2778,7 @@
       "filename": "providers/nova.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -3086,8 +2798,7 @@
       "filename": "providers/nxsha.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -3106,10 +2817,7 @@
       ],
       "filename": "providers/ds-onionplay.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3121,16 +2829,10 @@
       "description": "[blocked] pflix.net. blocked: https://pflix.net/ responds with 403 with a Cloudflare 'Just a moment...' page (managed challenge), also recorded in data/reachability.json. No application HTML/JS was obtained, so no endpoint could be confirmed",
       "version": "0.1.0-stub",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/pflix.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3143,14 +2845,12 @@
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
-        "tv"
+        "movie"
       ],
       "filename": "providers/ds-play4u.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -3170,8 +2870,7 @@
       "filename": "providers/plyx.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -3190,10 +2889,7 @@
       ],
       "filename": "providers/br-pomfy.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -3211,10 +2907,7 @@
       ],
       "filename": "providers/ds-pressplay.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3232,10 +2925,7 @@
       ],
       "filename": "providers/ds-primewire.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3254,8 +2944,7 @@
       "filename": "providers/ds-q62.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -3295,10 +2984,7 @@
       ],
       "filename": "providers/reelix.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3317,8 +3003,7 @@
       "filename": "build/providers/rive.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -3337,10 +3022,7 @@
       ],
       "filename": "providers/rivo.js",
       "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3353,15 +3035,11 @@
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
-        "movie",
         "tv"
       ],
       "filename": "providers/br-seu-seriado.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -3379,10 +3057,7 @@
       ],
       "filename": "providers/ds-showbox.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3401,8 +3076,7 @@
       "filename": "providers/shuttletv.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -3442,10 +3116,7 @@
       ],
       "filename": "providers/smashystream.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3463,10 +3134,7 @@
       ],
       "filename": "providers/stellar.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3484,10 +3152,7 @@
       ],
       "filename": "providers/br-stream-verde.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "pt-BR"
       ],
@@ -3506,8 +3171,7 @@
       "filename": "providers/ds-streamingunity.js",
       "enabled": false,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -3527,7 +3191,6 @@
       "filename": "providers/ds-subsl.js",
       "enabled": true,
       "formats": [
-        "m3u8",
         "mp4"
       ],
       "contentLanguage": [
@@ -3547,10 +3210,7 @@
       ],
       "filename": "providers/svstream.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3569,8 +3229,7 @@
       "filename": "providers/sweetfox.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -3589,10 +3248,7 @@
       ],
       "filename": "providers/taroflix.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3611,8 +3267,7 @@
       "filename": "providers/thugtv.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -3632,8 +3287,7 @@
       "filename": "providers/tonitrus.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -3653,8 +3307,7 @@
       "filename": "providers/vaultplayer.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -3674,8 +3327,7 @@
       "filename": "providers/vidplay.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "embed"
       ],
       "contentLanguage": [
         "en"
@@ -3688,16 +3340,10 @@
       "description": "[unverified] vivarium.st. unverified: The site is online and has no Cloudflare, but it is an SPA with an obfuscated/packed bundle. No search or player endpoint could be observed. The provider is a safe stub that returns []. TODO: deobfuscate the ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
+      "supportedTypes": [],
       "filename": "providers/vivarium.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3716,8 +3362,7 @@
       "filename": "providers/vumeto.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
@@ -3736,10 +3381,7 @@
       ],
       "filename": "providers/watched.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3778,10 +3420,7 @@
       ],
       "filename": "providers/ds-yesmovie.js",
       "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -3800,8 +3439,7 @@
       "filename": "providers/zenox.js",
       "enabled": true,
       "formats": [
-        "m3u8",
-        "mp4"
+        "m3u8"
       ],
       "contentLanguage": [
         "en"

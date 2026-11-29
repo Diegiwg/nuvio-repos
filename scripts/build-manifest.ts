@@ -18,14 +18,19 @@ const registry = require(path.join(root, 'data', 'sites.json'));
 const packageInfo = require(path.join(root, 'package.json'));
 const report = validateAll();
 
-function statusVersion(id) {
+function statusValue(id, key, fallback) {
   const file = path.join(root, 'status', id + '.json');
-  if (!fs.existsSync(file)) return '0.1.0';
+  if (!fs.existsSync(file)) return fallback;
   try {
-    return String(JSON.parse(fs.readFileSync(file, 'utf8')).version || '0.1.0');
+    const value = JSON.parse(fs.readFileSync(file, 'utf8'))[key];
+    return value === undefined || value === null || value === '' ? fallback : value;
   } catch (err) {
-    return '0.1.0';
+    return fallback;
   }
+}
+
+function statusVersion(id) {
+  return String(statusValue(id, 'version', '0.1.0'));
 }
 const byId = {};
 registry.sites.forEach((site) => { byId[site.id] = site; });
@@ -44,11 +49,11 @@ function buildEntry(entry) {
     description: '[' + entry.status + '] ' + domain + '. ' + String(notes).slice(0, 220),
     version: statusVersion(entry.id),
     author: 'nuvio-stream-aggregators',
-    supportedTypes: ['movie', 'tv'],
+    supportedTypes: statusValue(entry.id, 'supportedTypes', ['movie', 'tv']),
     filename: entry.provider,
     enabled: entry.decision === 'enabled',
-    formats: ['m3u8', 'mp4'],
-    contentLanguage: site.contentLanguage || ['en'],
+    formats: statusValue(entry.id, 'formats', ['m3u8', 'mp4']),
+    contentLanguage: statusValue(entry.id, 'contentLanguage', site.contentLanguage || ['en']),
     logo: domain ? 'https://www.google.com/s2/favicons?domain=' + domain + '&sz=128' : ''
   };
 }
