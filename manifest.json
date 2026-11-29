@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "FMHY Stream Aggregators for Nuvio",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -1857,13 +1857,13 @@
       "id": "br-kairou",
       "name": "Kairou",
       "description": "[verified] kairou.space. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/br-kairou.js",
+      "filename": "build/providers/br-kairou.js",
       "enabled": true,
       "formats": [
         "m3u8",
@@ -3770,13 +3770,13 @@
       "id": "br-kairou",
       "name": "Kairou",
       "description": "[verified] kairou.space. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/br-kairou.js",
+      "filename": "build/providers/br-kairou.js",
       "enabled": true,
       "formats": [
         "m3u8",
