@@ -1,0 +1,30 @@
+{
+  "id": "ms-candlestream",
+  "site": "CandleStream",
+  "status": "verified",
+  "checkedAt": "2026-11-29T13:15:00.000Z",
+  "domainsTestados": [
+    "candlestream.xyz"
+  ],
+  "endpoints": [
+    "https://candlestream.xyz/api/tmdb?endpoint=/search/multi&query=<title>&page=1&include_adult=false",
+    "https://candlestream.xyz/api/tmdb?endpoint=/movie/<id>&append_to_response=credits",
+    "https://candlestream.xyz/api/tmdb?endpoint=/tv/<id>&append_to_response=credits",
+    "https://candlestream.xyz/api/candle-servers",
+    "https://candlestream.xyz/api/candle-source?type=movie&id=<tmdbId>&server=candle&noAutoFallback=1&api=ophim",
+    "https://candlestream.xyz/api/candle-source?type=tv&id=<tmdbId>&season=<s>&episode=<e>&server=candle&noAutoFallback=1&api=ophim",
+    "https://candlestream.xyz/api/candle-proxy?v=2&token=<signed-token>"
+  ],
+  "notes": "Discovered the real routes in /assets/site.bundle.min.js and /assets/watch.bundle.min.js. The site TMDB proxy requires the x-candlestream-client: web header (without it: access_denied); with it, /api/tmdb?endpoint=/search/multi&query=avatar returned real results including TMDB id 19995. /api/candle-servers returned the real upstream API list (ophim, hollymoviehd, allmovies, yflix, ...). /api/candle-source?type=movie&id=19995&server=candle&noAutoFallback=1&api=ophim returned a real HLS source labelled '480p - Original Audio' with a signed /api/candle-proxy?v=2&token=... URL; GET on that proxy returned a valid #EXTM3U master playlist. The watch pages only contain embed iframes and are not used as streams. The proxy URL is a short-lived signed ticket, so allow_pre_fetch is false and the provider never probes it; it is returned as a real direct HLS stream. getStreams('19995','movie') and getStreams('1399','tv',1,1) produced playable signed HLS URLs. Content is English-language movies and TV series.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
+}
