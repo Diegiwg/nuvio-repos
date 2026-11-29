@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "46 of 90 - Diegiwg Provider's",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -653,13 +653,13 @@
       "id": "ds-hollymoviehd",
       "name": "HollyMovieHD",
       "description": "[verified] hollymoviehd.cc. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-hollymoviehd.js",
+      "filename": "build/providers/ds-hollymoviehd.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -809,13 +809,13 @@
       "id": "ds-lookmovie",
       "name": "LookMovie",
       "description": "[verified] lookmovie2.to. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-lookmovie.js",
+      "filename": "build/providers/ds-lookmovie.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1191,13 +1191,13 @@
       "id": "ds-q62",
       "name": "Q62",
       "description": "[verified] q62flix.ws. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-q62.js",
+      "filename": "build/providers/ds-q62.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -2374,13 +2374,13 @@
       "id": "ds-hollymoviehd",
       "name": "HollyMovieHD",
       "description": "[verified] hollymoviehd.cc. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-hollymoviehd.js",
+      "filename": "build/providers/ds-hollymoviehd.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -2530,13 +2530,13 @@
       "id": "ds-lookmovie",
       "name": "LookMovie",
       "description": "[verified] lookmovie2.to. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-lookmovie.js",
+      "filename": "build/providers/ds-lookmovie.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -2912,13 +2912,13 @@
       "id": "ds-q62",
       "name": "Q62",
       "description": "[verified] q62flix.ws. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-q62.js",
+      "filename": "build/providers/ds-q62.js",
       "enabled": true,
       "formats": [
         "m3u8"
