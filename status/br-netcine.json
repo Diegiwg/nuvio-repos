@@ -1,0 +1,21 @@
+{
+  "id": "br-netcine",
+  "site": "NetCine",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:59:15.000Z",
+  "domainsTestados": ["netcinex.si", "netcineyt.lat", "codeberg.org"],
+  "endpoints": [
+    "GET https://netcineyt.lat/?s=<query>",
+    "GET https://netcineyt.lat/search/<query>",
+    "GET https://netcineyt.lat/<slug>/",
+    "GET https://netcineyt.lat/tvshows/<slug>/",
+    "GET https://netcineyt.lat/episode/<slug>/",
+    "GET https://netcineyt.lat/media-player/hlsarchive.php?n=<code>&p=zorel",
+    "GET https://netcineyt.lat/media-player/hls/hls.php?n=<code>&p=zorel&apr=<token>"
+  ],
+  "notes": "HTML search and detail pages returned real content, but playback is embed-only and captcha gated: /media-player/hls/hls.php answered HTTP 403 with a Cap.js proof-of-work challenge (cap.bcdn.zip) before any media URL could be resolved. No direct HLS/mp4 URL was observed. The provider returns a safe stub with an empty stream list and never emits the iframe/player URL as a playable stream.",
+  "version": "0.1.0",
+  "supportedTypes": ["movie", "tv"],
+  "formats": [],
+  "allow_pre_fetch": false
+}
