@@ -1,28 +1,34 @@
 {
   "id": "ds-q62",
   "site": "Q62",
-  "checkedAt": "2026-11-28T23:28:52.858Z",
+  "checkedAt": "2026-11-29T04:20:17Z",
   "status": "verified",
   "domainsTestados": [
     "q62flix.ws",
     "api.q62flix.ws",
-    "proxy.7movie.ws"
+    "proxy.7movie.ws",
+    "api.tmdb.org",
+    "image.tmdb.org"
   ],
   "endpoints": [
-    "https://api.q62flix.ws/movie?q=Interstellar&page=0&size=20",
-    "https://api.q62flix.ws/tvshow/<id>/season",
-    "https://api.q62flix.ws/season/<sid>/episode",
-    "https://api.q62flix.ws/movie/<id>/releases",
-    "https://api.q62flix.ws/movie/<id>/release?releaseId=<rid>",
-    "https://api.q62flix.ws/season/<sid>/episode/<eid>/releases",
-    "https://api.q62flix.ws/season/<sid>/episode/<eid>/release?releaseId=<rid>",
-    "https://proxy.7movie.ws/stream/.../vod/master.m3u8?token=<token>&expires=<ts>&prefix=..."
+    "https://api.q62flix.ws/movie?q=Interstellar&page=0&size=20 (200, content[].id/translations['en-US'].title/tags/originalLanguage/maxReleaseResolution/tmdbId)",
+    "https://api.q62flix.ws/tvshow?q=The%20Last%20of%20Us&page=0&size=20&isAnime=false (200, real tvshow rows; 0-based pagination)",
+    "https://api.q62flix.ws/tvshow/<id>/season (200, [{id,seasonNumber,...}])",
+    "https://api.q62flix.ws/season/<sid>/episode (200, [{id,episodeNumber,...}])",
+    "https://api.q62flix.ws/movie/<id>/releases (200, [{id,resolution,ripType,audioLocales,subtitleLocales}])",
+    "https://api.q62flix.ws/movie/<id>/release?releaseId=<rid> (200, {m3u8Url,streamToken,streamTokenExpires,video,audios,subtitles,originalLanguage})",
+    "https://api.q62flix.ws/season/<sid>/episode/<eid>/releases (200)",
+    "https://api.q62flix.ws/season/<sid>/episode/<eid>/release?releaseId=<rid> (200)",
+    "https://proxy.7movie.ws/stream/.../vod/master.m3u8?token=<token>&expires=<ts>&prefix=... (200, #EXTM3U, ~4.4 KB)"
   ],
-  "notes": "Site Next.js; window.__Q62_ENV__ no HTML da home revela apiBaseUrl=https://api.q62flix.ws e streamProxyBaseUrl=https://proxy.7movie.ws. Chunk 1863-93d08f10e2cf0825.js mostra /movie?q=&page=&size= (paginacao 0-based: page=0 devolve resultados, page=1 vazio). Busca real confirmada: Interstellar -> id 0RQMT8EY0SJ54, titulo em translations['en-US'].title. /movie/<id>/releases e /movie/<id>/release?releaseId= responderam JSON real com m3u8Url relativo e streamToken; ao prefixar com streamProxyBaseUrl o manifest respondeu HTTP 200 com #EXTM3U e variantes de audio/qualidade. Para TV os endpoints /tvshow/<id>/season e /season/<sid>/episode/<eid>/release?releaseId= tambem responderam 200. Provider implementa busca e player para movie e tv.",
-  "version": "0.1.0",
+  "notes": "TypeScript migration validated against live endpoints. The home page is <html lang=en> and injects window.__Q62_ENV__ with apiBaseUrl=https://api.q62flix.ws and streamProxyBaseUrl=https://proxy.7movie.ws; the routes above come from that bundle and the legacy provider, not from guesswork. Search is 0-based (page=0). Real getStreams calls with the status title 'Interstellar' and with TMDB id 157336 each returned 4 distinct signed HLS streams, and 'The Last of Us' (tv, S1E1) returned 1; the first movie URL was fetched manually and answered HTTP 200 with a #EXTM3U master playlist containing audio/subtitle media and 360p-1080p variants. supportedTypes is ['movie','tv'] because both /movie?q= and /tvshow?q=...&isAnime=false were observed with real rows and both playback chains (movie releases and season/episode releases) returned playable manifests; anime is explicitly excluded by isAnime=false and is not claimed. contentLanguage is ['en'] from the English UI, originalLanguage en-US (one TV row en-GB), en-US translations and English tag names; per-release locales such as ru, uk, pt and fr are audio/subtitle tracks, not a separate catalog language. formats is ['m3u8']: releases return only an HLS master.m3u8 URL; the video[] entries are relative mp4 renditions, not playable URLs, and no mp4 or embed is returned as a stream. Each release is a real variant with its own id, resolution (FHD_1080P), ripType BR, audio languages with channel counts and subtitle languages. enrichMetadata maps the release id/ripType/source resolution/original language into description, and audio, subtitles and the signed-link TTL (about 24h from streamTokenExpires) into the technical stream name; the token itself is never rendered, logged or persisted. The proxy URL is signed with token/expires (reusable during its lifetime), so allow_pre_fetch is false and the provider never pre-probes these URLs; the HTTP 200 check above was a manual verification. Classification stays verified because real playable media was observed. Some popular searches (for example Breaking Bad) return an empty catalog page; the provider degrades to [] for those titles.",
+  "version": "0.2.0",
   "supportedTypes": [
     "movie",
     "tv"
+  ],
+  "contentLanguage": [
+    "en"
   ],
   "formats": [
     "m3u8"
