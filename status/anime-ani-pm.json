@@ -1,0 +1,33 @@
+{
+  "id": "anime-ani-pm",
+  "site": "ani.pm",
+  "status": "blocked",
+  "checkedAt": "2026-11-29T18:00:00.000Z",
+  "domainsTestados": [
+    "anipm.pk",
+    "ani.pm",
+    "ani.vg",
+    "anipm.tv",
+    "ani.nz"
+  ],
+  "endpoints": [
+    "https://anipm.pk/api/anime/search?q=frieren",
+    "https://anipm.pk/api/anime/ani/<id>",
+    "https://anipm.pk/api/anime/series/<slug>",
+    "https://anipm.pk/anime/<slug>/episode-<n>",
+    "https://anipm.pk/api/anime/settlar/session?selection=<token>&provider=anipm&ep=<n>&channel=sub",
+    "https://anipm.pk/api/anime/anipm-server/<path>.m3u8"
+  ],
+  "notes": "Search (/api/anime/search?q=) and detail (/api/anime/ani/<id>, /api/anime/series/<slug>) endpoints returned real JSON, but playback is gated by Cloudflare Turnstile (meta name='nv-k') plus a settlar session requiring a valid 'selection' token. /api/anime/settlar/session returned 'settlar-selection-unavailable' for the ids exposed by the detail JSON and embed.settlar.io is behind Cloudflare (HTTP 403). The bundle documents an HLS proxy at /api/anime/anipm-server/<path>.m3u8, but no token-free playable URL was observed. TODO: clear Turnstile and verify the proxy HLS before enabling.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ]
+}
