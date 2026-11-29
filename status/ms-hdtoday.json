@@ -1,0 +1,29 @@
+{
+  "id": "ms-hdtoday",
+  "site": "HDToday",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T13:22:00.000Z",
+  "domainsTestados": [
+    "hdtoday.com.tr"
+  ],
+  "endpoints": [
+    "https://hdtoday.com.tr/main.bundle.js",
+    "https://hdtoday.com.tr/x9f2k1d.js",
+    "https://api.themoviedb.org/3/search/multi?api_key=<public-bundle-key>&query=<title>",
+    "https://vixsrc.to/api/movie/19995",
+    "https://hdtoday.com.tr/player/movie/",
+    "https://hdtoday.com.tr/player/tv/"
+  ],
+  "notes": "The site is live but is a client-side React app. main.bundle.js confirms TMDB search (api.themoviedb.org/3/search/multi with a public key embedded in the bundle) and TMDB-based detail/episode routes. x9f2k1d.js contains a hardcoded list of third-party EMBED templates (VidEasy, Vidup, 111Movies, VixSrc, VidLink, etc.) and no site-owned playback API. Following one of them, vixsrc.to/api/movie/19995 returned only a tokenized /embed/... URL, and that embed HTML contains no .m3u8 or direct media URL without executing its JavaScript player. No direct HLS/mp4 endpoint was observed, so getPlayableStreams returns [] with a TODO and no embed/iframe is exposed as a stream. English-language movies and TV series. Status downgraded to unverified until a real direct media route is found.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
+}
