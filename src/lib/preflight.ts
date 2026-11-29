@@ -116,6 +116,9 @@ export function preflightStreams(streams: Stream[], config: ProviderConfig): Pro
     return probe(stream.url, stream.headers)
       .then(function (result: ProbeResult | null) {
         if (!result || result.body.indexOf('#EXTM3U') === -1) return null;
+        if (/disable (?:it |your )?(?:cloudflare )?(?:warp )?vpn|please disable|vpn detected|proxy detected|use classroom\.best/i.test(result.body)) {
+          return null;
+        }
         return enrich(stream, result, config);
       })
       .catch(function () { return null; });
