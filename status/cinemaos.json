@@ -1,7 +1,7 @@
 {
   "id": "cinemaos",
   "site": "CinemaOS",
-  "status": "verified",
+  "status": "unverified",
   "checkedAt": "2026-11-28T22:49:56Z",
   "domainsTestados": [
     "cinemaos.in",
@@ -16,8 +16,14 @@
     "https://cinemaos.in/api/relay/scrape?type=&tmdbId=&imdbId=&secret=&_st=&scraper=cx",
     "https://vidlink.pro/movie/<tmdbId>"
   ],
-  "notes": "Real search confirmed: /api/tmdb?requestID=searchMovie&query=matrix and searchTv=breaking bad return JSON with results. The player bundle reveals /api/relay/scrape?...&scraper=cx with a double HMAC-SHA256 secret and the scrapeToken from the /watch page; the correct call was accepted (no 400), but the relay returned 502 at test time. The provider implements the HMAC in pure JS and, if the relay fails, uses the public vidlink.pro embed listed in the bundle (a /movie/603 URL observed with HTTP 200).",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4", "embed"]
+  "notes": "TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb?requestID=searchMovie&query=matrix returned 200 with real rows (id 603, title 'The Matrix', original_language 'en', poster_path, vote_average) and searchTv=breaking bad also returned JSON, so supportedTypes ['movie','tv'] is based on both real routes and contentLanguage ['en'] on the English rows/UI. The player bundle reveals /api/relay/scrape?...&scraper=cx with a double HMAC-SHA256 secret and the scrapeToken from /watch/<type>/<id>; a correctly signed call was accepted (no 400) but the relay answered 502, and no source URL, manifest or quality was observed. The legacy fallback https://vidlink.pro/<type>/<id> is a player/embed page and is deliberately NOT returned as a stream. formats is [] and allow_pre_fetch is false (no media URL or ticket probed); getPlayableStreams() returns [] with a TODO. No eval and no invented endpoint. Real getStreams('The Matrix','movie') resolves to [] with a documented reason.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": []
 }
