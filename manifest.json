@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
-  "name": "28 of 28 - Diegiwg Provider's",
-  "version": "1.18.0",
+  "name": "34 of 34 - Diegiwg Provider's",
+  "version": "1.19.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -44,6 +44,48 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=abibli.com&sz=128"
+    },
+    {
+      "id": "ms-aloso",
+      "name": "Aloso",
+      "description": "[verified] aloso.vercel.app. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ms-aloso.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=aloso.vercel.app&sz=128"
+    },
+    {
+      "id": "ms-anicine",
+      "name": "AniCine",
+      "description": "[verified] anicine.live. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv",
+        "anime"
+      ],
+      "filename": "build/providers/ms-anicine.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=anicine.live&sz=128"
     },
     {
       "id": "ds-arc018",
@@ -147,6 +189,26 @@
       "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
     },
     {
+      "id": "ms-candlestream",
+      "name": "CandleStream",
+      "description": "[verified] candlestream.xyz. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ms-candlestream.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=candlestream.xyz&sz=128"
+    },
+    {
       "id": "catflix",
       "name": "Catflix",
       "description": "[verified] catflix.mov. verified and online",
@@ -205,6 +267,47 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cineruv.website&sz=128"
+    },
+    {
+      "id": "ms-cineshine",
+      "name": "Cineshine",
+      "description": "[verified] cineshine.org. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ms-cineshine.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cineshine.org&sz=128"
+    },
+    {
+      "id": "ms-flyflix",
+      "name": "Flyflix",
+      "description": "[verified] flyflix.app. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ms-flyflix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=flyflix.app&sz=128"
     },
     {
       "id": "framextv",
@@ -328,6 +431,26 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
+    },
+    {
+      "id": "anime-miruro",
+      "name": "Miruro",
+      "description": "[verified] miruro.cx. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "anime"
+      ],
+      "filename": "build/providers/anime-miruro.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "ja",
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=miruro.cx&sz=128"
     },
     {
       "id": "moonflix",
@@ -612,6 +735,48 @@
       "logo": "https://www.google.com/s2/favicons?domain=abibli.com&sz=128"
     },
     {
+      "id": "ms-aloso",
+      "name": "Aloso",
+      "description": "[verified] aloso.vercel.app. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ms-aloso.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=aloso.vercel.app&sz=128"
+    },
+    {
+      "id": "ms-anicine",
+      "name": "AniCine",
+      "description": "[verified] anicine.live. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv",
+        "anime"
+      ],
+      "filename": "build/providers/ms-anicine.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=anicine.live&sz=128"
+    },
+    {
       "id": "ds-arc018",
       "name": "arc018",
       "description": "[verified] arc018.stream. verified and online",
@@ -713,6 +878,26 @@
       "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
     },
     {
+      "id": "ms-candlestream",
+      "name": "CandleStream",
+      "description": "[verified] candlestream.xyz. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ms-candlestream.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=candlestream.xyz&sz=128"
+    },
+    {
       "id": "catflix",
       "name": "Catflix",
       "description": "[verified] catflix.mov. verified and online",
@@ -771,6 +956,47 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cineruv.website&sz=128"
+    },
+    {
+      "id": "ms-cineshine",
+      "name": "Cineshine",
+      "description": "[verified] cineshine.org. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ms-cineshine.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cineshine.org&sz=128"
+    },
+    {
+      "id": "ms-flyflix",
+      "name": "Flyflix",
+      "description": "[verified] flyflix.app. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ms-flyflix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=flyflix.app&sz=128"
     },
     {
       "id": "framextv",
@@ -894,6 +1120,26 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
+    },
+    {
+      "id": "anime-miruro",
+      "name": "Miruro",
+      "description": "[verified] miruro.cx. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "anime"
+      ],
+      "filename": "build/providers/anime-miruro.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "ja",
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=miruro.cx&sz=128"
     },
     {
       "id": "moonflix",
