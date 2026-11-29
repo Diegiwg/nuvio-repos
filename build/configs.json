@@ -16,5 +16,43 @@
     "allow_pre_fetch": true,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "br-kairou": {
+    "id": "br-kairou",
+    "name": "Kairou",
+    "base": "https://www.kairou.space",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "pt-BR"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "br-brflix": {
+    "id": "br-brflix",
+    "name": "BRFLIX",
+    "base": "https://brflix.lat",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "pt-BR"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }

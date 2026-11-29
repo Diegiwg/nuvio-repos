@@ -60,7 +60,8 @@ report.forEach((entry) => { counts[entry.decision] = (counts[entry.decision] || 
 
 const manifest = {
   manifestVersion: 1,
-  name: 'FMHY Stream Aggregators for Nuvio',
+  name: entries.filter((entry) => entry.enabled).length + ' of ' + entries.length +
+    " - Diegiwg Provider's",
   version: packageInfo.version || '1.0.0',
   description: 'Dedicated scrapers for FMHY aggregators. Offline or invalid sites ' +
     'are flagged in data/manifest-report.json and left out of the manifest.',

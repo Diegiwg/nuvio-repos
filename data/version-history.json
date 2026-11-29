@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.3.0",
+    "bump": "minor",
+    "reason": "commit-pinned release channels and GitHub Releases",
+    "at": "2026-11-29T00:35:53.878Z"
+  },
+  {
+    "version": "1.2.1",
+    "bump": "patch",
+    "reason": "catalog display name",
+    "at": "2026-11-29T00:30:27.421Z"
+  },
+  {
+    "version": "1.2.0",
+    "bump": "minor",
+    "reason": "Kairou migrated to TypeScript with technical metadata",
+    "at": "2026-11-29T00:29:34.606Z"
+  },
+  {
     "version": "1.1.1",
     "bump": "patch",
     "reason": "fix numeric provider versions in manifest",
