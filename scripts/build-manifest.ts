@@ -54,7 +54,9 @@ function buildEntry(entry) {
 }
 
 const included = report.filter((entry) => entry.decision === 'enabled' || entry.decision === 'disabled');
-const entries = included.map(buildEntry);
+const entries = included.map(buildEntry).sort(function (a, b) {
+  return String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());
+});
 const counts = {};
 report.forEach((entry) => { counts[entry.decision] = (counts[entry.decision] || 0) + 1; });
 

@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.4.2",
+    "bump": "patch",
+    "reason": "alphabetical provider order",
+    "at": "2026-11-29T00:58:49.714Z"
+  },
+  {
     "version": "1.4.1",
     "bump": "patch",
     "reason": "drop expired Kairou sources and show TTL",
