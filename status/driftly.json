@@ -2,16 +2,29 @@
   "id": "driftly",
   "site": "driftly",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:49:56Z",
+  "checkedAt": "2026-11-29T08:07:09Z",
   "domainsTestados": [
-    "driftly.live"
+    "driftly.live",
+    "hls.shegu.net",
+    "bcdn.hakunaymatata.com",
+    "erebus.cursed.st"
   ],
   "endpoints": [
     "https://driftly.live/api/tmdb/search/multi?query=<title>",
     "https://driftly.live/api/stream/resolve?type=<movie|tv>&id=<tmdbId>&season=<s>&episode=<e>&title=<title>"
   ],
-  "notes": "Real endpoints confirmed in the Vite/React bundle. /api/tmdb/search/multi?query=The Matrix returns TMDB results (id 603) and /api/stream/resolve with the X-Driftly:1 header returns an array of mp4 sources (bcdn.hakunaymatata.com) and HLS (.m3u8) with 1080p/720p/480p/360p qualities. Also tested for tv/1396 season 1 episode 1.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"]
+  "notes": "Verified: /api/tmdb/search/multi?query=The Matrix answered HTTP 200 with TMDB rows (movie 603, original_language en; a Naruto search returned tv/movie rows with original_language ja), and /api/stream/resolve answered HTTP 200 with 11 real movie 603 sources (HLS master from hls.shegu.net and mp4 from bcdn.hakunaymatata.com) plus 4 Breaking Bad S1E1 sources (erebus.cursed.st / img1.hscow.com / img1.fcxmb.com). A fresh signed HLS URL returned HTTP 206 with a real #EXTM3U manifest containing EXT-X-MEDIA audio tracks. Both endpoints return HTTP 403 without the site's X-Driftly: 1 header, which the provider now sends. supportedTypes ['movie','tv'] is taken from the search rows' media_type values and the resolver's type=movie|tv parameter; the site's Anime tab still indexes anime as movie/tv TMDB rows. contentLanguage ['en','ja'] comes from the en UI/TMDB defaults plus the Anime tab's with_original_language=ja and observed ja search results; resolver captions/language are per-source and mapped into each stream. formats ['m3u8','mp4'] are the resolver's type hls/mp4 values. Every resolved URL is signed and short-lived (sign=&t=, token with expires, Expires=&Signature=), often IP-bound, so allow_pre_fetch is false to avoid probing single-use tickets; the expiry is reported as an ⏳ TTL only when derived from those real parameters. No embed page is returned as a stream: only http(s) .m3u8/.mp4 URLs from the resolver are emitted, with technical metadata (real height/codecs/bandwidth/videoRange, caption languages, source host) rendered via the rich name formatter.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en",
+    "ja"
+  ],
+  "formats": [
+    "m3u8",
+    "mp4"
+  ]
 }
