@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
-  "name": "51 of 90 - Diegiwg Provider's",
-  "version": "1.6.0",
+  "name": "49 of 90 - Diegiwg Provider's",
+  "version": "1.7.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -141,7 +141,7 @@
       "id": "atlantic",
       "name": "Atlantic",
       "description": "[verified] atlantic.bz. verified and online",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -1319,15 +1319,15 @@
     {
       "id": "shuttletv",
       "name": "ShuttleTV",
-      "description": "[verified] shuttletv.pk. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] shuttletv.pk. unverified: Unverified: the catalogue and player pages are reachable, but no playable media URL was observed. Next.js/Turbopack app. Public TMDB key ea021b3b0775c8531592713ab727f254 from chunk 10fbf00f1ca686b7.js; /searc",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/shuttletv.js",
-      "enabled": true,
+      "filename": "build/providers/shuttletv.js",
+      "enabled": false,
       "formats": [
         "embed"
       ],
@@ -1472,18 +1472,16 @@
     {
       "id": "sweetfox",
       "name": "SweetFox",
-      "description": "[verified] sweetfox.st. verified and online",
-      "version": "1.0.0",
+      "description": "[unverified] sweetfox.st. unverified: TypeScript migration. The site is reachable and its own TMDB proxy was verified: /tmdb/search/multi?query=avatar&language=en-US returned 114 real results (movie 19995 plus many tv rows), /tmdb/movie/19995 ret",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/sweetfox.js",
-      "enabled": true,
-      "formats": [
-        "embed"
-      ],
+      "filename": "build/providers/sweetfox.js",
+      "enabled": false,
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1858,7 +1856,7 @@
       "id": "atlantic",
       "name": "Atlantic",
       "description": "[verified] atlantic.bz. verified and online",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
@@ -3036,15 +3034,15 @@
     {
       "id": "shuttletv",
       "name": "ShuttleTV",
-      "description": "[verified] shuttletv.pk. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] shuttletv.pk. unverified: Unverified: the catalogue and player pages are reachable, but no playable media URL was observed. Next.js/Turbopack app. Public TMDB key ea021b3b0775c8531592713ab727f254 from chunk 10fbf00f1ca686b7.js; /searc",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/shuttletv.js",
-      "enabled": true,
+      "filename": "build/providers/shuttletv.js",
+      "enabled": false,
       "formats": [
         "embed"
       ],
@@ -3189,18 +3187,16 @@
     {
       "id": "sweetfox",
       "name": "SweetFox",
-      "description": "[verified] sweetfox.st. verified and online",
-      "version": "1.0.0",
+      "description": "[unverified] sweetfox.st. unverified: TypeScript migration. The site is reachable and its own TMDB proxy was verified: /tmdb/search/multi?query=avatar&language=en-US returned 114 real results (movie 19995 plus many tv rows), /tmdb/movie/19995 ret",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/sweetfox.js",
-      "enabled": true,
-      "formats": [
-        "embed"
-      ],
+      "filename": "build/providers/sweetfox.js",
+      "enabled": false,
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
