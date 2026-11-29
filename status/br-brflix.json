@@ -1,22 +1,21 @@
 {
   "id": "br-brflix",
   "site": "BRFLIX",
-  "status": "unverified",
-  "checkedAt": "2026-11-28T23:56:00.000Z",
+  "status": "verified",
+  "checkedAt": "2026-11-29T00:40:32.915Z",
   "domainsTestados": [
     "brflix.lat"
   ],
   "endpoints": [
     "GET https://brflix.lat/tmdb-cached/search/multi?query=<text>&include_adult=false",
-    "GET https://brflix.lat/tmdb-cached/search/movie?query=<text>&include_adult=false",
     "GET https://brflix.lat/tmdb-cached/movie/{tmdbId}",
     "GET https://brflix.lat/tmdb-cached/tv/{tmdbId}",
     "GET https://brflix.lat/zeus-resolve?mediaType=movie&tmdbId=<tmdbId>",
-    "GET https://brflix.lat/best-stream-resolve?mediaType=movie&tmdbId=<tmdbId>&hq=0&dubbed=0&_t=<epoch_ms>",
-    "GET https://brflix.lat/dynamic-proxy/{host}/{path}"
+    "GET https://brflix.lat/zeus-resolve?mediaType=tv&tmdbId=<tmdbId>&season=<s>&episode=<e>",
+    "GET https://brflix.lat/best-stream-resolve?mediaType=movie&tmdbId=<tmdbId>&hq=0&dubbed=0&_t=<epoch_ms>"
   ],
-  "notes": "Status unverified (safe stub): the site was fully readable and the search/detail JSON was confirmed with real TMDB data (overview, release_date, media_type, _brflix_status, _brflix_dub, _brflix_leg, _brflix_quality), but the playable stream is blocked on safe decryption. The resolver answers with an AES-GCM encrypted payload (public key STREAM_ENC_KEY_HEX shipped in /app.js; obfuscation rather than a secret). Implementing decryption requires crypto.subtle (AES-GCM) or a Hermes-safe pure-JS AES-GCM build; inventing a custom crypto scheme is not allowed. The provider therefore returns [] with a TODO. Before the block: direct HLS (movie) and direct mp4 (tv) URLs were observed with a real #EXTM3U manifest and video/mp4 headers, and resolver candidates expose provider/quality/dubbed/server metadata. Final URLs are signed (wsSecret/wsTime) and short-lived, so allow_pre_fetch is false. Rich metadata (year, synopsis, poster, genres, rating, duration, audio/subtitles, server/fansub, quality variants) is available through the /tmdb-cached endpoints but not yet attached to a playable stream.",
-  "version": "0.1.0",
+  "notes": "Verified with real decrypted stream responses. Search/detail JSON was confirmed on /tmdb-cached/search/multi (id 550 'Clube da Luta', _brflix_status=available, _brflix_dub, _brflix_quality) and /tmdb-cached/movie/550. Resolvers answer {ok, enc:true, payload} where payload = base64(iv):base64(tag):base64(ciphertext) for standard AES-256-GCM (96-bit IV, 128-bit tag, no AAD); the key is public in /app.js (STREAM_ENC_KEY_HEX), so this is obfuscation, not a secret. Decryption is implemented inline in pure ES5-compatible JS (AES-256 block cipher + CTR + GHASH), with NO crypto.subtle, NO external dependency and NO eval; it was validated against NIST AES-256-GCM test vectors, against Node's AES implementation, and against live resolver payloads, and the GCM tag is verified before any plaintext is returned (fails closed to [] on mismatch). getStreams(550, movie) yielded 15 direct rawUrl streams and getStreams(66732, tv, 1, 1) yielded 7; a returned HLS URL responded HTTP 200 with a real #EXTM3U manifest and an mp4 URL responded HTTP 200 video/mp4. Streams expose quality/type/dubbed/subtitles/provider metadata via makeStream/applySourceInfo/enrichMetadata/formatName, and candidate headers (notably User-Agent: IPTVSmartersPro) are propagated. Two operational findings: (1) Cloudflare answers 403 on the resolver routes when a Referer header is present, so resolver requests send only User-Agent/Accept/X-Brflix-Enc; (2) final URLs are signed and short-lived (wsSecret/wsTime, auth_key/expire or token), so a fresh resolve happens on every call and allow_pre_fetch stays false — no probe consumes the ticket. The /dynamic-proxy/ relative variants timed out during research and are not emitted; only direct http(s) rawUrl candidates are returned.",
+  "version": "0.2.0",
   "supportedTypes": [
     "movie",
     "tv"
