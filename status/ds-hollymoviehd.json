@@ -18,7 +18,7 @@
     "https://goodstream.cc/embed/<id>?e=<token> (POST sidx=&csrf_token=<token>)"
   ],
   "notes": "Dominio principal hollymoviehd.cc responde 403 Cloudflare; os mirrors WordPress (yeshd.net, novamovie.net, nmovies.cc) servem a busca via WP REST API /wp-json/wp/v2/search (JSON real, 200). O tema Hollymoviehd (theme.script.min.js) revela POST /wp-admin/admin-ajax.php com action=ajax_getlinkstream; teste real respondeu servers_iframe com embed goodstream.cc. O embed, ao receber POST FormData com csrf_token, devolveu sources HLS reais ({file:'/streamsvr/...',label:'LS-25',type:'hls'} e '{file:'https://goodstream.cc/pl/...',label:'GS-25'}). Provider implementa busca, player e conversao de sources. Nota: o CDN goodstream.cc pode aplicar Cloudflare a requisicoes repetidas; as URLs de stream tem token de curta duracao e devem ser obtidas fresco a cada chamada.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "supportedTypes": [
     "movie",
     "tv"

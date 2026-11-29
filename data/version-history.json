@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.12.0",
+    "bump": "minor",
+    "reason": "RIVO, MovieNerds and Moonflix production-ready",
+    "at": "2026-11-29T02:09:55.611Z"
+  },
+  {
     "version": "1.11.0",
     "bump": "minor",
     "reason": "Tonitrus and VaultPlayer ready; Zenox honestly downgraded",

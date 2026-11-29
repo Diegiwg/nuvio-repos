@@ -21,7 +21,7 @@
     "https://www.lookmovie2.to/api/v1/security/episode-access?id_episode=<id>&hash=<hash>&expires=<ts>"
   ],
   "notes": "Bundle /assets/all-*.js revela GET /api/v1/movies/do-search/?q= e /api/v1/shows/do-search/?q= (HTTP 200 com JSON real). A pagina /movies/play/<id>-<slug> injeta movie_storage com hash e expires, e /assets/player-*.js chama GET /api/v1/security/movie-access?id_movie=&hash=&expires=; teste real devolveu streams.480p como URL https://srv*.freiler.cyou/.../index.m3u8, que respondeu HTTP 200 com #EXTM3U e segmentos .ts. Para series, show_storage contem seasons[].episode[].id_episode e a rota episode-access foi confirmada no bundle. Provider implementa busca e player para movie e tv.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "supportedTypes": [
     "movie",
     "tv"
