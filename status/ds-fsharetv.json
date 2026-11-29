@@ -1,17 +1,24 @@
 {
   "id": "ds-fsharetv",
   "site": "FshareTV",
-  "status": "verified",
+  "status": "blocked",
   "checkedAt": "2026-11-28T23:03:17.000Z",
-  "domainsTestados": ["fsharetv.co"],
+  "domainsTestados": [
+    "fsharetv.co"
+  ],
   "endpoints": [
     "https://fsharetv.co/api/movie/autocomplete-search?query=interstellar",
     "https://fsharetv.co/search?q=interstellar",
     "https://fsharetv.co/movie/interstellar-episode-1-tt0816692",
     "https://fsharetv.co/js/disk.js?t=1589873325354"
   ],
-  "notes": "GET /api/movie/autocomplete-search?query= (descoberto em js/disk.js) respondeu JSON real: data.movies[0] = Interstellar (2014), imdb_id tt0816692, uri /movie/interstellar-episode-1-tt0816692. A pagina /movie/<slug> traz apenas o trailer; o link 'Watch Full Movie' leva a /w/<slug>, que respondeu 403 com desafio Cloudflare. Busca confirmada; player nao extraido e getPlayableStreams e TODO que devolve [].",
-  "version": "0.1.0",
-  "supportedTypes": ["movie"],
-  "formats": []
+  "notes": "Downgraded from verified to blocked during the TypeScript migration: search is real, but the player cannot be inspected. GET /api/movie/autocomplete-search?query=interstellar (endpoint found in js/disk.js) answered with real JSON: data.movies[0] = Interstellar (2014), imdb_id tt0816692, uri /movie/interstellar-episode-1-tt0816692. GET /movie/<slug> only renders the trailer; its 'Watch Full Movie' link targets /w/<slug>, which answered HTTP 403 with a Cloudflare challenge, so no <video>/<source> or player API could be observed. getPlayableStreams() returns [] with a TODO and the blocked embed is never returned as a stream. supportedTypes ['movie'] reflects the only result kind in the real autocomplete response, contentLanguage ['en'] comes from the observed English title and English slug (no other locale could be checked while the player is blocked), and formats [] records that no playable URL was seen. allow_pre_fetch is false: no media URL exists to probe. No eval and no invented endpoint are used.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ]
 }
