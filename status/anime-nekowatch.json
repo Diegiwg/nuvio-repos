@@ -1,0 +1,27 @@
+{
+  "id": "anime-nekowatch",
+  "site": "NekoWatch",
+  "status": "blocked",
+  "checkedAt": "2026-11-29T18:00:00.000Z",
+  "domainsTestados": [
+    "nekowatch.xyz"
+  ],
+  "endpoints": [
+    "https://nekowatch.xyz/sitemap.xml",
+    "https://nekowatch.xyz/api/anime/sitemap/0.xml",
+    "https://nekowatch.xyz/api/anime/1",
+    "https://nekowatch.xyz/assets/index-D5_CttW8.js"
+  ],
+  "notes": "React SPA. /sitemap.xml and /api/anime/sitemap/<n>.xml expose real /anime/<id> routes, but the detail API /api/anime/1 returns HTTP 403 with 'request_origin_required' even when Origin and Referer are supplied. The main bundle only documents artwork proxy routes and no search/source endpoint or media URL could be confirmed. TODO: identify the required client header/signature and verify search/detail/stream responses before enabling. Format is unconfirmed.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ]
+}
