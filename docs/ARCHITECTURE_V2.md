@@ -46,7 +46,7 @@ single self-contained file, which is a hard requirement of the app.
   even before downleveling.
 - Generated files expose `module.exports = { getStreams, config }` plus the
   three globals (`module.exports`, `globalThis.getStreams`, `global.getStreams`).
-- `scripts/build.js` also writes `build/configs.json` with each provider's
+- `scripts/build.ts` also writes `build/configs.json` with each provider's
   `allow_pre_fetch`, `formats`, `supportedTypes` and `contentLanguage`.
 
 ## `allow_pre_fetch`

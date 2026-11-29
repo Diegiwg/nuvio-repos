@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 20
+          bun-version: latest
 
       - name: Configure git
         run: |
@@ -24,4 +24,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Validate sites, generate manifest, and publish
-        run: node scripts/auto-manifest.js --refresh --push
+        run: bun scripts/auto-manifest.ts --refresh --push

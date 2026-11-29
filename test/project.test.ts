@@ -1,6 +1,6 @@
 /**
  * Structural validation of the project: FMHY list, status, providers, and manifest.
- * Usage: node test/project.test.js
+ * Usage: bun test/project.test.ts
  */
 'use strict';
 

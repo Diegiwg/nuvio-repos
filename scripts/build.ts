@@ -1,7 +1,7 @@
 /**
  * Builds standalone provider files from TypeScript sources using Bun.
  *
- * Usage: bun scripts/build.js   (or: bun run build)
+ * Usage: bun scripts/build.ts   (or: bun run build)
  * Output: build/providers/<id>.js + build/configs.json
  *
  * Run with Bun: the build uses Bun.build, so Node/npm/esbuild are not needed.

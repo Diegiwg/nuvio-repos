@@ -8,10 +8,10 @@ A separate provider project for Nuvio, covering the
 The 70 Stream Aggregators services keep their original ids and the field
 `section: "Stream Aggregators"`. The 27 Dedicated Server services use ids with a
 `ds-` prefix (e.g. `ds-showbox`) and `section: "Dedicated Server"`; the prefix avoids
-collisions with existing ids. `scripts/parse-fmhy.js` re-extracts both sections.
+collisions with existing ids. `scripts/parse-fmhy.ts` re-extracts both sections.
 
 Each service has a **dedicated provider** in `providers/<id>.js`, written from
-`template/provider.js`. No "generic adapter": search and stream extraction are
+`template/provider.ts`. No "generic adapter": search and stream extraction are
 investigated site by site.
 
 ## Execution order (roadmap)
@@ -51,14 +51,14 @@ The rest remain listed but disabled, with the reason in the description.
 
 ## Automatic manifest process
 
-`scripts/auto-manifest.js` validates **all** sites, generates `manifest.json` and
+`scripts/auto-manifest.ts` validates **all** sites, generates `manifest.json` and
 `data/manifest-report.json`, runs the tests, and commits the result:
 
 ```bash
-node scripts/auto-manifest.js            # validate + generate + commit
-node scripts/auto-manifest.js --refresh  # refresh reachability first
-node scripts/auto-manifest.js --push     # push the commit to GitHub
-node scripts/auto-manifest.js --dry-run  # simulate only
+bun scripts/auto-manifest.ts            # validate + generate + commit
+bun scripts/auto-manifest.ts --refresh  # refresh reachability first
+bun scripts/auto-manifest.ts --push     # push the commit to GitHub
+bun scripts/auto-manifest.ts --dry-run  # simulate only
 ```
 
 Possible decisions for each site (all recorded in the report):
@@ -85,7 +85,7 @@ nuvio-stream-aggregators/
 ├── data/
 │   ├── sites.json          # 97 services (70 + 27 ds-*) and their domains (extracted from FMHY)
 │   └── reachability.json   # scan of the 159 domains
-├── template/provider.js    # Hermes-compatible template for dedicated providers
+├── template/provider.ts    # Hermes-compatible template for dedicated providers
 ├── providers/<id>.js       # one provider per service
 ├── status/<id>.json        # research result for each service
 ├── scripts/
@@ -94,17 +94,17 @@ nuvio-stream-aggregators/
 │   ├── build-manifest.js   # generates manifest.json from sites + status
 │   └── serve.js            # local server for the Plugin Tester
 ├── manifest.json           # generated; do not edit by hand
-└── test/project.test.js    # structural validation
+└── test/project.test.ts    # structural validation
 ```
 
 ## Commands
 
 ```bash
-node scripts/parse-fmhy.js /path/to/video.html   # update the service list
-node scripts/check-domains.js                    # refresh reachability
-node scripts/build-manifest.js                   # regenerate manifest.json
-node test/project.test.js                        # validate providers and manifest
-node scripts/serve.js                            # serve the manifest on the local network
+bun scripts/parse-fmhy.ts /path/to/video.html   # update the service list
+bun scripts/check-domains.ts                    # refresh reachability
+bun scripts/build-manifest.ts                   # regenerate manifest.json
+bun test/project.test.ts                        # validate providers and manifest
+bun scripts/serve.ts                            # serve the manifest on the local network
 ```
 
 Without `npm`: use the `node` commands above directly.
@@ -123,14 +123,14 @@ the app is the most reliable environment for this).
 
 ## How to add/improve a provider
 
-1. Copy `template/provider.js` to `providers/<id>.js`.
+1. Copy `template/provider.ts` to `providers/<id>.js`.
 2. Implement only `findMedia(title, mediaType)` and
    `getPlayableStreams(media, mediaType, season, episode)` with the real site
    endpoints. Use `makeStream()` to normalize each stream.
 3. Write `status/<id>.json`. Mark it `verified` **only** after observing a real
    search or player response.
-4. Run `node --check providers/<id>.js`, `node test/project.test.js`, and
-   `node scripts/build-manifest.js`.
+4. Run `node --check providers/<id>.js`, `bun test/project.test.ts`, and
+   `bun scripts/build-manifest.ts`.
 
 Provider rules: single file, no `async/await`, no optional chaining, no spread,
 no external dependencies. `getStreams` always resolves with an array

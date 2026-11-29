@@ -1,6 +1,6 @@
 /**
  * Static server for testing the manifest in the Nuvio Plugin Tester.
- * Usage: node scripts/serve.js  (or PORT=8080 node scripts/serve.js)
+ * Usage: bun scripts/serve.ts  (or PORT=8080 bun scripts/serve.ts)
  */
 'use strict';
 

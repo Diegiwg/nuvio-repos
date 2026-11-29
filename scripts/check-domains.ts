@@ -1,6 +1,6 @@
 /**
  * Checks which domains in the FMHY list still respond.
- * Usage: node scripts/check-domains.js
+ * Usage: bun scripts/check-domains.ts
  * Output: data/reachability.json
  */
 'use strict';

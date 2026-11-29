@@ -2,10 +2,10 @@
  * Automatic process: validates sites, generates manifest + report, and commits.
  *
  * Usage:
- *   node scripts/auto-manifest.js            # validate, generate, and commit
- *   node scripts/auto-manifest.js --refresh  # refresh reachability first
- *   node scripts/auto-manifest.js --push     # push after the commit
- *   node scripts/auto-manifest.js --dry-run  # do not commit
+ *   bun scripts/auto-manifest.ts            # validate, generate, and commit
+ *   bun scripts/auto-manifest.ts --refresh  # refresh reachability first
+ *   bun scripts/auto-manifest.ts --push     # push after the commit
+ *   bun scripts/auto-manifest.ts --dry-run  # do not commit
  */
 'use strict';
 
@@ -27,7 +27,7 @@ function run(file, argsList) {
   });
   if (result.stdout) process.stdout.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);
-  if (result.status !== 0 && file !== 'test/project.test.js') {
+  if (result.status !== 0 && file !== 'test/project.test.ts') {
     throw new Error(file + ' failed with code ' + result.status);
   }
   return result;
@@ -45,16 +45,16 @@ console.log('=== auto-manifest ===');
 
 if (refresh) {
   console.log('\n[1/4] Refreshing reachability...');
-  run('scripts/check-domains.js');
+  run('scripts/check-domains.ts');
 } else {
   console.log('\n[1/4] Existing reachability (use --refresh to update)');
 }
 
 console.log('\n[2/4] Validating sites and generating manifest...');
-run('scripts/build-manifest.js');
+run('scripts/build-manifest.ts');
 
 console.log('\n[3/4] Running structural validation...');
-const tests = run('test/project.test.js');
+const tests = run('test/project.test.ts');
 if (tests.status !== 0) {
   console.log('Note: the structural test reported pending issues; the generated manifest ' +
     'already excludes off/invalid sites.');

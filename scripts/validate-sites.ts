@@ -7,7 +7,7 @@
  *   invalid  - provider/status missing or invalid (left out of the manifest)
  *   off      - domain offline or status "dead" (left out of the manifest)
  *
- * Usage: node scripts/validate-sites.js
+ * Usage: bun scripts/validate-sites.ts
  */
 'use strict';
 

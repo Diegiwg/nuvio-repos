@@ -675,7 +675,7 @@ not realistically portable into our single-file providers; classify as blocked.
   live before a provider is marked `verified`; this document records
   *techniques*, not working endpoints.
 - **Scope:** Our manifest is generated; a reference project's provider shape is
-  not a license to bypass `template/provider.js`, `status/` rules, or the
+  not a license to bypass `template/provider.ts`, `status/` rules, or the
   single-file/single-global contract.
 
 ## Top 5 techniques to adopt (in priority order)

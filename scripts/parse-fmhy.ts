@@ -1,7 +1,7 @@
 /**
  * Extracts services from the FMHY "Stream Aggregators" and "Dedicated Server"
  * sections into data/sites.json.
- * Usage: node scripts/parse-fmhy.js [/path/to/video.html]
+ * Usage: bun scripts/parse-fmhy.ts [/path/to/video.html]
  */
 'use strict';
 

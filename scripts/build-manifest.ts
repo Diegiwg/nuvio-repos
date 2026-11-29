@@ -5,7 +5,7 @@
  * that are "off" (offline/dead) or "invalid" (provider or status missing/invalid)
  * are left out and flagged in the report.
  *
- * Usage: node scripts/build-manifest.js
+ * Usage: bun scripts/build-manifest.ts
  */
 'use strict';
 

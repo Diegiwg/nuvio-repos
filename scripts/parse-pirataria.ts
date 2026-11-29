@@ -4,7 +4,7 @@
  * legendas, Telegram e apps ficam de fora. Dominios ja presentes no registro
  * sao ignorados para nao duplicar providers.
  *
- * Uso: node scripts/parse-pirataria.js [/caminho/para/filmes-tv.html]
+ * Uso: bun scripts/parse-pirataria.ts [/caminho/para/filmes-tv.html]
  */
 'use strict';
 
