@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.8.0",
+    "bump": "minor",
+    "reason": "ArrowTV, Movy and Vumeto production-ready",
+    "at": "2026-11-29T01:27:13.739Z"
+  },
+  {
     "version": "1.7.0",
     "bump": "minor",
     "reason": "Atlantic ready; ShuttleTV and SweetFox studied and honestly downgraded",

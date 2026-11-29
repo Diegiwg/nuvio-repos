@@ -197,5 +197,62 @@
     "allow_pre_fetch": false,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "cineruv": {
+    "id": "cineruv",
+    "name": "Cineruv",
+    "base": "https://cineruv.website",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "framextv": {
+    "id": "framextv",
+    "name": "frameXTV",
+    "base": "https://framextv.cc",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en",
+      "hi"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "chillflix": {
+    "id": "chillflix",
+    "name": "Chillflix",
+    "base": "https://www.chillflix.lol",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }

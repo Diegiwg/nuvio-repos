@@ -1,18 +1,31 @@
 {
   "id": "chillflix",
   "site": "https://www.chillflix.lol/",
-  "status": "verified",
+  "status": "unverified",
   "checkedAt": "2026-11-29T01:34:46.000Z",
-  "domainsTestados": ["chillflix.lol", "www.chillflix.lol", "toflix.co", "vuflix.co"],
+  "domainsTestados": [
+    "chillflix.lol",
+    "www.chillflix.lol",
+    "toflix.co",
+    "vuflix.co"
+  ],
   "endpoints": [
     "GET /search?q=<title> -> HTML cards with data-id/data-type movie|tv, poster, title, rating and year (HTTP 200, real /tv/1396 result for 'breaking bad')",
     "GET /movie/<tmdbId> and /tv/<tmdbId>?s=<season>&e=<episode> -> detail pages (HTTP 200)",
     "GET /embed/movie/<tmdbId> and /embed/tv/<tmdbId>/<season>/<episode> -> player shell (HTTP 200; used only as the Referer of the sources call, never returned as a stream)",
     "GET /api/cinepro/sources?type=<movie|tv>&tmdbId=<id>&season=<s>&episode=<e> -> JSON {sources, subtitles, diagnostics, playbackToken, expiresAt} (read from the player-static bundles; HTTP 502 from the test IP)"
   ],
-  "notes": "TypeScript migration with studied metadata. Status 'verified' reflects the observed search and player responses (AGENTS.md), not an observed title stream. GET /search?q=breaking bad answered HTTP 200 with real cards carrying data-id/data-type='tv' (id 1396) and 'movie' rows plus rating, year and poster, so supportedTypes ['movie','tv'] is observed, not copied. The live pages ship <html lang='en'>, English search labels and TMDB en-US metadata; the player's subtitle selector en/es/fr/de/it/pt is a per-track preference, not the catalogue language, hence contentLanguage ['en']. The player-static bundle exposes CinePro source types 'hls' and 'file'/mp4, so formats is ['m3u8','mp4']; the embed HTML is a player shell and is never exposed as a stream. GET /api/cinepro/sources on www.chillflix.lol returned HTTP 502 for both movie 550 and tv 1396 S01E01 from this IP, repeated with fresh=1 and without www. The .pw origin hardcoded in the player bundle answered that same route with HTTP 200, but returned the identical fixed advertisement clip (cineproResponseId 'a0000000-advertise-...', playbackToken scope 'advertise', /stream/v1/cf/source.mp4 and playlist.m3u8) for arbitrary tmdbIds including a nonexistent one; those URLs are real media but not the requested title and are filtered out. No title-bound #EXTM3U or mp4 was observed: real getStreams('Breaking Bad','tv',1,1) and getStreams('Fight Club','movie') both returned [] (TODO: return streams when /api/cinepro/sources again yields title-bound URLs; the embed is not a fallback stream). Relay URLs carry playbackToken/pt with a 10800s (3h) player TTL, so allow_pre_fetch is false and no ticket is probed; the ✅ latency in the rich name is the measured sources-lookup time, not a pre-flight probe. enrichMetadata maps the real fields (provider name/id, quality, audioTracks, subtitles, codec, bitrate, size, expiresAt TTL, diagnostics); formatName renders quality, 🧩 server, 🔊 audio, 💬 subtitles, 📶 bitrate, ⏳ TTL and ✅ latency. node --check passed and the built module exports getStreams, config and enrichMetadata.",
-  "version": "1.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"],
-  "contentLanguage": ["en"]
+  "notes": "TypeScript migration with studied metadata. Downgraded to unverified: no title-bound stream was ever observed. Search and player responses are documented for future work. GET /search?q=breaking bad answered HTTP 200 with real cards carrying data-id/data-type='tv' (id 1396) and 'movie' rows plus rating, year and poster, so supportedTypes ['movie','tv'] is observed, not copied. The live pages ship <html lang='en'>, English search labels and TMDB en-US metadata; the player's subtitle selector en/es/fr/de/it/pt is a per-track preference, not the catalogue language, hence contentLanguage ['en']. The player-static bundle exposes CinePro source types 'hls' and 'file'/mp4, so formats is ['m3u8','mp4']; the embed HTML is a player shell and is never exposed as a stream. GET /api/cinepro/sources on www.chillflix.lol returned HTTP 502 for both movie 550 and tv 1396 S01E01 from this IP, repeated with fresh=1 and without www. The .pw origin hardcoded in the player bundle answered that same route with HTTP 200, but returned the identical fixed advertisement clip (cineproResponseId 'a0000000-advertise-...', playbackToken scope 'advertise', /stream/v1/cf/source.mp4 and playlist.m3u8) for arbitrary tmdbIds including a nonexistent one; those URLs are real media but not the requested title and are filtered out. No title-bound #EXTM3U or mp4 was observed: real getStreams('Breaking Bad','tv',1,1) and getStreams('Fight Club','movie') both returned [] (TODO: return streams when /api/cinepro/sources again yields title-bound URLs; the embed is not a fallback stream). Relay URLs carry playbackToken/pt with a 10800s (3h) player TTL, so allow_pre_fetch is false and no ticket is probed; the ✅ latency in the rich name is the measured sources-lookup time, not a pre-flight probe. enrichMetadata maps the real fields (provider name/id, quality, audioTracks, subtitles, codec, bitrate, size, expiresAt TTL, diagnostics); formatName renders quality, 🧩 server, 🔊 audio, 💬 subtitles, 📶 bitrate, ⏳ TTL and ✅ latency. node --check passed and the built module exports getStreams, config and enrichMetadata.",
+  "version": "1.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "m3u8",
+    "mp4"
+  ],
+  "contentLanguage": [
+    "en"
+  ]
 }
