@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
-  "name": "34 of 34 - Diegiwg Provider's",
-  "version": "1.20.1",
+  "name": "30 of 30 - Diegiwg Provider's",
+  "version": "1.19.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -166,27 +166,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
-    },
-    {
-      "id": "br-brflix",
-      "name": "BRFLIX",
-      "description": "[verified] brflix.lat. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/br-brflix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
     },
     {
       "id": "ms-candlestream",
@@ -393,26 +372,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=kairou.space&sz=128"
     },
     {
-      "id": "ds-le-movie",
-      "name": "LE MOVIE",
-      "description": "[verified] lemovie.site. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-le-movie.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=lemovie.site&sz=128"
-    },
-    {
       "id": "ds-lookmovie",
       "name": "LookMovie",
       "description": "[verified] lookmovie2.to. verified and online",
@@ -431,26 +390,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
-    },
-    {
-      "id": "anime-miruro",
-      "name": "Miruro",
-      "description": "[verified] miruro.cx. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "anime"
-      ],
-      "filename": "build/providers/anime-miruro.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "ja",
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=miruro.cx&sz=128"
     },
     {
       "id": "moonflix",
@@ -631,26 +570,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=thugtv.st&sz=128"
-    },
-    {
-      "id": "tonitrus",
-      "name": "Tonitrus",
-      "description": "[verified] tonitrus.online. verified and online",
-      "version": "1.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/tonitrus.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=tonitrus.online&sz=128"
     },
     {
       "id": "vaultplayer",
@@ -857,27 +776,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
     },
     {
-      "id": "br-brflix",
-      "name": "BRFLIX",
-      "description": "[verified] brflix.lat. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/br-brflix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
-    },
-    {
       "id": "ms-candlestream",
       "name": "CandleStream",
       "description": "[verified] candlestream.xyz. verified and online",
@@ -1082,26 +980,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=kairou.space&sz=128"
     },
     {
-      "id": "ds-le-movie",
-      "name": "LE MOVIE",
-      "description": "[verified] lemovie.site. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-le-movie.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=lemovie.site&sz=128"
-    },
-    {
       "id": "ds-lookmovie",
       "name": "LookMovie",
       "description": "[verified] lookmovie2.to. verified and online",
@@ -1120,26 +998,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
-    },
-    {
-      "id": "anime-miruro",
-      "name": "Miruro",
-      "description": "[verified] miruro.cx. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "anime"
-      ],
-      "filename": "build/providers/anime-miruro.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "ja",
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=miruro.cx&sz=128"
     },
     {
       "id": "moonflix",
@@ -1320,26 +1178,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=thugtv.st&sz=128"
-    },
-    {
-      "id": "tonitrus",
-      "name": "Tonitrus",
-      "description": "[verified] tonitrus.online. verified and online",
-      "version": "1.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/tonitrus.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=tonitrus.online&sz=128"
     },
     {
       "id": "vaultplayer",
