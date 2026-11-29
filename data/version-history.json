@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.7.0",
+    "bump": "minor",
+    "reason": "Atlantic ready; ShuttleTV and SweetFox studied and honestly downgraded",
+    "at": "2026-11-29T01:16:13.031Z"
+  },
+  {
     "version": "1.6.0",
     "bump": "minor",
     "reason": "Catflix ready, Anime section and studied metadata fields",

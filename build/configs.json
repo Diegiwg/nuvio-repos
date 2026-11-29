@@ -142,5 +142,60 @@
     "allow_pre_fetch": false,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "movy": {
+    "id": "movy",
+    "name": "Movy",
+    "base": "https://www.movy.sx",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "arrowtv": {
+    "id": "arrowtv",
+    "name": "ArrowTV",
+    "base": "https://arrowtv.net",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en",
+      "hi"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": true,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "vumeto": {
+    "id": "vumeto",
+    "name": "Vumeto",
+    "base": "https://vumeto.live",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }
