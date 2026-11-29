@@ -1,0 +1,34 @@
+{
+  "id": "ms-comvie",
+  "site": "Comvie",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T13:40:00.000Z",
+  "domainsTestados": [
+    "comvie.lol",
+    "111movies.net",
+    "videasy.xyz",
+    "vidfast.vc",
+    "mapple.fun",
+    "cinemaos.tech"
+  ],
+  "endpoints": [
+    "https://comvie.lol/api/tmdb?path=<encoded-TMDB-path-with-query>",
+    "https://comvie.lol/watch/<movie|tv>/<tmdbId>",
+    "https://cinesrc.st/embed/movie/<tmdbId>",
+    "https://videasy.xyz/embed/movie/<tmdbId>",
+    "https://vidfast.vc/movie/<tmdbId>",
+    "https://111movies.net/movie/<tmdbId>"
+  ],
+  "notes": "The site bundle /assets/index-CIsdqJZ_-2.js uses an own TMDB proxy: /api/tmdb?path= with the full encoded path (including query). Live GET of path=%2Fsearch%2Fmulti%3Fquery%3Davatar%26page%3D1 returned real TMDB results (Avatar id 19995). Playback is provided purely by third-party embeds hardcoded in the same bundle; the checked ones either returned only JavaScript-driven player HTML with no direct HLS URL (videasy.xyz, vidfast.vc, 111movies.net, cinemaos.tech, mapple.fun) or an unreachable API host (api.111movies.net does not resolve). No site-owned playback endpoint or direct media URL was observed, so getPlayableStreams returns [] with a TODO and no embed/iframe is returned as a stream. English-language movies and TV series; status downgraded to unverified.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
+}
