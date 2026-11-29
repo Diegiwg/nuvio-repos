@@ -1,0 +1,27 @@
+{
+  "id": "ms-flixvo",
+  "site": "Flixvo",
+  "status": "blocked",
+  "checkedAt": "2026-11-29T14:08:00.000Z",
+  "domainsTestados": [
+    "flixvo.pro",
+    "flixvo.fun"
+  ],
+  "endpoints": [
+    "https://flixvo.pro/",
+    "https://flixvo.fun/",
+    "https://flixvo.fun/assets/index-BEPvcH8A.js"
+  ],
+  "notes": "The primary registered domain flixvo.pro replies HTTP 403 with a Cloudflare 'Just a moment...' interstitial (JavaScript challenge). The secondary domain flixvo.fun replies HTTP 200 but serves only a static React shell; its single bundle index-BEPvcH8A.js contains no TMDB, search, player, iframe or media code (no API URLs beyond flixvo.pro itself). No real search or playback endpoint could be observed on either domain, so the provider is a safe stub returning no media and no embed/iframe. Stored types/language reflect the registry entry, not an observed player. Status: blocked while the primary domain remains behind Cloudflare.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
+}
