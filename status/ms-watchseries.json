@@ -1,0 +1,34 @@
+{
+  "id": "ms-watchseries",
+  "site": "WatchSeries",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T14:02:00.000Z",
+  "domainsTestados": [
+    "watchseries.bar",
+    "watchseries.show",
+    "cinesrc.st",
+    "vidnest.fun",
+    "vidstuck.cc",
+    "vidrock.to"
+  ],
+  "endpoints": [
+    "https://watchseries.bar/assets/js/modules/config.js",
+    "https://api.themoviedb.org/3/search/multi?api_key=<public-config-key>&query=<title>",
+    "https://watchseries.bar/search?q=<title>",
+    "https://cinesrc.st/embed/movie/<tmdbId>",
+    "https://vidnest.fun/movie/<tmdbId>",
+    "https://vixsrc.to/movie/<tmdbId>"
+  ],
+  "notes": "watchseries.bar responds HTTP 200; the second registered domain watchseries.show timed out. The site is client-rendered and its obfuscated config.js was decoded locally: SITE.tmdb contains the public TMDB key 3e20e76d... and the real /3 API base, while SITE.player contains only embed templates (VidFast, VidNest, CineSrc, VixSrc, VidStuck, VidRock, VidBolt, VidRift). Checked embeds returned player HTML/JS with no direct .m3u8/mp4 URL (vixsrc.to serves a tokenized iframe). No site-owned playback endpoint or direct media was observed, so getPlayableStreams returns [] with a TODO and no embed/iframe is returned as a stream. English-language movies, TV series and anime. Status downgraded to unverified.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
+}
