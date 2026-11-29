@@ -1,0 +1,29 @@
+{
+  "id": "br-brflix",
+  "site": "BRFLIX",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:56:00.000Z",
+  "domainsTestados": [
+    "brflix.lat"
+  ],
+  "endpoints": [
+    "GET https://brflix.lat/tmdb-cached/search/multi?query=<text>&include_adult=false",
+    "GET https://brflix.lat/tmdb-cached/search/movie?query=<text>&include_adult=false",
+    "GET https://brflix.lat/tmdb-cached/movie/{tmdbId}",
+    "GET https://brflix.lat/tmdb-cached/tv/{tmdbId}",
+    "GET https://brflix.lat/zeus-resolve?mediaType=movie&tmdbId=<tmdbId>",
+    "GET https://brflix.lat/best-stream-resolve?mediaType=movie&tmdbId=<tmdbId>&hq=0&dubbed=0&_t=<epoch_ms>",
+    "GET https://brflix.lat/dynamic-proxy/{host}/{path}"
+  ],
+  "notes": "Status unverified (safe stub): the site was fully readable and the search/detail JSON was confirmed with real TMDB data (overview, release_date, media_type, _brflix_status, _brflix_dub, _brflix_leg, _brflix_quality), but the playable stream is blocked on safe decryption. The resolver answers with an AES-GCM encrypted payload (public key STREAM_ENC_KEY_HEX shipped in /app.js; obfuscation rather than a secret). Implementing decryption requires crypto.subtle (AES-GCM) or a Hermes-safe pure-JS AES-GCM build; inventing a custom crypto scheme is not allowed. The provider therefore returns [] with a TODO. Before the block: direct HLS (movie) and direct mp4 (tv) URLs were observed with a real #EXTM3U manifest and video/mp4 headers, and resolver candidates expose provider/quality/dubbed/server metadata. Final URLs are signed (wsSecret/wsTime) and short-lived, so allow_pre_fetch is false. Rich metadata (year, synopsis, poster, genres, rating, duration, audio/subtitles, server/fansub, quality variants) is available through the /tmdb-cached endpoints but not yet attached to a playable stream.",
+  "version": "0.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "m3u8",
+    "mp4"
+  ],
+  "allow_pre_fetch": false
+}
