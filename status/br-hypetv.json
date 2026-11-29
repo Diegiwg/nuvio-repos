@@ -1,0 +1,19 @@
+{
+  "id": "br-hypetv",
+  "site": "HypeTV",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:59:15.000Z",
+  "domainsTestados": ["hypetvbr.com"],
+  "endpoints": [
+    "GET https://hypetvbr.com/api/discover",
+    "GET https://hypetvbr.com/api/lists",
+    "GET https://hypetvbr.com/api/pessoa",
+    "GET https://hypetvbr.com/api/apoiadores",
+    "GET https://hypetvbr.com/api/x/{listId}"
+  ],
+  "notes": "The site responds normally but is an Xtream Codes frontend: the catalog comes from a user server list loaded through /api/lists and consumed via the server player_api.php endpoints. /api/lists answered with an empty list and /api/x/<listId> answered 404, so no anonymous catalog or stream route could be confirmed and no HLS/mp4 URL was observed. The provider ships a safe stub returning an empty stream list.",
+  "version": "0.1.0",
+  "supportedTypes": [],
+  "formats": [],
+  "allow_pre_fetch": false
+}
