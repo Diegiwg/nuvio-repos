@@ -1,17 +1,26 @@
 {
   "id": "bingebang",
   "site": "BingeBang",
-  "status": "verified",
+  "status": "unverified",
   "checkedAt": "2026-11-28T23:22:00.000Z",
-  "domainsTestados": ["bingebang.sx (200)", "bingebang.club (mentioned on the site, not tested as an API)"],
+  "domainsTestados": [
+    "bingebang.sx (200)",
+    "bingebang.club (mentioned on the site, not tested as an API)"
+  ],
   "endpoints": [
     "GET https://bingebang.sx/api/search/multi?query=Inception",
     "GET https://bingebang.sx/api/search/{type}?query={q}",
     "GET https://bingebang.sx/help?st={timestamp} (token renewal)",
     "GET https://bingebang.sx/api/player/subtitle?id={id}"
   ],
-  "notes": "Search confirmed: GET /api/search/multi?query=Inception responded with 200 and real results when the X-BB-Search header read from meta[name=bb-st] on the homepage was sent (without it: 403 forbidden). The /movie/play/... player loads player.bundle.min.js with an obfuscated sourcesUrl and window.BBSecureFetch; no public stream endpoint was observed, so getPlayableStreams returns [] with a TODO.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
+  "notes": "TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. Live re-check on 2026-11-29: GET / from bingebang.sx exposes meta[name=bb-st] (112-char token), and GET /api/search/multi?query=Inception with X-BB-Search answered 200 with real rows (site id 12, media_type 'movie', title/original_title 'Inception', original_language-equivalent English overview, release_date 2010-07-15, runtime 148, vote_average 8.4, poster_path, play_url '/movie/play/inception-2010-uyknsn'); without the header the same route answers 403. supportedTypes ['movie','tv'] comes from the observed media_type values plus the typed /api/search/{type} route and /movie/play routes; contentLanguage ['en'] from the English query/rows and English UI. /api/player/subtitle?id= returns captions only, /help?st= only renews the search token, and /movie/play/<slug> loads player.bundle.min.js with an obfuscated sourcesUrl and window.BBSecureFetch; no public m3u8/mp4 URL was observed. formats is [] and allow_pre_fetch is false (no direct URL or ticket is probed). getPlayableStreams() returns [] with a TODO and never returns the player page as a stream. Real getStreams('Inception','movie') resolves to [] with a documented reason.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
   "formats": []
 }
