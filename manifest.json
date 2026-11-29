@@ -155,7 +155,7 @@
     {
       "id": "vivarium",
       "name": "Vivarium",
-      "description": "[unverified] vivarium.st. unverified: Site no ar e sem Cloudflare, porem e uma SPA com bundle ofuscado/pacoteado. Nao foi possivel observar endpoint de busca ou player. Provider e stub seguro que retorna []. TODO: desofuscar o bundle ou inspecion",
+      "description": "[unverified] vivarium.st. unverified: The site is online and has no Cloudflare, but it is an SPA with an obfuscated/packed bundle. No search or player endpoint could be observed. The provider is a safe stub that returns []. TODO: deobfuscate the ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -218,7 +218,7 @@
     {
       "id": "reelix",
       "name": "Reelix",
-      "description": "[unverified] reelix.ac. unverified: O bundle reelix.min.js expoe GET /api/search?q= (HTTP 200, JSON real com titles[id,slug,title,type,year]) e rotas /api/home/*, /api/title/tv/<id>/seasons/<n>, /api/session. O player usa iframe https://vidcore",
+      "description": "[unverified] reelix.ac. unverified: The reelix.min.js bundle exposes GET /api/search?q= (HTTP 200, real JSON with titles[id,slug,title,type,year]) and the /api/home/*, /api/title/tv/<id>/seasons/<n>, and /api/session routes. The player uses an ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -246,7 +246,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/rive.js",
+      "filename": "build/providers/rive.js",
       "enabled": true,
       "formats": [
         "m3u8",
@@ -407,7 +407,7 @@
     {
       "id": "lightflix",
       "name": "Lightflix",
-      "description": "[blocked] lightflix.app. blocked: SPA Vite protegida por verificacao Turnstile; busca e fontes nao confirmadas sem navegador. Provider stub que retorna [].",
+      "description": "[blocked] lightflix.app. blocked: Vite SPA protected by Turnstile verification; search and sources unconfirmed without a browser. Stub provider that returns [].",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -449,7 +449,7 @@
     {
       "id": "sleepy",
       "name": "Sleepy",
-      "description": "[stub] sleepy.lat. stub: Site responde 200, mas nenhuma API publica de busca ou de fontes foi identificada. Provider stub que retorna [].",
+      "description": "[stub] sleepy.lat. stub: The site responds with 200, but no public search or sources API was identified. Stub provider that returns [].",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -470,7 +470,7 @@
     {
       "id": "reeflix",
       "name": "Reeflix",
-      "description": "[blocked] reeflix.st. blocked: Rotas de stream mapeadas, mas exigem token obtido via captcha; nenhuma URL HLS observada. Provider stub que retorna [].",
+      "description": "[blocked] reeflix.st. blocked: Stream routes mapped, but they require a token obtained via captcha; no HLS URL observed. Stub provider that returns [].",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -491,7 +491,7 @@
     {
       "id": "movie-night",
       "name": "Movie Night",
-      "description": "[blocked] movienig.ht. blocked: Bundle /assets/index-BCpZx5nK.js revela /api/discover/search, /api/discover/meta/<type>/<id> e /api/stream/ppv/playlist.m3u8, mas todos exigem o gate de verificacao (POST /api/streams/gate/start + Turnstile /api",
+      "description": "[blocked] movienig.ht. blocked: The /assets/index-BCpZx5nK.js bundle reveals /api/discover/search, /api/discover/meta/<type>/<id>, and /api/stream/ppv/playlist.m3u8, but all require the verification gate (POST /api/streams/gate/start + Turnsti",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -512,7 +512,7 @@
     {
       "id": "moviebite",
       "name": "MovieBite",
-      "description": "[unverified] moviebite.org. unverified: Busca via TMDB com chave publica do bundle confirmada. /api/watch e real e responde JSON (success:true) mas, no momento do teste, streams vazios com clientUnlock.reason='all vidy cities down'. O fallback usa ",
+      "description": "[unverified] moviebite.org. unverified: Search via TMDB with the public key from the bundle confirmed. /api/watch is real and responds with JSON (success:true) but, at test time, with empty streams and clientUnlock.reason='all vidy cities down'. Th",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -554,7 +554,7 @@
     {
       "id": "svstream",
       "name": "SvStream",
-      "description": "[stub] svstream.cc. stub: Os tres dominios respondem, mas sao SPAS com api.js ofuscado (array de strings + RC4); nenhuma rota /api testada devolveu JSON e nao foi possivel identificar host de API. Sem endpoint real confirmado, o provider e ",
+      "description": "[stub] svstream.cc. stub: All three domains respond, but they are SPAs with an obfuscated api.js (string array + RC4); no tested /api route returned JSON and no API host could be identified. With no confirmed real endpoint, the provider is ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -617,7 +617,7 @@
     {
       "id": "taroflix",
       "name": "TaroFlix",
-      "description": "[blocked] taroflix.net. blocked: Site vivo, busca via TMDB API com chave publica embutida no chunk 0mmvdn6-7h3zu.js. Player terceirizado starkio.cyou lista servidores (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), ma",
+      "description": "[blocked] taroflix.net. blocked: Live site, search via TMDB API with a public key embedded in chunk 0mmvdn6-7h3zu.js. The third-party player starkio.cyou lists servers (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), b",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -659,7 +659,7 @@
     {
       "id": "nexa",
       "name": "Nexa",
-      "description": "[unverified] nexa.mov. unverified: Site e backend vivo, mas nenhum endpoint de busca por titulo ou de stream publico foi confirmado. As fontes de reproducao passam por sources.mjs (WebAssembly) e por /v1/session + /v1/playlist com envelope cif",
+      "description": "[unverified] nexa.mov. unverified: The site and backend are live, but no public title-search or stream endpoint was confirmed. Playback sources go through sources.mjs (WebAssembly) and /v1/session + /v1/playlist with an encrypted envelope; the",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -722,7 +722,7 @@
     {
       "id": "watched",
       "name": "watched",
-      "description": "[unverified] watched.cx. unverified: Site acessivel e paginas de titulo respondem, mas nenhum endpoint de busca/player com dados foi confirmado: busca via server action e stream exige clearance. Provider stub que retorna [], sem inventar endpoin",
+      "description": "[unverified] watched.cx. unverified: The site is accessible and title pages respond, but no search/player endpoint with data was confirmed: search is via a server action and streams require clearance. Stub provider that returns [], without inven",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -827,7 +827,7 @@
     {
       "id": "stellar",
       "name": "Stellar",
-      "description": "[blocked] stellar.rip. blocked: Homepage e pagina /watch/movie/603 respondem 200, mas todas as APIs respondem 403 {\"code\":\"TURNSTILE_REQUIRED\"}. O bootstrap da pagina exige Cloudflare Turnstile, Worker /pow-worker.js e desafio PoW para gerar o",
+      "description": "[blocked] stellar.rip. blocked: The homepage and the /watch/movie/603 page respond with 200, but all APIs respond with 403 {\"code\":\"TURNSTILE_REQUIRED\"}. The page bootstrap requires Cloudflare Turnstile, the Worker /pow-worker.js, and a PoW ch",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -953,7 +953,7 @@
     {
       "id": "pflix",
       "name": "PFlix",
-      "description": "[blocked] pflix.net. blocked: https://pflix.net/ responde 403 com pagina 'Just a moment...' do Cloudflare (managed challenge), tambem registrado em data/reachability.json. Nenhum HTML/JS do aplicativo foi obtido, logo nenhum endpoint pode se",
+      "description": "[blocked] pflix.net. blocked: https://pflix.net/ responds with 403 with a Cloudflare 'Just a moment...' page (managed challenge), also recorded in data/reachability.json. No application HTML/JS was obtained, so no endpoint could be confirmed",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1100,7 +1100,7 @@
     {
       "id": "mapple",
       "name": "Mapple",
-      "description": "[unverified] mapple.fun. unverified: Site acessivel (Next.js, paginas /watch/movie/{id} server-rendered). A API de streams e protegida por tokens e criptografia no cliente; nenhum HLS direto observado. Provider e stub seguro que retorna [].",
+      "description": "[unverified] mapple.fun. unverified: Accessible site (Next.js, /watch/movie/{id} pages are server-rendered). The streams API is protected by client-side tokens and encryption; no direct HLS was observed. The provider is a safe stub that returns ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1142,7 +1142,7 @@
     {
       "id": "smashystream",
       "name": "Smashystream",
-      "description": "[unverified] smashystream.xyz. unverified: Busca TMDB usada pelo site respondeu com dados. Porem o player e uma SPA AnyEmbed cujo bundle redireciona para anyembed.xyz com HTTP 451, e o subdominio de anime nao resolve. Nenhum endpoint de reproducao com",
+      "description": "[unverified] smashystream.xyz. unverified: The TMDB search used by the site responded with data. However, the player is an AnyEmbed SPA whose bundle redirects to anyembed.xyz with HTTP 451, and the anime subdomain does not resolve. No playback endpoin",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1184,7 +1184,7 @@
     {
       "id": "zoryva-x",
       "name": "Zoryva X",
-      "description": "[unverified] zoryva.me. unverified: Site Next.js com catalogo AI publico. /api/search respondeu 200 com items reais (Breaking Bad tmdb-1396); /api/detail respondeu com metadados completos e seasons, mas o campo providers contem apenas servicos ",
+      "description": "[unverified] zoryva.me. unverified: Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1226,7 +1226,7 @@
     {
       "id": "kofi",
       "name": "Kofi",
-      "description": "[unverified] kofi.mov. unverified: SPA React Router. O bundle tmdb-CvG5zJnh.js revelou a busca real usada pelo site: GET https://api.themoviedb.org/3/search/multi?query=<titulo>&api_key=<chave do bundle>&include_adult=false, que respondeu 200 ",
+      "description": "[unverified] kofi.mov. unverified: React Router SPA. The tmdb-CvG5zJnh.js bundle revealed the real search used by the site: GET https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key from bundle>&include_adult=false, which respon",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1900,7 +1900,7 @@
     {
       "id": "vivarium",
       "name": "Vivarium",
-      "description": "[unverified] vivarium.st. unverified: Site no ar e sem Cloudflare, porem e uma SPA com bundle ofuscado/pacoteado. Nao foi possivel observar endpoint de busca ou player. Provider e stub seguro que retorna []. TODO: desofuscar o bundle ou inspecion",
+      "description": "[unverified] vivarium.st. unverified: The site is online and has no Cloudflare, but it is an SPA with an obfuscated/packed bundle. No search or player endpoint could be observed. The provider is a safe stub that returns []. TODO: deobfuscate the ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1963,7 +1963,7 @@
     {
       "id": "reelix",
       "name": "Reelix",
-      "description": "[unverified] reelix.ac. unverified: O bundle reelix.min.js expoe GET /api/search?q= (HTTP 200, JSON real com titles[id,slug,title,type,year]) e rotas /api/home/*, /api/title/tv/<id>/seasons/<n>, /api/session. O player usa iframe https://vidcore",
+      "description": "[unverified] reelix.ac. unverified: The reelix.min.js bundle exposes GET /api/search?q= (HTTP 200, real JSON with titles[id,slug,title,type,year]) and the /api/home/*, /api/title/tv/<id>/seasons/<n>, and /api/session routes. The player uses an ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -1991,7 +1991,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/rive.js",
+      "filename": "build/providers/rive.js",
       "enabled": true,
       "formats": [
         "m3u8",
@@ -2152,7 +2152,7 @@
     {
       "id": "lightflix",
       "name": "Lightflix",
-      "description": "[blocked] lightflix.app. blocked: SPA Vite protegida por verificacao Turnstile; busca e fontes nao confirmadas sem navegador. Provider stub que retorna [].",
+      "description": "[blocked] lightflix.app. blocked: Vite SPA protected by Turnstile verification; search and sources unconfirmed without a browser. Stub provider that returns [].",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2194,7 +2194,7 @@
     {
       "id": "sleepy",
       "name": "Sleepy",
-      "description": "[stub] sleepy.lat. stub: Site responde 200, mas nenhuma API publica de busca ou de fontes foi identificada. Provider stub que retorna [].",
+      "description": "[stub] sleepy.lat. stub: The site responds with 200, but no public search or sources API was identified. Stub provider that returns [].",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2215,7 +2215,7 @@
     {
       "id": "reeflix",
       "name": "Reeflix",
-      "description": "[blocked] reeflix.st. blocked: Rotas de stream mapeadas, mas exigem token obtido via captcha; nenhuma URL HLS observada. Provider stub que retorna [].",
+      "description": "[blocked] reeflix.st. blocked: Stream routes mapped, but they require a token obtained via captcha; no HLS URL observed. Stub provider that returns [].",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2236,7 +2236,7 @@
     {
       "id": "movie-night",
       "name": "Movie Night",
-      "description": "[blocked] movienig.ht. blocked: Bundle /assets/index-BCpZx5nK.js revela /api/discover/search, /api/discover/meta/<type>/<id> e /api/stream/ppv/playlist.m3u8, mas todos exigem o gate de verificacao (POST /api/streams/gate/start + Turnstile /api",
+      "description": "[blocked] movienig.ht. blocked: The /assets/index-BCpZx5nK.js bundle reveals /api/discover/search, /api/discover/meta/<type>/<id>, and /api/stream/ppv/playlist.m3u8, but all require the verification gate (POST /api/streams/gate/start + Turnsti",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2257,7 +2257,7 @@
     {
       "id": "moviebite",
       "name": "MovieBite",
-      "description": "[unverified] moviebite.org. unverified: Busca via TMDB com chave publica do bundle confirmada. /api/watch e real e responde JSON (success:true) mas, no momento do teste, streams vazios com clientUnlock.reason='all vidy cities down'. O fallback usa ",
+      "description": "[unverified] moviebite.org. unverified: Search via TMDB with the public key from the bundle confirmed. /api/watch is real and responds with JSON (success:true) but, at test time, with empty streams and clientUnlock.reason='all vidy cities down'. Th",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2299,7 +2299,7 @@
     {
       "id": "svstream",
       "name": "SvStream",
-      "description": "[stub] svstream.cc. stub: Os tres dominios respondem, mas sao SPAS com api.js ofuscado (array de strings + RC4); nenhuma rota /api testada devolveu JSON e nao foi possivel identificar host de API. Sem endpoint real confirmado, o provider e ",
+      "description": "[stub] svstream.cc. stub: All three domains respond, but they are SPAs with an obfuscated api.js (string array + RC4); no tested /api route returned JSON and no API host could be identified. With no confirmed real endpoint, the provider is ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2362,7 +2362,7 @@
     {
       "id": "taroflix",
       "name": "TaroFlix",
-      "description": "[blocked] taroflix.net. blocked: Site vivo, busca via TMDB API com chave publica embutida no chunk 0mmvdn6-7h3zu.js. Player terceirizado starkio.cyou lista servidores (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), ma",
+      "description": "[blocked] taroflix.net. blocked: Live site, search via TMDB API with a public key embedded in chunk 0mmvdn6-7h3zu.js. The third-party player starkio.cyou lists servers (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), b",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2404,7 +2404,7 @@
     {
       "id": "nexa",
       "name": "Nexa",
-      "description": "[unverified] nexa.mov. unverified: Site e backend vivo, mas nenhum endpoint de busca por titulo ou de stream publico foi confirmado. As fontes de reproducao passam por sources.mjs (WebAssembly) e por /v1/session + /v1/playlist com envelope cif",
+      "description": "[unverified] nexa.mov. unverified: The site and backend are live, but no public title-search or stream endpoint was confirmed. Playback sources go through sources.mjs (WebAssembly) and /v1/session + /v1/playlist with an encrypted envelope; the",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2467,7 +2467,7 @@
     {
       "id": "watched",
       "name": "watched",
-      "description": "[unverified] watched.cx. unverified: Site acessivel e paginas de titulo respondem, mas nenhum endpoint de busca/player com dados foi confirmado: busca via server action e stream exige clearance. Provider stub que retorna [], sem inventar endpoin",
+      "description": "[unverified] watched.cx. unverified: The site is accessible and title pages respond, but no search/player endpoint with data was confirmed: search is via a server action and streams require clearance. Stub provider that returns [], without inven",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2572,7 +2572,7 @@
     {
       "id": "stellar",
       "name": "Stellar",
-      "description": "[blocked] stellar.rip. blocked: Homepage e pagina /watch/movie/603 respondem 200, mas todas as APIs respondem 403 {\"code\":\"TURNSTILE_REQUIRED\"}. O bootstrap da pagina exige Cloudflare Turnstile, Worker /pow-worker.js e desafio PoW para gerar o",
+      "description": "[blocked] stellar.rip. blocked: The homepage and the /watch/movie/603 page respond with 200, but all APIs respond with 403 {\"code\":\"TURNSTILE_REQUIRED\"}. The page bootstrap requires Cloudflare Turnstile, the Worker /pow-worker.js, and a PoW ch",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2698,7 +2698,7 @@
     {
       "id": "pflix",
       "name": "PFlix",
-      "description": "[blocked] pflix.net. blocked: https://pflix.net/ responde 403 com pagina 'Just a moment...' do Cloudflare (managed challenge), tambem registrado em data/reachability.json. Nenhum HTML/JS do aplicativo foi obtido, logo nenhum endpoint pode se",
+      "description": "[blocked] pflix.net. blocked: https://pflix.net/ responds with 403 with a Cloudflare 'Just a moment...' page (managed challenge), also recorded in data/reachability.json. No application HTML/JS was obtained, so no endpoint could be confirmed",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2845,7 +2845,7 @@
     {
       "id": "mapple",
       "name": "Mapple",
-      "description": "[unverified] mapple.fun. unverified: Site acessivel (Next.js, paginas /watch/movie/{id} server-rendered). A API de streams e protegida por tokens e criptografia no cliente; nenhum HLS direto observado. Provider e stub seguro que retorna [].",
+      "description": "[unverified] mapple.fun. unverified: Accessible site (Next.js, /watch/movie/{id} pages are server-rendered). The streams API is protected by client-side tokens and encryption; no direct HLS was observed. The provider is a safe stub that returns ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2887,7 +2887,7 @@
     {
       "id": "smashystream",
       "name": "Smashystream",
-      "description": "[unverified] smashystream.xyz. unverified: Busca TMDB usada pelo site respondeu com dados. Porem o player e uma SPA AnyEmbed cujo bundle redireciona para anyembed.xyz com HTTP 451, e o subdominio de anime nao resolve. Nenhum endpoint de reproducao com",
+      "description": "[unverified] smashystream.xyz. unverified: The TMDB search used by the site responded with data. However, the player is an AnyEmbed SPA whose bundle redirects to anyembed.xyz with HTTP 451, and the anime subdomain does not resolve. No playback endpoin",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2929,7 +2929,7 @@
     {
       "id": "zoryva-x",
       "name": "Zoryva X",
-      "description": "[unverified] zoryva.me. unverified: Site Next.js com catalogo AI publico. /api/search respondeu 200 com items reais (Breaking Bad tmdb-1396); /api/detail respondeu com metadados completos e seasons, mas o campo providers contem apenas servicos ",
+      "description": "[unverified] zoryva.me. unverified: Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only ",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
@@ -2971,7 +2971,7 @@
     {
       "id": "kofi",
       "name": "Kofi",
-      "description": "[unverified] kofi.mov. unverified: SPA React Router. O bundle tmdb-CvG5zJnh.js revelou a busca real usada pelo site: GET https://api.themoviedb.org/3/search/multi?query=<titulo>&api_key=<chave do bundle>&include_adult=false, que respondeu 200 ",
+      "description": "[unverified] kofi.mov. unverified: React Router SPA. The tmdb-CvG5zJnh.js bundle revealed the real search used by the site: GET https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key from bundle>&include_adult=false, which respon",
       "version": "0.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [

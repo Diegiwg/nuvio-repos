@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T23:31:14.139Z",
+  "generatedAt": "2026-11-28T23:59:25.615Z",
   "source": "https://fmhy.net/video#stream-aggregators",
   "total": 132,
   "counts": {
@@ -20,7 +20,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/7movies.js",
-      "checkedAt": "2026-11-28T23:30:55.016Z"
+      "checkedAt": "2026-11-28T23:59:06.897Z"
     },
     {
       "id": "catflix",
@@ -31,7 +31,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/catflix.js",
-      "checkedAt": "2026-11-28T23:30:55.244Z"
+      "checkedAt": "2026-11-28T23:59:07.110Z"
     },
     {
       "id": "popcornmovies",
@@ -42,7 +42,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/popcornmovies.js",
-      "checkedAt": "2026-11-28T23:30:55.469Z"
+      "checkedAt": "2026-11-28T23:59:07.289Z"
     },
     {
       "id": "atlantic",
@@ -53,7 +53,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/atlantic.js",
-      "checkedAt": "2026-11-28T23:30:55.646Z"
+      "checkedAt": "2026-11-28T23:59:07.472Z"
     },
     {
       "id": "shuttletv",
@@ -64,7 +64,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/shuttletv.js",
-      "checkedAt": "2026-11-28T23:30:55.853Z"
+      "checkedAt": "2026-11-28T23:59:07.664Z"
     },
     {
       "id": "sweetfox",
@@ -75,7 +75,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/sweetfox.js",
-      "checkedAt": "2026-11-28T23:30:56.026Z"
+      "checkedAt": "2026-11-28T23:59:07.846Z"
     },
     {
       "id": "flystream",
@@ -86,7 +86,7 @@
       "reason": "blocked: Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> and /api/playback-search, but both respond with HTTP 403 with an explicit warning that automated access/scraping is not permitted and must not be bypassed. Stub provider returning [], without attempting to bypass the protection.",
       "status": "blocked",
       "provider": "providers/flystream.js",
-      "checkedAt": "2026-11-28T23:30:56.200Z"
+      "checkedAt": "2026-11-28T23:59:08.025Z"
     },
     {
       "id": "cinelite",
@@ -97,7 +97,7 @@
       "reason": "blocked: The TMDB search used by the site itself responded with real data. The embed's sources API requires Cloudflare Turnstile and responds with 403 without a token; getPlayableStreams tries the observed servers (vault, cj, vm, neb) and returns [] when blocked. The player is an iframe, not direct HLS.",
       "status": "blocked",
       "provider": "providers/cinelite.js",
-      "checkedAt": "2026-11-28T23:30:56.394Z"
+      "checkedAt": "2026-11-28T23:59:08.225Z"
     },
     {
       "id": "vivarium",
@@ -105,10 +105,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "unverified: Site no ar e sem Cloudflare, porem e uma SPA com bundle ofuscado/pacoteado. Nao foi possivel observar endpoint de busca ou player. Provider e stub seguro que retorna []. TODO: desofuscar o bundle ou inspecionar a SPA no navegador.",
+      "reason": "unverified: The site is online and has no Cloudflare, but it is an SPA with an obfuscated/packed bundle. No search or player endpoint could be observed. The provider is a safe stub that returns []. TODO: deobfuscate the bundle or inspect the SPA in a browser.",
       "status": "unverified",
       "provider": "providers/vivarium.js",
-      "checkedAt": "2026-11-28T23:30:56.602Z"
+      "checkedAt": "2026-11-28T23:59:08.415Z"
     },
     {
       "id": "arrowtv",
@@ -119,7 +119,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/arrowtv.js",
-      "checkedAt": "2026-11-28T23:30:56.808Z"
+      "checkedAt": "2026-11-28T23:59:08.594Z"
     },
     {
       "id": "movy",
@@ -130,7 +130,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/movy.js",
-      "checkedAt": "2026-11-28T23:30:57.008Z"
+      "checkedAt": "2026-11-28T23:59:08.771Z"
     },
     {
       "id": "moanatv",
@@ -141,7 +141,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/moanatv.js",
-      "checkedAt": "2026-11-28T23:30:57.210Z"
+      "checkedAt": "2026-11-28T23:59:08.949Z"
     },
     {
       "id": "reelix",
@@ -149,10 +149,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "unverified: O bundle reelix.min.js expoe GET /api/search?q= (HTTP 200, JSON real com titles[id,slug,title,type,year]) e rotas /api/home/*, /api/title/tv/<id>/seasons/<n>, /api/session. O player usa iframe https://vidcore.io/movie/<id> (e /tv/<id>/<season>/<episode>), cujo bundle define NEXT_PUBLIC_API_PATH ofuscado (/gacvejtu/t/c2a1f825/...) e carrega sources por protocolo cifrado, sem endpoint de m3u8 observavel. Busca verificada; extracao de streams ainda nao implementada (provider retorna []). coreflix.tv e SPA separada, sem API observada.",
+      "reason": "unverified: The reelix.min.js bundle exposes GET /api/search?q= (HTTP 200, real JSON with titles[id,slug,title,type,year]) and the /api/home/*, /api/title/tv/<id>/seasons/<n>, and /api/session routes. The player uses an https://vidcore.io/movie/<id> iframe (and /tv/<id>/<season>/<episode>), whose bundle defines an obfuscated NEXT_PUBLIC_API_PATH (/gacvejtu/t/c2a1f825/...) and loads sources via an encrypted protocol, with no observable m3u8 endpoint. Search verified; stream extraction not yet implemented (provider returns []). coreflix.tv is a separate SPA with no observed API.",
       "status": "unverified",
       "provider": "providers/reelix.js",
-      "checkedAt": "2026-11-28T23:30:57.402Z"
+      "checkedAt": "2026-11-28T23:59:09.125Z"
     },
     {
       "id": "rive",
@@ -162,8 +162,8 @@
       "online": true,
       "reason": "verified, online, and valid provider",
       "status": "verified",
-      "provider": "providers/rive.js",
-      "checkedAt": "2026-11-28T23:30:57.594Z"
+      "provider": "build/providers/rive.js",
+      "checkedAt": "2026-11-28T23:59:09.304Z"
     },
     {
       "id": "meowtv",
@@ -174,7 +174,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/meowtv.js",
-      "checkedAt": "2026-11-28T23:30:57.772Z"
+      "checkedAt": "2026-11-28T23:59:09.479Z"
     },
     {
       "id": "flixer",
@@ -185,7 +185,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/flixer.js",
-      "checkedAt": "2026-11-28T23:30:57.946Z"
+      "checkedAt": "2026-11-28T23:59:09.646Z"
     },
     {
       "id": "ghostflix",
@@ -196,7 +196,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ghostflix.js",
-      "checkedAt": "2026-11-28T23:30:58.105Z"
+      "checkedAt": "2026-11-28T23:59:09.838Z"
     },
     {
       "id": "dulo",
@@ -207,7 +207,7 @@
       "reason": "stub: The site is online, but the served JavaScript (chunk /_app/immutable/chunks/R1vqtjd2.js) contains an explicit notice that the code is not open source and prohibits scraping/reuse by AI assistants and scrapers. The provider is deliberately a safe stub that returns null/[]; no search or sources endpoints have been documented/published for external use. No implementation without the rights holder's authorization.",
       "status": "stub",
       "provider": "providers/dulo.js",
-      "checkedAt": "2026-11-28T23:30:58.270Z"
+      "checkedAt": "2026-11-28T23:59:10.028Z"
     },
     {
       "id": "vumeto",
@@ -218,7 +218,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/vumeto.js",
-      "checkedAt": "2026-11-28T23:30:58.441Z"
+      "checkedAt": "2026-11-28T23:59:10.227Z"
     },
     {
       "id": "spacedom",
@@ -229,7 +229,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/spacedom.js",
-      "checkedAt": "2026-11-28T23:30:58.614Z"
+      "checkedAt": "2026-11-28T23:59:10.399Z"
     },
     {
       "id": "bingebang",
@@ -240,7 +240,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/bingebang.js",
-      "checkedAt": "2026-11-28T23:30:58.787Z"
+      "checkedAt": "2026-11-28T23:59:10.588Z"
     },
     {
       "id": "chillflix",
@@ -251,7 +251,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/chillflix.js",
-      "checkedAt": "2026-11-28T23:30:58.969Z"
+      "checkedAt": "2026-11-28T23:59:10.773Z"
     },
     {
       "id": "way2movies",
@@ -262,7 +262,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/way2movies.js",
-      "checkedAt": "2026-11-28T23:30:59.148Z"
+      "checkedAt": "2026-11-28T23:59:10.967Z"
     },
     {
       "id": "lightflix",
@@ -270,10 +270,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "blocked: SPA Vite protegida por verificacao Turnstile; busca e fontes nao confirmadas sem navegador. Provider stub que retorna [].",
+      "reason": "blocked: Vite SPA protected by Turnstile verification; search and sources unconfirmed without a browser. Stub provider that returns [].",
       "status": "blocked",
       "provider": "providers/lightflix.js",
-      "checkedAt": "2026-11-28T23:30:59.368Z"
+      "checkedAt": "2026-11-28T23:59:11.168Z"
     },
     {
       "id": "bingr",
@@ -284,7 +284,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/bingr.js",
-      "checkedAt": "2026-11-28T23:30:59.584Z"
+      "checkedAt": "2026-11-28T23:59:11.368Z"
     },
     {
       "id": "m-zone",
@@ -295,7 +295,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/m-zone.js",
-      "checkedAt": "2026-11-28T23:30:59.795Z"
+      "checkedAt": "2026-11-28T23:59:11.541Z"
     },
     {
       "id": "sleepy",
@@ -303,10 +303,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "stub: Site responde 200, mas nenhuma API publica de busca ou de fontes foi identificada. Provider stub que retorna [].",
+      "reason": "stub: The site responds with 200, but no public search or sources API was identified. Stub provider that returns [].",
       "status": "stub",
       "provider": "providers/sleepy.js",
-      "checkedAt": "2026-11-28T23:31:00.000Z"
+      "checkedAt": "2026-11-28T23:59:11.728Z"
     },
     {
       "id": "reeflix",
@@ -314,10 +314,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "blocked: Rotas de stream mapeadas, mas exigem token obtido via captcha; nenhuma URL HLS observada. Provider stub que retorna [].",
+      "reason": "blocked: Stream routes mapped, but they require a token obtained via captcha; no HLS URL observed. Stub provider that returns [].",
       "status": "blocked",
       "provider": "providers/reeflix.js",
-      "checkedAt": "2026-11-28T23:31:00.216Z"
+      "checkedAt": "2026-11-28T23:59:11.902Z"
     },
     {
       "id": "movie-night",
@@ -325,10 +325,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "blocked: Bundle /assets/index-BCpZx5nK.js revela /api/discover/search, /api/discover/meta/<type>/<id> e /api/stream/ppv/playlist.m3u8, mas todos exigem o gate de verificacao (POST /api/streams/gate/start + Turnstile /api/stream/access/challenge). Sem grant o site responde 403 verification_required. Provider tenta os endpoints reais e devolve [] com TODO; classificado como blocked.",
+      "reason": "blocked: The /assets/index-BCpZx5nK.js bundle reveals /api/discover/search, /api/discover/meta/<type>/<id>, and /api/stream/ppv/playlist.m3u8, but all require the verification gate (POST /api/streams/gate/start + Turnstile /api/stream/access/challenge). Without a grant the site responds with 403 verification_required. The provider tries the real endpoints and returns [] with a TODO; classified as blocked.",
       "status": "blocked",
       "provider": "providers/movie-night.js",
-      "checkedAt": "2026-11-28T23:31:00.436Z"
+      "checkedAt": "2026-11-28T23:59:12.076Z"
     },
     {
       "id": "koddo",
@@ -339,7 +339,7 @@
       "reason": "no domain responded (offline)",
       "status": "unverified",
       "provider": "providers/koddo.js",
-      "checkedAt": "2026-11-28T23:31:00.631Z"
+      "checkedAt": "2026-11-28T23:59:12.267Z"
     },
     {
       "id": "moviebite",
@@ -347,10 +347,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "unverified: Busca via TMDB com chave publica do bundle confirmada. /api/watch e real e responde JSON (success:true) mas, no momento do teste, streams vazios com clientUnlock.reason='all vidy cities down'. O fallback usa /seed + /sources com payload cifrado (RC4/XOR) e nao foi confirmado com stream reproduces. Sem cookie/Origin o mesmo endpoint responde 403 Forbidden. Provider implementa busca e leitura de results.streams/servers, retornando [] enquanto nao houver fontes.",
+      "reason": "unverified: Search via TMDB with the public key from the bundle confirmed. /api/watch is real and responds with JSON (success:true) but, at test time, with empty streams and clientUnlock.reason='all vidy cities down'. The fallback uses /seed + /sources with an encrypted payload (RC4/XOR) and was not confirmed with a playable stream. Without cookies/Origin the same endpoint responds with 403 Forbidden. The provider implements search and reading results.streams/servers, returning [] while no sources are available.",
       "status": "unverified",
       "provider": "providers/moviebite.js",
-      "checkedAt": "2026-11-28T23:31:00.850Z"
+      "checkedAt": "2026-11-28T23:59:12.447Z"
     },
     {
       "id": "thugtv",
@@ -361,7 +361,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/thugtv.js",
-      "checkedAt": "2026-11-28T23:31:01.036Z"
+      "checkedAt": "2026-11-28T23:59:12.633Z"
     },
     {
       "id": "svstream",
@@ -369,10 +369,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "stub: Os tres dominios respondem, mas sao SPAS com api.js ofuscado (array de strings + RC4); nenhuma rota /api testada devolveu JSON e nao foi possivel identificar host de API. Sem endpoint real confirmado, o provider e um stub seguro que retorna [] com TODO. classificado como stub.",
+      "reason": "stub: All three domains respond, but they are SPAs with an obfuscated api.js (string array + RC4); no tested /api route returned JSON and no API host could be identified. With no confirmed real endpoint, the provider is a safe stub that returns [] with a TODO. Classified as stub.",
       "status": "stub",
       "provider": "providers/svstream.js",
-      "checkedAt": "2026-11-28T23:31:01.252Z"
+      "checkedAt": "2026-11-28T23:59:12.815Z"
     },
     {
       "id": "moonflix",
@@ -383,7 +383,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/moonflix.js",
-      "checkedAt": "2026-11-28T23:31:01.454Z"
+      "checkedAt": "2026-11-28T23:59:13.004Z"
     },
     {
       "id": "cinema-bz",
@@ -394,7 +394,7 @@
       "reason": "blocked: Routes identified, but they require an X-Stream-Token HMAC-SHA256 and XOR/WASM decoding of the URL; not safely reproducible in the provider.",
       "status": "blocked",
       "provider": "providers/cinema-bz.js",
-      "checkedAt": "2026-11-28T23:31:01.690Z"
+      "checkedAt": "2026-11-28T23:59:13.197Z"
     },
     {
       "id": "taroflix",
@@ -402,10 +402,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "blocked: Site vivo, busca via TMDB API com chave publica embutida no chunk 0mmvdn6-7h3zu.js. Player terceirizado starkio.cyou lista servidores (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), mas /api/proxy devolve apenas payload 'enc' cifrado (decrypt.wasm) e aviso explicito proibindo scraping automatico/extracao de streams. Sem URL m3u8/mp4 observada em texto claro; provider stub que retorna [].",
+      "reason": "blocked: Live site, search via TMDB API with a public key embedded in chunk 0mmvdn6-7h3zu.js. The third-party player starkio.cyou lists servers (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), but /api/proxy returns only an encrypted 'enc' payload (decrypt.wasm) and an explicit warning prohibiting automated scraping/stream extraction. No m3u8/mp4 URL was observed in clear text; stub provider that returns [].",
       "status": "blocked",
       "provider": "providers/taroflix.js",
-      "checkedAt": "2026-11-28T23:31:01.888Z"
+      "checkedAt": "2026-11-28T23:59:13.408Z"
     },
     {
       "id": "zenox",
@@ -416,7 +416,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/zenox.js",
-      "checkedAt": "2026-11-28T23:31:02.099Z"
+      "checkedAt": "2026-11-28T23:59:13.598Z"
     },
     {
       "id": "nexa",
@@ -424,10 +424,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "unverified: Site e backend vivo, mas nenhum endpoint de busca por titulo ou de stream publico foi confirmado. As fontes de reproducao passam por sources.mjs (WebAssembly) e por /v1/session + /v1/playlist com envelope cifrado; provider stub retorna [] e nao tenta burlar essa protecao.",
+      "reason": "unverified: The site and backend are live, but no public title-search or stream endpoint was confirmed. Playback sources go through sources.mjs (WebAssembly) and /v1/session + /v1/playlist with an encrypted envelope; the stub provider returns [] and does not try to bypass this protection.",
       "status": "unverified",
       "provider": "providers/nexa.js",
-      "checkedAt": "2026-11-28T23:31:02.276Z"
+      "checkedAt": "2026-11-28T23:59:13.780Z"
     },
     {
       "id": "4movie",
@@ -438,7 +438,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/4movie.js",
-      "checkedAt": "2026-11-28T23:31:02.475Z"
+      "checkedAt": "2026-11-28T23:59:13.977Z"
     },
     {
       "id": "freekz",
@@ -449,7 +449,7 @@
       "reason": "blocked: Main domain blocked by Cloudflare (403). The ZXCSTREAM alias is accessible but uses the same stack as TaroFlix: TMDB search and encrypted third-party streams, with no confirmed public m3u8/mp4 URL. Stub provider, without inventing endpoints.",
       "status": "blocked",
       "provider": "providers/freekz.js",
-      "checkedAt": "2026-11-28T23:31:02.683Z"
+      "checkedAt": "2026-11-28T23:59:14.158Z"
     },
     {
       "id": "watched",
@@ -457,10 +457,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "unverified: Site acessivel e paginas de titulo respondem, mas nenhum endpoint de busca/player com dados foi confirmado: busca via server action e stream exige clearance. Provider stub que retorna [], sem inventar endpoints.",
+      "reason": "unverified: The site is accessible and title pages respond, but no search/player endpoint with data was confirmed: search is via a server action and streams require clearance. Stub provider that returns [], without inventing endpoints.",
       "status": "unverified",
       "provider": "providers/watched.js",
-      "checkedAt": "2026-11-28T23:31:02.901Z"
+      "checkedAt": "2026-11-28T23:59:14.341Z"
     },
     {
       "id": "rivo",
@@ -471,7 +471,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/rivo.js",
-      "checkedAt": "2026-11-28T23:31:03.104Z"
+      "checkedAt": "2026-11-28T23:59:14.531Z"
     },
     {
       "id": "greybox",
@@ -482,7 +482,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/greybox.js",
-      "checkedAt": "2026-11-28T23:31:03.292Z"
+      "checkedAt": "2026-11-28T23:59:14.714Z"
     },
     {
       "id": "bowd",
@@ -493,7 +493,7 @@
       "reason": "unverified: Real endpoints found in the Expo Web bundle. The anonymous token is issued and /api/v1/vod/playable responds with data, but /search/multi and /api/v1/vod/<kind>/<id>/streams respond with 403 ACCOUNT_REQUIRED (catalog scope only). Without an account, no stream could be observed; the provider uses a user token if available and returns [] otherwise.",
       "status": "unverified",
       "provider": "providers/bowd.js",
-      "checkedAt": "2026-11-28T23:31:03.470Z"
+      "checkedAt": "2026-11-28T23:59:14.895Z"
     },
     {
       "id": "cinemaos",
@@ -504,7 +504,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/cinemaos.js",
-      "checkedAt": "2026-11-28T23:31:03.639Z"
+      "checkedAt": "2026-11-28T23:59:15.088Z"
     },
     {
       "id": "stellar",
@@ -512,10 +512,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "blocked: Homepage e pagina /watch/movie/603 respondem 200, mas todas as APIs respondem 403 {\"code\":\"TURNSTILE_REQUIRED\"}. O bootstrap da pagina exige Cloudflare Turnstile, Worker /pow-worker.js e desafio PoW para gerar o token de playback. Sem navegador resolvendo o captcha nao ha busca ou stream observavel: provider stub seguro retorna [].",
+      "reason": "blocked: The homepage and the /watch/movie/603 page respond with 200, but all APIs respond with 403 {\"code\":\"TURNSTILE_REQUIRED\"}. The page bootstrap requires Cloudflare Turnstile, the Worker /pow-worker.js, and a PoW challenge to generate the playback token. Without a browser solving the captcha there is no observable search or stream: the safe stub provider returns [].",
       "status": "blocked",
       "provider": "providers/stellar.js",
-      "checkedAt": "2026-11-28T23:31:03.809Z"
+      "checkedAt": "2026-11-28T23:59:15.262Z"
     },
     {
       "id": "kaizoku",
@@ -526,7 +526,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/kaizoku.js",
-      "checkedAt": "2026-11-28T23:31:03.992Z"
+      "checkedAt": "2026-11-28T23:59:15.460Z"
     },
     {
       "id": "driftly",
@@ -537,7 +537,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/driftly.js",
-      "checkedAt": "2026-11-28T23:31:04.198Z"
+      "checkedAt": "2026-11-28T23:59:15.659Z"
     },
     {
       "id": "plyx",
@@ -548,7 +548,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/plyx.js",
-      "checkedAt": "2026-11-28T23:31:04.432Z"
+      "checkedAt": "2026-11-28T23:59:15.842Z"
     },
     {
       "id": "vaultplayer",
@@ -559,7 +559,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/vaultplayer.js",
-      "checkedAt": "2026-11-28T23:31:04.626Z"
+      "checkedAt": "2026-11-28T23:59:16.020Z"
     },
     {
       "id": "vidplay",
@@ -570,7 +570,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/vidplay.js",
-      "checkedAt": "2026-11-28T23:31:04.847Z"
+      "checkedAt": "2026-11-28T23:59:16.196Z"
     },
     {
       "id": "pflix",
@@ -578,10 +578,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "blocked: https://pflix.net/ responde 403 com pagina 'Just a moment...' do Cloudflare (managed challenge), tambem registrado em data/reachability.json. Nenhum HTML/JS do aplicativo foi obtido, logo nenhum endpoint pode ser confirmado. Provider e um stub seguro que retorna []. TODO: revisitar apos o desafio ser resolvido e inspecionar bundles para busca/reproducao.",
+      "reason": "blocked: https://pflix.net/ responds with 403 with a Cloudflare 'Just a moment...' page (managed challenge), also recorded in data/reachability.json. No application HTML/JS was obtained, so no endpoint could be confirmed. The provider is a safe stub that returns []. TODO: revisit after the challenge is resolved and inspect bundles for search/playback.",
       "status": "blocked",
       "provider": "providers/pflix.js",
-      "checkedAt": "2026-11-28T23:31:05.060Z"
+      "checkedAt": "2026-11-28T23:59:16.371Z"
     },
     {
       "id": "tonitrus",
@@ -592,7 +592,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/tonitrus.js",
-      "checkedAt": "2026-11-28T23:31:05.273Z"
+      "checkedAt": "2026-11-28T23:59:16.530Z"
     },
     {
       "id": "hivex",
@@ -603,7 +603,7 @@
       "reason": "unverified: The site is accessible (200), but the catalog/search and player are client-side (Next.js + Supabase) and no public endpoint returning titles or media URLs was identified. /api/stream/list only lists server names. The provider is a safe stub that returns []. TODO: determine how the frontend resolves titles (Supabase/vidhive.lol) and then implement findMedia/getPlayableStreams.",
       "status": "unverified",
       "provider": "providers/hivex.js",
-      "checkedAt": "2026-11-28T23:31:05.469Z"
+      "checkedAt": "2026-11-28T23:59:16.703Z"
     },
     {
       "id": "willow",
@@ -614,7 +614,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/willow.js",
-      "checkedAt": "2026-11-28T23:31:05.666Z"
+      "checkedAt": "2026-11-28T23:59:16.879Z"
     },
     {
       "id": "nxsha",
@@ -625,7 +625,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/nxsha.js",
-      "checkedAt": "2026-11-28T23:31:05.871Z"
+      "checkedAt": "2026-11-28T23:59:17.051Z"
     },
     {
       "id": "cineruv",
@@ -636,7 +636,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/cineruv.js",
-      "checkedAt": "2026-11-28T23:31:06.038Z"
+      "checkedAt": "2026-11-28T23:59:17.252Z"
     },
     {
       "id": "cinebros",
@@ -647,7 +647,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/cinebros.js",
-      "checkedAt": "2026-11-28T23:31:06.235Z"
+      "checkedAt": "2026-11-28T23:59:17.436Z"
     },
     {
       "id": "3eyedraven",
@@ -658,7 +658,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/3eyedraven.js",
-      "checkedAt": "2026-11-28T23:31:06.424Z"
+      "checkedAt": "2026-11-28T23:59:17.610Z"
     },
     {
       "id": "mapple",
@@ -666,10 +666,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "unverified: Site acessivel (Next.js, paginas /watch/movie/{id} server-rendered). A API de streams e protegida por tokens e criptografia no cliente; nenhum HLS direto observado. Provider e stub seguro que retorna [].",
+      "reason": "unverified: Accessible site (Next.js, /watch/movie/{id} pages are server-rendered). The streams API is protected by client-side tokens and encryption; no direct HLS was observed. The provider is a safe stub that returns [].",
       "status": "unverified",
       "provider": "providers/mapple.js",
-      "checkedAt": "2026-11-28T23:31:06.589Z"
+      "checkedAt": "2026-11-28T23:59:17.785Z"
     },
     {
       "id": "movienerds",
@@ -680,7 +680,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/movienerds.js",
-      "checkedAt": "2026-11-28T23:31:06.767Z"
+      "checkedAt": "2026-11-28T23:59:17.958Z"
     },
     {
       "id": "smashystream",
@@ -688,10 +688,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "unverified: Busca TMDB usada pelo site respondeu com dados. Porem o player e uma SPA AnyEmbed cujo bundle redireciona para anyembed.xyz com HTTP 451, e o subdominio de anime nao resolve. Nenhum endpoint de reproducao com streams diretos confirmado; provider retorna [] ate o player voltar.",
+      "reason": "unverified: The TMDB search used by the site responded with data. However, the player is an AnyEmbed SPA whose bundle redirects to anyembed.xyz with HTTP 451, and the anime subdomain does not resolve. No playback endpoint with direct streams was confirmed; the provider returns [] until the player comes back.",
       "status": "unverified",
       "provider": "providers/smashystream.js",
-      "checkedAt": "2026-11-28T23:31:06.981Z"
+      "checkedAt": "2026-11-28T23:59:18.126Z"
     },
     {
       "id": "nova",
@@ -702,7 +702,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/nova.js",
-      "checkedAt": "2026-11-28T23:31:07.209Z"
+      "checkedAt": "2026-11-28T23:59:18.300Z"
     },
     {
       "id": "zoryva-x",
@@ -710,10 +710,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "unverified: Site Next.js com catalogo AI publico. /api/search respondeu 200 com items reais (Breaking Bad tmdb-1396); /api/detail respondeu com metadados completos e seasons, mas o campo providers contem apenas servicos pagos (JustWatch), nao streams. O player usa /api/stream/ticket e /api/extract (descobertos no chunk do /embed): neste ambiente ticket respondeu 403 {\"error\":\"THIS IS NOT AVAILABLE OR BLOCKED\"} e extract respondeu 403 {\"error\":\"Playback ticket required\"}. Provider implementa busca real e tenta o fluxo ticket+extract, retornando [] quando bloqueado. Rotas /api/stream, /api/sources, /api/servers e /api/streams retornam HTML da SPA.",
+      "reason": "unverified: Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only paid services (JustWatch), not streams. The player uses /api/stream/ticket and /api/extract (discovered in the /embed chunk): in this environment ticket responded with 403 {\"error\":\"THIS IS NOT AVAILABLE OR BLOCKED\"} and extract responded with 403 {\"error\":\"Playback ticket required\"}. The provider implements real search and tries the ticket+extract flow, returning [] when blocked. The /api/stream, /api/sources, /api/servers, and /api/streams routes return SPA HTML.",
       "status": "unverified",
       "provider": "providers/zoryva-x.js",
-      "checkedAt": "2026-11-28T23:31:07.432Z"
+      "checkedAt": "2026-11-28T23:59:18.466Z"
     },
     {
       "id": "framextv",
@@ -724,7 +724,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/framextv.js",
-      "checkedAt": "2026-11-28T23:31:07.641Z"
+      "checkedAt": "2026-11-28T23:59:18.645Z"
     },
     {
       "id": "netplay",
@@ -735,7 +735,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/netplay.js",
-      "checkedAt": "2026-11-28T23:31:07.862Z"
+      "checkedAt": "2026-11-28T23:59:18.831Z"
     },
     {
       "id": "kofi",
@@ -743,10 +743,10 @@
       "section": "Stream Aggregators",
       "decision": "disabled",
       "online": true,
-      "reason": "unverified: SPA React Router. O bundle tmdb-CvG5zJnh.js revelou a busca real usada pelo site: GET https://api.themoviedb.org/3/search/multi?query=<titulo>&api_key=<chave do bundle>&include_adult=false, que respondeu 200 com resultados reais (The Matrix, id 603). A pagina /watch/<id> e renderizada sem fontes de video; o modulo watch._id-*.js recebe 'sources' (array com 'urls') via loader e o backend e Convex (VITE_CONVEX_URL=https://ceaseless-dragon-567.convex.cloud). Nao foi identificado o nome/argumentos da query Convex que devolve as urls sem autenticacao, portanto nenhum endpoint de playback foi inventado e getPlayableStreams retorna [].",
+      "reason": "unverified: React Router SPA. The tmdb-CvG5zJnh.js bundle revealed the real search used by the site: GET https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key from bundle>&include_adult=false, which responded with 200 with real results (The Matrix, id 603). The /watch/<id> page is rendered without video sources; the watch._id-*.js module receives 'sources' (array with 'urls') via a loader and the backend is Convex (VITE_CONVEX_URL=https://ceaseless-dragon-567.convex.cloud). The name/arguments of the Convex query returning the URLs were not identified without authentication, so no playback endpoint was invented and getPlayableStreams returns [].",
       "status": "unverified",
       "provider": "providers/kofi.js",
-      "checkedAt": "2026-11-28T23:31:08.085Z"
+      "checkedAt": "2026-11-28T23:59:18.996Z"
     },
     {
       "id": "screenscape",
@@ -757,7 +757,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/screenscape.js",
-      "checkedAt": "2026-11-28T23:31:08.292Z"
+      "checkedAt": "2026-11-28T23:59:19.157Z"
     },
     {
       "id": "youplex",
@@ -768,7 +768,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/youplex.js",
-      "checkedAt": "2026-11-28T23:31:08.493Z"
+      "checkedAt": "2026-11-28T23:59:19.333Z"
     },
     {
       "id": "all-about-movies",
@@ -779,7 +779,7 @@
       "reason": "stub: allaboutmovies.pages.dev responds with 200 and is a Next.js catalog that consumes TMDB via environment variables (TMDB_API_URL/TMDB_API_KEY in chunk 1994-*.js), with /movie/<id> and /blog/* links. The tested /movie/1423191 route responded with 404 and there is no public search or observed player/HLS route. The advertised allaboutmovies.xyz domain failed DNS resolution (EAI_AGAIN). Not enough information to implement search or playback; the provider is a safe stub that returns [].",
       "status": "stub",
       "provider": "providers/all-about-movies.js",
-      "checkedAt": "2026-11-28T23:31:08.728Z"
+      "checkedAt": "2026-11-28T23:59:19.515Z"
     },
     {
       "id": "ds-cno",
@@ -790,7 +790,7 @@
       "reason": "unverified: Official search and detail endpoints confirmed. The first-party HLS source is protected by an obfuscated JS gate (/api/s/21/pass.js); reproducing that anti-bot step is out of scope. The provider only exposes official embed player URLs (format: embed), not direct HLS/mp4, so it is kept disabled until a direct stream is verified. TODO: integrate the gate token for direct HLS.",
       "status": "unverified",
       "provider": "providers/ds-cno.js",
-      "checkedAt": "2026-11-28T23:31:08.933Z"
+      "checkedAt": "2026-11-28T23:59:19.693Z"
     },
     {
       "id": "ds-nepu",
@@ -801,7 +801,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/ds-nepu.js",
-      "checkedAt": "2026-11-28T23:31:09.135Z"
+      "checkedAt": "2026-11-28T23:59:19.873Z"
     },
     {
       "id": "ds-le-movie",
@@ -812,7 +812,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-le-movie.js",
-      "checkedAt": "2026-11-28T23:31:09.327Z"
+      "checkedAt": "2026-11-28T23:59:20.071Z"
     },
     {
       "id": "ds-pressplay",
@@ -823,7 +823,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-pressplay.js",
-      "checkedAt": "2026-11-28T23:31:09.544Z"
+      "checkedAt": "2026-11-28T23:59:20.268Z"
     },
     {
       "id": "ds-arc018",
@@ -834,7 +834,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-arc018.js",
-      "checkedAt": "2026-11-28T23:31:09.747Z"
+      "checkedAt": "2026-11-28T23:59:20.450Z"
     },
     {
       "id": "ds-streamingunity",
@@ -845,7 +845,7 @@
       "reason": "unverified: Laravel/Inertia clone: server-side search and player iframe confirmed. The vixcloud embed requires a short-lived token and exposes no direct media URL, so the provider returns the player URL (format: embed) instead of HLS/mp4. Kept disabled until a direct stream is observed. TODO: replace with HLS if the player publishes an accessible manifest.",
       "status": "unverified",
       "provider": "providers/ds-streamingunity.js",
-      "checkedAt": "2026-11-28T23:31:09.974Z"
+      "checkedAt": "2026-11-28T23:59:20.645Z"
     },
     {
       "id": "ds-showbox",
@@ -856,7 +856,7 @@
       "reason": "unverified: Busca SSR confirmada, mas o botao 'Watch now' exige conta (o FMHY recomenda Gmail descartavel). Nenhum endpoint de fontes de midia foi observado sem login; o ajax de episodios responde 404 para visitantes. Provider implementa apenas a busca e getPlayableStreams e um stub seguro que retorna []. TODO: investigar fluxo autenticado sem persistir credenciais.",
       "status": "unverified",
       "provider": "providers/ds-showbox.js",
-      "checkedAt": "2026-11-28T23:31:10.196Z"
+      "checkedAt": "2026-11-28T23:59:20.833Z"
     },
     {
       "id": "ds-flixtrz",
@@ -867,7 +867,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/ds-flixtrz.js",
-      "checkedAt": "2026-11-28T23:31:10.410Z"
+      "checkedAt": "2026-11-28T23:59:21.023Z"
     },
     {
       "id": "ds-abibli",
@@ -878,7 +878,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-abibli.js",
-      "checkedAt": "2026-11-28T23:31:10.616Z"
+      "checkedAt": "2026-11-28T23:59:21.197Z"
     },
     {
       "id": "ds-ridomovies",
@@ -889,7 +889,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/ds-ridomovies.js",
-      "checkedAt": "2026-11-28T23:31:10.797Z"
+      "checkedAt": "2026-11-28T23:59:21.391Z"
     },
     {
       "id": "ds-filmo",
@@ -900,7 +900,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-filmo.js",
-      "checkedAt": "2026-11-28T23:31:10.972Z"
+      "checkedAt": "2026-11-28T23:59:21.587Z"
     },
     {
       "id": "ds-play4u",
@@ -911,7 +911,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-play4u.js",
-      "checkedAt": "2026-11-28T23:31:11.148Z"
+      "checkedAt": "2026-11-28T23:59:21.783Z"
     },
     {
       "id": "ds-onionplay",
@@ -922,7 +922,7 @@
       "reason": "blocked: Site WordPress DooPlay: o HTML da homepage revela as rotas /wp-json/dooplay/search/, /wp-admin/admin-ajax.php e /?s=, mas todas as tentativas de busca responderam 403 com 'Just a moment...' (Cloudflare Challenge), inclusive com User-Agent de navegador. Nenhuma resposta util de busca ou player foi observada; provider e stub seguro que retorna [].",
       "status": "blocked",
       "provider": "providers/ds-onionplay.js",
-      "checkedAt": "2026-11-28T23:31:11.306Z"
+      "checkedAt": "2026-11-28T23:59:21.965Z"
     },
     {
       "id": "ds-azmovies",
@@ -933,7 +933,7 @@
       "reason": "blocked: A homepage redireciona para /verify com a pagina 'Verifying your browser - AZMovies' (verificacao de navegador/Cloudflare). Nao ha HTML de catalogo, formulario de busca ou player accessivel via curl com User-Agent de navegador. Provider e stub seguro que retorna [].",
       "status": "blocked",
       "provider": "providers/ds-azmovies.js",
-      "checkedAt": "2026-11-28T23:31:11.485Z"
+      "checkedAt": "2026-11-28T23:59:22.157Z"
     },
     {
       "id": "ds-m4uhd",
@@ -944,7 +944,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-m4uhd.js",
-      "checkedAt": "2026-11-28T23:31:11.671Z"
+      "checkedAt": "2026-11-28T23:59:22.355Z"
     },
     {
       "id": "ds-fsharetv",
@@ -955,7 +955,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-fsharetv.js",
-      "checkedAt": "2026-11-28T23:31:11.851Z"
+      "checkedAt": "2026-11-28T23:59:22.552Z"
     },
     {
       "id": "ds-levidia",
@@ -966,7 +966,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-levidia.js",
-      "checkedAt": "2026-11-28T23:31:12.037Z"
+      "checkedAt": "2026-11-28T23:59:22.747Z"
     },
     {
       "id": "ds-subsl",
@@ -977,7 +977,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-subsl.js",
-      "checkedAt": "2026-11-28T23:31:12.225Z"
+      "checkedAt": "2026-11-28T23:59:22.945Z"
     },
     {
       "id": "ds-primewire",
@@ -988,7 +988,7 @@
       "reason": "blocked: O bundle /js/app-*.js revela /api/v1/s (GET com type/tmdb) e /api/v1/l?key= (resolucao do link). GET /api/v1/s?type=movie&tmdb=157336 respondeu HTTP 200 com JSON real (info de Interstellar e 18 servers Filemoon/Voe/etc.), e /search_engine/get esta no bundle. Porem /api/v1/l?key= e /links/go/<key> respondem HTTP 403 com desafio Cloudflare Turnstile (sitekey 0x4AAAAAACox-LngVREu55Y4), e a busca HTML /filter exige login (401). Sem URL de midia reproduzivel observada, o provider e stub seguro que retorna []. Revisar se o Turnstile for removido.",
       "status": "blocked",
       "provider": "providers/ds-primewire.js",
-      "checkedAt": "2026-11-28T23:31:12.418Z"
+      "checkedAt": "2026-11-28T23:59:23.149Z"
     },
     {
       "id": "ds-yesmovie",
@@ -999,7 +999,7 @@
       "reason": "unverified: Busca real descoberta no bundle search.min.*.js: GET /searching?q=<titulo>&limit=40&offset=0 respondeu HTTP 200 com JSON real (ex.: Interstellar -> s=interstellar-1655, d=m, y=2014). findMedia implementado com essa rota. O player (/js/player.js) usa POST /datas com payload {m,e,s}, que respondeu HTTP 403 com desafio Cloudflare; o host de terceiros do iframe (plyURL em base64, playyan.me) nao resolve DNS e os tokens AES-GCM sao gerados no navegador via /cdn-cgi/trace. Sem stream observado, getPlayableStreams e stub seguro que retorna []. Status unverified porque apenas a busca foi confirmada.",
       "status": "unverified",
       "provider": "providers/ds-yesmovie.js",
-      "checkedAt": "2026-11-28T23:31:12.605Z"
+      "checkedAt": "2026-11-28T23:59:23.363Z"
     },
     {
       "id": "ds-hollymoviehd",
@@ -1010,7 +1010,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-hollymoviehd.js",
-      "checkedAt": "2026-11-28T23:31:12.832Z"
+      "checkedAt": "2026-11-28T23:59:23.566Z"
     },
     {
       "id": "ds-downloads-anymovies",
@@ -1021,7 +1021,7 @@
       "reason": "unverified: O JSON-LD/header1 da home declara SearchAction em /search/search.php?q={termo}. Sem o parametro a rota responde 403 Cloudflare, mas com &suggest=1 respondeu HTTP 200 com JSON real: items[{title,year,url:/movie/<slug>,tmdb_id,type,...}]. findMedia implementado com essa rota. A pagina de detalhe /movie/<slug> traz embeds de terceiros (playmogo.com, vidsrc.sh, player.unlimitedfiles.xyz, vidfast.vc, primesrc.me, multiembed.mov, videasy.xyz) em onclick=\"_loadP(this,'<url>')\", porem nenhum expoe m3u8/mp4 direto no HTML obtido via curl. getPlayableStreams e stub seguro que retorna [] com TODO. Status unverified porque apenas a busca foi confirmada.",
       "status": "unverified",
       "provider": "providers/ds-downloads-anymovies.js",
-      "checkedAt": "2026-11-28T23:31:13.047Z"
+      "checkedAt": "2026-11-28T23:59:23.767Z"
     },
     {
       "id": "ds-q62",
@@ -1032,7 +1032,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-q62.js",
-      "checkedAt": "2026-11-28T23:31:13.271Z"
+      "checkedAt": "2026-11-28T23:59:23.959Z"
     },
     {
       "id": "ds-moviebox",
@@ -1043,7 +1043,7 @@
       "reason": "unverified: Site Nuxt SSR. Bundle /_nuxt/D-A_zok0.js revela POST /wefeed-h5api-bff/subject/search-suggest (devolve cabecalho x-user com JWT) e POST /subject/search com Authorization: Bearer; ambos testados com HTTP 200 e items reais (subjectId, detailPath, titulo). Player: /assets/player-*.js usa GET /subject/play?subjectId=<id>&se=&ep=&detailPath=; a rota responde 200 mas com streams=[], hls=[] e playConfig.maxResolution=480 no navegador (conteudo e liberado no app via window.lookr_navigator.mediaDetectResult2). Provider implementa busca e mapeamento das fontes, mas não ha stream reproduzivel observado na web: status unverified. Revisar se o site passar a servir streams no web.",
       "status": "unverified",
       "provider": "providers/ds-moviebox.js",
-      "checkedAt": "2026-11-28T23:31:13.484Z"
+      "checkedAt": "2026-11-28T23:59:24.144Z"
     },
     {
       "id": "ds-lookmovie",
@@ -1054,7 +1054,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-lookmovie.js",
-      "checkedAt": "2026-11-28T23:31:13.704Z"
+      "checkedAt": "2026-11-28T23:59:24.307Z"
     },
     {
       "id": "ds-cinemacity",
@@ -1065,7 +1065,7 @@
       "reason": "no domain responded (offline)",
       "status": "blocked",
       "provider": "providers/ds-cinemacity.js",
-      "checkedAt": "2026-11-28T23:31:13.905Z"
+      "checkedAt": "2026-11-28T23:59:24.497Z"
     },
     {
       "id": "ds-fusion-movies",
@@ -1076,7 +1076,7 @@
       "reason": "verified, online, and valid provider",
       "status": "verified",
       "provider": "providers/ds-fusion-movies.js",
-      "checkedAt": "2026-11-28T23:31:14.106Z"
+      "checkedAt": "2026-11-28T23:59:24.689Z"
     },
     {
       "id": "br-rede-canais",
@@ -1084,10 +1084,10 @@
       "section": "Pirataria.link BR",
       "decision": "invalid",
       "online": true,
-      "reason": "provider missing; status missing or invalid",
+      "reason": "optional chaining or unfilled template; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.107Z"
+      "checkedAt": "2026-11-28T23:59:24.864Z"
     },
     {
       "id": "br-brflix",
@@ -1095,10 +1095,10 @@
       "section": "Pirataria.link BR",
       "decision": "invalid",
       "online": true,
-      "reason": "provider missing; status missing or invalid",
+      "reason": "status missing or invalid",
       "status": "pending",
-      "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.107Z"
+      "provider": "providers/br-brflix.js",
+      "checkedAt": "2026-11-28T23:59:25.045Z"
     },
     {
       "id": "br-pomfy",
@@ -1106,10 +1106,10 @@
       "section": "Pirataria.link BR",
       "decision": "invalid",
       "online": true,
-      "reason": "provider missing; status missing or invalid",
+      "reason": "status missing or invalid",
       "status": "pending",
-      "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.108Z"
+      "provider": "providers/br-pomfy.js",
+      "checkedAt": "2026-11-28T23:59:25.227Z"
     },
     {
       "id": "br-stream-verde",
@@ -1117,10 +1117,10 @@
       "section": "Pirataria.link BR",
       "decision": "invalid",
       "online": true,
-      "reason": "provider missing; status missing or invalid",
+      "reason": "status missing or invalid",
       "status": "pending",
-      "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.108Z"
+      "provider": "providers/br-stream-verde.js",
+      "checkedAt": "2026-11-28T23:59:25.413Z"
     },
     {
       "id": "br-seu-seriado",
@@ -1128,10 +1128,10 @@
       "section": "Pirataria.link BR",
       "decision": "invalid",
       "online": true,
-      "reason": "provider missing; status missing or invalid",
+      "reason": "optional chaining or unfilled template; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.108Z"
+      "checkedAt": "2026-11-28T23:59:25.586Z"
     },
     {
       "id": "br-hypetv",
@@ -1142,7 +1142,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.109Z"
+      "checkedAt": "2026-11-28T23:59:25.586Z"
     },
     {
       "id": "br-clube-do-dual",
@@ -1153,7 +1153,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.109Z"
+      "checkedAt": "2026-11-28T23:59:25.587Z"
     },
     {
       "id": "br-memoriadatv",
@@ -1164,7 +1164,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.114Z"
+      "checkedAt": "2026-11-28T23:59:25.587Z"
     },
     {
       "id": "br-kairou",
@@ -1175,7 +1175,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.115Z"
+      "checkedAt": "2026-11-28T23:59:25.588Z"
     },
     {
       "id": "br-netcine",
@@ -1186,7 +1186,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.115Z"
+      "checkedAt": "2026-11-28T23:59:25.589Z"
     },
     {
       "id": "br-encontrei-me",
@@ -1197,7 +1197,7 @@
       "reason": "no domain responded (offline)",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.116Z"
+      "checkedAt": "2026-11-28T23:59:25.589Z"
     },
     {
       "id": "br-aether",
@@ -1208,7 +1208,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.116Z"
+      "checkedAt": "2026-11-28T23:59:25.590Z"
     },
     {
       "id": "br-ucinema",
@@ -1219,7 +1219,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.117Z"
+      "checkedAt": "2026-11-28T23:59:25.590Z"
     },
     {
       "id": "br-bcine",
@@ -1230,7 +1230,7 @@
       "reason": "no domain responded (offline)",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.117Z"
+      "checkedAt": "2026-11-28T23:59:25.591Z"
     },
     {
       "id": "br-hdtoday",
@@ -1241,7 +1241,7 @@
       "reason": "no domain responded (offline)",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.118Z"
+      "checkedAt": "2026-11-28T23:59:25.591Z"
     },
     {
       "id": "br-doramogo",
@@ -1252,7 +1252,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.118Z"
+      "checkedAt": "2026-11-28T23:59:25.592Z"
     },
     {
       "id": "br-dashflix",
@@ -1263,7 +1263,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.119Z"
+      "checkedAt": "2026-11-28T23:59:25.593Z"
     },
     {
       "id": "br-donkey",
@@ -1274,7 +1274,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.119Z"
+      "checkedAt": "2026-11-28T23:59:25.593Z"
     },
     {
       "id": "br-filmex",
@@ -1285,7 +1285,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.120Z"
+      "checkedAt": "2026-11-28T23:59:25.594Z"
     },
     {
       "id": "br-heartive",
@@ -1296,7 +1296,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.120Z"
+      "checkedAt": "2026-11-28T23:59:25.594Z"
     },
     {
       "id": "br-pressplayz",
@@ -1307,7 +1307,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.121Z"
+      "checkedAt": "2026-11-28T23:59:25.595Z"
     },
     {
       "id": "br-rive",
@@ -1318,7 +1318,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.121Z"
+      "checkedAt": "2026-11-28T23:59:25.596Z"
     },
     {
       "id": "br-yassflix",
@@ -1329,7 +1329,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.122Z"
+      "checkedAt": "2026-11-28T23:59:25.596Z"
     },
     {
       "id": "br-rede-canais-tv",
@@ -1340,7 +1340,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.122Z"
+      "checkedAt": "2026-11-28T23:59:25.597Z"
     },
     {
       "id": "br-tv-a-cabo",
@@ -1351,7 +1351,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.123Z"
+      "checkedAt": "2026-11-28T23:59:25.597Z"
     },
     {
       "id": "br-ht-forum",
@@ -1362,7 +1362,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.123Z"
+      "checkedAt": "2026-11-28T23:59:25.598Z"
     },
     {
       "id": "br-multicanais",
@@ -1373,7 +1373,7 @@
       "reason": "no domain responded (offline)",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.123Z"
+      "checkedAt": "2026-11-28T23:59:25.599Z"
     },
     {
       "id": "br-brflix-tv",
@@ -1384,7 +1384,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.124Z"
+      "checkedAt": "2026-11-28T23:59:25.599Z"
     },
     {
       "id": "br-minha-tv",
@@ -1395,7 +1395,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.124Z"
+      "checkedAt": "2026-11-28T23:59:25.600Z"
     },
     {
       "id": "br-cliente-simples-de-iptv-para-o-kodi",
@@ -1406,7 +1406,7 @@
       "reason": "no domain responded (offline)",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.124Z"
+      "checkedAt": "2026-11-28T23:59:25.600Z"
     },
     {
       "id": "br-pluto-tv",
@@ -1417,7 +1417,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.125Z"
+      "checkedAt": "2026-11-28T23:59:25.601Z"
     },
     {
       "id": "br-pirata-tv",
@@ -1428,7 +1428,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.125Z"
+      "checkedAt": "2026-11-28T23:59:25.601Z"
     },
     {
       "id": "br-rei-dos-canais",
@@ -1439,7 +1439,7 @@
       "reason": "no domain responded (offline)",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.126Z"
+      "checkedAt": "2026-11-28T23:59:25.602Z"
     },
     {
       "id": "br-cxtv",
@@ -1450,7 +1450,7 @@
       "reason": "no domain responded (offline)",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.126Z"
+      "checkedAt": "2026-11-28T23:59:25.602Z"
     },
     {
       "id": "br-up-novelas",
@@ -1461,7 +1461,7 @@
       "reason": "provider missing; status missing or invalid",
       "status": "pending",
       "provider": null,
-      "checkedAt": "2026-11-28T23:31:14.126Z"
+      "checkedAt": "2026-11-28T23:59:25.602Z"
     }
   ]
 }
