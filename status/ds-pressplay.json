@@ -1,9 +1,14 @@
 {
   "id": "ds-pressplay",
   "site": "PressPlay",
-  "status": "verified",
+  "status": "unverified",
   "checkedAt": "2026-11-28T23:20:00.000Z",
-  "domainsTestados": ["pressplayz.top", "vidnest.pro", "vidsrc.sh", "vidfast.pro"],
+  "domainsTestados": [
+    "pressplayz.top",
+    "vidnest.pro",
+    "vidsrc.sh",
+    "vidfast.pro"
+  ],
   "endpoints": [
     "https://pressplayz.top/_astro/app.Co5wEx26.js",
     "https://pressplayz.top/explore?q=interstellar",
@@ -11,8 +16,14 @@
     "https://pressplayz.top/watch/movie-the-odyssey-0tws8",
     "https://vidnest.pro/movie/157336?theme=F7BD46"
   ],
-  "notes": "Site Astro sem API de busca JSON (/api/search, /api/tmdb/search e /api/explore retornaram 404). A busca real e server-rendered em GET /explore?q=interstellar: a island Explore traz searchData com 20 resultados reais do TMDB (Interstellar id 157336). O provider faz parse do props serializado e findMedia('Interstellar','movie') foi executado com sucesso retornando {id:157336}. Player observado em /api/player-servers (templates vidnest.pro, vidsrc.sh, vidfast.pro) e no iframe da pagina /watch/<slug>, mas nenhum embed entregou m3u8/mp4 direto via curl; getPlayableStreams e TODO que retorna [].",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": []
+  "notes": "Downgraded from verified to unverified during the TypeScript migration: search is real and was reproduced live, but no direct media was observed. The Astro site has no JSON search API (/api/search, /api/tmdb/search and /api/explore return 404); GET /explore?q=interstellar answered HTTP 200 with an Explore island whose escaped props contain searchData[1] rows. On 2026-11-29 the provider parsed 20 real TMDB rows including Interstellar (id 157336, movie, original_language en, vote_average 8.494). GET /api/player-servers exposes only embed templates (vidnest.pro, vidsrc.sh, vidfast.pro) and /watch/<slug> contains the corresponding iframe; none returned a .m3u8/.mp4 URL via curl, so getPlayableStreams() returns [] with a TODO and no embed is emitted as a stream. supportedTypes ['movie','tv'] was studied from the live rows (18 movie and 2 tv for this query) and the player route templates; contentLanguage ['en'] comes from <html lang=\"en\"> and 15/20 English rows (nl/zh/fr/de are per-title TMDB original_languages, not catalogue locales). formats [] records that no playable URL was seen. allow_pre_fetch is false: no URL exists to probe and no iframe ticket is tested. No eval or invented endpoint is used.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ]
 }
