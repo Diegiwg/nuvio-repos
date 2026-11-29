@@ -254,5 +254,60 @@
     "allow_pre_fetch": false,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "bingr": {
+    "id": "bingr",
+    "name": "BingR",
+    "base": "https://bingr.st",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": true,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "thugtv": {
+    "id": "thugtv",
+    "name": "ThugTV",
+    "base": "https://thugtv.st",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "nova": {
+    "id": "nova",
+    "name": "NOVA",
+    "base": "https://novahd.cc",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "pt-BR",
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }

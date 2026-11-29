@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.9.0",
+    "bump": "minor",
+    "reason": "Chillflix, Cineruv and FrameXTV migration batch",
+    "at": "2026-11-29T01:36:56.493Z"
+  },
+  {
     "version": "1.8.0",
     "bump": "minor",
     "reason": "ArrowTV, Movy and Vumeto production-ready",
