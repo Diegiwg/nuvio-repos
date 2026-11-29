@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.5.0",
+    "bump": "minor",
+    "reason": "7Movies production-ready and shared lib fixes",
+    "at": "2026-11-29T01:00:19.640Z"
+  },
+  {
     "version": "1.4.2",
     "bump": "patch",
     "reason": "alphabetical provider order",

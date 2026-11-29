@@ -3,8 +3,8 @@ import { requestJson } from './http';
 import { pickByTitle } from './matching';
 
 export const TMDB_KEYS = [
-  '1865f43a0549ae50d7878097d6244770',
-  '439c478a771f35c05022f9feabcca01c'
+  '439c478a771f35c05022f9feabcca01c',
+  'd64117f26031a428449f102ced3aba73'
 ];
 
 const TMDB = 'https://api.tmdb.org/3';
@@ -82,7 +82,12 @@ export function fetchDetails(
       backdrop: data.backdrop_path ? IMG + data.backdrop_path : '',
       rating: data.vote_average || null,
       genres: genres,
-      runtime: data.runtime || data.episode_run_time || null,
+      runtime: (function () {
+        const value = data.runtime || (Array.isArray(data.episode_run_time) ?
+          data.episode_run_time[0] : data.episode_run_time);
+        const number = parseInt(value, 10);
+        return isNaN(number) ? null : number;
+      })(),
       cast: cast
     };
     return info;

@@ -119,8 +119,8 @@ function pickByTitle(rows, wanted, getName) {
 
 // src/lib/tmdb.ts
 var TMDB_KEYS = [
-  "1865f43a0549ae50d7878097d6244770",
-  "439c478a771f35c05022f9feabcca01c"
+  "439c478a771f35c05022f9feabcca01c",
+  "d64117f26031a428449f102ced3aba73"
 ];
 var TMDB = "https://api.tmdb.org/3";
 var IMG = "https://image.tmdb.org/t/p/w500";
@@ -178,7 +178,11 @@ function fetchDetails(id, mediaType, apiKey, baseHeaders) {
       backdrop: data.backdrop_path ? IMG + data.backdrop_path : "",
       rating: data.vote_average || null,
       genres,
-      runtime: data.runtime || data.episode_run_time || null,
+      runtime: function() {
+        const value = data.runtime || (Array.isArray(data.episode_run_time) ? data.episode_run_time[0] : data.episode_run_time);
+        const number = parseInt(value, 10);
+        return isNaN(number) ? null : number;
+      }(),
       cast
     };
     return info;
@@ -370,11 +374,21 @@ function parseManifest(body) {
   let bandwidth = 0;
   let resolution = "";
   let codec = "";
-  const streamMatch = /#EXT-X-STREAM-INF:([^\n]+)/.exec(body);
-  if (streamMatch) {
-    bandwidth = parseInt(attr(streamMatch[1], "BANDWIDTH") || "0", 10);
-    resolution = attr(streamMatch[1], "RESOLUTION");
-    codec = attr(streamMatch[1], "CODECS");
+  let bestHeight = 0;
+  const variants = /#EXT-X-STREAM-INF:([^\n]+)/g;
+  let streamMatch;
+  while ((streamMatch = variants.exec(body)) !== null) {
+    const line = streamMatch[1];
+    const currentResolution = attr(line, "RESOLUTION");
+    const heightMatch = /(\d+)x(\d+)/.exec(currentResolution);
+    const height = heightMatch ? parseInt(heightMatch[2], 10) : 0;
+    const currentBandwidth = parseInt(attr(line, "BANDWIDTH") || "0", 10);
+    if (height > bestHeight || height === bestHeight && currentBandwidth > bandwidth) {
+      bestHeight = height;
+      bandwidth = currentBandwidth;
+      resolution = currentResolution;
+      codec = attr(line, "CODECS");
+    }
   }
   return {
     quality: qualityFromResolution(resolution),

@@ -73,11 +73,21 @@ function parseManifest(body: string): ManifestInfo {
   let bandwidth = 0;
   let resolution = '';
   let codec = '';
-  const streamMatch = /#EXT-X-STREAM-INF:([^\n]+)/.exec(body);
-  if (streamMatch) {
-    bandwidth = parseInt(attr(streamMatch[1], 'BANDWIDTH') || '0', 10);
-    resolution = attr(streamMatch[1], 'RESOLUTION');
-    codec = attr(streamMatch[1], 'CODECS');
+  let bestHeight = 0;
+  const variants = /#EXT-X-STREAM-INF:([^\n]+)/g;
+  let streamMatch: RegExpExecArray | null;
+  while ((streamMatch = variants.exec(body)) !== null) {
+    const line = streamMatch[1];
+    const currentResolution = attr(line, 'RESOLUTION');
+    const heightMatch = /(\d+)x(\d+)/.exec(currentResolution);
+    const height = heightMatch ? parseInt(heightMatch[2], 10) : 0;
+    const currentBandwidth = parseInt(attr(line, 'BANDWIDTH') || '0', 10);
+    if (height > bestHeight || (height === bestHeight && currentBandwidth > bandwidth)) {
+      bestHeight = height;
+      bandwidth = currentBandwidth;
+      resolution = currentResolution;
+      codec = attr(line, 'CODECS');
+    }
   }
 
   return {

@@ -54,5 +54,23 @@
     "allow_pre_fetch": false,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "7movies": {
+    "id": "7movies",
+    "name": "7Movies",
+    "base": "https://7movies.ws",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": true,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }
