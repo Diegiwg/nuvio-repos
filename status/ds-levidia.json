@@ -1,16 +1,26 @@
 {
   "id": "ds-levidia",
   "site": "Levidia",
-  "status": "verified",
+  "status": "unverified",
   "checkedAt": "2026-11-28T23:03:17.000Z",
-  "domainsTestados": ["levidia.ch", "supernova.to", "ww1.goojara.to"],
+  "domainsTestados": [
+    "levidia.ch",
+    "supernova.to",
+    "ww1.goojara.to"
+  ],
   "endpoints": [
     "https://ww1.goojara.to/",
     "https://ww1.goojara.to/xmre.php",
     "https://ww1.goojara.to/mVwQRV"
   ],
-  "notes": "levidia.ch falhou (fetch failed) e supernova.to respondeu 403 Cloudflare; o dominio alternativo ww1.goojara.to respondeu e a busca real foi confirmada: POST /xmre.php com z=<data-ins de #res>, x=<token rotativo no JS da homepage>, q=interstellar e cookie aGooz do Set-Cookie retornou HTML com <a href=\"/mVwQRV\"><strong>Interstellar</strong>. A pagina /mVwQRV revelou o handshake do player (?p=2&sig=&exp= e GET ?p=&h= com vs[].src), nao reproduzido; provider implementa a busca e deixa getPlayableStreams como TODO que devolve [].",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": []
+  "notes": "Downgraded from verified to unverified during the TypeScript migration: search is real, but no playable media was ever observed. levidia.ch failed with a fetch error and supernova.to answered Cloudflare 403; the documented alternative host ww1.goojara.to responded. A real POST /xmre.php using z=<data-ins of #res>, x=<rotating token from the homepage JS>, q=interstellar and the aGooz cookie from the homepage Set-Cookie returned HTML with <a href=\"/mVwQRV\"><strong>Interstellar</strong></a>. The /mVwQRV page exposed a player handshake (?p=2&sig=&exp= and GET ?p=&h= whose result carries vs[].src) but it was not reproduced, so no direct mp4 URL or resolution was observed. getPlayableStreams() returns [] with a TODO and the player page is never returned as a stream. supportedTypes ['movie','tv'] is kept from the documented service scope, with only the movie search actually reproduced (TV remains unverified); contentLanguage ['en'] comes from the observed English result title; formats [] records that no media URL was seen. allow_pre_fetch is false: no URL exists to probe and no handshake ticket is tested. No eval or invented endpoint is used.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ]
 }
