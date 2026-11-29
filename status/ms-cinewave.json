@@ -1,0 +1,36 @@
+{
+  "id": "ms-cinewave",
+  "site": "CineWave",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T14:05:00.000Z",
+  "domainsTestados": [
+    "watch.cinewave.qzz.io",
+    "api.themoviedb.org",
+    "vsembed.ru",
+    "player.videasy.net",
+    "vidrock.net",
+    "hexa.su",
+    "2embed.cc"
+  ],
+  "endpoints": [
+    "https://api.themoviedb.org/3/search/multi?query=<title>&page=1&api_key=<public>",
+    "https://watch.cinewave.qzz.io/api/check?url=<encoded player URL>",
+    "https://watch.cinewave.qzz.io/api/og?type=<movie|tv>",
+    "https://vsembed.ru/embed/movie/<tmdbId>",
+    "https://player.videasy.net/movie/<tmdbId>",
+    "https://vidrock.net/embed/movie/<tmdbId>",
+    "https://hexa.su/embed/movie/<tmdbId>",
+    "https://2embed.cc/embed/movie/<tmdbId>"
+  ],
+  "notes": "The Vite SPA responds HTTP 200 and its single bundle contains a real TMDB search call (a GET of /3/search/multi?query=avatar returned genuine results) plus 22 server templates with {id}/{s}/{e} placeholders for movie and TV only (no anime routes). Real GETs of the vsembed.ru, vidrock.net, hexa.su and 2embed.cc player pages returned HTML with no direct HLS/mp4 URL; player.videasy.net redirects to an unresolvable videasy.to hostname. /api/check only reports whether a player URL is 404 and is not a media endpoint. No playable media was observed, so getStreams() implements search and returns [] with a TODO; pre-fetch disabled. No iframe is returned as a stream.",
+  "version": "0.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ],
+  "allow_pre_fetch": false
+}
