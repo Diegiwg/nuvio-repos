@@ -1,0 +1,31 @@
+{
+  "id": "ms-tonkacine",
+  "site": "TonkaCine",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T14:00:00.000Z",
+  "domainsTestados": [
+    "tonkacine.watch",
+    "tmdb-pl7hhf2cdq-ew.a.run.app",
+    "tonkanetwork-default-rtdb.europe-west1.firebasedatabase.app",
+    "voe.sx"
+  ],
+  "endpoints": [
+    "https://tmdb-pl7hhf2cdq-ew.a.run.app/search/multi?query=<title>&language=en-US&page=1",
+    "https://tonkacine.watch/tmdb",
+    "https://tonkacine.watch/api/imdb",
+    "https://tonkacine.watch/player.html?id=<tmdbId>&type=<movie|tv>&s=<season>&e=<episode>&voeLink=<id>",
+    "https://voe.sx/e/<voeId>"
+  ],
+  "notes": "The site responds HTTP 200 and app.js reveals a real Cloud Run TMDB function: a GET of https://tmdb-pl7hhf2cdq-ew.a.run.app/search/multi?query=avatar returned genuine TMDB results including Avatar id 19995. HTML/bundles confirm a /player.html route (id, type, season, episode, voeLink parameters), with voe.sx iframes as the default player. No playable media was observed: the stream list is stored in Firebase Realtime Database paths (/streams.json, /links.json, /movies.json, /servers.json) that all answer 'Permission denied' without an authenticated user, and a direct voe.sx/e/19995 probe returns 404 because the real per-title id is not exposed. The public Firebase client config seen in the JS was not persisted and is not used. Search is implemented; getStreams() returns [] with a TODO and pre-fetch disabled. No embed/iframe is returned as a stream.",
+  "version": "0.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv",
+    "anime"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ],
+  "allow_pre_fetch": false
+}
