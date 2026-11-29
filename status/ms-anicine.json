@@ -1,0 +1,39 @@
+{
+  "id": "ms-anicine",
+  "site": "AniCine",
+  "status": "verified",
+  "checkedAt": "2026-11-29T13:24:00.000Z",
+  "domainsTestados": [
+    "anicine.live",
+    "vidly.pro",
+    "play.xpass.top",
+    "embed.vidrift.net",
+    "img.rousav.tech"
+  ],
+  "endpoints": [
+    "https://anicine.live/api/tmdb?path=/search/multi&query=<title>",
+    "https://anicine.live/api/anilist?action=<action>",
+    "https://anicine.live/api/home",
+    "https://anicine.live/watch/movie/<tmdbId>-<slug>",
+    "https://anicine.live/watch/tv/<tmdbId>-<slug>",
+    "https://anicine.live/watch/anime/<malId>-<slug>",
+    "https://vidly.pro/movie/<tmdbId>",
+    "https://vidly.pro/tv/<tmdbId>/<season>/<episode>",
+    "https://vidly.pro/anime/mal/<malId>/<episode>/<sub|dub>"
+  ],
+  "notes": "Next.js site, HTTP 200 with real /watch/movie/, /watch/tv/ and /watch/anime/ routes. Its /api/tmdb?path=/search/multi&query=avatar proxy returned genuine TMDB JSON (Avatar 19995, Avatar: Seven Havens 284833). The bundled server module (chunk 8567, module 7416) lists 11 movie/TV and 9 anime player templates including vidly.pro, vidrift, vidstuck, xpass and megaplay. A real GET of https://vidly.pro/movie/19995 returned an HTML page containing https://img.rousav.tech/media/27e464f50af848324a89/index.m3u8; fetching that manifest with Referer https://vidly.pro/ returned #EXTM3U with English/Thai/Chinese subtitle tracks and English/Indonesian/Thai audio (without the Referer it is 403, so the provider always sends it). Anime servers use MAL ids and the site exposes sub/dub variants, hence en+ja content languages and anime in supportedTypes; the TMDB-to-MAL mapping is not server-side available, so an anime request searched through the TMDB proxy is played through the TV route (TODO: add an AniList id bridge). Stable HLS URL, no short-lived ticket: pre-fetch enabled. Only direct HLS URLs are returned; no iframe/embed is treated as a stream.",
+  "version": "0.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv",
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "en",
+    "ja"
+  ],
+  "allow_pre_fetch": true
+}
