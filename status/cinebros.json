@@ -14,7 +14,7 @@
     "GET https://medialink.chandlerjaramillojxcs.workers.dev/vod?tmdb={id}&type=movie|tv&season={s}&episode={e}"
   ],
   "notes": "SvelteKit app. window.__CB_CFG.library points to the medialink worker (fallback medialink.e6dd8d160-edge.workers.dev, which responded with 429). Live test: /vod?tmdb=27205&type=movie responded with {\"ready\":true,\"url\":\"https://medialink.../stream/<id>/<token>\"}. The player only validates HLS URLs on the worker's own host.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": [
     "movie",
     "tv"

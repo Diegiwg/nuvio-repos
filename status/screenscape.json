@@ -6,7 +6,7 @@
   "domainsTestados": ["screenscape.me"],
   "endpoints": ["https://screenscape.me/"],
   "notes": "The homepage responds with HTTP 403 with a Cloudflare challenge page ('Just a moment...') even with a browser User-Agent. It was not possible to inspect HTML, scripts, or discover search/player routes. The provider is a safe stub that returns [] with a TODO to re-evaluate after the block is lifted.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []
 }

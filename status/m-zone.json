@@ -6,7 +6,7 @@
   "domainsTestados": ["m-zone.cc", "m-zone.org"],
   "endpoints": [],
   "notes": "m-zone.cc and m-zone.org (redirects to m-zone.cc) returned HTTP 403 with a Cloudflare 'Just a moment...' page. No search or player endpoint observed. The provider is a safe stub that always resolves with []. TODO: discover real routes on an accessible mirror.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": [],
   "formats": []
 }

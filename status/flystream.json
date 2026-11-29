@@ -9,7 +9,7 @@
     "/api/playback-search?type=movie&viewerId=<id>&tmdbId=<id>&title=<title> (403 Playback unavailable)"
   ],
   "notes": "Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> and /api/playback-search, but both respond with HTTP 403 with an explicit warning that automated access/scraping is not permitted and must not be bypassed. Stub provider returning [], without attempting to bypass the protection.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": [],
   "formats": []
 }

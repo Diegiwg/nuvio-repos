@@ -13,7 +13,7 @@
     "https://starkio.cyou/api/proxy?server=Vimo&tmdb=1003596&type=movie (200, only encrypted JSON {enc:...})"
   ],
   "notes": "Live site, search via TMDB API with a public key embedded in chunk 0mmvdn6-7h3zu.js. The third-party player starkio.cyou lists servers (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), but /api/proxy returns only an encrypted 'enc' payload (decrypt.wasm) and an explicit warning prohibiting automated scraping/stream extraction. No m3u8/mp4 URL was observed in clear text; stub provider that returns [].",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []
 }

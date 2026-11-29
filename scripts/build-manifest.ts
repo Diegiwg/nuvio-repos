@@ -22,7 +22,7 @@ function statusVersion(id) {
   const file = path.join(root, 'status', id + '.json');
   if (!fs.existsSync(file)) return '0.1.0';
   try {
-    return JSON.parse(fs.readFileSync(file, 'utf8')).version || '0.1.0';
+    return String(JSON.parse(fs.readFileSync(file, 'utf8')).version || '0.1.0');
   } catch (err) {
     return '0.1.0';
   }

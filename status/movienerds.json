@@ -16,7 +16,7 @@
     "GET https://api.movienerds.online/api/stream/subtitles?tmdbId={id}&type=movie|tv"
   ],
   "notes": "SPA; /api/stream requires x-client-app=movienerds and x-app-key=mn_sec_2026_stream_auth headers (observed in the JS). Live test: 200 with 11 sources, activeSource, and 25 subtitles. /api/search without these headers responded with 403; search uses TMDB directly with the key from the bundle. Without a tmdbId the API responds with 400, so findMedia resolves via TMDB.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": [
     "movie",
     "tv"

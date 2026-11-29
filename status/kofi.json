@@ -11,7 +11,7 @@
     "https://api.themoviedb.org/3/search/multi?query=matrix&api_key=7c2e8abffda6948aebb20cd835d5fcd3&include_adult=false"
   ],
   "notes": "React Router SPA. The tmdb-CvG5zJnh.js bundle revealed the real search used by the site: GET https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key from bundle>&include_adult=false, which responded with 200 with real results (The Matrix, id 603). The /watch/<id> page is rendered without video sources; the watch._id-*.js module receives 'sources' (array with 'urls') via a loader and the backend is Convex (VITE_CONVEX_URL=https://ceaseless-dragon-567.convex.cloud). The name/arguments of the Convex query returning the URLs were not identified without authentication, so no playback endpoint was invented and getPlayableStreams returns [].",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]
 }

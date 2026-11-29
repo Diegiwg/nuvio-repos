@@ -14,7 +14,7 @@
     "GET https://api.cineruv.website/api/proxy/master.m3u8?url=... (URLs returned by /api/stream)"
   ],
   "notes": "React SPA. Backend shared with movenerds.space: both api.cineruv.website and api.movenerds.space responded to /api/media/search with the same data. /api/stream responded with 200 with 14 HLS primarySources via proxy (e.g. VidRock). I used api.cineruv.website as BASE.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": [
     "movie",
     "tv"

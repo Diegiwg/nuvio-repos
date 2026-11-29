@@ -86,6 +86,9 @@ function validateStatus(site) {
   if (typeof status.notes !== 'string' || !status.notes.trim()) {
     return { ok: false, status: status.status, reason: 'required notes missing' };
   }
+  if (typeof status.version !== 'string') {
+    return { ok: false, status: status.status, reason: 'version must be a string' };
+  }
   return { ok: true, status: status.status, notes: status.notes, data: status, reason: 'valid status' };
 }
 

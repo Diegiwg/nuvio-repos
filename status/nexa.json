@@ -12,7 +12,7 @@
     "/v1/meta, /v1/browse, /v1/rail, /v1/session, /v1/playlist (referenced in the SvelteKit chunks)"
   ],
   "notes": "The site and backend are live, but no public title-search or stream endpoint was confirmed. Playback sources go through sources.mjs (WebAssembly) and /v1/session + /v1/playlist with an encrypted envelope; the stub provider returns [] and does not try to bypass this protection.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []
 }

@@ -14,7 +14,7 @@
     "https://zoryva.me/api/extract?mediaType=movie&externalId=872585&ticket=dummy"
   ],
   "notes": "Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only paid services (JustWatch), not streams. The player uses /api/stream/ticket and /api/extract (discovered in the /embed chunk): in this environment ticket responded with 403 {\"error\":\"THIS IS NOT AVAILABLE OR BLOCKED\"} and extract responded with 403 {\"error\":\"Playback ticket required\"}. The provider implements real search and tries the ticket+extract flow, returning [] when blocked. The /api/stream, /api/sources, /api/servers, and /api/streams routes return SPA HTML.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8", "mp4"]
 }

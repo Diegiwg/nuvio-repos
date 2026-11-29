@@ -11,7 +11,7 @@
     "https://embedsun.cc/embed-<id>.html"
   ],
   "notes": "Vite SPA. The bundle exposes the TMDB proxy db.hls.lol/3 (search/multi returned real JSON) and the public key 1865f43a0549ca50d341dd9ab8b29f49. The site queries pal.hls.lol/fs/embed?title=&type= (observed with found:true and FileSuN/VOE/Doodstream embeds, for both movies and series). The FileSuN embed (embedsun.cc) contained a direct HLS master.m3u8 for Avatar (movie) and Game of Thrones S01E01 (tv), both responding. fprime.at is a SPA clone with no distinguishable endpoints of its own.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]
 }

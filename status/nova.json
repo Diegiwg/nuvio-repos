@@ -12,7 +12,7 @@
     "GET https://novahd.cc/api/movies/{id} (detail, observed in the bundle)"
   ],
   "notes": "SPA with a same-origin API. Live tests: /api/search?search=Inception returned results with tmdbId; /api/sources?type=movie&tmdbId=27205 returned {\"sources\":[{\"url\":\"https://novahd.cc/api/hls/index.m3u8?e=...\",\"quality\":\"1080p\",\"type\":\"hls\",\"provider\":\"Falcon\"}]}. For series the API uses type=show.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": [
     "movie",
     "tv"

@@ -8,7 +8,7 @@
   ],
   "endpoints": [],
   "notes": "Reachability issue: the homepage responded with 403 via Cloudflare (challenge HTML). No search or player endpoint observed; the provider is a stub that returns []. Revisit if the site leaves Cloudflare.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": [
     "movie",
     "tv"

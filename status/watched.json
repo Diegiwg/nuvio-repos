@@ -12,7 +12,7 @@
     "searchTitlesAction (referenced in chunks, Next.js server action)"
   ],
   "notes": "The site is accessible and title pages respond, but no search/player endpoint with data was confirmed: search is via a server action and streams require clearance. Stub provider that returns [], without inventing endpoints.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []
 }

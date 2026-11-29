@@ -12,7 +12,7 @@
     "GET https://vidly.pro/tv/<tmdbId>/<season>/<episode> -> documented embeddable player"
   ],
   "notes": "Search API confirmed with real data. The site does not expose a public HLS/MP4 sources endpoint: attempts at /api/sources, /api/watch, and /api/servers returned 404. Bingr's footer links 'API' to https://vidly.pro, whose page documents the embed routes /movie/{tmdb_id} and /tv/{tmdb_id}/{season}/{episode} without a key; the provider emits that URL as an embed-type stream. api.bingr.st also responded with 200. No direct media URLs were invented.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]
 }

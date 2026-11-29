@@ -10,7 +10,7 @@
     "https://allaboutmovies.pages.dev/movie/1423191"
   ],
   "notes": "allaboutmovies.pages.dev responds with 200 and is a Next.js catalog that consumes TMDB via environment variables (TMDB_API_URL/TMDB_API_KEY in chunk 1994-*.js), with /movie/<id> and /blog/* links. The tested /movie/1423191 route responded with 404 and there is no public search or observed player/HLS route. The advertised allaboutmovies.xyz domain failed DNS resolution (EAI_AGAIN). Not enough information to implement search or playback; the provider is a safe stub that returns [].",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie"],
   "formats": []
 }

@@ -13,7 +13,7 @@
     "GET /api/custom-player/resolve?playerId=&type=&tmdbId=&season=&episode= (seen in the chunks)"
   ],
   "notes": "The site is an instance of the 'movy'/Toflix script. HTML search /search?q= responded with 200 with real links (/tv/1396 for 'breaking bad'), confirming the search endpoint. The /api/cinepro/sources and /api/tmdb/search routes were read from the player-static chunks, but responded with HTTP 502 from the test IP; the provider tries /api/cinepro/sources and falls back to the real embed URL. toflix.co responded with 429 and vuflix.co with 200. No endpoint was invented.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8", "mp4", "embed"]
 }

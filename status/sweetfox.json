@@ -14,7 +14,7 @@
     "https://api.vidqueen.st/movie?id=<tmdbId>&mode=json (410 Gone)"
   ],
   "notes": "SPA with a local catalog and kino.js overriding liveApi to its own /tmdb/... proxy; /tmdb/search/multi?query=avatar returned real TMDB JSON. The same file lists the players used on the watch page (VidQueen, VidGold, VidMario, VidBolt, Cinezo, Vidora, Vidlink, Vidup, VsEmbed), all with observed HTTP 200 pages. The direct API api.vidqueen.st/movie?id=19995&mode=json responded with 410, so there is no extractable direct HLS; the provider returns the player URLs (embed format). sweetfox.app redirects to sweetfox.st; 111flix.net is another Next.js clone of the same family.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["embed"]
 }

@@ -13,7 +13,7 @@
     "https://cdn.kaxate.fun/streaming?id="
   ],
   "notes": "The homepage loads via curl with a browser User-Agent, but automated requests receive a Cloudflare challenge (HTTP 403 'Just a moment...'), including for Next.js chunks. The pages/watch-*.js and pages/search-*.js bundles reference third-party APIs (api.hwnou.com/film-api/v2.1.2/movie/searchByKeyword, v2.0.7/movie/getVideo2 via POST, and cdn.kaxate.fun/streaming?id=). The searchByKeyword endpoint responded with 200, but with an obfuscated payload requiring the bundle's decoder; no search/player endpoint of NetPlay itself could be confirmed and no stream URLs were observed. The provider is a safe stub that returns [].",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": ["m3u8"]
 }

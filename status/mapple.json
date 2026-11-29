@@ -13,7 +13,7 @@
     "POST https://mapple.fun/api/media-session (observed in chunk, requires token)"
   ],
   "notes": "Accessible site (Next.js, /watch/movie/{id} pages are server-rendered). The streams API is protected by client-side tokens and encryption; no direct HLS was observed. The provider is a safe stub that returns [].",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": [
     "movie",
     "tv"

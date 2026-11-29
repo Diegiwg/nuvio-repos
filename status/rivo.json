@@ -11,7 +11,7 @@
     "https://rivo.st/movie/19995-avatar (403 Cloudflare on the playback page)"
   ],
   "notes": "Real search confirmed (endpoint /api/search?q=&type=). The player page is protected by Cloudflare and no public stream endpoint appears in the accessible chunks; the provider implements real search and returns [] in the stream function until a route is observed.",
-  "version": 1,
+  "version": "1.0.0",
   "supportedTypes": ["movie", "tv"],
   "formats": []
 }

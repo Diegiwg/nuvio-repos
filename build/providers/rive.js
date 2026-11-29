@@ -40,6 +40,7 @@ var __export = (target, all) => {
 var exports_rive = {};
 __export(exports_rive, {
   config: () => config,
+  enrichMetadata: () => enrichMetadata,
   findMedia: () => findMedia,
   getPlayableStreams: () => getPlayableStreams,
   getStreams: () => getStreams
@@ -216,6 +217,72 @@ function describe(media, source, quality) {
     parts.push("• " + join(media.cast, 3));
   return parts.join(" ");
 }
+function truncate(text, max) {
+  if (text.length <= max)
+    return text;
+  return text.slice(0, max - 1) + "…";
+}
+function formatName(config, stream) {
+  const parts = [config.name + " " + stream.quality];
+  if (stream.server)
+    parts.push("\uD83E\uDDE9 " + stream.server);
+  if (stream.audioLanguages && stream.audioLanguages.length) {
+    parts.push("\uD83D\uDD0A " + stream.audioLanguages.slice(0, 3).join("/"));
+  }
+  if (stream.subtitleLanguages && stream.subtitleLanguages.length) {
+    parts.push("\uD83D\uDCAC " + stream.subtitleLanguages.slice(0, 4).join("/"));
+  } else if (stream.subtitles && stream.subtitles.length) {
+    parts.push("\uD83D\uDCAC " + stream.subtitles.length);
+  }
+  if (stream.bitrate)
+    parts.push("\uD83D\uDCF6 " + stream.bitrate);
+  if (stream.codec)
+    parts.push("\uD83C\uDF9E " + stream.codec);
+  if (stream.hdr)
+    parts.push("✨ " + stream.hdr);
+  if (stream.encrypted)
+    parts.push("\uD83D\uDD12 AES");
+  if (stream.latency)
+    parts.push("✅ " + stream.latency);
+  if (config.nameStyle === "rich")
+    return truncate(parts.join(" • "), 170);
+  return truncate(parts.slice(0, 5).join(" • "), 130);
+}
+function applySourceInfo(config, stream, source) {
+  if (!source)
+    return stream;
+  const updated = Object.assign({}, stream);
+  const audio = source.audioLanguages || source.audio || source.lang || source.language;
+  if (audio) {
+    updated.audioLanguages = Array.isArray(audio) ? audio : [String(audio)];
+  }
+  const captions = source.subtitleLanguages || source.subtitles || source.captions || source.subs;
+  if (captions) {
+    if (Array.isArray(captions) && captions.length && typeof captions[0] === "string") {
+      updated.subtitleLanguages = captions;
+    } else if (Array.isArray(captions) && !updated.subtitleLanguages) {
+      updated.subtitleLanguages = captions.map(function(item) {
+        return item && (item.label || item.lang || item.language) || "sub";
+      });
+    }
+  }
+  if (source.size || source.filesize)
+    updated.size = String(source.size || source.filesize);
+  if (source.codec)
+    updated.codec = String(source.codec);
+  if (source.hdr || source.dolby)
+    updated.hdr = String(source.hdr || source.dolby);
+  if (source.encrypted)
+    updated.encrypted = true;
+  if (source.fansub || source.server || source.provider) {
+    updated.server = String(source.fansub || source.server || source.provider);
+  }
+  if (source.quality || source.resolution) {
+    updated.quality = normalizeQuality(String(source.quality || source.resolution));
+  }
+  updated.name = formatName(config, updated);
+  return updated;
+}
 function makeStream(config, url, quality, source, headers, media, subtitles) {
   const q = normalizeQuality(quality);
   const label = describe(media, source || config.name, q);
@@ -223,9 +290,11 @@ function makeStream(config, url, quality, source, headers, media, subtitles) {
   const description = [label, overview, media.poster ? "Poster: " + media.poster : ""].filter(function(part) {
     return !!part;
   }).join(" — ");
-  return {
+  const finalSubs = subtitles || [];
+  const stream = {
     id: config.id + ":" + encodeURIComponent(String(url).slice(0, 180)),
-    name: config.name + " " + q + (source ? " • " + source : ""),
+    name: config.name + " " + q,
+    server: source || "",
     title: label,
     description,
     url,
@@ -234,7 +303,7 @@ function makeStream(config, url, quality, source, headers, media, subtitles) {
     type: /\.m3u8/i.test(String(url)) ? "m3u8" : "mp4",
     headers: headers || {},
     provider: config.id,
-    subtitles: subtitles || [],
+    subtitles: finalSubs,
     poster: media.poster || "",
     year: media.year || "",
     overview,
@@ -243,6 +312,8 @@ function makeStream(config, url, quality, source, headers, media, subtitles) {
     runtime: media.runtime || null,
     cast: media.cast || []
   };
+  stream.name = formatName(config, stream);
+  return stream;
 }
 
 // src/lib/preflight.ts
@@ -260,31 +331,83 @@ function probe(url, headers) {
     });
   });
 }
-function qualityFromManifest(body) {
-  const match = body.match(/RESOLUTION=(\d+)x(\d+)/);
-  if (match && match[2]) {
-    const height = parseInt(match[2], 10);
-    if (height >= 2160)
-      return "4k";
-    if (height >= 1080)
-      return "1080p";
-    if (height >= 720)
-      return "720p";
-    if (height >= 480)
-      return "480p";
-  }
+function attr(line, key) {
+  const quoted = new RegExp(key + '="([^"]*)"').exec(line);
+  if (quoted && quoted[1])
+    return quoted[1];
+  const plain = new RegExp(key + "=([^,^\\s]+)").exec(line);
+  return plain && plain[1] ? plain[1] : "";
+}
+function qualityFromResolution(resolution) {
+  const match = String(resolution || "").match(/(\d+)x(\d+)/);
+  if (!match)
+    return "";
+  const height = parseInt(match[2], 10);
+  if (height >= 2160)
+    return "4k";
+  if (height >= 1080)
+    return "1080p";
+  if (height >= 720)
+    return "720p";
+  if (height >= 480)
+    return "480p";
   return "";
 }
-function enrich(stream, result) {
-  const isHls = result.body.indexOf("#EXTM3U") !== -1;
-  const detail = qualityFromManifest(result.body) || stream.quality;
+function parseManifest(body) {
+  const audio = [];
+  const subtitles = [];
+  const mediaRegex = /#EXT-X-MEDIA:([^\n]+)/g;
+  let match;
+  while ((match = mediaRegex.exec(body)) !== null) {
+    const line = match[1];
+    const type = attr(line, "TYPE");
+    const label = attr(line, "NAME");
+    const language = attr(line, "LANGUAGE");
+    const value = language && language !== "und" ? language : label || type;
+    if (!value)
+      continue;
+    if (type === "AUDIO" && audio.indexOf(value) === -1)
+      audio.push(value);
+    if (type === "SUBTITLES" && subtitles.indexOf(value) === -1)
+      subtitles.push(value);
+  }
+  let bandwidth = 0;
+  let resolution = "";
+  let codec = "";
+  const streamMatch = /#EXT-X-STREAM-INF:([^\n]+)/.exec(body);
+  if (streamMatch) {
+    bandwidth = parseInt(attr(streamMatch[1], "BANDWIDTH") || "0", 10);
+    resolution = attr(streamMatch[1], "RESOLUTION");
+    codec = attr(streamMatch[1], "CODECS");
+  }
+  return {
+    quality: qualityFromResolution(resolution),
+    audio,
+    subtitles,
+    bitrate: bandwidth > 0 ? (bandwidth / 1e6).toFixed(1) + "Mbps" : "",
+    codec: codec ? codec.split(",")[0] : "",
+    hdr: /dvh1|dvhe|hvc1|hev1/.test(codec),
+    encrypted: /#EXT-X-KEY:METHOD=AES-128/.test(body)
+  };
+}
+function enrich(stream, result, config) {
+  const info = parseManifest(result.body);
   const updated = Object.assign({}, stream);
-  updated.title = stream.title + " • checked in " + result.latency + "ms";
-  updated.description = (stream.description || "") + " — pre-flight OK (" + result.latency + "ms)";
-  updated.quality = detail;
-  updated.format = isHls ? "m3u8" : stream.format;
-  updated.type = isHls ? "m3u8" : stream.type;
+  updated.quality = info.quality || stream.quality;
   updated.latency = result.latency + "ms";
+  if (info.audio.length)
+    updated.audioLanguages = info.audio;
+  if (info.subtitles.length)
+    updated.subtitleLanguages = info.subtitles;
+  if (info.bitrate)
+    updated.bitrate = info.bitrate;
+  if (info.codec)
+    updated.codec = info.codec;
+  if (info.hdr)
+    updated.hdr = "HDR/DV";
+  updated.encrypted = info.encrypted;
+  updated.description = (stream.description || "") + " — pre-flight OK (" + result.latency + "ms)";
+  updated.name = formatName(config, updated);
   return updated;
 }
 function preflightStreams(streams, config) {
@@ -296,7 +419,7 @@ function preflightStreams(streams, config) {
     return probe(stream.url, stream.headers).then(function(result) {
       if (!result || result.body.indexOf("#EXTM3U") === -1)
         return null;
-      return enrich(stream, result);
+      return enrich(stream, result, config);
     }).catch(function() {
       return null;
     });
@@ -319,7 +442,9 @@ var config = {
   supportedTypes: ["movie", "tv"],
   contentLanguage: ["en"],
   formats: ["m3u8"],
-  allow_pre_fetch: true
+  allow_pre_fetch: true,
+  nameStyle: "rich",
+  hasCustomEnricher: true
 };
 var SCRAPPER = "https://scrapper.rivestream.app";
 var TMDB_KEY = "d64117f26031a428449f102ced3aba73";
@@ -372,6 +497,33 @@ function findMedia(title, mediaType, userConfig) {
     return null;
   });
 }
+function enrichMetadata(config2, stream, source) {
+  if (!source)
+    return stream;
+  const updated = Object.assign({}, stream);
+  const server = source.provider || source.source;
+  if (server)
+    updated.server = String(server);
+  if (source.audioLanguages || source.audio) {
+    const audio = source.audioLanguages || source.audio;
+    updated.audioLanguages = Array.isArray(audio) ? audio : [String(audio)];
+  }
+  if (source.subtitleLanguages || source.captions) {
+    const captions = source.subtitleLanguages || source.captions;
+    if (Array.isArray(captions) && captions.length && typeof captions[0] === "string") {
+      updated.subtitleLanguages = captions;
+    }
+  }
+  if (source.size || source.filesize)
+    updated.size = String(source.size || source.filesize);
+  if (source.codec)
+    updated.codec = String(source.codec);
+  if (source.quality || source.resolution) {
+    updated.quality = normalizeQuality(String(source.quality || source.resolution));
+  }
+  updated.name = formatName(config2, updated);
+  return updated;
+}
 function captionsToSubtitles(captions) {
   const out = [];
   if (!Array.isArray(captions))
@@ -409,7 +561,8 @@ function addSources(data, media, streams, providerName) {
     if (exists)
       continue;
     const label = providerName || String(source.source || config.name);
-    streams.push(makeStream(config, String(source.url), String(source.quality || source.resolution || "1080p"), label, { "User-Agent": HEADERS["User-Agent"], Referer: config.base + "/" }, media, subtitles));
+    const stream = makeStream(config, String(source.url), String(source.quality || source.resolution || "1080p"), label, { "User-Agent": HEADERS["User-Agent"], Referer: config.base + "/" }, media, subtitles);
+    streams.push(enrichMetadata(config, applySourceInfo(config, stream, source), source));
   }
 }
 function providerUrl(name, media, isMovie, season, episode) {
@@ -470,7 +623,11 @@ function getStreams(tmdbId, mediaType, season, episode, userConfig) {
     return [];
   });
 }
-var api = { getStreams, config };
+var api = {
+  getStreams,
+  config,
+  enrichMetadata
+};
 if (typeof module_rive !== "undefined" && module_rive.exports)
   module_rive.exports = api;
 if (typeof globalThis !== "undefined")

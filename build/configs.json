@@ -13,6 +13,8 @@
     "formats": [
       "m3u8"
     ],
-    "allow_pre_fetch": true
+    "allow_pre_fetch": true,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }
