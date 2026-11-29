@@ -1,0 +1,28 @@
+{
+  "id": "anime-miruro",
+  "site": "Miruro",
+  "status": "verified",
+  "checkedAt": "2026-11-29T18:05:00.000Z",
+  "domainsTestados": [
+    "miruro.cx",
+    "anivault.tv"
+  ],
+  "endpoints": [
+    "https://miruro.cx/search?q=frieren",
+    "https://miruro.cx/watch/q7S3E5IBjFJcrcfEBO3Cy4LTBVqHrRJR/blue-box-season-2?ep=2",
+    "https://miruro.cx/watch/q7S3E5IBjFJcrcfEBO3Cy4LTBVqHrRJR/blue-box-season-2/__data.json",
+    "https://hls.krussdomi.com/manifest/6ac294763c8353066fd18a3b/master.m3u8"
+  ],
+  "notes": "SvelteKit anime site. GET /search?q=<title> returned HTTP 200 with server-rendered /info/<id>/<slug> cards and alt titles, providing real search results. GET /watch/<id>/<slug>?ep=<n> returned HTTP 200 and its hydration payload contains direct HLS URLs, per-server Origin/Referer headers, provider names (sun, bee, hop, ...) and caption tracks. A real HLS URL from that payload (https://hls.krussdomi.com/manifest/.../master.m3u8) returned HTTP 200 with an #EXTM3U playlist and Japanese/English audio tracks when requested with Referer https://krussdomi.com/. Other hosts in the payload returned 'Media link is invalid or expired', so URLs are short-lived and allow_pre_fetch is false. The provider parses only the site's own SSR HTML and never returns an embed. AniVault mirror is Cloudflare-blocked (HTTP 403).",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ]
+}
