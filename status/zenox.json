@@ -1,16 +1,28 @@
 {
   "id": "zenox",
   "site": "Zenox",
-  "status": "verified",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["zenox.lol"],
+  "status": "unverified",
+  "checkedAt": "2026-11-29T01:54:54Z",
+  "domainsTestados": [
+    "zenox.lol"
+  ],
   "endpoints": [
     "GET https://zenox.lol/api/search?q=<title>",
-    "POST https://zenox.lol/api/v1/playback/session (Referer + Origin required)",
-    "GET /api/s/primary/movie/<id>?s=...&t=... (HLS #EXTM3U)"
+    "POST https://zenox.lol/api/v1/playback/session (Referer + Origin required; serverName/serverIndex)",
+    "GET https://zenox.lol/api/s/<server>/movie/<id>?s=...&t=... (signed HLS, TTL 3600s)",
+    "GET https://zenox.lol/api/s/<server>/tv/<id>/<season>/<episode>?s=...&t=... (signed HLS)"
   ],
-  "notes": "Search with real TMDB results; the playback session returns a streamUrl and the HLS manifest responded with 200 with EXTM3U. Requires the site's Referer and Origin.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "Downgraded from the earlier 'verified' claim to 'unverified': search and session are confirmed but no playable manifest was observed in this check. GET /api/search?q=The Matrix (TMDB 603) and Breaking Bad (TV 1396) returned real TMDB rows with mediaType movie/tv and originalLanguage values en, ja (plus it/ar/uk/zh in other queries), which is the evidence for supportedTypes ['movie','tv'] and contentLanguage ['en','ja']. POST /api/v1/playback/session with the site's Referer/Origin returned success:true, streamType hls, serverName Delta/Primary/Atlas/Nova, expiresIn 3600 and a signed /api/s/... streamUrl. Every HLS GET then returned HTTP 502/504 with 'No playable stream available on this source' (upstream_timeout, resolver_failed), so no #EXTM3U manifest was seen and both live calls getStreams('603','movie',1,1) and getStreams('1396','tv',1,1) returned 0 streams. The signed, expiring URL is never handed to the shared preflight; the provider validates one HLS GET itself and maps server, resolution, audio, subtitles, bitrate, codec, TTL and latency from real responses. TODO: re-check a live manifest (e.g. The Matrix) and restore 'verified' once the upstream relay responds with 200 #EXTM3U.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en",
+    "ja"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
