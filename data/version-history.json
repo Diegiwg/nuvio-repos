@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.13.0",
+    "bump": "minor",
+    "reason": "HollyMovieHD, LookMovie and Q62 production-ready",
+    "at": "2026-11-29T04:22:09.334Z"
+  },
+  {
     "version": "1.12.0",
     "bump": "minor",
     "reason": "RIVO, MovieNerds and Moonflix production-ready",

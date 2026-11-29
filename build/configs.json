@@ -472,5 +472,58 @@
     "allow_pre_fetch": false,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "ds-play4u": {
+    "id": "ds-play4u",
+    "name": "Play4U",
+    "base": "https://play4u.org",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": true,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ds-abibli": {
+    "id": "ds-abibli",
+    "name": "Abibli",
+    "base": "https://abibli.com",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ds-arc018": {
+    "id": "ds-arc018",
+    "name": "arc018",
+    "base": "https://arc018.stream",
+    "supportedTypes": [
+      "movie"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }

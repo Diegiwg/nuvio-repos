@@ -1,6 +1,6 @@
 {
   "name": "nuvio-repos",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "private": true,
   "description": "Dedicated Nuvio providers for FMHY and Brazilian streaming sites",
   "scripts": {
