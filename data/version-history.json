@@ -1,0 +1,8 @@
+[
+  {
+    "version": "1.1.0",
+    "bump": "minor",
+    "reason": "TypeScript/Bun build and metadata enrichment",
+    "at": "2026-11-29T00:18:20.528Z"
+  }
+]

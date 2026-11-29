@@ -7,7 +7,7 @@ Read this **before** creating or editing providers.
 
 A repository of **dedicated JavaScript providers for Nuvio TV**, built from
 [FMHY](https://fmhy.net/video) lists. Each service in the list has its own file in
-`providers/<id>.js` that finds playable streams for a movie, series, or episode
+`build/providers/<id>.js` that finds playable streams for a movie, series, or episode
 identified by TMDB.
 
 There is no "generic adapter": search and stream extraction are investigated
@@ -40,6 +40,20 @@ bun test/project.test.ts
 Legacy `providers/*.js` files are treated as build artifacts and are moved to
 `build/providers/` as each provider is migrated to TypeScript.
 
+### Versioning rule
+
+Never leave a changed release at the same version. Before committing:
+
+- `bun scripts/version.ts <patch|minor|major> --reason "..."` for the repository;
+- `bun scripts/version.ts provider <id> <patch|minor|major> --reason "..."` for
+  the provider you changed;
+- `bun scripts/version.ts minor --providers-from-git --reason "..."` to bump all
+  status files touched in the working tree.
+
+`build-manifest.ts` copies `package.json.version` into the manifest and each
+`status/<id>.json` version into its provider entry. History goes to
+`data/version-history.json`.
+
 ## 2. Structure
 
 | Path | Role |
@@ -47,7 +61,7 @@ Legacy `providers/*.js` files are treated as build artifacts and are moved to
 | `data/sites.json` | canonical registry: id, name, section, domains; **generated/validated by scripts** |
 | `data/reachability.json` | domain scan (HTTP, Cloudflare, errors) |
 | `template/provider.ts` | required template for new providers |
-| `providers/<id>.js` | one dedicated provider per service, single file |
+| `build/providers/<id>.js` | one dedicated provider per service, single file |
 | `status/<id>.json` | site/research result and trust classification |
 | `manifest.json` | **generated**; never edit by hand |
 | `scripts/parse-fmhy.ts` | extracts sections from the FMHY HTML into `sites.json` |
@@ -61,7 +75,7 @@ Legacy `providers/*.js` files are treated as build artifacts and are moved to
 
 ## 3. Provider contract
 
-Every `providers/<id>.js` must:
+Every `build/providers/<id>.js` must:
 
 - be a **single, self-contained file** (Nuvio loads the file directly);
 - export `getStreams(tmdbId, mediaType, season, episode, userConfig)` via
@@ -143,10 +157,10 @@ All others remain listed with `enabled: false` and the reason in the description
 For each site:
 
 1. Research and validate the endpoints.
-2. Copy `template/provider.ts` to `providers/<id>.js` and implement the two
+2. Copy `template/provider.ts` to `build/providers/<id>.js` and implement the two
    specific functions.
 3. Write `status/<id>.json`.
-4. Run `node --check providers/<id>.js`.
+4. Run `node --check build/providers/<id>.js`.
 5. Commit **only your own files** (use an explicit pathspec with `git add`).
 6. At the end of the batch, run `bun scripts/auto-manifest.ts`. It validates each
    site, generates `manifest.json` + `data/manifest-report.json`, and commits only
@@ -181,7 +195,7 @@ with `SIGTRAP`, delegate commands to a subagent and preserve work in small commi
 
 A service is only done when:
 
-- `providers/<id>.js` exists, passes `node --check`, and exports `getStreams`;
+- `build/providers/<id>.js` exists, passes `node --check`, and exports `getStreams`;
 - `status/<id>.json` exists with `notes` filled in and an honest status;
 - `bun test/project.test.ts` passes for that site;
 - `manifest.json` was regenerated after the changes.

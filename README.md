@@ -78,24 +78,38 @@ The repository also has `.github/workflows/auto-manifest.yml`: it runs daily and
 can be triggered manually in **Actions → Auto manifest → Run workflow**.
 It refreshes reachability and commits/pushes automatically.
 
+## Versioning
+
+Semantic versioning is enforced:
+
+- `package.json` holds the repository release version; `manifest.json` copies it.
+- each `status/<id>.json` has its own provider version, copied into the manifest entry.
+- bump the repository with `bun scripts/version.ts <patch|minor|major> --reason "..."`;
+- bump one provider with `bun scripts/version.ts provider <id> <patch|minor|major> --reason "..."`;
+- `--providers-from-git` bumps every status file changed in the working tree.
+- `data/version-history.json` records every bump.
+
+Current release: `1.1.0`. New providers start at `0.1.0`.
+
 ## Structure
 
 ```
 nuvio-stream-aggregators/
 ├── data/
-│   ├── sites.json          # 97 services (70 + 27 ds-*) and their domains (extracted from FMHY)
-│   └── reachability.json   # scan of the 159 domains
-├── template/provider.ts    # Hermes-compatible template for dedicated providers
-├── providers/<id>.js       # one provider per service
+│   ├── sites.json          # 132 services (FMHY + pirataria.link BR) and domains
+│   └── reachability.json   # domain scan with alive/offline status
+├── src/
+│   ├── lib/*.ts            # shared HTTP, TMDB, matching, streams, preflight
+│   └── providers/*.ts      # provider sources (TypeScript)
+├── template/provider.ts    # Hermes-compatible template
+├── build/providers/*.js    # generated/legacy JS loaded by Nuvio
 ├── status/<id>.json        # research result for each service
-├── scripts/
-│   ├── parse-fmhy.js       # re-extracts the list from the FMHY HTML
-│   ├── check-domains.js    # re-runs the domain scan
-│   ├── build-manifest.js   # generates manifest.json from sites + status
-│   └── serve.js            # local server for the Plugin Tester
+├── scripts/*.ts            # parser, validator, manifest builder, Bun bundler
 ├── manifest.json           # generated; do not edit by hand
 └── test/project.test.ts    # structural validation
 ```
+
+Everything outside `build/` is TypeScript or JSON.
 
 ## Commands
 
@@ -123,14 +137,14 @@ the app is the most reliable environment for this).
 
 ## How to add/improve a provider
 
-1. Copy `template/provider.ts` to `providers/<id>.js`.
+1. Copy `template/provider.ts` to `src/providers/<id>.ts`.
 2. Implement only `findMedia(title, mediaType)` and
    `getPlayableStreams(media, mediaType, season, episode)` with the real site
-   endpoints. Use `makeStream()` to normalize each stream.
+   endpoints. Use `makeStream()` and the shared libs to normalize each stream.
 3. Write `status/<id>.json`. Mark it `verified` **only** after observing a real
    search or player response.
-4. Run `node --check providers/<id>.js`, `bun test/project.test.ts`, and
-   `bun scripts/build-manifest.ts`.
+4. Run `bun scripts/build.ts` to generate `build/providers/<id>.js`, then
+   `bun test/project.test.ts` and `bun scripts/auto-manifest.ts`.
 
 Provider rules: single file, no `async/await`, no optional chaining, no spread,
 no external dependencies. `getStreams` always resolves with an array

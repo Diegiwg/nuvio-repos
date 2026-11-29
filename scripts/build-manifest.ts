@@ -15,7 +15,18 @@ const { validateAll } = require('./validate-sites');
 
 const root = path.resolve(__dirname, '..');
 const registry = require(path.join(root, 'data', 'sites.json'));
+const packageInfo = require(path.join(root, 'package.json'));
 const report = validateAll();
+
+function statusVersion(id) {
+  const file = path.join(root, 'status', id + '.json');
+  if (!fs.existsSync(file)) return '0.1.0';
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8')).version || '0.1.0';
+  } catch (err) {
+    return '0.1.0';
+  }
+}
 const byId = {};
 registry.sites.forEach((site) => { byId[site.id] = site; });
 
@@ -31,7 +42,7 @@ function buildEntry(entry) {
     id: entry.id,
     name: entry.site,
     description: '[' + entry.status + '] ' + domain + '. ' + String(notes).slice(0, 220),
-    version: '0.1.0',
+    version: statusVersion(entry.id),
     author: 'nuvio-stream-aggregators',
     supportedTypes: ['movie', 'tv'],
     filename: entry.provider,
@@ -50,7 +61,7 @@ report.forEach((entry) => { counts[entry.decision] = (counts[entry.decision] || 
 const manifest = {
   manifestVersion: 1,
   name: 'FMHY Stream Aggregators for Nuvio',
-  version: '1.0.0',
+  version: packageInfo.version || '1.0.0',
   description: 'Dedicated scrapers for FMHY aggregators. Offline or invalid sites ' +
     'are flagged in data/manifest-report.json and left out of the manifest.',
   author: 'nuvio-stream-aggregators',
