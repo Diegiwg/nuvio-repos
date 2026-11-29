@@ -2,16 +2,33 @@
   "id": "rivo",
   "site": "RIVO",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:12:00.000Z",
-  "domainsTestados": ["rivo.st", "mom.rivo.st", "layla.wtf"],
-  "endpoints": [
-    "https://rivo.st/api/search?q=avatar&type=movie (200, JSON with media[].id/title/type)",
-    "https://rivo.st/api/tv/1396/season/1/episode/1 (200, episode JSON)",
-    "https://rivo.st/api/site (200, {\"christmas\":false})",
-    "https://rivo.st/movie/19995-avatar (403 Cloudflare on the playback page)"
+  "checkedAt": "2026-11-29T02:06:41.000Z",
+  "domainsTestados": [
+    "rivo.st",
+    "scrapper.rivestream.app",
+    "www.rivestream.app",
+    "mom.rivo.st",
+    "layla.wtf"
   ],
-  "notes": "Real search confirmed (endpoint /api/search?q=&type=). The player page is protected by Cloudflare and no public stream endpoint appears in the accessible chunks; the provider implements real search and returns [] in the stream function until a route is observed.",
-  "version": "1.0.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": []
+  "endpoints": [
+    "https://rivo.st/api/search?q=avatar&type=movie (200, media[].id/title/type/date/rating/poster/overview)",
+    "https://rivo.st/api/search?q=breaking%20bad&type=tv (200, media rows with type=tv)",
+    "https://rivo.st/api/tv/1396/season/1/episode/1 (200, episode JSON with name/overview/still_path/runtime/vote_average)",
+    "https://scrapper.rivestream.app/api/providers (200, data[] with 35 names including riven, primevids and hera)",
+    "https://scrapper.rivestream.app/api/provider?provider=riven&id=1396&season=1&episode=1 (200, data.sources[0].url -> HTTP 200 #EXTM3U with Rivestream Referer/Origin; exp/sig TTL about 44h)",
+    "https://scrapper.rivestream.app/api/provider?provider=primevids&id=19995 (200, data.sources[] HLS URLs -> HTTP 200 #EXTM3U with Rivestream Referer/Origin)",
+    "https://rivo.st/movie/19995-avatar (403 Cloudflare on the site playback page)"
+  ],
+  "notes": "Verified against the documented APIs, not against RIVO's own player: rivo.st/api/search returns movie and tv rows with TMDB ids (studied supportedTypes ['movie','tv']), the TV episode endpoint returns real episode metadata, and the site HTML is lang=en with English TMDB text (studied contentLanguage ['en']). RIVO's /movie/<id>-<slug> page is Cloudflare-protected (403), so playable media is obtained only from scrapper.rivestream.app/api/providers and /api/provider?provider=<name>&id=<tmdbId>[&season=&episode=]. Real getStreams calls for the status titles Avatar and Breaking Bad returned 3-4 HLS streams; riven (1080p/4K, exp/sig TTL) and primevids tcloud were confirmed HTTP 200 with #EXTM3U playlists when requests carry Referer/Origin https://www.rivestream.app/ (a rivo.st Referer yields 403). Sources whose scrapper quality is a relay label (tcloud/dcloud/HLS) are kept as 'auto' instead of a fabricated resolution. allow_pre_fetch is false because signed URLs must not be probed. Captions from the scrapper (e.g. 'English - Hera') are mapped by enrichMetadata, but the hera relay answered HTTP 410 during this check and is not in the default relay set; some primevids mirrors also returned 502. No embed URL is returned as a stream.",
+  "version": "1.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
