@@ -23,6 +23,12 @@ export interface Stream {
   rating?: number | null;
   runtime?: number | null;
   cast?: string[];
+  audioLanguages?: string[];
+  subtitleLanguages?: string[];
+  bitrate?: string;
+  codec?: string;
+  hdr?: string;
+  encrypted?: boolean;
 }
 
 export interface ProviderConfig {
@@ -33,6 +39,7 @@ export interface ProviderConfig {
   contentLanguage: string[];
   allow_pre_fetch: boolean;
   formats: string[];
+  nameStyle?: string;
 }
 
 export interface Media {

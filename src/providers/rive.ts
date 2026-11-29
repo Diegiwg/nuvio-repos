@@ -2,7 +2,7 @@ import { Media, ProviderConfig, ProviderModule, Stream } from '../lib/types';
 import { requestJson } from '../lib/http';
 import { pickByTitle } from '../lib/matching';
 import { fetchDetails, resolveTitle, searchMulti, TMDB_KEYS } from '../lib/tmdb';
-import { makeStream } from '../lib/stream';
+import { applySourceInfo, makeStream } from '../lib/stream';
 import { preflightStreams } from '../lib/preflight';
 
 // Rive pilot provider: TypeScript source, bundled to build/providers/rive.js.
@@ -15,7 +15,8 @@ export const config: ProviderConfig = {
   supportedTypes: ['movie', 'tv'],
   contentLanguage: ['en'],
   formats: ['m3u8'],
-  allow_pre_fetch: true
+  allow_pre_fetch: true,
+  nameStyle: 'rich'
 };
 
 const SCRAPPER = 'https://scrapper.rivestream.app';
@@ -102,7 +103,7 @@ function addSources(
     }
     if (exists) continue;
     const label = providerName || String(source.source || config.name);
-    streams.push(makeStream(
+    const stream = makeStream(
       config,
       String(source.url),
       String(source.quality || source.resolution || '1080p'),
@@ -110,7 +111,8 @@ function addSources(
       { 'User-Agent': HEADERS['User-Agent'], 'Referer': config.base + '/' },
       media,
       subtitles
-    ));
+    );
+    streams.push(applySourceInfo(config, stream, source));
   }
 }
 

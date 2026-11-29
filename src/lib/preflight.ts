@@ -1,7 +1,8 @@
 import { Stream, ProviderConfig } from './types';
+import { formatName } from './stream';
 
-// Short, non-blocking pre-check of a stream before it is returned to Nuvio.
-// Providers with single-use tickets must set allow_pre_fetch to false.
+// Short pre-flight check + HLS metadata extraction.
+// Only runs when the provider sets allow_pre_fetch to true.
 
 const TIMEOUT_MS = 4500;
 const MAX_STREAMS = 4;
@@ -10,6 +11,16 @@ interface ProbeResult {
   status: number;
   body: string;
   latency: number;
+}
+
+interface ManifestInfo {
+  quality: string;
+  audio: string[];
+  subtitles: string[];
+  bitrate: string;
+  codec: string;
+  hdr: boolean;
+  encrypted: boolean;
 }
 
 function probe(url: string, headers: { [key: string]: string }): Promise<ProbeResult | null> {
@@ -25,28 +36,74 @@ function probe(url: string, headers: { [key: string]: string }): Promise<ProbeRe
   });
 }
 
-function qualityFromManifest(body: string): string {
-  const match = body.match(/RESOLUTION=(\d+)x(\d+)/);
-  if (match && match[2]) {
-    const height = parseInt(match[2], 10);
-    if (height >= 2160) return '4k';
-    if (height >= 1080) return '1080p';
-    if (height >= 720) return '720p';
-    if (height >= 480) return '480p';
-  }
+function attr(line: string, key: string): string {
+  const quoted = new RegExp(key + '="([^"]*)"').exec(line);
+  if (quoted && quoted[1]) return quoted[1];
+  const plain = new RegExp(key + "=([^,^\\s]+)").exec(line);
+  return plain && plain[1] ? plain[1] : '';
+}
+
+function qualityFromResolution(resolution: string): string {
+  const match = String(resolution || '').match(/(\d+)x(\d+)/);
+  if (!match) return '';
+  const height = parseInt(match[2], 10);
+  if (height >= 2160) return '4k';
+  if (height >= 1080) return '1080p';
+  if (height >= 720) return '720p';
+  if (height >= 480) return '480p';
   return '';
 }
 
-function enrich(stream: Stream, result: ProbeResult): Stream {
-  const isHls = result.body.indexOf('#EXTM3U') !== -1;
-  const detail = qualityFromManifest(result.body) || stream.quality;
+function parseManifest(body: string): ManifestInfo {
+  const audio: string[] = [];
+  const subtitles: string[] = [];
+  const mediaRegex = /#EXT-X-MEDIA:([^\n]+)/g;
+  let match: RegExpExecArray | null;
+  while ((match = mediaRegex.exec(body)) !== null) {
+    const line = match[1];
+    const type = attr(line, 'TYPE');
+    const label = attr(line, 'NAME');
+    const language = attr(line, 'LANGUAGE');
+    const value = language && language !== 'und' ? language : (label || type);
+    if (!value) continue;
+    if (type === 'AUDIO' && audio.indexOf(value) === -1) audio.push(value);
+    if (type === 'SUBTITLES' && subtitles.indexOf(value) === -1) subtitles.push(value);
+  }
+
+  let bandwidth = 0;
+  let resolution = '';
+  let codec = '';
+  const streamMatch = /#EXT-X-STREAM-INF:([^\n]+)/.exec(body);
+  if (streamMatch) {
+    bandwidth = parseInt(attr(streamMatch[1], 'BANDWIDTH') || '0', 10);
+    resolution = attr(streamMatch[1], 'RESOLUTION');
+    codec = attr(streamMatch[1], 'CODECS');
+  }
+
+  return {
+    quality: qualityFromResolution(resolution),
+    audio: audio,
+    subtitles: subtitles,
+    bitrate: bandwidth > 0 ? (bandwidth / 1000000).toFixed(1) + 'Mbps' : '',
+    codec: codec ? codec.split(',')[0] : '',
+    hdr: /dvh1|dvhe|hvc1|hev1/.test(codec),
+    encrypted: /#EXT-X-KEY:METHOD=AES-128/.test(body)
+  };
+}
+
+function enrich(stream: Stream, result: ProbeResult, config: ProviderConfig): Stream {
+  const info = parseManifest(result.body);
   const updated = Object.assign({}, stream) as Stream;
-  updated.title = stream.title + ' • checked in ' + result.latency + 'ms';
-  updated.description = (stream.description || '') + ' — pre-flight OK (' + result.latency + 'ms)';
-  updated.quality = detail;
-  updated.format = isHls ? 'm3u8' : stream.format;
-  updated.type = isHls ? 'm3u8' : stream.type;
+  updated.quality = info.quality || stream.quality;
   updated.latency = result.latency + 'ms';
+  if (info.audio.length) updated.audioLanguages = info.audio;
+  if (info.subtitles.length) updated.subtitleLanguages = info.subtitles;
+  if (info.bitrate) updated.bitrate = info.bitrate;
+  if (info.codec) updated.codec = info.codec;
+  if (info.hdr) updated.hdr = 'HDR/DV';
+  updated.encrypted = info.encrypted;
+  updated.description = (stream.description || '') + ' — pre-flight OK (' + result.latency + 'ms)';
+  updated.name = formatName(config, updated);
   return updated;
 }
 
@@ -59,7 +116,7 @@ export function preflightStreams(streams: Stream[], config: ProviderConfig): Pro
     return probe(stream.url, stream.headers)
       .then(function (result: ProbeResult | null) {
         if (!result || result.body.indexOf('#EXTM3U') === -1) return null;
-        return enrich(stream, result);
+        return enrich(stream, result, config);
       })
       .catch(function () { return null; });
   });
