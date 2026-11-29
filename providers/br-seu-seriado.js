@@ -1,8 +1,8 @@
 /**
- * TEMPLATE for a dedicated provider for Nuvio TV.
+ * Dedicated provider for Nuvio TV — Seu Seriado.
  *
- * Copy this file to providers/<id>.js and implement ONLY the two
- * functions marked with "SITE-SPECIFIC":
+ * Copy this file to providers/br-seu-seriado.js and implement the two
+ * site-specific functions: findMedia and getPlayableStreams.
  *
  *   findMedia(title, mediaType) -> Promise<{ id, title } | null>
  *       id can be a URL, slug, session, etc. — whatever the site uses.
@@ -16,9 +16,9 @@
 (function () {
   'use strict';
 
-  var PROVIDER_ID = 'REPLACE_ME';
-  var PROVIDER_NAME = 'Replace Me';
-  var BASE = 'https://example.com';
+  var PROVIDER_ID = 'br-seu-seriado';
+  var PROVIDER_NAME = 'Seu Seriado';
+  var BASE = 'https://seuseriado.pages.dev';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -139,15 +139,68 @@
   }
 
   // ------------------------------------------------------------------
-  // SITE-SPECIFIC — implement in the provider copied from this template.
+  // SITE-SPECIFIC — Seu Seriado
   // ------------------------------------------------------------------
   function findMedia(title, mediaType) {
-    console.log('[' + PROVIDER_ID + '] findMedia not implemented');
-    return Promise.resolve(null);
+    var url = 'https://seuseriado.pages.dev/sitemap.xml';
+    return httpRequest(url, { headers: HEADERS }).then(function (xml) {
+      var rows = [];
+      var pattern = /<loc>([^<]+)<\/loc>/g;
+      var match;
+      while ((match = pattern.exec(xml)) !== null) {
+        var slug = String(match[1])
+          .replace(/^https?:\/\/[^\/]*\/assistir-/, '')
+          .replace(/\.html$/, '');
+        if (!slug) continue;
+        if (rows.length >= 25) break;
+        rows.push({ id: slug, name: slug });
+      }
+      var best = pickByTitle(rows, title, function (row) { return row.name; });
+      if (!best) return null;
+      return { id: best.id, title: best.name };
+    }).catch(function () { return null; });
+  }
+
+  var ALLOW_PRE_FETCH = false;
+
+  function prefetchStream(stream) {
+    if (ALLOW_PRE_FETCH !== true || !stream || !stream.url) return Promise.resolve(null);
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    return fetch(stream.url, { method: 'GET', headers: stream.headers || HEADERS })
+      .then(function (res) { return res.text(); })
+      .then(function (body) {
+        if (body && body.indexOf('#EXTM3U') !== -1) return stream;
+        return null;
+      })
+      .catch(function () { return null; });
+  }
+
+  function prefetchStreams(streams) {
+    if (ALLOW_PRE_FETCH !== true || !Array.isArray(streams) || !streams.length) {
+      return Promise.resolve(streams || []);
+    }
+    var selected = streams.slice(0, 4);
+    var tasks = [];
+    for (var i = 0; i < selected.length; i++) {
+      tasks.push(prefetchStream(selected[i]).then(function (ok) { return ok ? selected[i] : null; }));
+    }
+    return Promise.all(tasks).then(function (results) {
+      var alive = [];
+      for (var j = 0; j < results.length; j++) {
+        if (results[j]) alive.push(results[j]);
+      }
+      return alive.length ? alive : streams;
+    });
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    console.log('[' + PROVIDER_ID + '] getPlayableStreams not implemented');
+    // Playback stub: the real player lives on the WordPress host behind a client
+    // injected player container (<div id="movie_video"></div>) plus a theme script,
+    // while the static pages host only exposes a YouTube trailer iframe. The
+    // player-protector script answers 404 and no stream resolver was found.
+    // TODO: locate the runtime media source on the WordPress player page and
+    // return it. Never return the YouTube trailer or shortener link as a stream.
+    console.log('[' + PROVIDER_ID + '] getPlayableStreams stub: player source unverified');
     return Promise.resolve([]);
   }
 

@@ -1,0 +1,25 @@
+{
+  "id": "br-seu-seriado",
+  "site": "Seu Seriado",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:56:30.000Z",
+  "domainsTestados": [
+    "seuseriados.com",
+    "seuseriado.pages.dev",
+    "encurtaurl.pages.dev",
+    "seuseriadotv.xyz"
+  ],
+  "endpoints": [
+    "GET https://seuseriado.pages.dev/sitemap.xml",
+    "GET https://seuseriadotv.xyz/?s=<query>",
+    "GET https://seuseriado.pages.dev/assistir-<slug>.html",
+    "GET https://seuseriadotv.xyz/series/assistir-<slug>/"
+  ],
+  "notes": "Status unverified with a safe stub: the static Cloudflare Pages index, the sitemap and the WordPress search (seuseriadotv.xyz/?s=<query>) all answered with real content. The actual player is a client-injected container (<div id=\"movie_video\"></div>) plus a theme script, and the referenced player-protector script answers 404, so no stream resolver could be located. The only playable-looking URL found was a YouTube trailer iframe, which is not a stream. No direct HLS/mp4 was confirmed, so the provider returns [] with a TODO. Season/episode granularity is expressed via slugs (e.g. ...-3-temporada-online). allow_pre_fetch is false. Rich metadata (year, synopsis, poster via TMDB images, genres, rating, duration, audio/subtitles) was not collected because the player source is unidentified.",
+  "version": "0.1.0",
+  "supportedTypes": [
+    "tv"
+  ],
+  "formats": [],
+  "allow_pre_fetch": false
+}
