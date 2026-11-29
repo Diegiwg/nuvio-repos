@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.15.0",
+    "bump": "minor",
+    "reason": "Six more providers migrated with studied metadata",
+    "at": "2026-11-29T12:38:53.654Z"
+  },
+  {
     "version": "1.14.0",
     "bump": "minor",
     "reason": "Abibli, Play4U and arc018 production-ready",

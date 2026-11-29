@@ -636,5 +636,257 @@
     "allow_pre_fetch": false,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "4movie": {
+    "id": "4movie",
+    "name": "4Movie",
+    "base": "https://4movie.in",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "greybox": {
+    "id": "greybox",
+    "name": "GreyBox",
+    "base": "https://greyboxtv.duckdns.org",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "embed"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ds-filmo": {
+    "id": "ds-filmo",
+    "name": "Filmo",
+    "base": "https://filmo.to",
+    "supportedTypes": [
+      "movie"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "bingebang": {
+    "id": "bingebang",
+    "name": "BingeBang",
+    "base": "https://bingebang.sx",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "cinebros": {
+    "id": "cinebros",
+    "name": "CineBros",
+    "base": "https://cinebros.net",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ds-fsharetv": {
+    "id": "ds-fsharetv",
+    "name": "FshareTV",
+    "base": "https://fsharetv.co",
+    "supportedTypes": [
+      "movie"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "meowtv": {
+    "id": "meowtv",
+    "name": "MeowTV",
+    "base": "https://meowtv.ru",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "cinemaos": {
+    "id": "cinemaos",
+    "name": "CinemaOS",
+    "base": "https://cinemaos.in",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "nxsha": {
+    "id": "nxsha",
+    "name": "Nxsha",
+    "base": "https://web.nxsha.app",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "embed"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ds-levidia": {
+    "id": "ds-levidia",
+    "name": "Levidia",
+    "base": "https://ww1.goojara.to",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "flixer": {
+    "id": "flixer",
+    "name": "Flixer",
+    "base": "https://flixer.gd",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ghostflix": {
+    "id": "ghostflix",
+    "name": "Ghostflix",
+    "base": "https://ghostflix.st",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "vidplay": {
+    "id": "vidplay",
+    "name": "VidPlay",
+    "base": "https://vidplay.to",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "embed"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ds-m4uhd": {
+    "id": "ds-m4uhd",
+    "name": "M4uHD",
+    "base": "https://m4uhd.vip",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "willow": {
+    "id": "willow",
+    "name": "Willow",
+    "base": "https://willowmovies.com",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }

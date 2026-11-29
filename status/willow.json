@@ -3,7 +3,10 @@
   "site": "Willow",
   "status": "verified",
   "checkedAt": "2026-11-28T22:42:57Z",
-  "domainsTestados": ["willowmovies.com", "aarems.org (player script, unreachable from this environment)"],
+  "domainsTestados": [
+    "willowmovies.com",
+    "aarems.org (player script, unreachable from this environment)"
+  ],
   "endpoints": [
     {
       "method": "GET",
@@ -27,7 +30,13 @@
     }
   ],
   "notes": "Status verified because the search endpoint /api/tmdb/search/multi responded with real data. The provider implements this search and tries the real /api/download; when there are no links (as in the tests), it returns []. The player script at aarems.org was not reachable, so there is no way to confirm direct streams at this time.",
-  "version": "1.0.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"]
+  "version": "1.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "m3u8",
+    "mp4"
+  ]
 }
