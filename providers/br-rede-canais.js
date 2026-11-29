@@ -1,8 +1,8 @@
 /**
- * TEMPLATE for a dedicated provider for Nuvio TV.
+ * Dedicated provider for Nuvio TV — Rede Canais.
  *
- * Copy this file to providers/<id>.js and implement ONLY the two
- * functions marked with "SITE-SPECIFIC":
+ * Copy this file to providers/br-rede-canais.js and implement the two
+ * site-specific functions: findMedia and getPlayableStreams.
  *
  *   findMedia(title, mediaType) -> Promise<{ id, title } | null>
  *       id can be a URL, slug, session, etc. — whatever the site uses.
@@ -16,9 +16,9 @@
 (function () {
   'use strict';
 
-  var PROVIDER_ID = 'REPLACE_ME';
-  var PROVIDER_NAME = 'Replace Me';
-  var BASE = 'https://example.com';
+  var PROVIDER_ID = 'br-rede-canais';
+  var PROVIDER_NAME = 'Rede Canais';
+  var BASE = 'https://redecanais.by';
 
   var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -139,15 +139,51 @@
   }
 
   // ------------------------------------------------------------------
-  // SITE-SPECIFIC — implement in the provider copied from this template.
+  // SITE-SPECIFIC — Rede Canais
   // ------------------------------------------------------------------
+  var ALLOW_PRE_FETCH = false;
+
+  function prefetchStream(stream) {
+    if (ALLOW_PRE_FETCH !== true || !stream || !stream.url) return Promise.resolve(null);
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    return fetch(stream.url, { method: 'GET', headers: stream.headers || HEADERS })
+      .then(function (res) { return res.text(); })
+      .then(function (body) {
+        if (body && body.indexOf('#EXTM3U') !== -1) return stream;
+        return null;
+      })
+      .catch(function () { return null; });
+  }
+
+  function prefetchStreams(streams) {
+    if (ALLOW_PRE_FETCH !== true || !Array.isArray(streams) || !streams.length) {
+      return Promise.resolve(streams || []);
+    }
+    var selected = streams.slice(0, 4);
+    var tasks = [];
+    for (var i = 0; i < selected.length; i++) {
+      tasks.push(prefetchStream(selected[i]).then(function (ok) { return ok ? selected[i] : null; }));
+    }
+    return Promise.all(tasks).then(function (results) {
+      var alive = [];
+      for (var j = 0; j < results.length; j++) {
+        if (results[j]) alive.push(results[j]);
+      }
+      return alive.length ? alive : streams;
+    });
+  }
+
   function findMedia(title, mediaType) {
-    console.log('[' + PROVIDER_ID + '] findMedia not implemented');
+    // Playback stub: no reachable domain and no real search endpoint.
+    // TODO: keep returning null until a working domain is confirmed.
     return Promise.resolve(null);
   }
 
   function getPlayableStreams(media, mediaType, season, episode) {
-    console.log('[' + PROVIDER_ID + '] getPlayableStreams not implemented');
+    // Playback stub: the registered domains are offline/parked to a Google
+    // redirect. TODO: return [] until a working domain or real stream route is
+    // confirmed. Never attempt playback against dead hosts.
+    console.log('[' + PROVIDER_ID + '] getPlayableStreams stub: no reachable domain');
     return Promise.resolve([]);
   }
 

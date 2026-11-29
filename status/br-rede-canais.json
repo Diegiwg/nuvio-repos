@@ -1,0 +1,17 @@
+{
+  "id": "br-rede-canais",
+  "site": "Rede Canais",
+  "status": "dead",
+  "checkedAt": "2026-11-28T23:56:40.000Z",
+  "domainsTestados": [
+    "redecanais.by",
+    "redecanais.fm",
+    "redecanais.cool"
+  ],
+  "endpoints": [],
+  "notes": "Dead: no usable domain responded. redecanais.by timed out (connection timeout), redecanais.fm and redecanais.cool answered HTTP 302 redirecting to a Google search interstitial instead of serving the site. No search, detail or player endpoint could be probed, so nothing is implemented. The provider keeps findMedia returning null and getPlayableStreams returning [] with a TODO. allow_pre_fetch is false. No rich metadata could be collected.",
+  "version": "0.1.0",
+  "supportedTypes": [],
+  "formats": [],
+  "allow_pre_fetch": false
+}
