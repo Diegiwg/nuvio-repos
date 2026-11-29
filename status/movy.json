@@ -2,16 +2,32 @@
   "id": "movy",
   "site": "Movy",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:55:00.000Z",
-  "domainsTestados": ["movy.sx", "www.movy.sx", "racz.to", "db.wecollege.net", "api.wecollege.net"],
+  "checkedAt": "2026-11-29T01:22:00.000Z",
+  "domainsTestados": [
+    "movy.sx",
+    "www.movy.sx",
+    "racz.to",
+    "db.wecollege.net",
+    "api.wecollege.net",
+    "moon.goldenkite.top"
+  ],
   "endpoints": [
     "https://db.wecollege.net/3/search/multi?api_key=64e02e83fd7fa0197b265ec672aab18f&query=Interstellar",
+    "https://api.tmdb.org/3/movie/157336 (optional metadata via lib/tmdb)",
     "https://api.wecollege.net/seed?mediaId=157336",
     "https://api.wecollege.net/miami/sources?title=Interstellar&mediaType=movie&year=2014&tmdbId=157336&enc=2&seed=<seed>",
     "https://www.movy.sx/_next/static/chunks/3be564tl31qqe.js"
   ],
-  "notes": "Next.js SPA (same code on racz.to). Search observed via the TMDB proxy db.wecollege.net/3/search/multi with the key from the bundle (HTTP 200). Sources at api.wecollege.net: GET /seed?mediaId=<tmdbId> returns a seed with TTL, GET /miami/sources with enc=2 and seed (with the site's Origin header) returns a base64url encrypted payload; the decryption algorithm was extracted from chunk 3be564tl31qqe.js and, when decrypted, revealed real m3u8 sources (1080p/720p/480p/2160p on moon.goldenkite.top). The provider ports the decoder without dependencies; a local test returned 4 streams.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "TypeScript migration of the legacy provider. Real search is served by db.wecollege.net/3/search/multi (HTTP 200) with the public key from the site bundle; observed rows include media_type 'movie' (Interstellar, id 157336) and 'tv' (Breaking Bad, id 1396) with original_language 'en', so supportedTypes movie/tv and contentLanguage en come from responses, not defaults. GET api.wecollege.net/seed?mediaId=<tmdbId> returns a seed with ttlMs=30000; GET /miami/sources with enc=2 and that seed returns a base64url payload encrypted with the algorithm from chunk 3be564tl31qqe.js. The decoder was ported to TypeScript (no eval) and decrypted payloads expose sources (1080p/720p/480p/2160p direct .m3u8 URLs on moon.goldenkite.top), English 'eng' subtitles for the movie, no subtitle track for Breaking Bad S01E01, a thumbnail and a signed master.m3u8, hence formats m3u8 only. The signed media URLs need the Movy Referer/Origin: without them the host answers HTTP 403, with them a real getStreams() call returned 4 m3u8 streams for both the movie and the TV episode and the first URL answered HTTP 200 with #EXTM3U. The seed is short-lived and the URLs carry a signed ticket, so allow_pre_fetch is false and no ticket is probed; remaining ticket validity is read from the signature and shown as TTL. No embed or challenge page is returned as a stream.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
