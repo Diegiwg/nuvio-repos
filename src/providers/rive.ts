@@ -1,8 +1,8 @@
 import { Media, ProviderConfig, ProviderModule, Stream } from '../lib/types';
 import { requestJson } from '../lib/http';
-import { pickByTitle } from '../lib/matching';
+import { normalizeQuality, pickByTitle } from '../lib/matching';
 import { fetchDetails, resolveTitle, searchMulti, TMDB_KEYS } from '../lib/tmdb';
-import { applySourceInfo, makeStream } from '../lib/stream';
+import { applySourceInfo, formatName, makeStream } from '../lib/stream';
 import { preflightStreams } from '../lib/preflight';
 
 // Rive pilot provider: TypeScript source, bundled to build/providers/rive.js.
@@ -16,7 +16,8 @@ export const config: ProviderConfig = {
   contentLanguage: ['en'],
   formats: ['m3u8'],
   allow_pre_fetch: true,
-  nameStyle: 'rich'
+  nameStyle: 'rich',
+  hasCustomEnricher: true
 };
 
 const SCRAPPER = 'https://scrapper.rivestream.app';
@@ -68,6 +69,32 @@ export function findMedia(title: string, mediaType: string, userConfig?: any): P
   }).catch(function () { return null; });
 }
 
+// Rive-specific metadata hook: the scrapper API exposes fields the generic
+// helper does not know about (provider name, caption labels, size, codec).
+export function enrichMetadata(config: ProviderConfig, stream: Stream, source: any): Stream {
+  if (!source) return stream;
+  const updated = Object.assign({}, stream) as Stream;
+  const server = source.provider || source.source;
+  if (server) updated.server = String(server);
+  if (source.audioLanguages || source.audio) {
+    const audio = source.audioLanguages || source.audio;
+    updated.audioLanguages = Array.isArray(audio) ? audio : [String(audio)];
+  }
+  if (source.subtitleLanguages || source.captions) {
+    const captions = source.subtitleLanguages || source.captions;
+    if (Array.isArray(captions) && captions.length && typeof captions[0] === 'string') {
+      updated.subtitleLanguages = captions;
+    }
+  }
+  if (source.size || source.filesize) updated.size = String(source.size || source.filesize);
+  if (source.codec) updated.codec = String(source.codec);
+  if (source.quality || source.resolution) {
+    updated.quality = normalizeQuality(String(source.quality || source.resolution));
+  }
+  updated.name = formatName(config, updated);
+  return updated;
+}
+
 function captionsToSubtitles(captions: any[]): any[] {
   const out: any[] = [];
   if (!Array.isArray(captions)) return out;
@@ -112,7 +139,7 @@ function addSources(
       media,
       subtitles
     );
-    streams.push(applySourceInfo(config, stream, source));
+    streams.push(enrichMetadata(config, applySourceInfo(config, stream, source), source));
   }
 }
 
@@ -194,7 +221,11 @@ export function getStreams(
     });
 }
 
-const api: ProviderModule = { getStreams: getStreams, config: config };
+const api: ProviderModule = {
+  getStreams: getStreams,
+  config: config,
+  enrichMetadata: enrichMetadata
+};
 
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 if (typeof globalThis !== 'undefined') (globalThis as any).getStreams = getStreams;

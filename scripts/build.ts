@@ -53,6 +53,7 @@ const entries = fs.readdirSync(srcDir).filter(function (file) {
     delete require.cache[require.resolve(built)];
     const api = require(built);
     configs[id] = api.config || null;
+    if (configs[id] && api.enrichMetadata) configs[id].hasCustomEnricher = true;
   }
   fs.writeFileSync(configFile, JSON.stringify(configs, null, 2) + '\n');
   console.log('Built ' + entries.length + ' providers with Bun into build/providers/');

@@ -40,6 +40,7 @@ export interface ProviderConfig {
   allow_pre_fetch: boolean;
   formats: string[];
   nameStyle?: string;
+  hasCustomEnricher?: boolean;
 }
 
 export interface Media {
@@ -66,4 +67,5 @@ export interface ProviderModule {
     userConfig?: any
   ): Promise<Stream[]>;
   config: ProviderConfig;
+  enrichMetadata?: (config: ProviderConfig, stream: Stream, source: any) => Stream;
 }
