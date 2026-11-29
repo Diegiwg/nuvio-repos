@@ -1,9 +1,12 @@
 {
   "id": "ds-m4uhd",
   "site": "M4uHD",
-  "status": "verified",
+  "status": "unverified",
   "checkedAt": "2026-11-28T23:03:17.000Z",
-  "domainsTestados": ["m4uhd.vip", "if9.ppzj-youtube.cfd"],
+  "domainsTestados": [
+    "m4uhd.vip",
+    "if9.ppzj-youtube.cfd"
+  ],
   "endpoints": [
     "https://m4uhd.vip/searchJS?term=interstellar",
     "https://m4uhd.vip/search/interstellar",
@@ -11,8 +14,14 @@
     "https://m4uhd.vip/ajax",
     "https://m4uhd.vip/js/js-m4u.js"
   ],
-  "notes": "GET /searchJS?term= respondeu JSON real com sugestoes ('Interstellar (2014)') e GET /search/<slug> listou hrefs movies/interstellar-2014-w99c. Player confirmado: POST /ajax com m4uhd=<data do span .diplayer> e _token=<CSRF>, mais cookie de sessao e X-Requested-With, respondeu HTML com iframe https://if9.ppzj-youtube.cfd/play/<id>. Busca e endpoint do player observados; falta extrair o m3u8 no player externo, portanto getPlayableStreams e TODO que devolve [].",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": []
+  "notes": "Downgraded from verified to unverified during the TypeScript migration: search and the documented player endpoint are real, but no playable media was ever observed. GET /searchJS?term=interstellar answered HTTP 200 with English suggestions including 'Interstellar (2014)'; GET /search/interstellar returned HTML with movie-card-link rows such as movies/interstellar-2014-w99c and English titles (<html lang=\"en\">). On 2026-11-29 the documented POST /ajax was reproduced with the real span.diplayer data, CSRF _token, session cookie and X-Requested-With: it answered HTTP 200 with a third-party player iframe (observed host player.abyssplayer.com, previously if9.ppzj-youtube.cfd), whose page contains no .m3u8/.mp4 URL. getPlayableStreams() returns [] with a TODO and the iframe is never returned as a stream. supportedTypes ['movie','tv'] is kept from the documented service scope; only movie-card search results were reproduced, so TV remains unverified. contentLanguage ['en'] comes from the live English suggestions and English search page. formats [] records that no direct media URL was seen. allow_pre_fetch is false: no URL exists to probe and no player ticket is tested. No eval or invented endpoint is used.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ]
 }
