@@ -1747,6 +1747,174 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
+    },
+    {
+      "id": "br-brflix",
+      "name": "BRFLIX",
+      "description": "[unverified] brflix.lat. unverified: Status unverified (safe stub): the site was fully readable and the search/detail JSON was confirmed with real TMDB data (overview, release_date, media_type, _brflix_status, _brflix_dub, _brflix_leg, _brflix_q",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-brflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
+    },
+    {
+      "id": "br-pomfy",
+      "name": "Pomfy",
+      "description": "[unverified] pomfy.online. unverified: Status unverified with a safe embed-only stub: the Pomfy JSON APIs were confirmed live (catalogo-ids, filme-data, serie-data, watch-sources all answered 200 with real JSON), but playback is embed-only. The wa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-pomfy.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=pomfy.online&sz=128"
+    },
+    {
+      "id": "br-stream-verde",
+      "name": "Stream Verde",
+      "description": "[unverified] streamverde.net. unverified: Status unverified with a safe embed-only stub: the WordPress search (/?s=<query>) and movie detail pages answered with real content, and the player iframe points to the SuperFlixAPI embed (https://superflixap",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-stream-verde.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=streamverde.net&sz=128"
+    },
+    {
+      "id": "br-seu-seriado",
+      "name": "Seu Seriado",
+      "description": "[unverified] seuseriados.com. unverified: Status unverified with a safe stub: the static Cloudflare Pages index, the sitemap and the WordPress search (seuseriadotv.xyz/?s=<query>) all answered with real content. The actual player is a client-injected",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-seu-seriado.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=seuseriados.com&sz=128"
+    },
+    {
+      "id": "br-hypetv",
+      "name": "HypeTV",
+      "description": "[unverified] hypetvbr.com. unverified: The site responds normally but is an Xtream Codes frontend: the catalog comes from a user server list loaded through /api/lists and consumed via the server player_api.php endpoints. /api/lists answered with a",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-hypetv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=hypetvbr.com&sz=128"
+    },
+    {
+      "id": "br-kairou",
+      "name": "Kairou",
+      "description": "[verified] kairou.space. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-kairou.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=kairou.space&sz=128"
+    },
+    {
+      "id": "br-netcine",
+      "name": "NetCine",
+      "description": "[blocked] netcinex.si. blocked: HTML search and detail pages returned real content, but playback is embed-only and captcha gated: /media-player/hls/hls.php answered HTTP 403 with a Cap.js proof-of-work challenge (cap.bcdn.zip) before any media",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-netcine.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=netcinex.si&sz=128"
+    },
+    {
+      "id": "br-aether",
+      "name": "Aether",
+      "description": "[blocked] rentry.co. blocked: The frontend is alive, but the pstream scraper backend and its CORS proxy fallbacks all answer HTTP 403 with a Cloudflare challenge, and backend calls require an auth challenge (JWT or Turnstile) before scraping",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-aether.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=rentry.co&sz=128"
     }
   ],
   "scrapers": [
@@ -3492,6 +3660,174 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
+    },
+    {
+      "id": "br-brflix",
+      "name": "BRFLIX",
+      "description": "[unverified] brflix.lat. unverified: Status unverified (safe stub): the site was fully readable and the search/detail JSON was confirmed with real TMDB data (overview, release_date, media_type, _brflix_status, _brflix_dub, _brflix_leg, _brflix_q",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-brflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
+    },
+    {
+      "id": "br-pomfy",
+      "name": "Pomfy",
+      "description": "[unverified] pomfy.online. unverified: Status unverified with a safe embed-only stub: the Pomfy JSON APIs were confirmed live (catalogo-ids, filme-data, serie-data, watch-sources all answered 200 with real JSON), but playback is embed-only. The wa",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-pomfy.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=pomfy.online&sz=128"
+    },
+    {
+      "id": "br-stream-verde",
+      "name": "Stream Verde",
+      "description": "[unverified] streamverde.net. unverified: Status unverified with a safe embed-only stub: the WordPress search (/?s=<query>) and movie detail pages answered with real content, and the player iframe points to the SuperFlixAPI embed (https://superflixap",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-stream-verde.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=streamverde.net&sz=128"
+    },
+    {
+      "id": "br-seu-seriado",
+      "name": "Seu Seriado",
+      "description": "[unverified] seuseriados.com. unverified: Status unverified with a safe stub: the static Cloudflare Pages index, the sitemap and the WordPress search (seuseriadotv.xyz/?s=<query>) all answered with real content. The actual player is a client-injected",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-seu-seriado.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=seuseriados.com&sz=128"
+    },
+    {
+      "id": "br-hypetv",
+      "name": "HypeTV",
+      "description": "[unverified] hypetvbr.com. unverified: The site responds normally but is an Xtream Codes frontend: the catalog comes from a user server list loaded through /api/lists and consumed via the server player_api.php endpoints. /api/lists answered with a",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-hypetv.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=hypetvbr.com&sz=128"
+    },
+    {
+      "id": "br-kairou",
+      "name": "Kairou",
+      "description": "[verified] kairou.space. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-kairou.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=kairou.space&sz=128"
+    },
+    {
+      "id": "br-netcine",
+      "name": "NetCine",
+      "description": "[blocked] netcinex.si. blocked: HTML search and detail pages returned real content, but playback is embed-only and captcha gated: /media-player/hls/hls.php answered HTTP 403 with a Cap.js proof-of-work challenge (cap.bcdn.zip) before any media",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-netcine.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=netcinex.si&sz=128"
+    },
+    {
+      "id": "br-aether",
+      "name": "Aether",
+      "description": "[blocked] rentry.co. blocked: The frontend is alive, but the pstream scraper backend and its CORS proxy fallbacks all answer HTTP 403 with a Cloudflare challenge, and backend calls require an auth challenge (JWT or Turnstile) before scraping",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-aether.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=rentry.co&sz=128"
     }
   ]
 }
