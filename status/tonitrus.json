@@ -2,13 +2,15 @@
   "id": "tonitrus",
   "site": "Tonitrus",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:42:57Z",
-  "domainsTestados": ["tonitrus.online"],
+  "checkedAt": "2026-11-29T01:50:00Z",
+  "domainsTestados": [
+    "tonitrus.online"
+  ],
   "endpoints": [
     {
       "method": "GET",
       "url": "https://tonitrus.online/api/movies?q=<title>&page=1&limit=5",
-      "observed": "HTTP 200 {movies:[{id,title,tmdbId,...}]}; 'Shawshank' -> The Shawshank Redemption (tmdbId 278)"
+      "observed": "HTTP 200 {movies:[{id,title,tmdbId,description,genre,thumbnailUrl,backdropUrl,rating,releaseYear,...}]}; 'The Shawshank Redemption' -> id 6ebf5c3e-..., tmdbId 278"
     },
     {
       "method": "GET",
@@ -18,7 +20,12 @@
     {
       "method": "GET",
       "url": "https://tonitrus.online/api/movies/<id>/playback",
-      "observed": "HTTP 200 {sourceUnavailable:false,sources:[{type:'direct',url:'/api/movies/<id>/direct',providers:[...]},{type:'hls',url:'/api/movies/<id>/mirrors/.../hls-proxy?u=...master.m3u8...'},{type:'embed',...}]}"
+      "observed": "HTTP 200 {sourceUnavailable:false,sources:[{label,url,type,providers,providerLabels}]}; types: direct, hls, embed"
+    },
+    {
+      "method": "GET",
+      "url": "https://tonitrus.online/api/movies/<id>/direct",
+      "observed": "HTTP 200 {url:'/api/movies/<id>/mirrors/<mirror>/hls-proxy?u=<master.m3u8>&e=<epoch>&i=<id>&s=<sig>',type:'hls',provider:'cinema-cb',directUrl:'https://.../master.m3u8'}"
     },
     {
       "method": "GET",
@@ -28,11 +35,29 @@
     {
       "method": "GET",
       "url": "https://tonitrus.online/api/tv/episodes/<episodeId>",
-      "observed": "HTTP 200 {episode:{mirrors:[{type:'direct',url:'/api/tv/episodes/<id>/direct'}, embeds...], subtitles:[...]}}"
+      "observed": "HTTP 200 {episode:{mirrors:[{type:'direct',...}],subtitles:[{language:'en'|'es'|'fr'|'ar',label,url}]}}"
+    },
+    {
+      "method": "GET",
+      "url": "https://tonitrus.online/api/tv/episodes/<episodeId>/direct",
+      "observed": "HTTP 200 {url:'/api/tv/episodes/<id>/mirrors/<mirror>/hls-proxy?u=<master.m3u8>&e=<epoch>&s=<sig>',type:'hls',provider:'cinema-cb'}"
+    },
+    {
+      "method": "GET",
+      "url": "https://tonitrus.online/api/<...>/hls-proxy?u=<upstream>&e=<epoch>&i=<id>&s=<sig>",
+      "observed": "HTTP 200 application/vnd.apple.mpegurl starting with #EXTM3U for the resolved movie and Breaking Bad S1E1 direct mirrors; English audio track and 1080p/720p/480p variants. The separate 'Server 2' mirror (tik.1x2.space upstream) returned HTTP 502 during research."
     }
   ],
-  "notes": "Search and playback confirmed for movies and series. Sources/mirrors with relative URLs get the https://tonitrus.online prefix; type='embed' entries (primesrc, vidrock) are ignored because they are not direct media.",
-  "version": "1.0.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "TypeScript migration of the observed API flow: movie/TV search, movie playback, season episode list and episode mirrors. A 'direct' entry is the site's own JSON endpoint and is resolved once to the signed HLS proxy URL; embed entries (primesrc, vidrock) are never returned as streams. Real getStreams() runs produced direct HLS URLs that answered HTTP 200 with an #EXTM3U manifest for both The Shawshank Redemption and Breaking Bad S1E1. Verified for movies and TV; formats ['m3u8'] only, no mp4 source was observed. contentLanguage ['en'] follows the English catalog metadata and the English audio track in the master playlist; en/es/fr/ar VTT rows on episodes are exposed as subtitle metadata, not as audio languages. The hls-proxy URLs are short-lived (e= expiry about 6h ahead, signed with s=), so allow_pre_fetch is false: TTL is shown from the token and tickets are not probed. Playback JSON has no resolution field and the returned playlists are adaptive, so quality is reported as 'auto' rather than an invented value; providerLabels are used as server names (e.g. Gust/Tornado/Flash). One observed mirror returned 502 and may fail for end users.",
+  "version": "1.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
