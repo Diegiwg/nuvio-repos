@@ -1,17 +1,30 @@
 {
   "id": "meowtv",
   "site": "MeowTV",
-  "status": "verified",
-  "checkedAt": "2026-11-28T23:10:00.000Z",
-  "domainsTestados": ["meowtv.ru (200)", "flickystream.mov (200)", "api.meowtv.ru (ticket 200, streams 200/404)"],
+  "status": "unverified",
+  "checkedAt": "2026-11-29T09:10:00.000Z",
+  "domainsTestados": [
+    "meowtv.ru (200)",
+    "flickystream.mov (200)",
+    "api.meowtv.ru (ticket 200, streams 200/404)"
+  ],
   "endpoints": [
     "POST https://api.meowtv.ru/streams/ticket",
     "GET https://api.meowtv.ru/streams/movie/{tmdbId}?s=acme&list=1",
     "GET https://api.meowtv.ru/streams/tv/{tmdbId}/{season}/{episode}?s=acme&list=1",
     "GET https://api.themoviedb.org/3/search/multi (used by the site in the bundle)"
   ],
-  "notes": "The ticket POST responded with {ticket}; GET /streams/movie/27205?s=acme&list=1 and /streams/tv/1396/1/1 responded with 200 with an encrypted {n,d} payload, requiring a single-use x-stream-ticket header. Without a ticket: 401 'Missing ticket'. Direct URLs are not returned yet: the site decrypts {n,d} with an obfuscated WASM module (/assets/s-k0..s-k3 + s-p). The provider implements real search and requests and normalizes direct URLs if the payload changes; the WASM deobfuscator remains a TODO.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"]
+  "notes": "Downgraded from verified to unverified: the ticket and stream endpoints are real but no playable HTTP media was observed. POST /streams/ticket returned {ticket}; GET /streams/movie/27205?s=acme&list=1 and /streams/tv/1396/1/1 answered 200 with an encrypted {n,d} payload that requires a single-use x-stream-ticket header (401 'Missing ticket' without one). The site decrypts {n,d} with an obfuscated WASM module (/assets/s-k0..s-k3 + s-p); no direct URL was present. supportedTypes ['movie','tv'] reflects both documented stream routes; contentLanguage ['en'] reflects the site bundle's TMDB search with language=en-US (no localized titles were observed); formats ['m3u8','mp4'] records the player's expected formats, which were never observed in a response. allow_pre_fetch is false because the ticket is single use and must never be probed. The provider performs the real ticket/stream requests and normalizes a direct URL only if one appears; with the encrypted payload it returns [] with a TODO in getPlayableStreams(), and no embed is returned as a stream.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8",
+    "mp4"
+  ]
 }
