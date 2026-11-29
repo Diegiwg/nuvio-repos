@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.11.0",
+    "bump": "minor",
+    "reason": "Tonitrus and VaultPlayer ready; Zenox honestly downgraded",
+    "at": "2026-11-29T02:00:40.375Z"
+  },
+  {
     "version": "1.10.0",
     "bump": "minor",
     "reason": "BingR, NOVA and ThugTV migration batch",

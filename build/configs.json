@@ -364,5 +364,59 @@
     "allow_pre_fetch": false,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "moonflix": {
+    "id": "moonflix",
+    "name": "Moonflix",
+    "base": "https://moonflix.website",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": true,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "movienerds": {
+    "id": "movienerds",
+    "name": "MovieNerds",
+    "base": "https://movienerds.site",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "rivo": {
+    "id": "rivo",
+    "name": "RIVO",
+    "base": "https://rivo.st",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }
