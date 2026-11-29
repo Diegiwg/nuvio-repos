@@ -1,7 +1,7 @@
 {
   "id": "ds-lookmovie",
   "site": "LookMovie",
-  "checkedAt": "2026-11-28T23:28:52.858Z",
+  "checkedAt": "2026-11-29T04:22:46.686Z",
   "status": "verified",
   "domainsTestados": [
     "lookmovie2.to",
@@ -14,19 +14,25 @@
   ],
   "endpoints": [
     "https://www.lookmovie2.to/api/v1/movies/do-search/?q=interstellar",
-    "https://www.lookmovie2.to/api/v1/shows/do-search/?q=interstellar",
+    "https://www.lookmovie2.to/api/v1/shows/do-search/?q=breaking%20bad",
     "https://www.lookmovie2.to/movies/view/<slug>",
     "https://www.lookmovie2.to/movies/play/<id>-<slug>",
+    "https://www.lookmovie2.to/shows/view/<slug>",
+    "https://www.lookmovie2.to/shows/play/<id>-<slug>",
     "https://www.lookmovie2.to/api/v1/security/movie-access?id_movie=<id>&hash=<hash>&expires=<ts>",
     "https://www.lookmovie2.to/api/v1/security/episode-access?id_episode=<id>&hash=<hash>&expires=<ts>"
   ],
-  "notes": "Bundle /assets/all-*.js revela GET /api/v1/movies/do-search/?q= e /api/v1/shows/do-search/?q= (HTTP 200 com JSON real). A pagina /movies/play/<id>-<slug> injeta movie_storage com hash e expires, e /assets/player-*.js chama GET /api/v1/security/movie-access?id_movie=&hash=&expires=; teste real devolveu streams.480p como URL https://srv*.freiler.cyou/.../index.m3u8, que respondeu HTTP 200 com #EXTM3U e segmentos .ts. Para series, show_storage contem seasons[].episode[].id_episode e a rota episode-access foi confirmada no bundle. Provider implementa busca e player para movie e tv.",
+  "notes": "Live research on 2026-11-29. GET /api/v1/movies/do-search/?q=interstellar and /api/v1/shows/do-search/?q=breaking%20bad returned HTTP 200 JSON with real id_movie/id_show, slug, title, year, imdb_rating, poster/backdrop paths and quality_badge labels (FHD, HD). The /movies/view/<slug> and /shows/view/<slug> pages expose /movies|shows/play/<id>-<slug>; the play pages inject movie_storage/show_storage with id, hash, expires (a ticket valid about 6 hours), text_tracks and, for shows, seasons[{title,index,episode,id_episode,season}]. IMPORTANT: index is a global 0-based counter (Breaking Bad S2E1 has index 7), so the provider matches the real season and episode fields instead of the legacy index-as-season bug. GET /api/v1/security/movie-access and /api/v1/security/episode-access returned success:true with signed CDN HLS URLs (movie keys 480p/720p/1080p; episode keys 480/720/1080; null values are skipped) and OpenSubtitles caption tracks. An actual URL returned by the built provider answered HTTP 200 with #EXTM3U, VOD and 1268 .ts segments. supportedTypes is ['movie','tv'] because both search endpoints returned real results; contentLanguage is ['en'] because the catalog, interface and descriptions are English and no dubbed/audio-track selection exists (subtitles are optional OpenSubtitles captions that include English); formats is ['m3u8'] from the real CDN playlists. allow_pre_fetch is false: the CDN URLs are signed with tokens expiring in about 12 hours for episodes and 24 hours for movies, while the access ticket expires in about 6 hours, so signed URLs are not probed. Metadata maps the listing quality badge, real stream quality keys, caption languages and sources (opensubtitles), CDN server host, storage hash/expiry and signed-URL TTL; technical info goes into the stream name and cast/genres/rating stay in title/description. Classification verified because real playable media was observed; the site config reports isGuest:true and isPremium:false, so the app may still present an ad or login step for some titles.",
   "version": "0.2.0",
   "supportedTypes": [
     "movie",
     "tv"
   ],
+  "contentLanguage": [
+    "en"
+  ],
   "formats": [
     "m3u8"
-  ]
+  ],
+  "allow_pre_fetch": false
 }
