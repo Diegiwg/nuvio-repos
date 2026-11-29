@@ -1,0 +1,27 @@
+{
+  "id": "br-aether",
+  "site": "Aether",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:59:15.000Z",
+  "domainsTestados": [
+    "rentry.co",
+    "aether.bar",
+    "aether.ist",
+    "aether.st",
+    "legacy.aether.mom",
+    "backend.raccoonunbutteredbagel.zip"
+  ],
+  "endpoints": [
+    "GET https://aether.ist/config.js",
+    "GET https://aether.ist/assets/index-BSz0Wl0u.js",
+    "GET https://backend.raccoonunbutteredbagel.zip/meta",
+    "GET https://backend.raccoonunbutteredbagel.zip/scrape?id=<id>&<media params>",
+    "GET https://backend.raccoonunbutteredbagel.zip/scrape/source?id=<sourceId>&<media params>",
+    "GET https://backend.raccoonunbutteredbagel.zip/scrape/embed?id=<id>&url=<embedUrl>"
+  ],
+  "notes": "The frontend is alive, but the pstream scraper backend and its CORS proxy fallbacks all answer HTTP 403 with a Cloudflare challenge, and backend calls require an auth challenge (JWT or Turnstile) before scraping. No media URL was observed, so the provider returns a safe stub with an empty stream list and never uses the demo Sintel URLs found in the bundle.",
+  "version": "0.1.0",
+  "supportedTypes": [],
+  "formats": [],
+  "allow_pre_fetch": false
+}
