@@ -1,9 +1,14 @@
 {
   "id": "vidplay",
   "site": "VidPlay",
-  "status": "verified",
-  "checkedAt": "2026-11-28T22:42:57Z",
-  "domainsTestados": ["vidplay.to", "api.themoviedb.org", "stream.torrentio.to", "player.videasy.net (referenced in the app)"],
+  "status": "unverified",
+  "checkedAt": "2026-11-29T09:30:00Z",
+  "domainsTestados": [
+    "vidplay.to",
+    "api.themoviedb.org",
+    "stream.torrentio.to",
+    "player.videasy.net (referenced in the app)"
+  ],
   "endpoints": [
     {
       "method": "GET",
@@ -21,8 +26,16 @@
       "observed": "HTTP 200, Video.js player page (HTML, not m3u8) — the default embed template configured in the app"
     }
   ],
-  "notes": "VidPlay is an Expo app that searches the TMDB API directly with an embedded key and opens configurable player URLs (default stream.torrentio.to, alternative player.videasy.net). There is no public direct-stream endpoint: the provider returns the real player URL with format/type 'embed'. `/api/settings`, `/api/watchlist`, etc. require a user token.",
-  "version": "1.0.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["embed"]
+  "notes": "Downgraded from verified to unverified: the TMDB search is real but no playable HTTP media was ever observed. The Expo bundle searches api.themoviedb.org/3/search/movie and /search/tv with the embedded key 3dad22d2c1a95c5a3ae50e086423de85 (HTTP 200, total_results=5 for 'Shawshank'); its default player templates stream.torrentio.to/movie/<TMDBID> and /tv/<TMDBID>/<SEASON>/<EPISODE> answer HTTP 200 with a Video.js HTML page, not an m3u8, and player.videasy.net is only referenced in help text. /api/settings and /api/watchlist need a user token. supportedTypes ['movie','tv'] reflects both search paths and player templates; contentLanguage ['en'] reflects the English app/results (no localized catalog was documented); formats ['embed'] records the only playback URL kind seen, which is not playable. allow_pre_fetch is false and getStreams() returns [] with a TODO in getPlayableStreams(): an embed page must never be returned as a stream.",
+  "version": "1.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "embed"
+  ]
 }
