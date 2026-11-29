@@ -1,0 +1,38 @@
+{
+  "id": "ms-fireflix",
+  "site": "Fireflix",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T13:55:00.000Z",
+  "domainsTestados": [
+    "fireflix4.pages.dev",
+    "api.themoviedb.org",
+    "vidgold.net",
+    "g.vidgold.vip",
+    "embed.vidrift.net",
+    "vidfast.pro",
+    "vidsrc.to",
+    "kayel415jek.com"
+  ],
+  "endpoints": [
+    "https://api.themoviedb.org/3/search/multi?api_key=<public>&query=<title>&region=US",
+    "https://fireflix4.pages.dev/watch?id=<tmdbId>&type=<movie|tv>&s=<season>&e=<episode>",
+    "https://vidgold.net/embed/movie/<tmdbId>",
+    "https://g.vidgold.vip/movie?id=<tmdbId>&mode=json&sources=s1",
+    "https://g.vidgold.vip/tv?id=<tmdbId>&season=<s>&episode=<e>&mode=json&sources=s1",
+    "https://g.vidgold.vip/source-order?pv=2",
+    "https://embed.vidrift.net/embed/movie/<tmdbId>",
+    "https://kayel415jek.com/play/<id>"
+  ],
+  "notes": "The Cloudflare Pages app responds HTTP 200. Its bundle calls the real TMDB /search/multi endpoint with region=US for search, and /watch?id=<tmdbId>&type=<movie|tv>&s=<season>&e=<episode> is the real player route. The player list in chunk d0d83... contains 7+ real server templates (VidGold, VidY, VidRift, EZsource, VidSrc, Vidora, SmashyStream, VidFast). No direct media was observed: the player pages are client-rendered, the documented VidGold resolver https://g.vidgold.vip/movie?id=19995&mode=json&sources=s1..s8 (and its source-order endpoint) returned {meta:null,source:null,subtitles:[]}, and the EZsource host kayel415jek.com has an expired TLS certificate. The bundle also contains public OAuth client ids/tokens for account sync; these were not persisted and are not used by the provider. Search is implemented; getStreams() returns [] with a TODO and pre-fetch disabled. No embed/iframe is returned as a stream.",
+  "version": "0.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv",
+    "anime"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ],
+  "allow_pre_fetch": false
+}
