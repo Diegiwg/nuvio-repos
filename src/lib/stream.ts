@@ -38,6 +38,7 @@ export function formatName(config: ProviderConfig, stream: Stream): string {
   if (stream.bitrate) parts.push('📶 ' + stream.bitrate);
   if (stream.codec) parts.push('🎞 ' + stream.codec);
   if (stream.hdr) parts.push('✨ ' + stream.hdr);
+  if (stream.expiresIn) parts.push('⏳ ' + stream.expiresIn);
   if (stream.encrypted) parts.push('🔒 AES');
   if (stream.latency) parts.push('✅ ' + stream.latency);
 

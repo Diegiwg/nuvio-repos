@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.4.1",
+    "bump": "patch",
+    "reason": "drop expired Kairou sources and show TTL",
+    "at": "2026-11-29T00:49:10.773Z"
+  },
+  {
     "version": "1.4.0",
     "bump": "minor",
     "reason": "BRFLIX AES-GCM decryption enabled",

@@ -29,6 +29,7 @@ export interface Stream {
   codec?: string;
   hdr?: string;
   encrypted?: boolean;
+  expiresIn?: string;
 }
 
 export interface ProviderConfig {

@@ -240,6 +240,8 @@ function formatName(config, stream) {
     parts.push("\uD83C\uDF9E " + stream.codec);
   if (stream.hdr)
     parts.push("✨ " + stream.hdr);
+  if (stream.expiresIn)
+    parts.push("⏳ " + stream.expiresIn);
   if (stream.encrypted)
     parts.push("\uD83D\uDD12 AES");
   if (stream.latency)
@@ -419,6 +421,9 @@ function preflightStreams(streams, config) {
     return probe(stream.url, stream.headers).then(function(result) {
       if (!result || result.body.indexOf("#EXTM3U") === -1)
         return null;
+      if (/disable (?:it |your )?(?:cloudflare )?(?:warp )?vpn|please disable|vpn detected|proxy detected|use classroom\.best/i.test(result.body)) {
+        return null;
+      }
       return enrich(stream, result, config);
     }).catch(function() {
       return null;

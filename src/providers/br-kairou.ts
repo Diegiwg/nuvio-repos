@@ -158,6 +158,14 @@ export function enrichMetadata(config: ProviderConfig, stream: Stream, source: a
   if (source.size) updated.size = String(source.size);
   if (source.codec) updated.codec = String(source.codec);
 
+  const encodedUrl = String(source.url || '');
+  const inner = decodeURIComponent((encodedUrl.split('url=')[1] || '').split('&')[0]);
+  const expires = parseInt((inner.match(/expires=(\d+)/) || [])[1] || '0', 10);
+  if (expires > 0) {
+    const seconds = expires - Math.floor(Date.now() / 1000);
+    if (seconds > 0) updated.expiresIn = Math.max(1, Math.round(seconds / 60)) + 'min';
+  }
+
   const kind = String(source.kind || '').toLowerCase();
   if (kind === 'hls' || kind === 'mp4') {
     updated.format = kind === 'hls' ? 'm3u8' : 'mp4';
@@ -207,6 +215,10 @@ export function getPlayableStreams(
         if (kind !== 'hls' && kind !== 'mp4') continue;
 
         let url = String(source.url || '');
+        const encodedTarget = decodeURIComponent((url.split('url=')[1] || '').split('&')[0]);
+        const expiresAt = parseInt((encodedTarget.match(/expires=(\d+)/) || [])[1] || '0', 10);
+        if (expiresAt > 0 && expiresAt <= Math.floor(Date.now() / 1000) + 60) continue;
+
         if (!/^https?:\/\//.test(url)) {
           // The site's /api/proxy URLs are same-origin and embed both the
           // signed target URL and its Referer.

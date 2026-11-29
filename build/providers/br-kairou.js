@@ -164,6 +164,8 @@ function formatName(config, stream) {
     parts.push("\uD83C\uDF9E " + stream.codec);
   if (stream.hdr)
     parts.push("✨ " + stream.hdr);
+  if (stream.expiresIn)
+    parts.push("⏳ " + stream.expiresIn);
   if (stream.encrypted)
     parts.push("\uD83D\uDD12 AES");
   if (stream.latency)
@@ -308,6 +310,9 @@ function preflightStreams(streams, config) {
     return probe(stream.url, stream.headers).then(function(result) {
       if (!result || result.body.indexOf("#EXTM3U") === -1)
         return null;
+      if (/disable (?:it |your )?(?:cloudflare )?(?:warp )?vpn|please disable|vpn detected|proxy detected|use classroom\.best/i.test(result.body)) {
+        return null;
+      }
       return enrich(stream, result, config);
     }).catch(function() {
       return null;
@@ -455,6 +460,14 @@ function enrichMetadata(config2, stream, source) {
     updated.size = String(source.size);
   if (source.codec)
     updated.codec = String(source.codec);
+  const encodedUrl = String(source.url || "");
+  const inner = decodeURIComponent((encodedUrl.split("url=")[1] || "").split("&")[0]);
+  const expires = parseInt((inner.match(/expires=(\d+)/) || [])[1] || "0", 10);
+  if (expires > 0) {
+    const seconds = expires - Math.floor(Date.now() / 1000);
+    if (seconds > 0)
+      updated.expiresIn = Math.max(1, Math.round(seconds / 60)) + "min";
+  }
   const kind = String(source.kind || "").toLowerCase();
   if (kind === "hls" || kind === "mp4") {
     updated.format = kind === "hls" ? "m3u8" : "mp4";
@@ -490,6 +503,10 @@ function getPlayableStreams(media, mediaType, season, episode) {
       if (kind !== "hls" && kind !== "mp4")
         continue;
       let url = String(source.url || "");
+      const encodedTarget = decodeURIComponent((url.split("url=")[1] || "").split("&")[0]);
+      const expiresAt = parseInt((encodedTarget.match(/expires=(\d+)/) || [])[1] || "0", 10);
+      if (expiresAt > 0 && expiresAt <= Math.floor(Date.now() / 1000) + 60)
+        continue;
       if (!/^https?:\/\//.test(url)) {
         url = config.base + "/" + url.replace(/^\//, "");
       }
