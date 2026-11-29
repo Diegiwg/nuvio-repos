@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.19.0",
+    "bump": "minor",
+    "reason": "Anime and Multi-Server providers added",
+    "at": "2026-11-29T13:40:56.625Z"
+  },
+  {
     "version": "1.18.0",
     "bump": "minor",
     "reason": "catalog shows only enabled sources",

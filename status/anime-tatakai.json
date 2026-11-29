@@ -1,0 +1,21 @@
+{
+  "id": "anime-tatakai",
+  "site": "⁠Tatakai",
+  "status": "stub",
+  "checkedAt": "2026-11-29T13:42:52.595Z",
+  "domainsTestados": [
+    "tatakai.me"
+  ],
+  "endpoints": [],
+  "notes": "Pending research: no real search or playback endpoint was observed for this site. Safe placeholder returns an empty array. TODO: investigate the real API and replace this stub.",
+  "version": "0.1.0",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ],
+  "allow_pre_fetch": false
+}

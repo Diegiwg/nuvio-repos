@@ -1,0 +1,21 @@
+{
+  "id": "br-hdtoday",
+  "site": "HDToday",
+  "status": "stub",
+  "checkedAt": "2026-11-29T13:42:52.570Z",
+  "domainsTestados": [
+    "hdtoday.tv"
+  ],
+  "endpoints": [],
+  "notes": "Pending research: no real search or playback endpoint was observed for this site. Safe placeholder returns an empty array. TODO: investigate the real API and replace this stub.",
+  "version": "0.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "pt-BR"
+  ],
+  "allow_pre_fetch": false
+}
