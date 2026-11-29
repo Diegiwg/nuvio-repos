@@ -1,25 +1,35 @@
 {
   "id": "arrowtv",
-  "site": "https://arrowtv.net/",
+  "site": "ArrowTV",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:05:00.000Z",
+  "checkedAt": "2026-11-29T01:21:41.000Z",
   "domainsTestados": [
     "arrowtv.net",
     "arrowtv.st",
-    "player.cinezo.live"
+    "player.cinezo.live",
+    "punkflix.net",
+    "media.punkflix.net"
   ],
   "endpoints": [
-    "GET https://arrowtv.net/search?q=breaking%20bad (200, HTML with 15 /movie/<id> and /tv/<id> cards)",
-    "GET https://arrowtv.net/watch/movie/1396 (200, iframe https://player.cinezo.live/embed/movie/1396)",
-    "GET https://arrowtv.net/watch/tv/1396?season=1&episode=1 (200, Cinezo player page)"
+    "GET https://arrowtv.net/api/search?q=<title>&type=movie|tv (200, JSON array of TMDB-style movie/tv rows)",
+    "GET https://arrowtv.net/api/media-info?id=<tmdbId>&type=movie|tv (200, JSON id/title/poster_path/backdrop_path)",
+    "GET https://arrowtv.net/api/tv-episodes?id=<tmdbId>&season=<n> (200, JSON episodes with name/runtime/overview/still_path)",
+    "GET https://punkflix.net/movie/<tmdbId>.json (200 with browser User-Agent and player.cinezo.live Referer)",
+    "GET https://punkflix.net/tv/<tmdbId>/<season>/<episode>.json (200 with the same headers)",
+    "GET https://media.punkflix.net/s/<hash>/index.m3u8?t=<ts>&s=<sig> (200, #EXTM3U)",
+    "GET https://arrowtv.net/watch/movie/<id> and /watch/tv/<id>?season=&episode= (player pages; Cinezo iframe is not a stream)"
   ],
-  "notes": "Server-rendered search confirmed with data; the ID used is the TMDB ID. The player is a Cinezo iframe, so the returned streams are player page URLs (not direct HLS).",
-  "version": "0.1.0",
+  "notes": "TypeScript migration with studied metadata. /api/search returned real JSON for 'breaking bad' with media_type 'tv' (id 1396) and 'movie' rows, so both movie and tv are supported; /api/media-info returned the site's title/artwork for ids 1396/1399/550 and /api/tv-episodes returned real episode names and runtimes for seasons 1, 2 and 5. The site HTML is lang=en and the search metadata is English, while punkflix.net responses expose English and Hindi audio/subtitle tracks (und for many TV items), hence contentLanguage ['en','hi']. The player is a Cinezo iframe and is never returned as a stream: only the direct signed HLS from punkflix.net is used. stream.hls/stream.original are .m3u8 (HTTP 200 #EXTM3U, audio and subtitle renditions, codec and bitrate in #EXT-X-STREAM-INF); stream.remux is video/x-matroska, so it is excluded and formats is ['m3u8'] only. expires_in_sec is 14400 (4h) and repeated GETs of the same signed URL returned 200, so allow_pre_fetch is enabled. getStreams('1396','tv',1,1) and getStreams('550','movie') each returned one real playable HLS stream enriched with server, quality, audio, subtitles, bitrate, codec, TTL and measured latency in the rich stream name. No invented endpoint, eval or embed-as-stream is used.",
+  "version": "0.2.0",
   "supportedTypes": [
     "movie",
     "tv"
   ],
+  "contentLanguage": [
+    "en",
+    "hi"
+  ],
   "formats": [
-    "embed"
+    "m3u8"
   ]
 }
