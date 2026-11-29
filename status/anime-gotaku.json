@@ -1,0 +1,27 @@
+{
+  "id": "anime-gotaku",
+  "site": "Gotaku",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T18:00:00.000Z",
+  "domainsTestados": [
+    "gotaku.to",
+    "gotaku.ch",
+    "gotaku.li"
+  ],
+  "endpoints": [
+    "https://gotaku.to/",
+    "https://gotaku.to/build/f98e5fad/assets/main-mx1ay53sB_NHYpcg.js"
+  ],
+  "notes": "Client-only SPA on gotaku.to, gotaku.ch and gotaku.li. The server HTML contains no search results, episode data or media URL; the 1.4 MB main bundle hides route/API strings behind an obfuscated J3C/E2m lookup table. No endpoint could be confirmed from an HTTP response. TODO: decode the string table, identify the real search/player API and observe a direct m3u8/mp4 URL before enabling. Format is unconfirmed.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ]
+}
