@@ -2,20 +2,31 @@
   "id": "ds-abibli",
   "site": "Abibli",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:18:17Z",
+  "checkedAt": "2026-11-29T04:26:43Z",
   "domainsTestados": [
-    "abibli.com (200)",
-    "rov.funnyotter.xyz (200, pagina do player S5V)",
-    "s5v.lazyrocket.space (200, API de autorizacao e playlist #EXTM3U)"
+    "abibli.com (200, search, movie and series detail pages)",
+    "rov.funnyotter.xyz (meta stream-embed-host and player URL host)",
+    "s5v.lazyrocket.space (200, authorization POST and signed HLS playlists)"
   ],
   "endpoints": [
-    "GET https://abibli.com/search/suggest?q=movie com X-Requested-With (200, JSON items com title/subtitle/href)",
-    "GET https://abibli.com/movie/<slug> (200, HTML com streamPlayer.play('https://rov.funnyotter.xyz/#<id6>'))",
-    "POST https://s5v.lazyrocket.space/mQ7x2P (JSON {video,client} + X-S5V-Client + Origin do player, 200, {playlist,exp,sig})",
-    "GET https://s5v.lazyrocket.space/<id6>/<arquivo>.txt?session=...&exp=...&sig=...&client=... (200, #EXTM3U com variantes 1248x520 etc.)"
+    "GET https://abibli.com/search/suggest?q=movie with X-Requested-With (200, JSON items with title/subtitle/href/poster/type_label='Movie')",
+    "GET https://abibli.com/search/suggest?q=breaking%20bad (200, 'Series' row /series/breaking-bad-2008 and 'Episode' rows with subtitle 'S01E..' and type_label='Episode')",
+    "GET https://abibli.com/movie/oppenheimer-2023 (200, HTML with streamPlayer.play('https://rov.funnyotter.xyz/#HWCP5T', JSON.parse('{type,id,title,year,streamUrl}')) )",
+    "GET https://abibli.com/series/breaking-bad-2008?season=1 (200, several streamPlayer.play entries carrying real type=episode/id/seasonNumber/episodeNumber and distinct 6-character S5V ids)",
+    "POST https://s5v.lazyrocket.space/mQ7x2P (200, {video:<6 chars>,client:<ephemeral id>} with X-S5V-Client/Origin/Referer returns session, exp (about 300 s), sig, segment_token and a relative playlist path)",
+    "GET https://s5v.lazyrocket.space/<video>/<file>.txt?session=...&exp=...&sig=...&client=... (200, #EXTM3U master with EXT-X-MEDIA AUDIO Hindi/eng and English/eng, BANDWIDTH, CODECS avc1.640029, RESOLUTION 1280x720)",
+    "GET the resolved EXT-X-STREAM-INF variant with the same signed query string (200, #EXTM3U VOD media playlist)"
   ],
-  "notes": "Busca sugerida confirmada com itens reais; o detalhe do filme expoe a URL do player e o id de 6 caracteres. A API de autorizacao do player devolve playlist HLS real com assinatura curta; o provider gera um client id por chamada (sem credenciais persistidas) e devolve o master com os headers exigidos. Variantes .txt exigem os mesmos parametros/header e podem ser bloqueadas fora do player; TODO: confirmar reproducao das variantes no Plugin Tester.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "TypeScript migration validated against live responses on 2026-11-29. The site pages are <html lang=en> with English UI, English titles/descriptions and English type labels ('Movie', 'Series', 'Episode'); the search rows are real JSON returned by /search/suggest and their href values are absolute /movie/<slug> and /series/<slug>?season=N links, so the provider uses those links directly rather than constructing routes. supportedTypes is ['movie','tv'] because real search responses contained movie rows and series/episode rows, and both detail-page shapes exposed playable S5V streamPlayer.play entries; no anime-specific catalog or label was observed, so anime is not claimed. contentLanguage is ['en'] from the English page language, UI, titles and metadata; the Hindi and English EXT-X-MEDIA renditions seen on some playlists are per-stream audio tracks and are mapped into audioLanguages, not treated as a separate catalog language. formats is ['m3u8']: the S5V routes return HLS playlists only (the .txt extension is misleading); no mp4 URL and no embed/player URL is ever returned as a stream. Real getStreams('Mirzapur: The Movie','movie') from the status search query produced 2 HLS streams at 480p, 3.0Mbps, avc1.64001F with ~5min TTL, and getStreams('Breaking Bad','tv',1,1) produced 2 HLS streams at 720p, 5.4Mbps, avc1.640029 with Hindi/English audio; both returned URLs were fetched with their headers and answered HTTP 200 with a leading #EXTM3U. Quality is read from the real EXT-X-STREAM-INF RESOLUTION (no hardcoded 1080p), and enrichMetadata maps only observed fields: S5V server label, audio/subtitle renditions, codec, bitrate, AES flag and the signed-link expiration window; the signature, session token and generated client id are never persisted or shown. The authorization response expires about five minutes after issue, so allow_pre_fetch is false: the provider fetches the playlist once to discover the real variants but never probes the returned stream URLs. Caveats: audio labels vary by title (some manifests only expose a generic 'Audio 1'), the signed URLs must be resolved fresh on every call, and playback inside the Nuvio Plugin Tester has not been confirmed here; classification stays verified because search, player payloads and returned media playlists were all observed live.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
