@@ -2,7 +2,7 @@
   "id": "cinebros",
   "site": "https://cinebros.net",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:34:46.000Z",
+  "checkedAt": "2026-11-29T12:50:00.000Z",
   "domainsTestados": [
     "cinebros.net",
     "medialink.chandlerjaramillojxcs.workers.dev",
@@ -13,11 +13,14 @@
     "GET https://api.themoviedb.org/3/search/multi?api_key={key}&query={title} (key observed in the bundle)",
     "GET https://medialink.chandlerjaramillojxcs.workers.dev/vod?tmdb={id}&type=movie|tv&season={s}&episode={e}"
   ],
-  "notes": "SvelteKit app. window.__CB_CFG.library points to the medialink worker (fallback medialink.e6dd8d160-edge.workers.dev, which responded with 429). Live test: /vod?tmdb=27205&type=movie responded with {\"ready\":true,\"url\":\"https://medialink.../stream/<id>/<token>\"}. The player only validates HLS URLs on the worker's own host.",
-  "version": "1.0.0",
+  "notes": "TypeScript migration with studied metadata and real direct media. SvelteKit app: window.__CB_CFG.library points to the medialink worker (fallback medialink.e6dd8d160-edge.workers.dev answered 429). Live re-check on 2026-11-29: GET /vod?tmdb=27205&type=movie and GET /vod?tmdb=84958&type=tv&season=1&episode=1 both answered 200 with {ready:true,url:'https://medialink.../stream/<id>/<token>'}; fetching that URL returned a real HLS master playlist (#EXTM3U with 3840x2160 and 1920x1080 variants), so formats ['m3u8'] and status verified are preserved. supportedTypes ['movie','tv'] was studied from TMDB search media_type rows and both tested /vod kinds; contentLanguage ['en'] from the English site UI and English TMDB rows. No embed/player page is returned as a stream: getPlayableStreams accepts only the worker's own /stream/ URL or an explicit .m3u8 URL. The tokenized URL is short-lived, so allow_pre_fetch is false and no ticket is probed by pre-flight. The bundle key search and optional TMDB details are the only other endpoints used; no eval, no invented URL and no guessed quality.",
+  "version": "1.1.0",
   "supportedTypes": [
     "movie",
     "tv"
+  ],
+  "contentLanguage": [
+    "en"
   ],
   "formats": [
     "m3u8"
