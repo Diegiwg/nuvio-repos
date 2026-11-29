@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.16.0",
+    "bump": "minor",
+    "reason": "14 more providers migrated to TypeScript",
+    "at": "2026-11-29T12:51:15.838Z"
+  },
+  {
     "version": "1.15.0",
     "bump": "minor",
     "reason": "Six more providers migrated with studied metadata",
