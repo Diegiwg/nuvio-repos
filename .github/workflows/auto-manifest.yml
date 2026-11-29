@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: auto-manifest
+  cancel-in-progress: true
+
 jobs:
   auto-manifest:
     if: github.actor != 'github-actions[bot]'
