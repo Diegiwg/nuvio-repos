@@ -2,17 +2,33 @@
   "id": "ds-arc018",
   "site": "arc018",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:23:00.000Z",
-  "domainsTestados": ["arc018.stream", "kaembed.net", "mfw09.org", "prx-1476-ant.vmpx.online"],
-  "endpoints": [
-    "https://arc018.stream/livesearch?q=interstellar",
-    "https://arc018.stream/watch-movie/interstellar-2014-watch-online/",
-    "https://arc018.stream/ajax/ajax.php",
-    "https://kaembed.net/embed-0b2f3dbw4nfj.html",
-    "https://prx-1476-ant.vmpx.online/hls2/02/02662/0b2f3dbw4nfj_,n,l,.urlset/master.m3u8"
+  "checkedAt": "2026-11-29T04:26:52.000Z",
+  "domainsTestados": [
+    "arc018.stream",
+    "kaembed.net",
+    "mfw09.org",
+    "prx-1331-ant-q.vmpx.online",
+    "qqqcdn.cloud",
+    "image.tmdb.org",
+    "api.tmdb.org"
   ],
-  "notes": "Cadeia completa observada com respostas reais: GET /livesearch?q=interstellar devolveu HTML com o link /watch-movie/interstellar-2014-watch-online/; a pagina traz <section class='player' data-token='...'>; POST /ajax/ajax.php (urlencoded players=<token>) respondeu [{\"name\":\"arc018\",\"link\":\"https://mfw09.org/e/...\"},{\"name\":\"Vidmoly\",\"link\":\"https://kaembed.net/embed-...\"}]; o embed kaembed traz sources:[{file:'https://prx-1476-ant.vmpx.online/.../master.m3u8?t=...'}] e o manifesto respondeu HTTP 200 #EXTM3U com variantes 1280x720 e 852x480. findMedia e getPlayableStreams executados via node retornaram 1 stream m3u8 720p. Paginas /watch-series/ nao expuseram data-token, entao episodios seguem sem player extraido.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "endpoints": [
+    "https://arc018.stream/livesearch?q=interstellar (200, HTML film cards with /watch-movie/<slug>/ hrefs, title, rating, year, runtime and poster)",
+    "https://arc018.stream/livesearch?q=breaking%20bad (200, one /watch-series/<slug>/ card plus movie cards)",
+    "https://arc018.stream/watch-movie/interstellar-2014-watch-online/ (200, JSON-LD, cast, Quality badge and section.player data-token)",
+    "https://arc018.stream/ajax/ajax.php (POST urlencoded players=<token>, 200, [{\"name\":\"arc018\",\"link\":\"https://mfw09.org/e/...\"},{\"name\":\"Vidmoly\",\"link\":\"https://kaembed.net/embed-...\",\"en_sub\":0}])",
+    "https://kaembed.net/embed-0b2f3dbw4nfj.html (200, sources:[{file:'https://prx-.../master.m3u8?t=...&s=...&e=43200'}])",
+    "https://prx-1331-ant-q.vmpx.online/hls2/02/02662/.../master.m3u8 (200, #EXTM3U, RESOLUTION=1280x720 and 852x480)"
+  ],
+  "notes": "Live research on 2026-11-29; the TypeScript migration uses only the endpoints documented here and in the legacy provider. GET /livesearch?q=interstellar returned real HTML cards (Interstellar 2014, rating 8.7, 169 min, poster) and the breaking bad query returned a /watch-series/ card, so both catalogue shapes were observed. The movie page exposes JSON-LD with description, image, datePublished, duration PT169M, aggregateRating 8.7, genre and inLanguage en, actor links, a Site Quality badge and <section class=\"player\" data-token=\"...\">. POST /ajax/ajax.php with players=<token> returned two real servers: the arc018/mfw09.org link is a JavaScript frontend shell with no media URL, while the Vidmoly kaembed.net page exposes sources:[{file:'https://prx-1331-ant-q.vmpx.online/.../master.m3u8?t=...&s=...&e=43200'}]. The signed master was fetched once with the provider headers: HTTP 200, #EXTM3U, variants 1280x720 at 1.7 Mbps and 852x480 at 0.5 Mbps with codecs avc1.64001f/mp4a.40.2. Real getStreams('Interstellar','movie') and getStreams('157336','movie') each returned one playable HLS URL and that URL answered HTTP 200 with #EXTM3U. supportedTypes is ['movie'] (studied, not copied from the legacy ['movie','tv']): only /watch-movie/<slug>/ pages expose the data-token required by ajax.php, while /watch-series/<slug>/ lists episodes but has no data-token and /episode/ pages are outside the documented endpoint chain, so a tv call returns 0 streams. TODO: add the episode chain if it is explicitly approved. contentLanguage is ['en'] from <html lang=en>, Content-Language en, og:locale en_US, JSON-LD inLanguage en and the English 'Language: English' detail field; the Arabic/Danish/English/etc. rows in the optional qqqcdn caption JSON are per-track subtitle data, not a separate catalogue language, and the provider does not request that URL. formats is ['m3u8'] because only HLS was observed and no mp4 or embed is returned as a stream. allow_pre_fetch is false because the HLS URL carries a reusable but short-lived signed ticket (e=43200 seconds, 12h); no ticket is pre-probed, the single manifest GET only reads the real RESOLUTION/BANDWIDTH/CODECS and an adaptive playlist without a resolution stays 'auto' instead of inventing 1080p. enrichMetadata maps the real server name, quality, bitrate, codec, remaining TTL, measured extraction latency and site quality badge into the rich technical stream name; cast, genres and rating stay in title/description. Classification is verified for the movie chain actually exercised; TV playback remains unimplemented.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
