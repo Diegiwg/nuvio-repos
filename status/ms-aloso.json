@@ -1,0 +1,29 @@
+{
+  "id": "ms-aloso",
+  "site": "Aloso",
+  "status": "verified",
+  "checkedAt": "2026-11-29T13:34:00.000Z",
+  "domainsTestados": [
+    "aloso.vercel.app",
+    "embed.filmu.in"
+  ],
+  "endpoints": [
+    "https://api.themoviedb.org/3/search/multi?api_key=<public-bundle-key>&query=<title>",
+    "https://embed.filmu.in/movie/<tmdbId>?autoplay=1",
+    "https://embed.filmu.in/tv/<tmdbId>/<season>/<episode>?autoplay=1",
+    "https://img.rousav.tech/media/<hash>/index.m3u8",
+    "https://gzip.rousav.tech/tvshows/<hash>/index.m3u8"
+  ],
+  "notes": "The site bundle /assets/index-LuLFUYqC.js uses TMDB search (public key 8476a7ab... in the bundle) and lists 40+ embed-only servers. Testing those listed servers showed that vidrift.in returns HTTP 403, while the site-listed embed.filmu.in exposes direct HLS URLs in its HTML: movie 19995 -> img.rousav.tech/media/27e464f50af848324a89/index.m3u8 and TV 1399/1/1 -> gzip.rousav.tech/tvshows/ee3c2a52662960708707/index.m3u8. GET on the movie URL returned a valid #EXTM3U playlist with English/Thai subtitle tracks. URLs are plain, stable HLS links (no signed ticket), so pre-flight is enabled and enriches audio/subtitles/bitrate from the manifest. No embed/iframe is returned as a stream. English-language movies and TV series.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
+}
