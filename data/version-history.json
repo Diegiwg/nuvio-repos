@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.14.0",
+    "bump": "minor",
+    "reason": "Abibli, Play4U and arc018 production-ready",
+    "at": "2026-11-29T04:28:34.731Z"
+  },
+  {
     "version": "1.13.0",
     "bump": "minor",
     "reason": "HollyMovieHD, LookMovie and Q62 production-ready",

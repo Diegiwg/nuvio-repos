@@ -525,5 +525,116 @@
     "allow_pre_fetch": false,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "ds-subsl": {
+    "id": "ds-subsl",
+    "name": "SubSL",
+    "base": "https://subsl.top",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ds-le-movie": {
+    "id": "ds-le-movie",
+    "name": "LE MOVIE",
+    "base": "https://lemovie.site",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ds-fusion-movies": {
+    "id": "ds-fusion-movies",
+    "name": "Fusion Movies",
+    "base": "https://www4.fusionmovies.to",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "plyx": {
+    "id": "plyx",
+    "name": "Plyx",
+    "base": "https://plyx.cc",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en",
+      "ja"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "driftly": {
+    "id": "driftly",
+    "name": "driftly",
+    "base": "https://driftly.live",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en",
+      "ja"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "kaizoku": {
+    "id": "kaizoku",
+    "name": "Kaizoku",
+    "base": "https://kaizoku.site",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en",
+      "ja"
+    ],
+    "formats": [
+      "magnet",
+      "embed"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }
