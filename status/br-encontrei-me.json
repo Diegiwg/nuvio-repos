@@ -1,0 +1,17 @@
+{
+  "id": "br-encontrei-me",
+  "site": "Encontrei.me",
+  "status": "blocked",
+  "checkedAt": "2026-11-28T23:59:15.000Z",
+  "domainsTestados": ["encontre.me", "www.encontre.me", "encontrei.me"],
+  "endpoints": [
+    "GET https://encontrei.me/",
+    "GET https://encontrei.me/index.php?/search/&q=<query>",
+    "GET https://encontrei.me/api/"
+  ],
+  "notes": "The registered domain encontre.me did not complete connections from this environment (timeouts), and the closest reachable host encontrei.me fronts an Invision Community forum that redirects all content routes to a login page protected by hCaptcha and answers the API with HTTP 401 NO_API_KEY. No public search, detail or player route, and no media URL, was observable. The provider returns a safe stub with an empty stream list.",
+  "version": "0.1.0",
+  "supportedTypes": [],
+  "formats": [],
+  "allow_pre_fetch": false
+}

@@ -1,0 +1,29 @@
+{
+  "id": "br-pomfy",
+  "site": "Pomfy",
+  "status": "unverified",
+  "checkedAt": "2026-11-28T23:56:10.000Z",
+  "domainsTestados": [
+    "pomfy.online",
+    "pomfy.stream",
+    "pomfy.my",
+    "api.pomfy.stream",
+    "pomfy-cdn.shop"
+  ],
+  "endpoints": [
+    "GET https://pomfy.my/api/catalogo-ids",
+    "GET https://pomfy.my/api/filme-data?id=<tmdbId>",
+    "GET https://pomfy.my/api/serie-data?id=<tmdbId>",
+    "GET https://pomfy.my/api/watch-sources?id=<tmdbId>&tipo=filme&temporada=<s>&episodio=<e>",
+    "GET https://pomfy.my/filme/<tmdbId>",
+    "GET https://pomfy.my/serie/<tmdbId>"
+  ],
+  "notes": "Status unverified with a safe embed-only stub: the Pomfy JSON APIs were confirmed live (catalogo-ids, filme-data, serie-data, watch-sources all answered 200 with real JSON), but playback is embed-only. The watch-sources response exposes sources with kind 'byse', label, description, embedUrl (https://pomfy-cdn.shop/e/<code>) and token; the Byse player is a JS SPA shell that emits no direct m3u8/mp4. The official API player routes (api.pomfy.stream/filme/<id>, /serie/<id>/<s>/<e>) answer 403 for direct clients with 'Conteudo bloqueado / Este conteudo so pode ser acessado via incorporacao em sites ou aplicativos autorizados'. No direct stream could be verified, so the provider returns [] with a TODO and never returns the embed URL as a stream url. allow_pre_fetch is false. Rich metadata (year, synopsis, poster, genres via genreMap, rating, duration, audio/subtitles) was partially observable through the detail payloads but not fully exposed for playback metadata.",
+  "version": "0.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [],
+  "allow_pre_fetch": false
+}
