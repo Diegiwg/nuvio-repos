@@ -1,0 +1,28 @@
+{
+  "id": "anime-mkissa",
+  "site": "MKissa",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T18:00:00.000Z",
+  "domainsTestados": [
+    "mkissa.to",
+    "allmanga.to"
+  ],
+  "endpoints": [
+    "https://mkissa.to/",
+    "https://mkissa.to/anime?tr=sub",
+    "https://mkissa.to/search/anime?sortBy=Top&tr=sub&cty=ALL",
+    "https://cdn.mkissa.net/all/mk/_app/immutable/entry/app.B24_2DZQ.js"
+  ],
+  "notes": "SvelteKit site whose assets are served from cdn.mkissa.net. /anime?tr=sub and /search/anime return HTTP 200 but only the client shell; no anime links, episode list or media URL is present in the SSR HTML and the entry bundle exposes no API base. TODO: inspect the lazy-loaded chunks for the actual search/detail/source endpoints and observe a direct m3u8/mp4 response before enabling. Format is unconfirmed.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ]
+}
