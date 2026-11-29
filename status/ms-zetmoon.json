@@ -1,0 +1,33 @@
+{
+  "id": "ms-zetmoon",
+  "site": "ZetMoon",
+  "status": "verified",
+  "checkedAt": "2026-11-29T13:45:00.000Z",
+  "domainsTestados": [
+    "zetmoon.live",
+    "api.insertunit.ws",
+    "hye1eaipby4w.interkh.com",
+    "db.videasy.to"
+  ],
+  "endpoints": [
+    "https://zetmoon.live/search/multi?query=<title>&with_original_language=en&page=1",
+    "https://zetmoon.live/watch?id=<tmdbId>&s=<season>&e=<episode>",
+    "https://api.insertunit.ws/embed/imdb/<imdbId>",
+    "https://db.videasy.to/3/search/multi?query=<title>"
+  ],
+  "notes": "The site answers HTTP 200 (Cloudflare front but no challenge for a browser User-Agent). Its pages-router bundles confirm TMDB search (/search/multi?query=&with_original_language=en) with a fallback from db.videasy.to (currently DNS-dead) to api.themoviedb.org/3, and a /watch?id=<tmdbId>&s=<season>&e=<episode> player route with movie/tv/anime modes. The InsertUnit server in the bundle fetches https://api.insertunit.ws/embed/imdb/<imdbId>; a real GET for tt0120737 returned HTML with an hls: field pointing at hye1eaipby4w.interkh.com/.../master.m3u8?...&t=1796822578. Fetching that manifest returned #EXTM3U with Russian audio tracks. The provider extracts the URL with a plain regex (no eval), sends the player origin as Referer and returns only the direct HLS. The URL carries a signed expiry token, so pre-fetch is disabled. Site search uses English original language while the observed HLS audio is Russian, hence en+ru content languages. TODO: the anime server routes use further encoded worker APIs; only the InsertUnit direct HLS is implemented today.",
+  "version": "0.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv",
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "en",
+    "ru"
+  ],
+  "allow_pre_fetch": false
+}
