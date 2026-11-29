@@ -1,17 +1,28 @@
 {
   "id": "ghostflix",
   "site": "Ghostflix",
-  "status": "verified",
+  "status": "unverified",
   "checkedAt": "2026-11-28T23:14:00.000Z",
-  "domainsTestados": ["ghostflix.st (200)", "redflix.st (200)", "redflix.ac (200)", "api.ghostflix.st (404 para /api/tmdb/search)"],
+  "domainsTestados": [
+    "ghostflix.st (200)",
+    "redflix.st (200)",
+    "redflix.ac (200)",
+    "api.ghostflix.st (404 para /api/tmdb/search)"
+  ],
   "endpoints": [
     "GET https://ghostflix.st/api/tmdb/search/multi?query=Inception",
     "GET https://ghostflix.st/api/tmdb/trending/all/day?page=1",
     "GET https://ghostflix.st/api/tmdb/{type}/{id}/images?include_image_language=en,null",
     "GET https://ghostflix.st/api/trailer?type={type}&id={id}"
   ],
-  "notes": "Search confirmed: /api/tmdb/search/multi responded with 200 with results (Inception id 27205). The player (Next.js chunks) uses a client-side list of external embed servers (vidbolt.st, vidcore.net, vidly.pro, embed.vidrift.in, player.videasy.to, etc.); no public endpoint returning a media URL was observed. getPlayableStreams returns [] with a TODO.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
+  "notes": "TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb/search/multi?query=Inception answered 200 with real TMDB rows (id 27205, media_type 'movie', English title/overview, original_language 'en'), so supportedTypes ['movie','tv'] is based on the observed media_type values plus the typed /images route, and contentLanguage ['en'] on the English rows and UI. The Next.js chunks assemble a client-side list of external embed servers (vidbolt.st, vidcore.net, vidly.pro, embed.vidrift.in, player.videasy.to, etc.); /api/tmdb/{type}/{id}/images returns images, /api/trailer returns trailers and /api/tmdb/trending/all/day is a catalogue — none yields a direct m3u8/mp4. formats is [] and allow_pre_fetch is false (no direct URL to probe); getPlayableStreams() returns [] with a TODO and never returns an embed/player page as a stream. No eval and no invented endpoint. Real getStreams('Inception','movie') resolves to [] with a documented reason.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
   "formats": []
 }
