@@ -1,0 +1,35 @@
+{
+  "id": "ms-primeshows",
+  "site": "Primeshows",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T13:35:00.000Z",
+  "domainsTestados": [
+    "primeshows.org",
+    "www.primeshows.org",
+    "netshows.xyz",
+    "youshows.org",
+    "api.ppv.st",
+    "static.ppvservices.st",
+    "vc.kingdompoongee.com"
+  ],
+  "endpoints": [
+    "https://primeshows.org/api/proxy/tmdb?endpoint=/search/multi&query=<title>",
+    "https://primeshows.org/watch/movie/<tmdbId>",
+    "https://primeshows.org/watch/tv/<tmdbId>?season=<s>&episode=<e>",
+    "https://primeshows.org/watch/anime/<id>?episode=<e>",
+    "https://primeshows.org/api/content-views?id=<id>",
+    "https://api.ppv.st"
+  ],
+  "notes": "The site answers HTTP 200 and its real proxy endpoint /api/proxy/tmdb?endpoint=/search/multi&query=avatar returned genuine TMDB search JSON (Avatar id 19995). The bundles confirm real watch routes for movie, tv and anime (with season/episode query parameters) and AniList integration. However, /watch/movie/19995 is client-rendered: neither its HTML nor any downloaded JS chunk contains a direct m3u8/mp4 URL or a player-source API. The chunks are deliberately padded with decoy TEE/enclave/quorum code, fake canary tokens and non-routable internal hosts; those strings were ignored and not persisted. No playable media was observed, so getStreams() returns [] with a TODO and pre-fetch is disabled. TODO: identify the browser-only player-source call and verify a real media response before enabling playback. No embed or iframe is returned as a stream.",
+  "version": "0.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv",
+    "anime"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ],
+  "allow_pre_fetch": false
+}
