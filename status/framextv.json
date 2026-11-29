@@ -2,18 +2,39 @@
   "id": "framextv",
   "site": "frameXTV",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:38:00.000Z",
-  "domainsTestados": ["framextv.cc", "api.framextv.cc", "api.framextv.xyz", "api.framextv.tech", "api.framextv.pro", "themoviebox.uk"],
+  "checkedAt": "2026-11-29T01:34:24.000Z",
+  "domainsTestados": [
+    "framextv.cc",
+    "api.framextv.cc",
+    "api.framextv.xyz",
+    "api.framextv.tech",
+    "api.framextv.pro",
+    "themoviebox.uk"
+  ],
   "endpoints": [
     "https://framextv.cc/assets/index-DvMX4GhI.js",
     "https://api.framextv.cc/api/search?q=matrix&type=movie&page=1",
-    "https://api.framextv.cc/api/details?id=603",
+    "https://api.framextv.cc/api/search?q=breaking%20bad&type=tv&page=1",
+    "https://api.framextv.cc/api/details?id=603&type=movie",
+    "https://api.framextv.cc/api/details?id=1396&type=tv",
     "https://api.framextv.cc/api/stream?type=movie&id=603",
     "https://api.framextv.cc/api/stream?type=tv&id=1396&season=1&episode=1",
-    "https://themoviebox.uk/api/resolve?id=1396&type=tv&s=1&e=1"
+    "https://api.framextv.cc/api/proxy?origin=https%3A%2F%2Fvidly.pro&referer=https%3A%2F%2Fvidly.pro%2F&url=...",
+    "https://themoviebox.uk/api/resolve?id=1396&type=tv&s=1&e=1",
+    "https://themoviebox.uk/api/resolve?id=603&type=movie"
   ],
-  "notes": "Vite SPA. The bundle revealed the api.framextv.cc/.xyz/.tech/.pro bases and the /api/search, /api/details, /api/stream, and /api/proxy routes. /api/search responded with 200 with real results (The Matrix, id 603); /api/details responded with metadata; /api/stream responded with 200 with success:true, provider vidly, and real HLS sources (frappe/crap.hybrows.workers.dev and api.framextv.cc/api/proxy) for movies and for Breaking Bad S01E01. Real fallback observed in the bundle: https://themoviebox.uk/api/resolve returns 200 with 5 HLS sources (Vidrock) for tv/1396 s1 e1. /api/stream on framextv.cc (the SPA origin) returns HTML, and /api/resolve on the api.framextv.* hosts returns 404.",
-  "version": "1.0.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "TypeScript migration using only endpoints observed in the SPA bundle, the legacy provider and this status file. /api/search?q=matrix&type=movie returned 91 real rows (The Matrix, id 603) and /api/search?q=breaking%20bad&type=tv returned 5 rows (Breaking Bad, id 1396); /api/stream accepts type=movie|tv with season/episode for TV, so supportedTypes ['movie','tv'] is studied. The site HTML is <html lang=\"en\"> with no locale switch, /api/details reports original_language 'en' for The Matrix and Breaking Bad but 'hi' for Dhoom and Pathaan, and /api/resolve labels its sources 'English' and 'Hindi'; contentLanguage ['en','hi'] therefore reflects both the English UI/catalogue and the Hindi-language catalogue entries. /api/stream returned direct HLS sources for The Matrix (executioner/vidly) and Breaking Bad S01E01: the signed fcxmb.com URL, two hybrows.workers.dev relays and api.framextv.cc/api/proxy all answered HTTP 200 with a real #EXTM3U manifest; player pages and iframes are never returned as streams. Movie HLS URLs carry Expires+Signature tokens about 2.6h ahead and repeated GETs returned 200, but they are signed short-lived URLs, so allow_pre_fetch is false and no ticket is probed; the remaining TTL is rendered as ⏳ from the real token. /api/details?id=1396 without a type parameter incorrectly returns the 1975 movie 'Mirror', so the provider always sends the type observed in search/stream. /api/resolve is 404 on every api.framextv.* host and only SPA HTML on framextv.cc, so the real fallback is themoviebox.uk/api/resolve: for tv/1396 s1 e1 it returned 9 sources, including AoNeRoom mp4 relays (720p/480p/360p with real size and English language) that answered HTTP 200 video/mp4 with Range support; its HLS relays answer 403 'Forbidden Origin: (none)' outside the app and are deliberately excluded. Hence formats ['m3u8','mp4']. Live getStreams('603','movie') returned 3 HLS streams and getStreams('1396','tv',1,1) returned 3 HLS plus 3 mp4 streams. The custom enricher maps server, per-source audio language, VTT subtitle codes, real resolution, size and TTL into the rich formatName(); bitrate, codec and the ✅ pre-flight marker only appear when actually observed, and no fake quality is claimed (the API's 'Auto' stays 'auto' when no resolution hint exists). No invented endpoint, eval or embed-as-stream is used.",
+  "version": "1.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en",
+    "hi"
+  ],
+  "formats": [
+    "m3u8",
+    "mp4"
+  ]
 }
