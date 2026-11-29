@@ -1,0 +1,27 @@
+{
+  "id": "anime-anilight",
+  "site": "AniLight",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T18:00:00.000Z",
+  "domainsTestados": [
+    "anilight.live"
+  ],
+  "endpoints": [
+    "https://api.anilight.live/api/search?q=frieren",
+    "https://api.anilight.live/api/anime/check-exists?anilistId=<id>",
+    "https://api.anilight.live/api/sources/session (POST {})",
+    "https://api.anilight.live/api/sources?id=<id>&episode=<n>&language=sub"
+  ],
+  "notes": "Public API observed: /api/search?q= returns 200 with real anime records, POST /api/sources/session with an empty JSON object returns a short-lived sessionToken, and /api/sources?id=<id>&episode=<n>&language=sub with header x-source-session returns 200 with a sources array (quality 1080p, type mp4) and caption tracks. The source urls themselves are encrypted blobs requiring the site's client-side decryption layer; streamProxies only lists media.satella.buzz and no plaintext http(s) media URL was observed. TODO: implement the decryption or a plaintext proxy route before enabling. Formats were studied from the observed source type 'mp4'.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [
+    "mp4"
+  ],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ]
+}
