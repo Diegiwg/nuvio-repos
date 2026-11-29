@@ -1,20 +1,31 @@
 {
   "id": "sweetfox",
   "site": "SweetFox",
-  "status": "verified",
-  "checkedAt": "2026-11-28T22:56:00.000Z",
-  "domainsTestados": ["sweetfox.st", "sweetfox.app", "111flix.net"],
+  "status": "unverified",
+  "checkedAt": "2026-11-29T01:13:57.000Z",
+  "domainsTestados": [
+    "sweetfox.st",
+    "sweetfox.app",
+    "111flix.net"
+  ],
   "endpoints": [
     "https://sweetfox.st/tmdb/search/multi?query=<title>&language=en-US",
     "https://sweetfox.st/tmdb/<movie|tv>/<tmdbId>?language=en-US",
+    "https://sweetfox.st/feed/uhd",
     "https://player.vidqueen.st/embed/movie/<tmdbId>",
-    "https://vidbolt.pro/movie/<tmdbId>?autoPlay=true",
-    "https://player.cinezo.live/embed/movie/<tmdbId>",
-    "https://vidlink.pro/movie/<tmdbId>?autoplay=true",
+    "https://player.vidgold.net/embed/movie/<tmdbId>",
+    "https://q.vidgold.vip/movie?id=<tmdbId>&mode=json&sources=s1..s4",
+    "https://g.vidgold.vip/movie?id=<tmdbId>&mode=json&sources=s4",
     "https://api.vidqueen.st/movie?id=<tmdbId>&mode=json (410 Gone)"
   ],
-  "notes": "SPA with a local catalog and kino.js overriding liveApi to its own /tmdb/... proxy; /tmdb/search/multi?query=avatar returned real TMDB JSON. The same file lists the players used on the watch page (VidQueen, VidGold, VidMario, VidBolt, Cinezo, Vidora, Vidlink, Vidup, VsEmbed), all with observed HTTP 200 pages. The direct API api.vidqueen.st/movie?id=19995&mode=json responded with 410, so there is no extractable direct HLS; the provider returns the player URLs (embed format). sweetfox.app redirects to sweetfox.st; 111flix.net is another Next.js clone of the same family.",
-  "version": "1.0.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["embed"]
+  "notes": "TypeScript migration. The site is reachable and its own TMDB proxy was verified: /tmdb/search/multi?query=avatar&language=en-US returned 114 real results (movie 19995 plus many tv rows), /tmdb/movie/19995 returned full TMDB JSON and /feed/uhd reported 96 movies and 96 tv entries; this is why supportedTypes is ['movie','tv']. HTML lang=\"en\" and kino.js liveApi always sends language=en-US, with English titles/overviews in every proxy response and no pt-BR locale in the bundles, so contentLanguage is ['en'] (per-title spoken languages such as English/Spanish are audio metadata, not the catalogue language). The kino.js player list (VidQueen, VidGold, VidRift, VidMario, VidBolt, Cinezo, Vidora, Vidlink, Vidup, VsEmbed) was read from the real bundle and the observed player pages answer HTTP 200, but they are iframe shells. The source APIs found in the player HTML (q.vidgold.vip, g.vidgold.vip) answered {\"meta\":null,\"source\":null,\"subtitles\":[]} for every tested movie/tv id, and the legacy api.vidqueen.st endpoint is 410 Gone. No #EXTM3U or mp4 URL was observed, so no direct stream can be returned and embeds are deliberately not exposed as streams (formats is empty). Status is unverified, not verified: TODO - publish streams only when a player API actually returns a direct media URL; short-lived URLs are never pre-fetched.",
+  "version": "1.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": []
 }
