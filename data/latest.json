@@ -1,10 +1,10 @@
 {
-  "version": "1.1.1",
-  "name": "FMHY Stream Aggregators for Nuvio",
-  "commit": "9b06e71e602d46b6f82a4de25d2c3b0a05ce004d",
-  "shortCommit": "9b06e71",
+  "version": "1.4.0",
+  "name": "51 of 91 - Diegiwg Provider's",
+  "commit": "f7c1411e07c25b8ef88c43fa23fe17759b38c882",
+  "shortCommit": "f7c1411",
   "stableManifest": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@main/manifest.json",
-  "pinnedRaw": "https://raw.githubusercontent.com/Diegiwg/nuvio-repos/9b06e71e602d46b6f82a4de25d2c3b0a05ce004d/manifest.json",
-  "pinnedJsDelivr": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@9b06e71e602d46b6f82a4de25d2c3b0a05ce004d/manifest.json",
-  "updatedAt": "2026-11-29T00:37:05.669Z"
+  "pinnedRaw": "https://raw.githubusercontent.com/Diegiwg/nuvio-repos/f7c1411e07c25b8ef88c43fa23fe17759b38c882/manifest.json",
+  "pinnedJsDelivr": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@f7c1411e07c25b8ef88c43fa23fe17759b38c882/manifest.json",
+  "updatedAt": "2026-11-29T00:44:29.415Z"
 }
