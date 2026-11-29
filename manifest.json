@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "51 of 91 - Diegiwg Provider's",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
