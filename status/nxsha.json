@@ -1,9 +1,12 @@
 {
   "id": "nxsha",
   "site": "Nxsha",
-  "status": "verified",
-  "checkedAt": "2026-11-28T22:42:57Z",
-  "domainsTestados": ["web.nxsha.app", "nxsha.app"],
+  "status": "unverified",
+  "checkedAt": "2026-11-29T09:20:00Z",
+  "domainsTestados": [
+    "web.nxsha.app",
+    "nxsha.app"
+  ],
   "endpoints": [
     {
       "method": "GET",
@@ -31,8 +34,16 @@
       "observed": "404"
     }
   ],
-  "notes": "Status verified because /api/home-feed and /search?q= responded with real data (catalog and results). The provider searches via SSR HTML from /search?q= and extracts /movie/<id> or /tv/<id>. Playback is only via the /embed/... iframe; no direct stream endpoint was found, so getPlayableStreams returns the real player URL marked as 'embed'. TODO: replace with the m3u8 source if the site publishes a sources API.",
-  "version": "1.0.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["embed"]
+  "notes": "Downgraded from verified to unverified: search and catalog are real but no playable HTTP media was ever observed. /api/home-feed?tabKey=movies&country=US answered 200 with sliderItems; /search?q=Shawshank returned SSR cards with /movie/278; /watch/movie/<id> only links to an /embed/movie/<id> iframe, and the embed page has no m3u8/mp4 in its HTML or JS chunks; /api/search?q= returned 404. supportedTypes ['movie','tv'] reflects both card kinds in search; contentLanguage ['en'] reflects the country=US feed and English result titles; formats ['embed'] records the only playback URL kind seen, which is not playable. allow_pre_fetch is false and getStreams() returns [] with a TODO in getPlayableStreams(): an embed iframe must never be returned as a stream. TODO: replace with an observed m3u8 source if the site publishes a real sources API.",
+  "version": "1.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "embed"
+  ]
 }
