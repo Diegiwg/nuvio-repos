@@ -2,18 +2,32 @@
   "id": "vumeto",
   "site": "Vumeto",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:18:00.000Z",
-  "domainsTestados": ["vumeto.live (200)", "player.vumeto.live (200)"],
+  "checkedAt": "2026-11-29T01:30:00.000Z",
+  "domainsTestados": [
+    "vumeto.live (HTTP 200)",
+    "player.vumeto.live (HTTP 200)",
+    "media.silvered.lol (HTTP 200, #EXTM3U)",
+    "youcantkillme-bowmanfromcodbo1.world (HTTP 200, #EXTM3U)",
+    "img1.kwsvon.com (HTTP 200, #EXTM3U)"
+  ],
   "endpoints": [
     "GET https://vumeto.live/api/search?q=Inception",
     "GET https://vumeto.live/api/config",
     "GET https://player.vumeto.live/embed/movie/{id}",
     "GET https://player.vumeto.live/embed/tv/{id}/{season}/{episode}",
-    "GET https://player.vumeto.live/_player/resolve?type=movie&id={id}&provider=stream-library",
-    "GET https://player.vumeto.live/_player/health"
+    "GET https://player.vumeto.live/_player/health (X-Vumeto-Session)",
+    "GET https://player.vumeto.live/_player/resolve?type=movie|tv&id={id}&provider={provider} (X-Vumeto-Session)"
   ],
-  "notes": "Full flow confirmed with real data: /api/search?q=Inception -> item 27205; /api/config -> embedOrigin player.vumeto.live; the embed HTML contains meta name=vumeto-session (a ~43-char token); /_player/resolve with the X-Vumeto-Session header responded with 200 and sources with direct HLS, e.g. https://media.silvered.lol/movies/4s/tmdb-27205-Inception-2010/index.m3u8 (movie) and https://media.silvered.lol/tv_shows/4s/1396%20Breaking_Bad/Season%2001%203572/hls/ep_01%2062085/master.m3u8 (tv). The provider implements search + resolve with several providers and normalizes sources via makeStream.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "TypeScript migration of the Vumeto provider using only observed endpoints. Live flow: /api/search?q=Inception returned item 27205 with fields id, kind, type, title, originalTitle, year, rating, poster, backdrop, genres, language; /api/config returned embedOrigin=https://player.vumeto.live. The embed HTML contains meta name=vumeto-session (43-char token) with data-providers and data-primary-provider, and inline player JS defines the real server ids (cinelite-vault, stream-library, uwu, moviebox-0930, streamm4u, vidy-miami, play4u, hdmoviepoint, aniembed) and their display names (Vault, Astra, Kumo, Orion, Flux, Vega, Nova, Atlas, Zen Anime). /_player/health with the session header listed all nine servers as configured and Astra as primary. /_player/resolve with X-Vumeto-Session returned real sources: Astra (stream-library) https://media.silvered.lol/movies/4s/tmdb-27205-Inception-2010/index.m3u8 (HTTP 200, #EXTM3U with a 3840x1600 24 Mbps variant), Vault proxy HLS (HTTP 200, #EXTM3U), and Kumo directUrl https://img1.kwsvon.com/hls_mps/.../index.m3u8 (HTTP 200, #EXTM3U, ?expire≈+3h). supportedTypes ['movie','tv'] is studied: search rows expose type=movie|tv and resolve accepts only those two values; anime appears as a 'kind' on tv/movie rows and is handled through type=tv, never as a separate endpoint. contentLanguage ['en'] is studied: both vumeto.live and player.vumeto.live serve <html lang=\"en\"> with no locale switch, and search titles/overviews are in English, while the per-row 'language' field (en/pt/ja/es/it/de/...) and audioOptions language codes are per-title audio metadata, not the catalogue language. formats ['m3u8'] is studied: every standalone playable URL from resolve is HLS; Flux (streamm4u) returns only /media/*.mp4 relay URLs that answer HTTP 403 'Media is available inside the player' outside the app, so they are deliberately not exposed as streams (no embed or relay is returned as media). The session meta is a target-bound, effectively single-use ticket (a token from a tv embed gets HTTP 403 'Player session required' for a movie target), so allow_pre_fetch is false and no media, relay or signed URL is probed by the provider. enrichMetadata maps real resolve fields: provider display name, selected audioOptions key/label/language, subtitles, codec/size/bitrate when present, the signed expire timestamp as ⏳ TTL, and resolveMs as ✅ resolve latency. formatName (nameStyle rich) renders quality, 🧩 server, 🔊 audio, 💬 subtitles, ⏳ TTL and ✅ latency; bitrate/HDR/AES are rendered whenever the resolve payload provides them (not present in the observed responses, and HLS manifests are not probed because pre-fetch is off). Real getStreams calls: getStreams('Inception','movie') and getStreams('27205','movie') each returned 3 playable HLS streams, getStreams('1396','tv',1,1) returned 1; node --check passed and module exports getStreams, config and enrichMetadata. No eval, no invented endpoint, no embed-as-stream.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
