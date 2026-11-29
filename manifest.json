@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
-  "name": "46 of 90 - Diegiwg Provider's",
-  "version": "1.14.0",
+  "name": "43 of 89 - Diegiwg Provider's",
+  "version": "1.15.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -433,27 +433,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=downloads-anymovies.co&sz=128"
     },
     {
-      "id": "driftly",
-      "name": "driftly",
-      "description": "[verified] driftly.live. verified and online",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/driftly.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=driftly.live&sz=128"
-    },
-    {
       "id": "dulo",
       "name": "dulo",
       "description": "[stub] dulo.mov. stub: The site is online, but the served JavaScript (chunk /_app/immutable/chunks/R1vqtjd2.js) contains an explicit notice that the code is not open source and prohibits scraping/reuse by AI assistants and scrapers. The ",
@@ -579,13 +558,13 @@
       "id": "ds-fusion-movies",
       "name": "Fusion Movies",
       "description": "[verified] www4.fusionmovies.to. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-fusion-movies.js",
+      "filename": "build/providers/ds-fusion-movies.js",
       "enabled": true,
       "formats": [
         "mp4"
@@ -707,21 +686,22 @@
     {
       "id": "kaizoku",
       "name": "Kaizoku",
-      "description": "[verified] kaizoku.site. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] kaizoku.site. unverified: Downgraded from verified to unverified: search and metadata are real, but no playable HTTP media was ever observed. /api/catalog/search?q=The Matrix returned 20 tmdb movie/tv rows (id 603 etc.); /api/catalog/",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/kaizoku.js",
-      "enabled": true,
+      "filename": "build/providers/kaizoku.js",
+      "enabled": false,
       "formats": [
-        "embed",
-        "magnet"
+        "magnet",
+        "embed"
       ],
       "contentLanguage": [
-        "en"
+        "en",
+        "ja"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=kaizoku.site&sz=128"
     },
@@ -749,13 +729,13 @@
       "id": "ds-le-movie",
       "name": "LE MOVIE",
       "description": "[verified] lemovie.site. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-le-movie.js",
+      "filename": "build/providers/ds-le-movie.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1116,20 +1096,19 @@
     {
       "id": "plyx",
       "name": "Plyx",
-      "description": "[verified] plyx.cc. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] plyx.cc. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: the catalogue/search endpoints are real, but no direct media was observed. Live re-check on 2026-11-29: /api/v1/catalog/sear",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/plyx.js",
-      "enabled": true,
-      "formats": [
-        "embed"
-      ],
+      "filename": "build/providers/plyx.js",
+      "enabled": false,
+      "formats": [],
       "contentLanguage": [
-        "en"
+        "en",
+        "ja"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=plyx.cc&sz=128"
     },
@@ -1440,13 +1419,13 @@
       "id": "ds-subsl",
       "name": "SubSL",
       "description": "[verified] subsl.top. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-subsl.js",
+      "filename": "build/providers/ds-subsl.js",
       "enabled": true,
       "formats": [
         "mp4"
@@ -2154,27 +2133,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=downloads-anymovies.co&sz=128"
     },
     {
-      "id": "driftly",
-      "name": "driftly",
-      "description": "[verified] driftly.live. verified and online",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/driftly.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=driftly.live&sz=128"
-    },
-    {
       "id": "dulo",
       "name": "dulo",
       "description": "[stub] dulo.mov. stub: The site is online, but the served JavaScript (chunk /_app/immutable/chunks/R1vqtjd2.js) contains an explicit notice that the code is not open source and prohibits scraping/reuse by AI assistants and scrapers. The ",
@@ -2300,13 +2258,13 @@
       "id": "ds-fusion-movies",
       "name": "Fusion Movies",
       "description": "[verified] www4.fusionmovies.to. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-fusion-movies.js",
+      "filename": "build/providers/ds-fusion-movies.js",
       "enabled": true,
       "formats": [
         "mp4"
@@ -2428,21 +2386,22 @@
     {
       "id": "kaizoku",
       "name": "Kaizoku",
-      "description": "[verified] kaizoku.site. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] kaizoku.site. unverified: Downgraded from verified to unverified: search and metadata are real, but no playable HTTP media was ever observed. /api/catalog/search?q=The Matrix returned 20 tmdb movie/tv rows (id 603 etc.); /api/catalog/",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/kaizoku.js",
-      "enabled": true,
+      "filename": "build/providers/kaizoku.js",
+      "enabled": false,
       "formats": [
-        "embed",
-        "magnet"
+        "magnet",
+        "embed"
       ],
       "contentLanguage": [
-        "en"
+        "en",
+        "ja"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=kaizoku.site&sz=128"
     },
@@ -2470,13 +2429,13 @@
       "id": "ds-le-movie",
       "name": "LE MOVIE",
       "description": "[verified] lemovie.site. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-le-movie.js",
+      "filename": "build/providers/ds-le-movie.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -2837,20 +2796,19 @@
     {
       "id": "plyx",
       "name": "Plyx",
-      "description": "[verified] plyx.cc. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] plyx.cc. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: the catalogue/search endpoints are real, but no direct media was observed. Live re-check on 2026-11-29: /api/v1/catalog/sear",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/plyx.js",
-      "enabled": true,
-      "formats": [
-        "embed"
-      ],
+      "filename": "build/providers/plyx.js",
+      "enabled": false,
+      "formats": [],
       "contentLanguage": [
-        "en"
+        "en",
+        "ja"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=plyx.cc&sz=128"
     },
@@ -3161,13 +3119,13 @@
       "id": "ds-subsl",
       "name": "SubSL",
       "description": "[verified] subsl.top. verified and online",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-subsl.js",
+      "filename": "build/providers/ds-subsl.js",
       "enabled": true,
       "formats": [
         "mp4"
