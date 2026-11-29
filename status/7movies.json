@@ -3,7 +3,11 @@
   "site": "7Movies",
   "status": "verified",
   "checkedAt": "2026-11-28T22:32:00.000Z",
-  "domainsTestados": ["7movies.ws", "7movies.ac", "7shows.st"],
+  "domainsTestados": [
+    "7movies.ws",
+    "7movies.ac",
+    "7shows.st"
+  ],
   "endpoints": [
     "https://7movies.ws/api/search?v=5&q=<titulo>",
     "https://7movies.ws/api/tmdb?path=/movie/<id>",
@@ -11,8 +15,13 @@
     "https://vidly.pro/movie/<tmdbId>",
     "https://vidly.pro/tv/<tmdbId>/<season>/<episode>"
   ],
-  "notes": "Next.js. /api/search returned real JSON (results with id, title, mediaType) for 'avatar' and 'the odyssey'. The /watch page uses an embed.vidrift.net iframe with a POST token at /api/playback-token (Origin required); among the player mirrors present in the JS, vidly.pro exposes HLS directly in the HTML: movie/19995 -> img.rousav.tech/media/.../index.m3u8 and tv/1399/1/1 -> gzip.rousav.tech/tvshows/.../index.m3u8, both with an #EXTM3U playlist confirmed via GET. The provider uses the official search + vidly.pro embed to extract the m3u8.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "Next.js. /api/search?v=5&q= returned real JSON (results with id, title, year, rating, poster and mediaType) for 'avatar' and 'game of thrones'. The watch pages (/movie/<id>/watch and /tv/<id>/watch?season=&episode=) render the player client-side, so the documented vidly.pro embed is used: movie/19995 -> img.rousav.tech/media/.../index.m3u8 and tv/1399/1/1 -> gzip.rousav.tech/tvshows/.../index.m3u8, both with an #EXTM3U playlist confirmed via GET. The TypeScript provider was verified with getStreams('19995','movie') and getStreams('1399','tv'): one playable HLS stream each, enriched with server, audio tracks, subtitles, bitrate and latency in the stream name. URLs are stable (no short-lived ticket), so pre-fetch is enabled.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
