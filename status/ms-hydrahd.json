@@ -1,0 +1,28 @@
+{
+  "id": "ms-hydrahd",
+  "site": "HydraHD",
+  "status": "blocked",
+  "checkedAt": "2026-11-29T14:10:00.000Z",
+  "domainsTestados": [
+    "hydrahd.gd",
+    "hydrahd.com",
+    "hydrahd.info"
+  ],
+  "endpoints": [
+    "https://hydrahd.com/movie/<internalId>-watch-<slug>-<year>-online",
+    "https://hydrahd.com/watchseries/<internalId>-watch-<slug>-<year>-online",
+    "https://hydrahd.com/search.html?query=<title>",
+    "https://hydrahd.com/assets/all.js?v=1.2.5"
+  ],
+  "notes": "hydrahd.gd answers HTTP 403. hydrahd.com loads a homepage with real /movie/<internalId>-watch-<slug>-<year>-online and /watchseries/<internalId>-... links (movie and TV), but every detail page tested returned a Cloudflare 'Just a moment...' interactive challenge (403) for a plain HTTP client. /search.html?query=avatar answers 200 yet ignores the query and always returns the same homepage rows, so no title-to-id mapping was observable; the site's internal ids are not TMDB ids. assets/all.js is only UI code (no API or media URL). No server list, HLS or mp4 URL was seen. Both discovery and playback are documented TODO stubs returning null/[]; pre-fetch disabled. No embed or iframe is returned as a stream.",
+  "version": "0.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ],
+  "allow_pre_fetch": false
+}
