@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
-  "name": "41 of 76 - Diegiwg Provider's",
-  "version": "1.4.0",
+  "name": "51 of 91 - Diegiwg Provider's",
+  "version": "1.4.1",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -363,6 +363,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=vumeto.live&sz=128"
     },
     {
+      "id": "bingebang",
+      "name": "BingeBang",
+      "description": "[verified] bingebang.sx. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/bingebang.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=bingebang.sx&sz=128"
+    },
+    {
       "id": "chillflix",
       "name": "Chillflix",
       "description": "[verified] chillflix.lol. verified and online",
@@ -466,6 +487,27 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=reeflix.st&sz=128"
+    },
+    {
+      "id": "movie-night",
+      "name": "Movie Night",
+      "description": "[blocked] movienig.ht. blocked: The /assets/index-BCpZx5nK.js bundle reveals /api/discover/search, /api/discover/meta/<type>/<id>, and /api/stream/ppv/playlist.m3u8, but all require the verification gate (POST /api/streams/gate/start + Turnsti",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/movie-night.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=movienig.ht&sz=128"
     },
     {
       "id": "moviebite",
@@ -762,6 +804,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=bowdtv.com&sz=128"
     },
     {
+      "id": "cinemaos",
+      "name": "CinemaOS",
+      "description": "[verified] cinemaos.live. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinemaos.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinemaos.live&sz=128"
+    },
+    {
       "id": "stellar",
       "name": "Stellar",
       "description": "[blocked] stellar.rip. blocked: The homepage and the /watch/movie/603 page respond with 200, but all APIs respond with 403 {\"code\":\"TURNSTILE_REQUIRED\"}. The page bootstrap requires Cloudflare Turnstile, the Worker /pow-worker.js, and a PoW ch",
@@ -825,6 +888,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=driftly.live&sz=128"
     },
     {
+      "id": "plyx",
+      "name": "Plyx",
+      "description": "[verified] plyx.cc. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/plyx.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=plyx.cc&sz=128"
+    },
+    {
       "id": "vaultplayer",
       "name": "VaultPlayer",
       "description": "[verified] vaultplayer.co.uk. verified and online",
@@ -867,6 +951,48 @@
       "logo": "https://www.google.com/s2/favicons?domain=vidplay.to&sz=128"
     },
     {
+      "id": "pflix",
+      "name": "PFlix",
+      "description": "[blocked] pflix.net. blocked: https://pflix.net/ responds with 403 with a Cloudflare 'Just a moment...' page (managed challenge), also recorded in data/reachability.json. No application HTML/JS was obtained, so no endpoint could be confirmed",
+      "version": "0.1.0-stub",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=pflix.net&sz=128"
+    },
+    {
+      "id": "tonitrus",
+      "name": "Tonitrus",
+      "description": "[verified] tonitrus.online. verified and online",
+      "version": "1.0.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/tonitrus.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=tonitrus.online&sz=128"
+    },
+    {
       "id": "hivex",
       "name": "HiveX",
       "description": "[unverified] hivex.stream. unverified: The site is accessible (200), but the catalog/search and player are client-side (Next.js + Supabase) and no public endpoint returning titles or media URLs was identified. /api/stream/list only lists server na",
@@ -907,6 +1033,27 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=willowmovies.com&sz=128"
+    },
+    {
+      "id": "nxsha",
+      "name": "Nxsha",
+      "description": "[verified] web.nxsha.app. verified and online",
+      "version": "1.0.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nxsha.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=web.nxsha.app&sz=128"
     },
     {
       "id": "cineruv",
@@ -1014,6 +1161,48 @@
       "logo": "https://www.google.com/s2/favicons?domain=smashystream.xyz&sz=128"
     },
     {
+      "id": "nova",
+      "name": "NOVA",
+      "description": "[verified] novahd.cc. verified and online",
+      "version": "1.0.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nova.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=novahd.cc&sz=128"
+    },
+    {
+      "id": "zoryva-x",
+      "name": "Zoryva X",
+      "description": "[unverified] zoryva.me. unverified: Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only ",
+      "version": "1.0.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/zoryva-x.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=zoryva.me&sz=128"
+    },
+    {
       "id": "framextv",
       "name": "frameXTV",
       "description": "[verified] framextv.cc. verified and online",
@@ -1096,6 +1285,27 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cno.to&sz=128"
+    },
+    {
+      "id": "ds-le-movie",
+      "name": "LE MOVIE",
+      "description": "[verified] lemovie.site. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-le-movie.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=lemovie.site&sz=128"
     },
     {
       "id": "ds-pressplay",
@@ -1266,6 +1476,48 @@
       "logo": "https://www.google.com/s2/favicons?domain=onionplay.ae&sz=128"
     },
     {
+      "id": "ds-azmovies",
+      "name": "AZMovies",
+      "description": "[blocked] azmovies.to. blocked: A homepage redireciona para /verify com a pagina 'Verifying your browser - AZMovies' (verificacao de navegador/Cloudflare). Nao ha HTML de catalogo, formulario de busca ou player accessivel via curl com User-Age",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-azmovies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=azmovies.to&sz=128"
+    },
+    {
+      "id": "ds-m4uhd",
+      "name": "M4uHD",
+      "description": "[verified] m4uhd.vip. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-m4uhd.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=m4uhd.vip&sz=128"
+    },
+    {
       "id": "ds-fsharetv",
       "name": "FshareTV",
       "description": "[verified] fsharetv.co. verified and online",
@@ -1285,6 +1537,27 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=fsharetv.co&sz=128"
+    },
+    {
+      "id": "ds-levidia",
+      "name": "Levidia",
+      "description": "[verified] levidia.ch. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-levidia.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=levidia.ch&sz=128"
     },
     {
       "id": "ds-subsl",
@@ -1476,6 +1749,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
     },
     {
+      "id": "br-brflix",
+      "name": "BRFLIX",
+      "description": "[verified] brflix.lat. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/br-brflix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
+    },
+    {
       "id": "br-pomfy",
       "name": "Pomfy",
       "description": "[unverified] pomfy.online. unverified: Status unverified with a safe embed-only stub: the Pomfy JSON APIs were confirmed live (catalogo-ids, filme-data, serie-data, watch-sources all answered 200 with real JSON), but playback is embed-only. The wa",
@@ -1495,6 +1789,27 @@
         "pt-BR"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=pomfy.online&sz=128"
+    },
+    {
+      "id": "br-stream-verde",
+      "name": "Stream Verde",
+      "description": "[unverified] streamverde.net. unverified: Status unverified with a safe embed-only stub: the WordPress search (/?s=<query>) and movie detail pages answered with real content, and the player iframe points to the SuperFlixAPI embed (https://superflixap",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-stream-verde.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=streamverde.net&sz=128"
     },
     {
       "id": "br-seu-seriado",
@@ -1961,6 +2276,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=vumeto.live&sz=128"
     },
     {
+      "id": "bingebang",
+      "name": "BingeBang",
+      "description": "[verified] bingebang.sx. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/bingebang.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=bingebang.sx&sz=128"
+    },
+    {
       "id": "chillflix",
       "name": "Chillflix",
       "description": "[verified] chillflix.lol. verified and online",
@@ -2064,6 +2400,27 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=reeflix.st&sz=128"
+    },
+    {
+      "id": "movie-night",
+      "name": "Movie Night",
+      "description": "[blocked] movienig.ht. blocked: The /assets/index-BCpZx5nK.js bundle reveals /api/discover/search, /api/discover/meta/<type>/<id>, and /api/stream/ppv/playlist.m3u8, but all require the verification gate (POST /api/streams/gate/start + Turnsti",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/movie-night.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=movienig.ht&sz=128"
     },
     {
       "id": "moviebite",
@@ -2360,6 +2717,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=bowdtv.com&sz=128"
     },
     {
+      "id": "cinemaos",
+      "name": "CinemaOS",
+      "description": "[verified] cinemaos.live. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/cinemaos.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=cinemaos.live&sz=128"
+    },
+    {
       "id": "stellar",
       "name": "Stellar",
       "description": "[blocked] stellar.rip. blocked: The homepage and the /watch/movie/603 page respond with 200, but all APIs respond with 403 {\"code\":\"TURNSTILE_REQUIRED\"}. The page bootstrap requires Cloudflare Turnstile, the Worker /pow-worker.js, and a PoW ch",
@@ -2423,6 +2801,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=driftly.live&sz=128"
     },
     {
+      "id": "plyx",
+      "name": "Plyx",
+      "description": "[verified] plyx.cc. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/plyx.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=plyx.cc&sz=128"
+    },
+    {
       "id": "vaultplayer",
       "name": "VaultPlayer",
       "description": "[verified] vaultplayer.co.uk. verified and online",
@@ -2465,6 +2864,48 @@
       "logo": "https://www.google.com/s2/favicons?domain=vidplay.to&sz=128"
     },
     {
+      "id": "pflix",
+      "name": "PFlix",
+      "description": "[blocked] pflix.net. blocked: https://pflix.net/ responds with 403 with a Cloudflare 'Just a moment...' page (managed challenge), also recorded in data/reachability.json. No application HTML/JS was obtained, so no endpoint could be confirmed",
+      "version": "0.1.0-stub",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/pflix.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=pflix.net&sz=128"
+    },
+    {
+      "id": "tonitrus",
+      "name": "Tonitrus",
+      "description": "[verified] tonitrus.online. verified and online",
+      "version": "1.0.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/tonitrus.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=tonitrus.online&sz=128"
+    },
+    {
       "id": "hivex",
       "name": "HiveX",
       "description": "[unverified] hivex.stream. unverified: The site is accessible (200), but the catalog/search and player are client-side (Next.js + Supabase) and no public endpoint returning titles or media URLs was identified. /api/stream/list only lists server na",
@@ -2505,6 +2946,27 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=willowmovies.com&sz=128"
+    },
+    {
+      "id": "nxsha",
+      "name": "Nxsha",
+      "description": "[verified] web.nxsha.app. verified and online",
+      "version": "1.0.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nxsha.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=web.nxsha.app&sz=128"
     },
     {
       "id": "cineruv",
@@ -2612,6 +3074,48 @@
       "logo": "https://www.google.com/s2/favicons?domain=smashystream.xyz&sz=128"
     },
     {
+      "id": "nova",
+      "name": "NOVA",
+      "description": "[verified] novahd.cc. verified and online",
+      "version": "1.0.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nova.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=novahd.cc&sz=128"
+    },
+    {
+      "id": "zoryva-x",
+      "name": "Zoryva X",
+      "description": "[unverified] zoryva.me. unverified: Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only ",
+      "version": "1.0.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/zoryva-x.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=zoryva.me&sz=128"
+    },
+    {
       "id": "framextv",
       "name": "frameXTV",
       "description": "[verified] framextv.cc. verified and online",
@@ -2694,6 +3198,27 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cno.to&sz=128"
+    },
+    {
+      "id": "ds-le-movie",
+      "name": "LE MOVIE",
+      "description": "[verified] lemovie.site. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-le-movie.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=lemovie.site&sz=128"
     },
     {
       "id": "ds-pressplay",
@@ -2864,6 +3389,48 @@
       "logo": "https://www.google.com/s2/favicons?domain=onionplay.ae&sz=128"
     },
     {
+      "id": "ds-azmovies",
+      "name": "AZMovies",
+      "description": "[blocked] azmovies.to. blocked: A homepage redireciona para /verify com a pagina 'Verifying your browser - AZMovies' (verificacao de navegador/Cloudflare). Nao ha HTML de catalogo, formulario de busca ou player accessivel via curl com User-Age",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-azmovies.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=azmovies.to&sz=128"
+    },
+    {
+      "id": "ds-m4uhd",
+      "name": "M4uHD",
+      "description": "[verified] m4uhd.vip. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-m4uhd.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=m4uhd.vip&sz=128"
+    },
+    {
       "id": "ds-fsharetv",
       "name": "FshareTV",
       "description": "[verified] fsharetv.co. verified and online",
@@ -2883,6 +3450,27 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=fsharetv.co&sz=128"
+    },
+    {
+      "id": "ds-levidia",
+      "name": "Levidia",
+      "description": "[verified] levidia.ch. verified and online",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ds-levidia.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=levidia.ch&sz=128"
     },
     {
       "id": "ds-subsl",
@@ -3074,6 +3662,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
     },
     {
+      "id": "br-brflix",
+      "name": "BRFLIX",
+      "description": "[verified] brflix.lat. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/br-brflix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
+    },
+    {
       "id": "br-pomfy",
       "name": "Pomfy",
       "description": "[unverified] pomfy.online. unverified: Status unverified with a safe embed-only stub: the Pomfy JSON APIs were confirmed live (catalogo-ids, filme-data, serie-data, watch-sources all answered 200 with real JSON), but playback is embed-only. The wa",
@@ -3093,6 +3702,27 @@
         "pt-BR"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=pomfy.online&sz=128"
+    },
+    {
+      "id": "br-stream-verde",
+      "name": "Stream Verde",
+      "description": "[unverified] streamverde.net. unverified: Status unverified with a safe embed-only stub: the WordPress search (/?s=<query>) and movie detail pages answered with real content, and the player iframe points to the SuperFlixAPI embed (https://superflixap",
+      "version": "0.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/br-stream-verde.js",
+      "enabled": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=streamverde.net&sz=128"
     },
     {
       "id": "br-seu-seriado",
