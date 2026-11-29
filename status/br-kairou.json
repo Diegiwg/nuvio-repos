@@ -3,7 +3,10 @@
   "site": "Kairou",
   "status": "verified",
   "checkedAt": "2026-11-28T23:59:15.000Z",
-  "domainsTestados": ["kairou.space", "www.kairou.space"],
+  "domainsTestados": [
+    "kairou.space",
+    "www.kairou.space"
+  ],
   "endpoints": [
     "GET https://www.kairou.space/api/tmdb/search/movie?query=<title>",
     "GET https://www.kairou.space/api/tmdb/search/tv?query=<title>",
@@ -12,9 +15,15 @@
     "GET https://www.kairou.space/api/extract?type=tv&tmdbId=<id>&title=<title>&year=<year>&season=<s>&episode=<e>",
     "GET https://www.kairou.space/api/proxy?url=<encoded>&referer=<encoded>"
   ],
-  "notes": "Verified with a real HLS playback path. The same-origin TMDB proxy needs no API key; /api/extract returned ok:true with up to 5 sources (hls/mp4) per title and /api/proxy plus the direct upstream CDN URL both served real #EXTM3U manifests. The site proxy rewrites segment URIs to same-origin /api/proxy paths so plain HLS players work. Signed short-lived md5/expires query strings mean the media URL must be resolved fresh on every playback session; allow_pre_fetch is false and the provider always resolves sources freshly.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8", "mp4"],
+  "notes": "Verified with a real HLS playback path. The same-origin TMDB proxy needs no API key; /api/extract returned ok:true with up to 5 sources (hls/mp4) per title and /api/proxy plus the direct upstream CDN URL both served real #EXTM3U manifests. The site proxy rewrites segment URIs to same-origin /api/proxy paths so plain HLS players work. Signed short-lived md5/expires query strings mean the media URL must be resolved fresh on every playback session; allow_pre_fetch is false and the provider always resolves sources freshly. Migrated to TypeScript: the generated provider bundles the shared helpers and a Kairou-specific metadata hook that turns serverLabel/fansub, audioTracks, height/resolution, latencyMs and size into a rich stream name via formatName(); DASH sources are skipped and sources are deduplicated by id.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "m3u8",
+    "mp4"
+  ],
   "allow_pre_fetch": false
 }
