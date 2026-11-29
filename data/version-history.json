@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.6.0",
+    "bump": "minor",
+    "reason": "Catflix ready, Anime section and studied metadata fields",
+    "at": "2026-11-29T01:06:58.504Z"
+  },
+  {
     "version": "1.5.0",
     "bump": "minor",
     "reason": "7Movies production-ready and shared lib fixes",
