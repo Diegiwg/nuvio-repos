@@ -47,7 +47,8 @@ mean the site is functional — the real service status is decided by
 | `stub` | Not enough information; safe provider that returns `[]` | no |
 
 Only `verified` providers with a present file are enabled in `manifest.json`.
-The rest remain listed but disabled, with the reason in the description.
+Everything else is tracked in `data/manifest-report.json` only, so the catalog
+never lists a source that cannot play.
 
 ## Automatic manifest process
 
@@ -66,7 +67,7 @@ Possible decisions for each site (all recorded in the report):
 | Decision | In the manifest? | Meaning |
 | --- | --- | --- |
 | `enabled` | yes, `enabled: true` | online, valid provider/status and `verified` |
-| `disabled` | yes, `enabled: false` | online and valid, but not verified yet |
+| `disabled` | **no** | online and valid, but not verified yet |
 | `invalid` | **no** | provider/status missing or invalid |
 | `off` | **no** | no domain responded or status `dead` |
 

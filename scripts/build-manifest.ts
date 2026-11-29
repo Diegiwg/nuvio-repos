@@ -58,7 +58,7 @@ function buildEntry(entry) {
   };
 }
 
-const included = report.filter((entry) => entry.decision === 'enabled' || entry.decision === 'disabled');
+const included = report.filter((entry) => entry.decision === 'enabled');
 const entries = included.map(buildEntry).sort(function (a, b) {
   return String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());
 });

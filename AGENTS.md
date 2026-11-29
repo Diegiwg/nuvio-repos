@@ -150,7 +150,8 @@ Meanings:
 - `error`: unexpected failure during the investigation.
 
 Only `verified` is enabled in the manifest — and only if the provider exists.
-All others remain listed with `enabled: false` and the reason in the description.
+All others stay out of the manifest entirely; they are tracked only in
+`data/manifest-report.json` with the reason.
 
 ## 6. Workflow
 

@@ -62,7 +62,7 @@ check('domain scan covers every site', () => {
 const report = require(path.join(root, 'scripts', 'validate-sites')).validateAll();
 const byId = {};
 report.forEach((entry) => { byId[entry.id] = entry; });
-const included = report.filter((entry) => entry.decision === 'enabled' || entry.decision === 'disabled');
+const included = report.filter((entry) => entry.decision === 'enabled');
 const manifestIds = new Set(manifest.providers.map((entry) => entry.id));
 
 check('report covers every site with a decision and a reason', () => {
@@ -112,8 +112,8 @@ check('manifest copies studied per-provider fields', () => {
   });
 });
 
-check('off and invalid sites stay out of the manifest', () => {
-  report.filter((entry) => entry.decision === 'off' || entry.decision === 'invalid')
+check('off, invalid and disabled sites stay out of the manifest', () => {
+  report.filter((entry) => entry.decision !== 'enabled')
     .forEach((entry) => {
       assert.ok(!manifestIds.has(entry.id), 'site ' + entry.decision + ' in manifest: ' + entry.id);
     });

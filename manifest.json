@@ -1,29 +1,11 @@
 {
   "manifestVersion": 1,
-  "name": "28 of 89 - Diegiwg Provider's",
+  "name": "28 of 28 - Diegiwg Provider's",
   "version": "1.17.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
     {
-      "id": "4movie",
-      "name": "4Movie",
-      "description": "[unverified] 4movie.in. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. Live check of GET /api/tmdb/search/multi?query=Inception returned 20",
-      "version": "1.0.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/4movie.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=4movie.in&sz=128"
-    },
-    {
       "id": "7movies",
       "name": "7Movies",
       "description": "[verified] 7movies.ws. verified and online",
@@ -62,38 +44,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=abibli.com&sz=128"
-    },
-    {
-      "id": "br-aether",
-      "name": "Aether",
-      "description": "[blocked] rentry.co. blocked: The frontend is alive, but the pstream scraper backend and its CORS proxy fallbacks all answer HTTP 403 with a Cloudflare challenge, and backend calls require an auth challenge (JWT or Turnstile) before scraping",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/br-aether.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=rentry.co&sz=128"
-    },
-    {
-      "id": "all-about-movies",
-      "name": "All About Movies",
-      "description": "[stub] allaboutmovies.pages.dev. stub: allaboutmovies.pages.dev responds with 200 and is a Next.js catalog that consumes TMDB via environment variables (TMDB_API_URL/TMDB_API_KEY in chunk 1994-*.js), with /movie/<id> and /blog/* links. The tested /movie",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "providers/all-about-movies.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=allaboutmovies.pages.dev&sz=128"
     },
     {
       "id": "ds-arc018",
@@ -156,41 +106,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=atlantic.bz&sz=128"
     },
     {
-      "id": "ds-azmovies",
-      "name": "AZMovies",
-      "description": "[blocked] azmovies.to. blocked: A homepage redireciona para /verify com a pagina 'Verifying your browser - AZMovies' (verificacao de navegador/Cloudflare). Nao ha HTML de catalogo, formulario de busca ou player accessivel via curl com User-Age",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "providers/ds-azmovies.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=azmovies.to&sz=128"
-    },
-    {
-      "id": "bingebang",
-      "name": "BingeBang",
-      "description": "[unverified] bingebang.sx. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. Live re-check on 2026-11-29: GET / from bingebang.sx exposes meta[na",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/bingebang.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=bingebang.sx&sz=128"
-    },
-    {
       "id": "bingr",
       "name": "Bingr",
       "description": "[verified] bingr.st. verified and online",
@@ -209,24 +124,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
-    },
-    {
-      "id": "bowd",
-      "name": "Bowd",
-      "description": "[unverified] bowdtv.com. unverified: Real endpoints found in the Expo Web bundle. The anonymous token is issued and /api/v1/vod/playable responds with data, but /search/multi and /api/v1/vod/<kind>/<id>/streams respond with 403 ACCOUNT_REQUIRED ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/bowd.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=bowdtv.com&sz=128"
     },
     {
       "id": "br-brflix",
@@ -270,27 +167,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=catflix.mov&sz=128"
     },
     {
-      "id": "chillflix",
-      "name": "Chillflix",
-      "description": "[unverified] chillflix.lol. unverified: TypeScript migration with studied metadata. Downgraded to unverified: no title-bound stream was ever observed. Search and player responses are documented for future work. GET /search?q=breaking bad answered H",
-      "version": "1.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/chillflix.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=chillflix.lol&sz=128"
-    },
-    {
       "id": "cinebros",
       "name": "CineBros",
       "description": "[verified] cinebros.net. verified and online",
@@ -311,64 +187,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=cinebros.net&sz=128"
     },
     {
-      "id": "cinelite",
-      "name": "CineLite",
-      "description": "[blocked] cinelite.xyz. blocked: The TMDB search used by the site itself responded with real data. The embed's sources API requires Cloudflare Turnstile and responds with 403 without a token; getPlayableStreams tries the observed servers (vault",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/cinelite.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=cinelite.xyz&sz=128"
-    },
-    {
-      "id": "cinema-bz",
-      "name": "Cinema (BZ)",
-      "description": "[blocked] cinema.army. blocked: Routes identified, but they require an X-Stream-Token HMAC-SHA256 and XOR/WASM decoding of the URL; not safely reproducible in the provider.",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/cinema-bz.js",
-      "enabled": false,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=cinema.army&sz=128"
-    },
-    {
-      "id": "cinemaos",
-      "name": "CinemaOS",
-      "description": "[unverified] cinemaos.live. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb?requestID=searchMovie&query=matrix returned 200 with r",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/cinemaos.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=cinemaos.live&sz=128"
-    },
-    {
       "id": "cineruv",
       "name": "cineruv",
       "description": "[verified] cineruv.website. verified and online",
@@ -387,109 +205,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cineruv.website&sz=128"
-    },
-    {
-      "id": "ds-cno",
-      "name": "Cno",
-      "description": "[unverified] cno.to. unverified: Official search and detail endpoints confirmed. The first-party HLS source is protected by an obfuscated JS gate (/api/s/21/pass.js); reproducing that anti-bot step is out of scope. The provider only exposes ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-cno.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=cno.to&sz=128"
-    },
-    {
-      "id": "ds-downloads-anymovies",
-      "name": "Downloads-Anymovies",
-      "description": "[unverified] downloads-anymovies.co. unverified: O JSON-LD/header1 da home declara SearchAction em /search/search.php?q={termo}. Sem o parametro a rota responde 403 Cloudflare, mas com &suggest=1 respondeu HTTP 200 com JSON real: items[{title,year,url:/movi",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-downloads-anymovies.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=downloads-anymovies.co&sz=128"
-    },
-    {
-      "id": "dulo",
-      "name": "dulo",
-      "description": "[stub] dulo.mov. stub: The site is online, but the served JavaScript (chunk /_app/immutable/chunks/R1vqtjd2.js) contains an explicit notice that the code is not open source and prohibits scraping/reuse by AI assistants and scrapers. The ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/dulo.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=dulo.mov&sz=128"
-    },
-    {
-      "id": "ds-filmo",
-      "name": "Filmo",
-      "description": "[unverified] filmo.to. unverified: Downgraded from verified to unverified during the TypeScript migration: search and the player endpoint are real, but no playable media was ever observed. GET /search/suggest?q=interstellar answered {\"movies\":",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "build/providers/ds-filmo.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=filmo.to&sz=128"
-    },
-    {
-      "id": "flixer",
-      "name": "Flixer",
-      "description": "[unverified] flixer.gd. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb/search/multi?query=Inception answered 200 with real TM",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/flixer.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=flixer.gd&sz=128"
-    },
-    {
-      "id": "flystream",
-      "name": "FlyStream",
-      "description": "[blocked] flystream.net. blocked: Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> an",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/flystream.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=flystream.net&sz=128"
     },
     {
       "id": "framextv",
@@ -514,41 +229,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=framextv.cc&sz=128"
     },
     {
-      "id": "freekz",
-      "name": "Freekz",
-      "description": "[blocked] freekz.to. blocked: Main domain blocked by Cloudflare (403). The ZXCSTREAM alias is accessible but uses the same stack as TaroFlix: TMDB search and encrypted third-party streams, with no confirmed public m3u8/mp4 URL. Stub provider",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/freekz.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=freekz.to&sz=128"
-    },
-    {
-      "id": "ds-fsharetv",
-      "name": "FshareTV",
-      "description": "[blocked] fsharetv.co. blocked: Downgraded from verified to blocked during the TypeScript migration: search is real, but the player cannot be inspected. GET /api/movie/autocomplete-search?query=interstellar (endpoint found in js/disk.js) answe",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "build/providers/ds-fsharetv.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=fsharetv.co&sz=128"
-    },
-    {
       "id": "ds-fusion-movies",
       "name": "Fusion Movies",
       "description": "[verified] www4.fusionmovies.to. verified and online",
@@ -569,59 +249,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
     },
     {
-      "id": "ghostflix",
-      "name": "Ghostflix",
-      "description": "[unverified] ghostflix.st. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb/search/multi?query=Inception answered 200 with real TM",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ghostflix.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=ghostflix.st&sz=128"
-    },
-    {
-      "id": "greybox",
-      "name": "GreyBox",
-      "description": "[unverified] greyboxtv.duckdns.org. unverified: Downgraded from verified to unverified: search and player pages are real but no playable HTTP media was ever observed. /search?q=matrix returns SSR cards with /movie/603 and title in gxsp-title-line; /movie/w",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/greybox.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=greyboxtv.duckdns.org&sz=128"
-    },
-    {
-      "id": "hivex",
-      "name": "HiveX",
-      "description": "[unverified] hivex.stream. unverified: The site is accessible (200), but the catalog/search and player are client-side (Next.js + Supabase) and no public endpoint returning titles or media URLs was identified. /api/stream/list only lists server na",
-      "version": "0.1.0-stub",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/hivex.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=hivex.stream&sz=128"
-    },
-    {
       "id": "ds-hollymoviehd",
       "name": "HollyMovieHD",
       "description": "[verified] hollymoviehd.cc. verified and online",
@@ -640,21 +267,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=hollymoviehd.cc&sz=128"
-    },
-    {
-      "id": "br-hypetv",
-      "name": "HypeTV",
-      "description": "[unverified] hypetvbr.com. unverified: The site responds normally but is an Xtream Codes frontend: the catalog comes from a user server list loaded through /api/lists and consumed via the server player_api.php endpoints. /api/lists answered with a",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/br-hypetv.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=hypetvbr.com&sz=128"
     },
     {
       "id": "br-kairou",
@@ -678,48 +290,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=kairou.space&sz=128"
     },
     {
-      "id": "kaizoku",
-      "name": "Kaizoku",
-      "description": "[unverified] kaizoku.site. unverified: Downgraded from verified to unverified: search and metadata are real, but no playable HTTP media was ever observed. /api/catalog/search?q=The Matrix returned 20 tmdb movie/tv rows (id 603 etc.); /api/catalog/",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/kaizoku.js",
-      "enabled": false,
-      "formats": [
-        "magnet",
-        "embed"
-      ],
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=kaizoku.site&sz=128"
-    },
-    {
-      "id": "kofi",
-      "name": "Kofi",
-      "description": "[unverified] kofi.mov. unverified: React Router SPA. The tmdb-CvG5zJnh.js bundle revealed the real search used by the site: GET https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key from bundle>&include_adult=false, which respon",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/kofi.js",
-      "enabled": false,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=kofi.mov&sz=128"
-    },
-    {
       "id": "ds-le-movie",
       "name": "LE MOVIE",
       "description": "[verified] lemovie.site. verified and online",
@@ -738,45 +308,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=lemovie.site&sz=128"
-    },
-    {
-      "id": "ds-levidia",
-      "name": "Levidia",
-      "description": "[unverified] levidia.ch. unverified: Downgraded from verified to unverified during the TypeScript migration: search is real, but no playable media was ever observed. levidia.ch failed with a fetch error and supernova.to answered Cloudflare 403; ",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-levidia.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=levidia.ch&sz=128"
-    },
-    {
-      "id": "lightflix",
-      "name": "Lightflix",
-      "description": "[blocked] lightflix.app. blocked: Vite SPA protected by Turnstile verification; search and sources unconfirmed without a browser. Stub provider that returns [].",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/lightflix.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=lightflix.app&sz=128"
     },
     {
       "id": "ds-lookmovie",
@@ -799,63 +330,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
     },
     {
-      "id": "ds-m4uhd",
-      "name": "M4uHD",
-      "description": "[unverified] m4uhd.vip. unverified: Downgraded from verified to unverified during the TypeScript migration: search and the documented player endpoint are real, but no playable media was ever observed. GET /searchJS?term=interstellar answered HT",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-m4uhd.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=m4uhd.vip&sz=128"
-    },
-    {
-      "id": "mapple",
-      "name": "Mapple",
-      "description": "[unverified] mapple.fun. unverified: Accessible site (Next.js, /watch/movie/{id} pages are server-rendered). The streams API is protected by client-side tokens and encryption; no direct HLS was observed. The provider is a safe stub that returns ",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/mapple.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=mapple.fun&sz=128"
-    },
-    {
-      "id": "meowtv",
-      "name": "MeowTV",
-      "description": "[unverified] meowtv.ru. unverified: Downgraded from verified to unverified: the ticket and stream endpoints are real but no playable HTTP media was observed. POST /streams/ticket returned {ticket}; GET /streams/movie/27205?s=acme&list=1 and /st",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/meowtv.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=meowtv.ru&sz=128"
-    },
-    {
       "id": "moonflix",
       "name": "Moonflix",
       "description": "[verified] moonflix.website. verified and online",
@@ -874,63 +348,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=moonflix.website&sz=128"
-    },
-    {
-      "id": "movie-night",
-      "name": "Movie Night",
-      "description": "[blocked] movienig.ht. blocked: The /assets/index-BCpZx5nK.js bundle reveals /api/discover/search, /api/discover/meta/<type>/<id>, and /api/stream/ppv/playlist.m3u8, but all require the verification gate (POST /api/streams/gate/start + Turnsti",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/movie-night.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=movienig.ht&sz=128"
-    },
-    {
-      "id": "moviebite",
-      "name": "MovieBite",
-      "description": "[unverified] moviebite.org. unverified: Search via TMDB with the public key from the bundle confirmed. /api/watch is real and responds with JSON (success:true) but, at test time, with empty streams and clientUnlock.reason='all vidy cities down'. Th",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/moviebite.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=moviebite.org&sz=128"
-    },
-    {
-      "id": "ds-moviebox",
-      "name": "MovieBox",
-      "description": "[unverified] movieboxonline.net. unverified: Site Nuxt SSR. Bundle /_nuxt/D-A_zok0.js revela POST /wefeed-h5api-bff/subject/search-suggest (devolve cabecalho x-user com JWT) e POST /subject/search com Authorization: Bearer; ambos testados com HTTP 200 e",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-moviebox.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=movieboxonline.net&sz=128"
     },
     {
       "id": "movienerds",
@@ -973,101 +390,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=movy.sx&sz=128"
     },
     {
-      "id": "br-netcine",
-      "name": "NetCine",
-      "description": "[blocked] netcinex.si. blocked: HTML search and detail pages returned real content, but playback is embed-only and captcha gated: /media-player/hls/hls.php answered HTTP 403 with a Cap.js proof-of-work challenge (cap.bcdn.zip) before any media",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/br-netcine.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=netcinex.si&sz=128"
-    },
-    {
-      "id": "nexa",
-      "name": "Nexa",
-      "description": "[unverified] nexa.mov. unverified: The site and backend are live, but no public title-search or stream endpoint was confirmed. Playback sources go through sources.mjs (WebAssembly) and /v1/session + /v1/playlist with an encrypted envelope; the",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/nexa.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=nexa.mov&sz=128"
-    },
-    {
-      "id": "nova",
-      "name": "NOVA",
-      "description": "[unverified] novahd.cc. unverified: Downgraded to unverified: a deliberately bogus e= token served the same playlist, so a playable HLS URL does not prove the video matches the requested title. Search/language research remains valid for future ",
-      "version": "1.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/nova.js",
-      "enabled": false,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "pt-BR",
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=novahd.cc&sz=128"
-    },
-    {
-      "id": "nxsha",
-      "name": "Nxsha",
-      "description": "[unverified] web.nxsha.app. unverified: Downgraded from verified to unverified: search and catalog are real but no playable HTTP media was ever observed. /api/home-feed?tabKey=movies&country=US answered 200 with sliderItems; /search?q=Shawshank ret",
-      "version": "1.0.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/nxsha.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=web.nxsha.app&sz=128"
-    },
-    {
-      "id": "ds-onionplay",
-      "name": "OnionPlay",
-      "description": "[blocked] onionplay.ae. blocked: Site WordPress DooPlay: o HTML da homepage revela as rotas /wp-json/dooplay/search/, /wp-admin/admin-ajax.php e /?s=, mas todas as tentativas de busca responderam 403 com 'Just a moment...' (Cloudflare Challenge",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-onionplay.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=onionplay.ae&sz=128"
-    },
-    {
       "id": "ds-play4u",
       "name": "Play4u",
       "description": "[verified] play4u.org. verified and online",
@@ -1088,79 +410,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=play4u.org&sz=128"
     },
     {
-      "id": "plyx",
-      "name": "Plyx",
-      "description": "[unverified] plyx.cc. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: the catalogue/search endpoints are real, but no direct media was observed. Live re-check on 2026-11-29: /api/v1/catalog/sear",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/plyx.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=plyx.cc&sz=128"
-    },
-    {
-      "id": "br-pomfy",
-      "name": "Pomfy",
-      "description": "[unverified] pomfy.online. unverified: Status unverified with a safe embed-only stub: the Pomfy JSON APIs were confirmed live (catalogo-ids, filme-data, serie-data, watch-sources all answered 200 with real JSON), but playback is embed-only. The wa",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/br-pomfy.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=pomfy.online&sz=128"
-    },
-    {
-      "id": "ds-pressplay",
-      "name": "PressPlay",
-      "description": "[unverified] pressplayz.top. unverified: Downgraded from verified to unverified during the TypeScript migration: search is real and was reproduced live, but no direct media was observed. The Astro site has no JSON search API (/api/search, /api/tmdb/",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-pressplay.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=pressplayz.top&sz=128"
-    },
-    {
-      "id": "ds-primewire",
-      "name": "PrimeWire",
-      "description": "[blocked] primewire.mov. blocked: O bundle /js/app-*.js revela /api/v1/s (GET com type/tmdb) e /api/v1/l?key= (resolucao do link). GET /api/v1/s?type=movie&tmdb=157336 respondeu HTTP 200 com JSON real (info de Interstellar e 18 servers Filemoon/",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-primewire.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=primewire.mov&sz=128"
-    },
-    {
       "id": "ds-q62",
       "name": "Q62",
       "description": "[verified] q62flix.ws. verified and online",
@@ -1179,45 +428,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=q62flix.ws&sz=128"
-    },
-    {
-      "id": "reeflix",
-      "name": "Reeflix",
-      "description": "[blocked] reeflix.st. blocked: Stream routes mapped, but they require a token obtained via captcha; no HLS URL observed. Stub provider that returns [].",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/reeflix.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=reeflix.st&sz=128"
-    },
-    {
-      "id": "reelix",
-      "name": "Reelix",
-      "description": "[unverified] reelix.ac. unverified: The reelix.min.js bundle exposes GET /api/search?q= (HTTP 200, real JSON with titles[id,slug,title,type,year]) and the /api/home/*, /api/title/tv/<id>/seasons/<n>, and /api/session routes. The player uses an ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/reelix.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=reelix.ac&sz=128"
     },
     {
       "id": "rive",
@@ -1260,156 +470,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=rivo.st&sz=128"
     },
     {
-      "id": "br-seu-seriado",
-      "name": "Seu Seriado",
-      "description": "[unverified] seuseriados.com. unverified: Status unverified with a safe stub: the static Cloudflare Pages index, the sitemap and the WordPress search (seuseriadotv.xyz/?s=<query>) all answered with real content. The actual player is a client-injected",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "tv"
-      ],
-      "filename": "providers/br-seu-seriado.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=seuseriados.com&sz=128"
-    },
-    {
-      "id": "ds-showbox",
-      "name": "ShowBox",
-      "description": "[unverified] showbox.media. unverified: Busca SSR confirmada, mas o botao 'Watch now' exige conta (o FMHY recomenda Gmail descartavel). Nenhum endpoint de fontes de midia foi observado sem login; o ajax de episodios responde 404 para visitantes. Pr",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-showbox.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=showbox.media&sz=128"
-    },
-    {
-      "id": "shuttletv",
-      "name": "ShuttleTV",
-      "description": "[unverified] shuttletv.pk. unverified: Unverified: the catalogue and player pages are reachable, but no playable media URL was observed. Next.js/Turbopack app. Public TMDB key ea021b3b0775c8531592713ab727f254 from chunk 10fbf00f1ca686b7.js; /searc",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/shuttletv.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=shuttletv.pk&sz=128"
-    },
-    {
-      "id": "sleepy",
-      "name": "Sleepy",
-      "description": "[stub] sleepy.lat. stub: The site responds with 200, but no public search or sources API was identified. Stub provider that returns [].",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/sleepy.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=sleepy.lat&sz=128"
-    },
-    {
-      "id": "smashystream",
-      "name": "Smashystream",
-      "description": "[unverified] smashystream.xyz. unverified: The TMDB search used by the site responded with data. However, the player is an AnyEmbed SPA whose bundle redirects to anyembed.xyz with HTTP 451, and the anime subdomain does not resolve. No playback endpoin",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/smashystream.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=smashystream.xyz&sz=128"
-    },
-    {
-      "id": "stellar",
-      "name": "Stellar",
-      "description": "[blocked] stellar.rip. blocked: The homepage and the /watch/movie/603 page respond with 200, but all APIs respond with 403 {\"code\":\"TURNSTILE_REQUIRED\"}. The page bootstrap requires Cloudflare Turnstile, the Worker /pow-worker.js, and a PoW ch",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/stellar.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=stellar.rip&sz=128"
-    },
-    {
-      "id": "br-stream-verde",
-      "name": "Stream Verde",
-      "description": "[unverified] streamverde.net. unverified: Status unverified with a safe embed-only stub: the WordPress search (/?s=<query>) and movie detail pages answered with real content, and the player iframe points to the SuperFlixAPI embed (https://superflixap",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/br-stream-verde.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=streamverde.net&sz=128"
-    },
-    {
-      "id": "ds-streamingunity",
-      "name": "StreamingUnity",
-      "description": "[unverified] streamingunity.day. unverified: Laravel/Inertia clone: server-side search and player iframe confirmed. The vixcloud embed requires a short-lived token and exposes no direct media URL, so the provider returns the player URL (format: embed) i",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-streamingunity.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=streamingunity.day&sz=128"
-    },
-    {
       "id": "ds-subsl",
       "name": "SubSL",
       "description": "[verified] subsl.top. verified and online",
@@ -1428,60 +488,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=subsl.top&sz=128"
-    },
-    {
-      "id": "svstream",
-      "name": "SvStream",
-      "description": "[stub] svstream.cc. stub: All three domains respond, but they are SPAs with an obfuscated api.js (string array + RC4); no tested /api route returned JSON and no API host could be identified. With no confirmed real endpoint, the provider is ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/svstream.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=svstream.cc&sz=128"
-    },
-    {
-      "id": "sweetfox",
-      "name": "SweetFox",
-      "description": "[unverified] sweetfox.st. unverified: TypeScript migration. The site is reachable and its own TMDB proxy was verified: /tmdb/search/multi?query=avatar&language=en-US returned 114 real results (movie 19995 plus many tv rows), /tmdb/movie/19995 ret",
-      "version": "1.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/sweetfox.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=sweetfox.st&sz=128"
-    },
-    {
-      "id": "taroflix",
-      "name": "TaroFlix",
-      "description": "[blocked] taroflix.net. blocked: Live site, search via TMDB API with a public key embedded in chunk 0mmvdn6-7h3zu.js. The third-party player starkio.cyou lists servers (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), b",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/taroflix.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=taroflix.net&sz=128"
     },
     {
       "id": "thugtv",
@@ -1544,41 +550,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=vaultplayer.co.uk&sz=128"
     },
     {
-      "id": "vidplay",
-      "name": "VidPlay",
-      "description": "[unverified] vidplay.to. unverified: Downgraded from verified to unverified: the TMDB search is real but no playable HTTP media was ever observed. The Expo bundle searches api.themoviedb.org/3/search/movie and /search/tv with the embedded key 3d",
-      "version": "1.0.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/vidplay.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=vidplay.to&sz=128"
-    },
-    {
-      "id": "vivarium",
-      "name": "Vivarium",
-      "description": "[unverified] vivarium.st. unverified: The site is online and has no Cloudflare, but it is an SPA with an obfuscated/packed bundle. No search or player endpoint could be observed. The provider is a safe stub that returns []. TODO: deobfuscate the ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/vivarium.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=vivarium.st&sz=128"
-    },
-    {
       "id": "vumeto",
       "name": "Vumeto",
       "description": "[verified] vumeto.live. verified and online",
@@ -1597,127 +568,10 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=vumeto.live&sz=128"
-    },
-    {
-      "id": "watched",
-      "name": "watched",
-      "description": "[unverified] watched.cx. unverified: The site is accessible and title pages respond, but no search/player endpoint with data was confirmed: search is via a server action and streams require clearance. Stub provider that returns [], without inven",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/watched.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=watched.cx&sz=128"
-    },
-    {
-      "id": "willow",
-      "name": "Willow",
-      "description": "[unverified] willowmovies.com. unverified: Downgraded from verified to unverified: the search endpoint is real but no playable HTTP media was ever observed. /api/tmdb/search/multi?query=Shawshank answered 200 with The Shawshank Redemption (movie, id 2",
-      "version": "1.0.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/willow.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=willowmovies.com&sz=128"
-    },
-    {
-      "id": "ds-yesmovie",
-      "name": "YesMovie",
-      "description": "[unverified] ww1.yesmovies.ag. unverified: Busca real descoberta no bundle search.min.*.js: GET /searching?q=<titulo>&limit=40&offset=0 respondeu HTTP 200 com JSON real (ex.: Interstellar -> s=interstellar-1655, d=m, y=2014). findMedia implementado co",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-yesmovie.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=ww1.yesmovies.ag&sz=128"
-    },
-    {
-      "id": "zenox",
-      "name": "Zenox",
-      "description": "[unverified] zenox.lol. unverified: Downgraded from the earlier 'verified' claim to 'unverified': search and session are confirmed but no playable manifest was observed in this check. GET /api/search?q=The Matrix (TMDB 603) and Breaking Bad (TV",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/zenox.js",
-      "enabled": false,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=zenox.lol&sz=128"
-    },
-    {
-      "id": "zoryva-x",
-      "name": "Zoryva X",
-      "description": "[unverified] zoryva.me. unverified: Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only ",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/zoryva-x.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=zoryva.me&sz=128"
     }
   ],
   "scrapers": [
     {
-      "id": "4movie",
-      "name": "4Movie",
-      "description": "[unverified] 4movie.in. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. Live check of GET /api/tmdb/search/multi?query=Inception returned 20",
-      "version": "1.0.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/4movie.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=4movie.in&sz=128"
-    },
-    {
       "id": "7movies",
       "name": "7Movies",
       "description": "[verified] 7movies.ws. verified and online",
@@ -1756,38 +610,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=abibli.com&sz=128"
-    },
-    {
-      "id": "br-aether",
-      "name": "Aether",
-      "description": "[blocked] rentry.co. blocked: The frontend is alive, but the pstream scraper backend and its CORS proxy fallbacks all answer HTTP 403 with a Cloudflare challenge, and backend calls require an auth challenge (JWT or Turnstile) before scraping",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/br-aether.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=rentry.co&sz=128"
-    },
-    {
-      "id": "all-about-movies",
-      "name": "All About Movies",
-      "description": "[stub] allaboutmovies.pages.dev. stub: allaboutmovies.pages.dev responds with 200 and is a Next.js catalog that consumes TMDB via environment variables (TMDB_API_URL/TMDB_API_KEY in chunk 1994-*.js), with /movie/<id> and /blog/* links. The tested /movie",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "providers/all-about-movies.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=allaboutmovies.pages.dev&sz=128"
     },
     {
       "id": "ds-arc018",
@@ -1850,41 +672,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=atlantic.bz&sz=128"
     },
     {
-      "id": "ds-azmovies",
-      "name": "AZMovies",
-      "description": "[blocked] azmovies.to. blocked: A homepage redireciona para /verify com a pagina 'Verifying your browser - AZMovies' (verificacao de navegador/Cloudflare). Nao ha HTML de catalogo, formulario de busca ou player accessivel via curl com User-Age",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "providers/ds-azmovies.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=azmovies.to&sz=128"
-    },
-    {
-      "id": "bingebang",
-      "name": "BingeBang",
-      "description": "[unverified] bingebang.sx. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. Live re-check on 2026-11-29: GET / from bingebang.sx exposes meta[na",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/bingebang.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=bingebang.sx&sz=128"
-    },
-    {
       "id": "bingr",
       "name": "Bingr",
       "description": "[verified] bingr.st. verified and online",
@@ -1903,24 +690,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
-    },
-    {
-      "id": "bowd",
-      "name": "Bowd",
-      "description": "[unverified] bowdtv.com. unverified: Real endpoints found in the Expo Web bundle. The anonymous token is issued and /api/v1/vod/playable responds with data, but /search/multi and /api/v1/vod/<kind>/<id>/streams respond with 403 ACCOUNT_REQUIRED ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/bowd.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=bowdtv.com&sz=128"
     },
     {
       "id": "br-brflix",
@@ -1964,27 +733,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=catflix.mov&sz=128"
     },
     {
-      "id": "chillflix",
-      "name": "Chillflix",
-      "description": "[unverified] chillflix.lol. unverified: TypeScript migration with studied metadata. Downgraded to unverified: no title-bound stream was ever observed. Search and player responses are documented for future work. GET /search?q=breaking bad answered H",
-      "version": "1.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/chillflix.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=chillflix.lol&sz=128"
-    },
-    {
       "id": "cinebros",
       "name": "CineBros",
       "description": "[verified] cinebros.net. verified and online",
@@ -2005,64 +753,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=cinebros.net&sz=128"
     },
     {
-      "id": "cinelite",
-      "name": "CineLite",
-      "description": "[blocked] cinelite.xyz. blocked: The TMDB search used by the site itself responded with real data. The embed's sources API requires Cloudflare Turnstile and responds with 403 without a token; getPlayableStreams tries the observed servers (vault",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/cinelite.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=cinelite.xyz&sz=128"
-    },
-    {
-      "id": "cinema-bz",
-      "name": "Cinema (BZ)",
-      "description": "[blocked] cinema.army. blocked: Routes identified, but they require an X-Stream-Token HMAC-SHA256 and XOR/WASM decoding of the URL; not safely reproducible in the provider.",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/cinema-bz.js",
-      "enabled": false,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=cinema.army&sz=128"
-    },
-    {
-      "id": "cinemaos",
-      "name": "CinemaOS",
-      "description": "[unverified] cinemaos.live. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb?requestID=searchMovie&query=matrix returned 200 with r",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/cinemaos.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=cinemaos.live&sz=128"
-    },
-    {
       "id": "cineruv",
       "name": "cineruv",
       "description": "[verified] cineruv.website. verified and online",
@@ -2081,109 +771,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=cineruv.website&sz=128"
-    },
-    {
-      "id": "ds-cno",
-      "name": "Cno",
-      "description": "[unverified] cno.to. unverified: Official search and detail endpoints confirmed. The first-party HLS source is protected by an obfuscated JS gate (/api/s/21/pass.js); reproducing that anti-bot step is out of scope. The provider only exposes ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-cno.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=cno.to&sz=128"
-    },
-    {
-      "id": "ds-downloads-anymovies",
-      "name": "Downloads-Anymovies",
-      "description": "[unverified] downloads-anymovies.co. unverified: O JSON-LD/header1 da home declara SearchAction em /search/search.php?q={termo}. Sem o parametro a rota responde 403 Cloudflare, mas com &suggest=1 respondeu HTTP 200 com JSON real: items[{title,year,url:/movi",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-downloads-anymovies.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=downloads-anymovies.co&sz=128"
-    },
-    {
-      "id": "dulo",
-      "name": "dulo",
-      "description": "[stub] dulo.mov. stub: The site is online, but the served JavaScript (chunk /_app/immutable/chunks/R1vqtjd2.js) contains an explicit notice that the code is not open source and prohibits scraping/reuse by AI assistants and scrapers. The ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/dulo.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=dulo.mov&sz=128"
-    },
-    {
-      "id": "ds-filmo",
-      "name": "Filmo",
-      "description": "[unverified] filmo.to. unverified: Downgraded from verified to unverified during the TypeScript migration: search and the player endpoint are real, but no playable media was ever observed. GET /search/suggest?q=interstellar answered {\"movies\":",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "build/providers/ds-filmo.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=filmo.to&sz=128"
-    },
-    {
-      "id": "flixer",
-      "name": "Flixer",
-      "description": "[unverified] flixer.gd. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb/search/multi?query=Inception answered 200 with real TM",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/flixer.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=flixer.gd&sz=128"
-    },
-    {
-      "id": "flystream",
-      "name": "FlyStream",
-      "description": "[blocked] flystream.net. blocked: Both domains serve the Anubis proof-of-work challenge ('Making sure you're not a bot!'). Internal 404 pages revealed the scripts /js/config.js, /js/tmdb.js, and /js/source.js, with real routes /api/tmdb<path> an",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/flystream.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=flystream.net&sz=128"
     },
     {
       "id": "framextv",
@@ -2208,41 +795,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=framextv.cc&sz=128"
     },
     {
-      "id": "freekz",
-      "name": "Freekz",
-      "description": "[blocked] freekz.to. blocked: Main domain blocked by Cloudflare (403). The ZXCSTREAM alias is accessible but uses the same stack as TaroFlix: TMDB search and encrypted third-party streams, with no confirmed public m3u8/mp4 URL. Stub provider",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/freekz.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=freekz.to&sz=128"
-    },
-    {
-      "id": "ds-fsharetv",
-      "name": "FshareTV",
-      "description": "[blocked] fsharetv.co. blocked: Downgraded from verified to blocked during the TypeScript migration: search is real, but the player cannot be inspected. GET /api/movie/autocomplete-search?query=interstellar (endpoint found in js/disk.js) answe",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "build/providers/ds-fsharetv.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=fsharetv.co&sz=128"
-    },
-    {
       "id": "ds-fusion-movies",
       "name": "Fusion Movies",
       "description": "[verified] www4.fusionmovies.to. verified and online",
@@ -2263,59 +815,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
     },
     {
-      "id": "ghostflix",
-      "name": "Ghostflix",
-      "description": "[unverified] ghostflix.st. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb/search/multi?query=Inception answered 200 with real TM",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ghostflix.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=ghostflix.st&sz=128"
-    },
-    {
-      "id": "greybox",
-      "name": "GreyBox",
-      "description": "[unverified] greyboxtv.duckdns.org. unverified: Downgraded from verified to unverified: search and player pages are real but no playable HTTP media was ever observed. /search?q=matrix returns SSR cards with /movie/603 and title in gxsp-title-line; /movie/w",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/greybox.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=greyboxtv.duckdns.org&sz=128"
-    },
-    {
-      "id": "hivex",
-      "name": "HiveX",
-      "description": "[unverified] hivex.stream. unverified: The site is accessible (200), but the catalog/search and player are client-side (Next.js + Supabase) and no public endpoint returning titles or media URLs was identified. /api/stream/list only lists server na",
-      "version": "0.1.0-stub",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/hivex.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=hivex.stream&sz=128"
-    },
-    {
       "id": "ds-hollymoviehd",
       "name": "HollyMovieHD",
       "description": "[verified] hollymoviehd.cc. verified and online",
@@ -2334,21 +833,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=hollymoviehd.cc&sz=128"
-    },
-    {
-      "id": "br-hypetv",
-      "name": "HypeTV",
-      "description": "[unverified] hypetvbr.com. unverified: The site responds normally but is an Xtream Codes frontend: the catalog comes from a user server list loaded through /api/lists and consumed via the server player_api.php endpoints. /api/lists answered with a",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/br-hypetv.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=hypetvbr.com&sz=128"
     },
     {
       "id": "br-kairou",
@@ -2372,48 +856,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=kairou.space&sz=128"
     },
     {
-      "id": "kaizoku",
-      "name": "Kaizoku",
-      "description": "[unverified] kaizoku.site. unverified: Downgraded from verified to unverified: search and metadata are real, but no playable HTTP media was ever observed. /api/catalog/search?q=The Matrix returned 20 tmdb movie/tv rows (id 603 etc.); /api/catalog/",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/kaizoku.js",
-      "enabled": false,
-      "formats": [
-        "magnet",
-        "embed"
-      ],
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=kaizoku.site&sz=128"
-    },
-    {
-      "id": "kofi",
-      "name": "Kofi",
-      "description": "[unverified] kofi.mov. unverified: React Router SPA. The tmdb-CvG5zJnh.js bundle revealed the real search used by the site: GET https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key from bundle>&include_adult=false, which respon",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/kofi.js",
-      "enabled": false,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=kofi.mov&sz=128"
-    },
-    {
       "id": "ds-le-movie",
       "name": "LE MOVIE",
       "description": "[verified] lemovie.site. verified and online",
@@ -2432,45 +874,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=lemovie.site&sz=128"
-    },
-    {
-      "id": "ds-levidia",
-      "name": "Levidia",
-      "description": "[unverified] levidia.ch. unverified: Downgraded from verified to unverified during the TypeScript migration: search is real, but no playable media was ever observed. levidia.ch failed with a fetch error and supernova.to answered Cloudflare 403; ",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-levidia.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=levidia.ch&sz=128"
-    },
-    {
-      "id": "lightflix",
-      "name": "Lightflix",
-      "description": "[blocked] lightflix.app. blocked: Vite SPA protected by Turnstile verification; search and sources unconfirmed without a browser. Stub provider that returns [].",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/lightflix.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=lightflix.app&sz=128"
     },
     {
       "id": "ds-lookmovie",
@@ -2493,63 +896,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
     },
     {
-      "id": "ds-m4uhd",
-      "name": "M4uHD",
-      "description": "[unverified] m4uhd.vip. unverified: Downgraded from verified to unverified during the TypeScript migration: search and the documented player endpoint are real, but no playable media was ever observed. GET /searchJS?term=interstellar answered HT",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-m4uhd.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=m4uhd.vip&sz=128"
-    },
-    {
-      "id": "mapple",
-      "name": "Mapple",
-      "description": "[unverified] mapple.fun. unverified: Accessible site (Next.js, /watch/movie/{id} pages are server-rendered). The streams API is protected by client-side tokens and encryption; no direct HLS was observed. The provider is a safe stub that returns ",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/mapple.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=mapple.fun&sz=128"
-    },
-    {
-      "id": "meowtv",
-      "name": "MeowTV",
-      "description": "[unverified] meowtv.ru. unverified: Downgraded from verified to unverified: the ticket and stream endpoints are real but no playable HTTP media was observed. POST /streams/ticket returned {ticket}; GET /streams/movie/27205?s=acme&list=1 and /st",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/meowtv.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=meowtv.ru&sz=128"
-    },
-    {
       "id": "moonflix",
       "name": "Moonflix",
       "description": "[verified] moonflix.website. verified and online",
@@ -2568,63 +914,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=moonflix.website&sz=128"
-    },
-    {
-      "id": "movie-night",
-      "name": "Movie Night",
-      "description": "[blocked] movienig.ht. blocked: The /assets/index-BCpZx5nK.js bundle reveals /api/discover/search, /api/discover/meta/<type>/<id>, and /api/stream/ppv/playlist.m3u8, but all require the verification gate (POST /api/streams/gate/start + Turnsti",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/movie-night.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=movienig.ht&sz=128"
-    },
-    {
-      "id": "moviebite",
-      "name": "MovieBite",
-      "description": "[unverified] moviebite.org. unverified: Search via TMDB with the public key from the bundle confirmed. /api/watch is real and responds with JSON (success:true) but, at test time, with empty streams and clientUnlock.reason='all vidy cities down'. Th",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/moviebite.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=moviebite.org&sz=128"
-    },
-    {
-      "id": "ds-moviebox",
-      "name": "MovieBox",
-      "description": "[unverified] movieboxonline.net. unverified: Site Nuxt SSR. Bundle /_nuxt/D-A_zok0.js revela POST /wefeed-h5api-bff/subject/search-suggest (devolve cabecalho x-user com JWT) e POST /subject/search com Authorization: Bearer; ambos testados com HTTP 200 e",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-moviebox.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=movieboxonline.net&sz=128"
     },
     {
       "id": "movienerds",
@@ -2667,101 +956,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=movy.sx&sz=128"
     },
     {
-      "id": "br-netcine",
-      "name": "NetCine",
-      "description": "[blocked] netcinex.si. blocked: HTML search and detail pages returned real content, but playback is embed-only and captcha gated: /media-player/hls/hls.php answered HTTP 403 with a Cap.js proof-of-work challenge (cap.bcdn.zip) before any media",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/br-netcine.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=netcinex.si&sz=128"
-    },
-    {
-      "id": "nexa",
-      "name": "Nexa",
-      "description": "[unverified] nexa.mov. unverified: The site and backend are live, but no public title-search or stream endpoint was confirmed. Playback sources go through sources.mjs (WebAssembly) and /v1/session + /v1/playlist with an encrypted envelope; the",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/nexa.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=nexa.mov&sz=128"
-    },
-    {
-      "id": "nova",
-      "name": "NOVA",
-      "description": "[unverified] novahd.cc. unverified: Downgraded to unverified: a deliberately bogus e= token served the same playlist, so a playable HLS URL does not prove the video matches the requested title. Search/language research remains valid for future ",
-      "version": "1.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/nova.js",
-      "enabled": false,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "pt-BR",
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=novahd.cc&sz=128"
-    },
-    {
-      "id": "nxsha",
-      "name": "Nxsha",
-      "description": "[unverified] web.nxsha.app. unverified: Downgraded from verified to unverified: search and catalog are real but no playable HTTP media was ever observed. /api/home-feed?tabKey=movies&country=US answered 200 with sliderItems; /search?q=Shawshank ret",
-      "version": "1.0.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/nxsha.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=web.nxsha.app&sz=128"
-    },
-    {
-      "id": "ds-onionplay",
-      "name": "OnionPlay",
-      "description": "[blocked] onionplay.ae. blocked: Site WordPress DooPlay: o HTML da homepage revela as rotas /wp-json/dooplay/search/, /wp-admin/admin-ajax.php e /?s=, mas todas as tentativas de busca responderam 403 com 'Just a moment...' (Cloudflare Challenge",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-onionplay.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=onionplay.ae&sz=128"
-    },
-    {
       "id": "ds-play4u",
       "name": "Play4u",
       "description": "[verified] play4u.org. verified and online",
@@ -2782,79 +976,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=play4u.org&sz=128"
     },
     {
-      "id": "plyx",
-      "name": "Plyx",
-      "description": "[unverified] plyx.cc. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: the catalogue/search endpoints are real, but no direct media was observed. Live re-check on 2026-11-29: /api/v1/catalog/sear",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/plyx.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=plyx.cc&sz=128"
-    },
-    {
-      "id": "br-pomfy",
-      "name": "Pomfy",
-      "description": "[unverified] pomfy.online. unverified: Status unverified with a safe embed-only stub: the Pomfy JSON APIs were confirmed live (catalogo-ids, filme-data, serie-data, watch-sources all answered 200 with real JSON), but playback is embed-only. The wa",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/br-pomfy.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=pomfy.online&sz=128"
-    },
-    {
-      "id": "ds-pressplay",
-      "name": "PressPlay",
-      "description": "[unverified] pressplayz.top. unverified: Downgraded from verified to unverified during the TypeScript migration: search is real and was reproduced live, but no direct media was observed. The Astro site has no JSON search API (/api/search, /api/tmdb/",
-      "version": "0.1.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-pressplay.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=pressplayz.top&sz=128"
-    },
-    {
-      "id": "ds-primewire",
-      "name": "PrimeWire",
-      "description": "[blocked] primewire.mov. blocked: O bundle /js/app-*.js revela /api/v1/s (GET com type/tmdb) e /api/v1/l?key= (resolucao do link). GET /api/v1/s?type=movie&tmdb=157336 respondeu HTTP 200 com JSON real (info de Interstellar e 18 servers Filemoon/",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-primewire.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=primewire.mov&sz=128"
-    },
-    {
       "id": "ds-q62",
       "name": "Q62",
       "description": "[verified] q62flix.ws. verified and online",
@@ -2873,45 +994,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=q62flix.ws&sz=128"
-    },
-    {
-      "id": "reeflix",
-      "name": "Reeflix",
-      "description": "[blocked] reeflix.st. blocked: Stream routes mapped, but they require a token obtained via captcha; no HLS URL observed. Stub provider that returns [].",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/reeflix.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=reeflix.st&sz=128"
-    },
-    {
-      "id": "reelix",
-      "name": "Reelix",
-      "description": "[unverified] reelix.ac. unverified: The reelix.min.js bundle exposes GET /api/search?q= (HTTP 200, real JSON with titles[id,slug,title,type,year]) and the /api/home/*, /api/title/tv/<id>/seasons/<n>, and /api/session routes. The player uses an ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/reelix.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=reelix.ac&sz=128"
     },
     {
       "id": "rive",
@@ -2954,156 +1036,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=rivo.st&sz=128"
     },
     {
-      "id": "br-seu-seriado",
-      "name": "Seu Seriado",
-      "description": "[unverified] seuseriados.com. unverified: Status unverified with a safe stub: the static Cloudflare Pages index, the sitemap and the WordPress search (seuseriadotv.xyz/?s=<query>) all answered with real content. The actual player is a client-injected",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "tv"
-      ],
-      "filename": "providers/br-seu-seriado.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=seuseriados.com&sz=128"
-    },
-    {
-      "id": "ds-showbox",
-      "name": "ShowBox",
-      "description": "[unverified] showbox.media. unverified: Busca SSR confirmada, mas o botao 'Watch now' exige conta (o FMHY recomenda Gmail descartavel). Nenhum endpoint de fontes de midia foi observado sem login; o ajax de episodios responde 404 para visitantes. Pr",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-showbox.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=showbox.media&sz=128"
-    },
-    {
-      "id": "shuttletv",
-      "name": "ShuttleTV",
-      "description": "[unverified] shuttletv.pk. unverified: Unverified: the catalogue and player pages are reachable, but no playable media URL was observed. Next.js/Turbopack app. Public TMDB key ea021b3b0775c8531592713ab727f254 from chunk 10fbf00f1ca686b7.js; /searc",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/shuttletv.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=shuttletv.pk&sz=128"
-    },
-    {
-      "id": "sleepy",
-      "name": "Sleepy",
-      "description": "[stub] sleepy.lat. stub: The site responds with 200, but no public search or sources API was identified. Stub provider that returns [].",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/sleepy.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=sleepy.lat&sz=128"
-    },
-    {
-      "id": "smashystream",
-      "name": "Smashystream",
-      "description": "[unverified] smashystream.xyz. unverified: The TMDB search used by the site responded with data. However, the player is an AnyEmbed SPA whose bundle redirects to anyembed.xyz with HTTP 451, and the anime subdomain does not resolve. No playback endpoin",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/smashystream.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=smashystream.xyz&sz=128"
-    },
-    {
-      "id": "stellar",
-      "name": "Stellar",
-      "description": "[blocked] stellar.rip. blocked: The homepage and the /watch/movie/603 page respond with 200, but all APIs respond with 403 {\"code\":\"TURNSTILE_REQUIRED\"}. The page bootstrap requires Cloudflare Turnstile, the Worker /pow-worker.js, and a PoW ch",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/stellar.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=stellar.rip&sz=128"
-    },
-    {
-      "id": "br-stream-verde",
-      "name": "Stream Verde",
-      "description": "[unverified] streamverde.net. unverified: Status unverified with a safe embed-only stub: the WordPress search (/?s=<query>) and movie detail pages answered with real content, and the player iframe points to the SuperFlixAPI embed (https://superflixap",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/br-stream-verde.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "pt-BR"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=streamverde.net&sz=128"
-    },
-    {
-      "id": "ds-streamingunity",
-      "name": "StreamingUnity",
-      "description": "[unverified] streamingunity.day. unverified: Laravel/Inertia clone: server-side search and player iframe confirmed. The vixcloud embed requires a short-lived token and exposes no direct media URL, so the provider returns the player URL (format: embed) i",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-streamingunity.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=streamingunity.day&sz=128"
-    },
-    {
       "id": "ds-subsl",
       "name": "SubSL",
       "description": "[verified] subsl.top. verified and online",
@@ -3122,60 +1054,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=subsl.top&sz=128"
-    },
-    {
-      "id": "svstream",
-      "name": "SvStream",
-      "description": "[stub] svstream.cc. stub: All three domains respond, but they are SPAs with an obfuscated api.js (string array + RC4); no tested /api route returned JSON and no API host could be identified. With no confirmed real endpoint, the provider is ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/svstream.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=svstream.cc&sz=128"
-    },
-    {
-      "id": "sweetfox",
-      "name": "SweetFox",
-      "description": "[unverified] sweetfox.st. unverified: TypeScript migration. The site is reachable and its own TMDB proxy was verified: /tmdb/search/multi?query=avatar&language=en-US returned 114 real results (movie 19995 plus many tv rows), /tmdb/movie/19995 ret",
-      "version": "1.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/sweetfox.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=sweetfox.st&sz=128"
-    },
-    {
-      "id": "taroflix",
-      "name": "TaroFlix",
-      "description": "[blocked] taroflix.net. blocked: Live site, search via TMDB API with a public key embedded in chunk 0mmvdn6-7h3zu.js. The third-party player starkio.cyou lists servers (Vimo, Miso, Helix, Rimora, Tyler, Siddle, Eternal, Skycdn, Cipher, Vimo), b",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/taroflix.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=taroflix.net&sz=128"
     },
     {
       "id": "thugtv",
@@ -3238,41 +1116,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=vaultplayer.co.uk&sz=128"
     },
     {
-      "id": "vidplay",
-      "name": "VidPlay",
-      "description": "[unverified] vidplay.to. unverified: Downgraded from verified to unverified: the TMDB search is real but no playable HTTP media was ever observed. The Expo bundle searches api.themoviedb.org/3/search/movie and /search/tv with the embedded key 3d",
-      "version": "1.0.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/vidplay.js",
-      "enabled": false,
-      "formats": [
-        "embed"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=vidplay.to&sz=128"
-    },
-    {
-      "id": "vivarium",
-      "name": "Vivarium",
-      "description": "[unverified] vivarium.st. unverified: The site is online and has no Cloudflare, but it is an SPA with an obfuscated/packed bundle. No search or player endpoint could be observed. The provider is a safe stub that returns []. TODO: deobfuscate the ",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [],
-      "filename": "providers/vivarium.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=vivarium.st&sz=128"
-    },
-    {
       "id": "vumeto",
       "name": "Vumeto",
       "description": "[verified] vumeto.live. verified and online",
@@ -3291,105 +1134,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=vumeto.live&sz=128"
-    },
-    {
-      "id": "watched",
-      "name": "watched",
-      "description": "[unverified] watched.cx. unverified: The site is accessible and title pages respond, but no search/player endpoint with data was confirmed: search is via a server action and streams require clearance. Stub provider that returns [], without inven",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/watched.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=watched.cx&sz=128"
-    },
-    {
-      "id": "willow",
-      "name": "Willow",
-      "description": "[unverified] willowmovies.com. unverified: Downgraded from verified to unverified: the search endpoint is real but no playable HTTP media was ever observed. /api/tmdb/search/multi?query=Shawshank answered 200 with The Shawshank Redemption (movie, id 2",
-      "version": "1.0.1",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/willow.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=willowmovies.com&sz=128"
-    },
-    {
-      "id": "ds-yesmovie",
-      "name": "YesMovie",
-      "description": "[unverified] ww1.yesmovies.ag. unverified: Busca real descoberta no bundle search.min.*.js: GET /searching?q=<titulo>&limit=40&offset=0 respondeu HTTP 200 com JSON real (ex.: Interstellar -> s=interstellar-1655, d=m, y=2014). findMedia implementado co",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ds-yesmovie.js",
-      "enabled": false,
-      "formats": [],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=ww1.yesmovies.ag&sz=128"
-    },
-    {
-      "id": "zenox",
-      "name": "Zenox",
-      "description": "[unverified] zenox.lol. unverified: Downgraded from the earlier 'verified' claim to 'unverified': search and session are confirmed but no playable manifest was observed in this check. GET /api/search?q=The Matrix (TMDB 603) and Breaking Bad (TV",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/zenox.js",
-      "enabled": false,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=zenox.lol&sz=128"
-    },
-    {
-      "id": "zoryva-x",
-      "name": "Zoryva X",
-      "description": "[unverified] zoryva.me. unverified: Next.js site with a public AI catalog. /api/search responded with 200 with real items (Breaking Bad tmdb-1396); /api/detail responded with complete metadata and seasons, but the providers field contains only ",
-      "version": "1.0.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/zoryva-x.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=zoryva.me&sz=128"
     }
   ]
 }
