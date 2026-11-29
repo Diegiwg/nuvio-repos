@@ -1,0 +1,33 @@
+{
+  "id": "ms-1waves",
+  "site": "1Waves",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T13:15:00.000Z",
+  "domainsTestados": [
+    "1waves.gd",
+    "www.1waves.gd",
+    "1flex.org",
+    "1tube.org",
+    "api.viduki.net"
+  ],
+  "endpoints": [
+    "https://1waves.gd/api/search/query?query=<title>",
+    "https://1waves.gd/movies/<tmdbId>-<slug>?streaming=true",
+    "https://1waves.gd/tv/<tmdbId>-<slug>?streaming=true&season=<s>&episode=<e>",
+    "https://api.viduki.net/embed_providers?site=1waves",
+    "https://db.1waves.gd"
+  ],
+  "notes": "The Next.js site responds HTTP 200 and its real search endpoint /api/search/query?query=avatar returned a TMDB-like JSON list with movie and tv results (ids 19995, 284833, 83533). The streaming page bundle (layout chunk) fetches https://api.viduki.net/embed_providers?site=1waves and expects a providers[] array of embed URL templates with {id}/{s}/{e} placeholders. That API currently answers with a single signed HLS URL instead of the provider list, and the URL returns HTTP 410 (expired token) even when requested fresh; the site's own embed provider list is therefore unavailable. No direct, playable media was observed, so getStreams() validates the search and verifies any returned HLS with a real GET before returning it; today it returns []. TODO: follow the provider templates again when the API is restored and extract direct HLS from their player pages. No embed or iframe is returned as a stream. Pre-fetch disabled because the only URL seen is signed and expired.",
+  "version": "0.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "allow_pre_fetch": false
+}
