@@ -2,37 +2,38 @@
   "id": "vaultplayer",
   "site": "VaultPlayer",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:42:57Z",
+  "checkedAt": "2026-11-29T01:51:50Z",
   "domainsTestados": ["vaultplayer.co.uk", "vidapi.ru (referenced in HTML, not called directly)"],
   "endpoints": [
     {
       "method": "GET",
-      "url": "https://vaultplayer.co.uk/tmdb_proxy.php?path=%2Fsearch%2Fmovie%3Fquery%3DShawshank...",
-      "observed": "HTTP 200, JSON with results (The Shawshank Redemption, id 278)"
+      "url": "https://vaultplayer.co.uk/tmdb_proxy.php?path=%2Fsearch%2Fmovie%3Fquery%3DShawshank%2BRedemption...",
+      "observed": "HTTP 200, JSON with results (The Shawshank Redemption, id 278); /search/tv and /find/tt... also verified"
     },
     {
       "method": "GET",
       "url": "https://vaultplayer.co.uk/tmdb_proxy.php?path=/movie/<id>/external_ids",
-      "observed": "Seen in the page JS to convert a TMDB id to an IMDb id"
+      "observed": "HTTP 200, imdb_id tt0111161 for TMDB id 278 (used by resolve_stream.php)"
     },
     {
       "method": "POST",
       "url": "https://vaultplayer.co.uk/playback_grant.php",
-      "observed": "HTTP 200 {ok:true}, sets the vp_playback_grant cookie"
+      "observed": "HTTP 200 {ok:true}, sets vp_playback_grant cookie with a 30-day Max-Age/expiry epoch"
     },
     {
       "method": "GET",
       "url": "https://vaultplayer.co.uk/resolve_stream.php?imdb=<tt>&type=movie|tv&season=<s>&episode=<e>",
-      "observed": "HTTP 200 with streams: 1 HLS token (provider framextv) + 6 third-party embeds; without the cookie it responds with 403 missing_playback_grant"
+      "observed": "HTTP 200 with one hls row (64-hex token, provider framextv) plus six third-party iframe rows; 403 missing_playback_grant without the cookie"
     },
     {
       "method": "GET",
       "url": "https://vaultplayer.co.uk/vod_hls_proxy.php?token=<token>",
-      "observed": "HTTP 200, content-type application/vnd.apple.mpegurl, #EXTM3U playlist with segments via proxy"
+      "observed": "HTTP 200, content-type application/vnd.apple.mpegurl, #EXTM3U with 1080p/720p/480p variants and real audio/subtitle tracks; 403 Invalid token with a non-browser User-Agent"
     }
   ],
-  "notes": "Search and playback confirmed with real data. The provider only uses the HLS stream (token -> vod_hls_proxy.php), ignoring the embeds. Resolve requires a grant cookie obtained via POST /playback_grant.php; both calls use credentials:'include'.",
-  "version": "1.0.0",
+  "notes": "Re-validated live on 2026-11-29: getStreams('The Shawshank Redemption','movie') and getStreams('Breaking Bad','tv',1,1) each returned one direct HLS token URL, and both answered HTTP 200 with an #EXTM3U manifest when the provider headers were used. The resolve response also carries six third-party iframe embeds; they are player embeds and are never returned as streams. The grant cookie and the token are short-lived, target-bound tickets, so allow_pre_fetch is false and no ticket is probed or persisted. Studied fields: supportedTypes movie and tv (tmdb_proxy searches /search/movie and /search/tv; resolve accepts type=movie|tv; kids/teen are UI eligibility filters, not content types); contentLanguage en (html lang=en, TMDB lookups use en-GB, UK certificates - per-track English/Hindi audio and subtitle languages are stream metadata, not the catalog language); formats m3u8 (only the hls row was observed). TypeScript source and generated build are in place. Status is verified because real playable media was observed.",
+  "version": "1.1.0",
   "supportedTypes": ["movie", "tv"],
+  "contentLanguage": ["en"],
   "formats": ["m3u8"]
 }
