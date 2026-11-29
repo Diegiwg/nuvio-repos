@@ -1,0 +1,29 @@
+{
+  "id": "anime-animepahe",
+  "site": "animepahe",
+  "status": "blocked",
+  "checkedAt": "2026-11-29T18:00:00.000Z",
+  "domainsTestados": [
+    "animepahe.pw",
+    "animepahe.ru",
+    "animepahe.org",
+    "update.greasyfork.org"
+  ],
+  "endpoints": [
+    "https://animepahe.pw/",
+    "https://animepahe.pw/api?m=search&q=frieren",
+    "https://animepahe.ru/ (redirects to parked animepahe.su)"
+  ],
+  "notes": "Cloudflare returns HTTP 403 ('Just a moment') for both the home page and the known /api?m=search&q= endpoint on animepahe.pw; the animepahe.ru domain redirects to animepahe.su which serves a parked 'domain for sale' page. No search JSON, episode list or playable media URL could be observed without passing the challenge, so this is a documented stub. TODO: obtain challenge-free access, verify /api?m=search&q=, /api?id=<anime>&m=release and the player links, then return only the observed HLS/mp4 URL. The format is not confirmed yet.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ]
+}
