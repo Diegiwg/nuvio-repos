@@ -1,9 +1,13 @@
 {
   "id": "ds-filmo",
   "site": "Filmo",
-  "status": "verified",
+  "status": "unverified",
   "checkedAt": "2026-11-28T23:03:17.000Z",
-  "domainsTestados": ["filmo.to", "voe.sx", "caseyseemavoid.com"],
+  "domainsTestados": [
+    "filmo.to",
+    "voe.sx",
+    "caseyseemavoid.com"
+  ],
   "endpoints": [
     "https://filmo.to/search/suggest?q=interstellar",
     "https://filmo.to/search?q=interstellar",
@@ -11,8 +15,13 @@
     "https://filmo.to/n",
     "https://filmo.to/build/assets/app-C366ySK6.js"
   ],
-  "notes": "GET /search/suggest?q= respondeu {\"movies\":[{\"title\":\"Interstellar\",\"url\":\"https://filmo.to/movies/interstellar\"}]}. Player observado no bundle: POST /n com p=<data-p cifrado da pagina>, cookie de sessao e header X-CSRF-TOKEN respondeu {\"x\":\"...\"}; GET /n/<x> redireciona para voe.sx/e/<id> e depois para um clone VOE. Busca e endpoint do player confirmados com respostas reais, mas o m3u8 final do host externo nao foi extraido; getPlayableStreams e TODO que devolve [].",
-  "version": "0.1.0",
-  "supportedTypes": ["movie"],
-  "formats": []
+  "notes": "Downgraded from verified to unverified during the TypeScript migration: search and the player endpoint are real, but no playable media was ever observed. GET /search/suggest?q=interstellar answered {\"movies\":[{\"title\":\"Interstellar\",\"url\":\"https://filmo.to/movies/interstellar\"}]}. The bundle at /build/assets/app-C366ySK6.js exposes window.filmoLibrary.urls.openMint (/n): the movie page carries data-p and POST /n with p=<data-p>, a session cookie and X-CSRF-TOKEN answered {\"x\":\"...\"}, while GET /n/<x> redirects to voe.sx/e/<id> and then to a VOE clone. No direct .m3u8/.mp4 URL was seen on the external host and the session handshake was not reproduced, so getPlayableStreams() returns [] with a TODO; the redirect is never returned as a stream. supportedTypes ['movie'] reflects the only result kind observed in the suggestion response, contentLanguage ['en'] comes from the English title and /movies/interstellar URL, and formats [] records that no playable URL was observed. allow_pre_fetch is false: no media URL exists to probe and no ticket is tested. No eval and no invented endpoint are used.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ]
 }
