@@ -2,7 +2,7 @@
   "id": "ds-hollymoviehd",
   "site": "HollyMovieHD",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:28:52.858Z",
+  "checkedAt": "2026-11-29T04:22:45.199Z",
   "domainsTestados": [
     "hollymoviehd.cc",
     "yeshd.net",
@@ -13,15 +13,19 @@
   "endpoints": [
     "https://yeshd.net/wp-json/wp/v2/search?search=interstellar&per_page=10",
     "https://yeshd.net/interstellar-2014",
+    "https://yeshd.net/episode/breaking-bad-season-5-episode-2",
     "https://yeshd.net/wp-admin/admin-ajax.php (POST action=ajax_getlinkstream&streamkey=<key>&nonce=<nonce>&imdbid=<id>&tmdbid=)",
     "https://goodstream.cc/embed/<id>?e=<token>",
     "https://goodstream.cc/embed/<id>?e=<token> (POST sidx=&csrf_token=<token>)"
   ],
-  "notes": "Dominio principal hollymoviehd.cc responde 403 Cloudflare; os mirrors WordPress (yeshd.net, novamovie.net, nmovies.cc) servem a busca via WP REST API /wp-json/wp/v2/search (JSON real, 200). O tema Hollymoviehd (theme.script.min.js) revela POST /wp-admin/admin-ajax.php com action=ajax_getlinkstream; teste real respondeu servers_iframe com embed goodstream.cc. O embed, ao receber POST FormData com csrf_token, devolveu sources HLS reais ({file:'/streamsvr/...',label:'LS-25',type:'hls'} e '{file:'https://goodstream.cc/pl/...',label:'GS-25'}). Provider implementa busca, player e conversao de sources. Nota: o CDN goodstream.cc pode aplicar Cloudflare a requisicoes repetidas; as URLs de stream tem token de curta duracao e devem ser obtidas fresco a cada chamada.",
+  "notes": "Verified with live responses on 2026-11-29. The primary domain hollymoviehd.cc returns HTTP 403 (Cloudflare); the WordPress mirrors (yeshd.net, novamovie.net, nmovies.cc) serve real JSON from GET /wp-json/wp/v2/search (movies are subtype=post, TV seasons subtype=tvshows) and the English-language player pages expose data-streamkey/data-wpnonce. POST /wp-admin/admin-ajax.php with action=ajax_getlinkstream returns servers_iframe with a token-bearing goodstream.cc embed plus mq quality titles (observed 720p); GET /embed/<id>?e=<token> exposes csrf_token and POSTing sidx=&csrf_token=<token> returns real HLS sources (labels LS-25 and GS-25, type=hls). The signed stream URLs were fetched with HTTP 200 and returned #EXTM3U manifests (GS master with RESOLUTION=1280x720). Real getStreams() calls for the observed titles Interstellar (movie) and Breaking Bad S05E02 (TV) each produced 2 signed HLS streams with 720p quality, English-subtitle metadata from the page description, server labels and measured embed latency. supportedTypes=['movie','tv'] is based on observed post/tvshows search rows; contentLanguage=['en'] is based on the English site UI (html lang=en), English titles and 'eng sub' descriptions; formats=['m3u8'] because every returned source is HLS. URLs carry a short-lived e= ticket, so allow_pre_fetch is false and no ticket is probed; embeds are never returned as streams. Caveat: Cloudflare on goodstream.cc rejects this sandbox's Node/Bun fetch TLS fingerprint (403) while curl with the same browser headers succeeds; runtime environments with a browser-like TLS stack are expected to work, and the block is documented here rather than bypassed.",
   "version": "0.2.0",
   "supportedTypes": [
     "movie",
     "tv"
+  ],
+  "contentLanguage": [
+    "en"
   ],
   "formats": [
     "m3u8"

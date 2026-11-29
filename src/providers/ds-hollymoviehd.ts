@@ -260,10 +260,6 @@ function iframeUrls(data: any): string[] {
   add(data && data.servers_iframe);
   const mq = data && Array.isArray(data.mq) ? data.mq : [];
   for (let i = 0; i < mq.length; i++) add(mq[i] && mq[i].servers_iframe);
-  // The token-bearing embed from the top-level reply is the documented route.
-  out.sort(function (a: string, b: string) {
-    return (a.indexOf('?e=') !== -1 ? 0 : 1) - (b.indexOf('?e=') !== -1 ? 0 : 1);
-  });
   return out.slice(0, 4);
 }
 

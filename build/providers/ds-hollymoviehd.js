@@ -678,6 +678,8 @@ function iframeUrls(data) {
         continue;
       if (!/goodstream\.cc\/embed\//i.test(value))
         continue;
+      if (!/[?&]e=[^&#?]+/.test(value))
+        continue;
       if (out.indexOf(value) === -1)
         out.push(value);
     }
@@ -686,9 +688,6 @@ function iframeUrls(data) {
   const mq = data && Array.isArray(data.mq) ? data.mq : [];
   for (let i = 0;i < mq.length; i++)
     add(mq[i] && mq[i].servers_iframe);
-  out.sort(function(a, b) {
-    return (a.indexOf("?e=") !== -1 ? 0 : 1) - (b.indexOf("?e=") !== -1 ? 0 : 1);
-  });
   return out.slice(0, 4);
 }
 function subtitleLabels(data, html) {
