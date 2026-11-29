@@ -1,8 +1,8 @@
 {
   "id": "greybox",
   "site": "GreyBox",
-  "status": "verified",
-  "checkedAt": "2026-11-28T22:49:56Z",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T09:00:00Z",
   "domainsTestados": [
     "greyboxtv.duckdns.org",
     "vidoraplayer.duckdns.org"
@@ -14,8 +14,16 @@
     "https://vidoraplayer.duckdns.org/embed/movie/<tmdbId>",
     "https://vidoraplayer.duckdns.org/embed/tv/<tmdbId>/<season>/<episode>"
   ],
-  "notes": "SSR search observed: /search?q=matrix returns <a class=\"gxsp-card\" href=\"/movie/603\"> cards with a title. The /movie/watch/603 page responds with 200 and contains embedUrl=https://vidoraplayer.duckdns.org/embed/movie/603 (tv: /embed/tv/1396/1/1). The external player was slow/did not respond to the direct test, so the provider returns the player URL rather than a direct m3u8.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["embed"]
+  "notes": "Downgraded from verified to unverified: search and player pages are real but no playable HTTP media was ever observed. /search?q=matrix returns SSR cards with /movie/603 and title in gxsp-title-line; /movie/watch/603 answers 200 with embedUrl=https://vidoraplayer.duckdns.org/embed/movie/603 (tv: /embed/tv/1396/1/1). The external player did not respond to the direct test, so the only URL kind seen is an embed page, not an m3u8/mp4. supportedTypes ['movie','tv'] reflects both card kinds observed in search; contentLanguage ['en'] reflects the en-US TMDB title resolution used by the legacy provider (no localized interface was observed); formats ['embed'] records the only URL kind seen, which is not playable. allow_pre_fetch is false and getStreams() returns [] with a TODO in getPlayableStreams(): an embed page must never be returned as a stream.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "embed"
+  ]
 }
