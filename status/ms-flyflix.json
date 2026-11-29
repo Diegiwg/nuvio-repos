@@ -1,0 +1,29 @@
+{
+  "id": "ms-flyflix",
+  "site": "Flyflix",
+  "status": "verified",
+  "checkedAt": "2026-11-29T13:56:00.000Z",
+  "domainsTestados": [
+    "flyflix.app",
+    "embed.filmu.in"
+  ],
+  "endpoints": [
+    "https://api.themoviedb.org/3/search/multi?query=<title>&language=en-US&page=1",
+    "https://embed.filmu.in/movie/<tmdbId>?autoplay=1",
+    "https://embed.filmu.in/tv/<tmdbId>/<season>/<episode>?autoplay=1",
+    "https://img.rousav.tech/media/<hash>/index.m3u8",
+    "https://gzip.rousav.tech/tvshows/<hash>/index.m3u8"
+  ],
+  "notes": "The bundle /assets/index-zgnjBjUh.js uses TMDB with a public read bearer token embedded in the file; GET of /3/search/multi?query=avatar returned real results including Avatar id 19995. Its hardcoded server list includes embed.filmu.in (movie/<id> and tv/<id>/<season>/<episode>); the embed HTML contains a direct HLS URL on rousav.tech and GET returned a valid #EXTM3U playlist. URLs are plain stable HLS (no signed ticket), so pre-flight is enabled; no embed/iframe is returned as a stream. getStreams('19995','movie') and getStreams('1399','tv',1,1) produced playable direct HLS URLs enriched with audio/subtitles/bitrate from the manifest. English-language movies and TV series.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
+}
