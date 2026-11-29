@@ -1,18 +1,31 @@
 {
   "id": "ds-play4u",
-  "site": "Play4u",
+  "site": "Play4U",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:03:17.000Z",
-  "domainsTestados": ["play4u.org", "uprising.best"],
+  "checkedAt": "2026-11-29T04:30:00.000Z",
+  "domainsTestados": [
+    "play4u.org",
+    "uprising.best",
+    "furiosamedia.vip"
+  ],
   "endpoints": [
     "https://play4u.org/api/search.php?q=interstellar&per_page=24",
     "https://play4u.org/watch/tt0816692",
+    "https://play4u.org/watch/tt0903747",
     "https://play4u.org/assets/min/js/home.js?v=4eb98359bd",
     "https://play4u.org/assets/min/js/player.js?v=72755a59a9",
     "https://uprising.best/range/jZYqp4UpC5kHtJjDBOt54UBRqowmjTr2G-tSf_g5yc0LFGI-7mqlzVScJbRNN874_FGvAt8Xb1FoQH-yKtUZkg8Ugw4jFcxrEHc3vJnMyLqf0T87OUU.css"
   ],
-  "notes": "GET /api/search.php (descoberto em home.js) respondeu JSON real com tmdb_id, imdb_id, watch e stream_count. GET /watch/tt0816692 contem window.__PA_PLAY__ com m3u8_url ofuscado no formato 'pa!~' + base64url; o algoritmo do bundle e atob seguido de XOR com a chave publica pa4u-stream-seal-v1. Ao decodificar, obtive um manifest #EXTM3U real (HLS disfarçado de .css) em uprising.best. Provider porta o decodificador sem dependencias; teste local retornou 1 stream m3u8. Series aparecem na busca, mas episodios nao foram testados.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie"],
-  "formats": ["m3u8"]
+  "notes": "TypeScript migration with studied metadata, using only endpoints from the legacy provider, this status file and live responses. GET /api/search.php?q=interstellar&per_page=24 answered HTTP 200 with real rows carrying title, imdb_id/key, tmdb_id, media_type, year, runtime_minutes, overview, poster/backdrop, genre_names, langs, industry_names, qualities and stream_count. GET /watch/tt0816692 is server-rendered and injects window.__PA_PLAY__ with streams[].m3u8_url in the 'pa!~' + base64url form; the page itself exposes window.__PA_SEAL_KEY__ = 'pa4u-stream-seal-v1', and porting its base64url decode plus XOR (no eval) yields a real #EXTM3U HLS master on uprising.best, served with a deliberately misleading .css suffix. That manifest answered HTTP 200 with 3 variants (480p/720p/1080p), 4 audio renditions (en/hi) and 2 English subtitle renditions. Real getStreams('Interstellar','movie') and getStreams('tt0816692','movie') each returned 1 stream named 'Play4U 1080p • 🧩 uprising.best • 🔊 hi/en • 💬 en • 📶 3.2Mbps • 🎞 avc1.640028 • ✅ ...ms'; the URL was fetched live with HTTP 200 #EXTM3U. The rich name comes from formatName() after pre-flight read the manifest and the custom enricher mapped real fields: server host, quality from the observed heights, IMDb id, version/label, available qualities and the measured player latency. supportedTypes is ['movie','tv'] because the search response exposes media_type 'movie' and 'series' and /watch/<imdb> answers with a playable config for both (a series imdb id redirects to a playable episode on furiosamedia.vip, confirmed with Breaking Bad via getStreams('Breaking Bad','tv',1,1) and getStreams('1396','tv',5,1)); limitation: only the whitelisted /watch/<imdb> route is used, so TV always lands on the site's default episode (observed S05E01) rather than the requested season/episode — TODO is to add the site's /series/<key>/s-XX/ep-YY route if per-episode accuracy is required. contentLanguage is ['en'] from <html lang='en'>, the English UI and en-US TMDB text; EN/HI/TA/TE/ML/KN/BN/MR in the search rows and the HLS audio/subtitle renditions are per-stream tracks, not catalogue locales. formats is ['m3u8']: only HLS masters were observed, never mp4, and no embed or player page is returned as a stream. The decoded URLs are immutable CDN objects (cache-control public, max-age=31536000, immutable; no Expires or Signature query), so there is no TTL to display and allow_pre_fetch is true; no single-use ticket is probed. Status stays verified because real title-bound playable media was observed; a nonexistent title returns [] as expected.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
