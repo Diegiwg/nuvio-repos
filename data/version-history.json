@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.18.0",
+    "bump": "minor",
+    "reason": "catalog shows only enabled sources",
+    "at": "2026-11-29T13:14:25.508Z"
+  },
+  {
+    "version": "1.17.0",
+    "bump": "minor",
+    "reason": "Final legacy providers migrated; all sources now TypeScript",
+    "at": "2026-11-29T12:53:53.367Z"
+  },
+  {
     "version": "1.16.0",
     "bump": "minor",
     "reason": "14 more providers migrated to TypeScript",

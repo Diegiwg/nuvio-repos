@@ -888,5 +888,557 @@
     "allow_pre_fetch": false,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "ds-pressplay": {
+    "id": "ds-pressplay",
+    "name": "PressPlay",
+    "base": "https://pressplayz.top",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-candlestream": {
+    "id": "ms-candlestream",
+    "name": "CandleStream",
+    "base": "https://candlestream.xyz",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-1waves": {
+    "id": "ms-1waves",
+    "name": "1Waves",
+    "base": "https://1waves.gd",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-hdtoday": {
+    "id": "ms-hdtoday",
+    "name": "HDToday",
+    "base": "https://hdtoday.com.tr",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-anicine": {
+    "id": "ms-anicine",
+    "name": "AniCine",
+    "base": "https://anicine.live",
+    "supportedTypes": [
+      "movie",
+      "tv",
+      "anime"
+    ],
+    "contentLanguage": [
+      "en",
+      "ja"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": true,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-cineshine": {
+    "id": "ms-cineshine",
+    "name": "Cineshine",
+    "base": "https://cineshine.org",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8",
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-aloso": {
+    "id": "ms-aloso",
+    "name": "Aloso",
+    "base": "https://aloso.vercel.app",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": true,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-primeshows": {
+    "id": "ms-primeshows",
+    "name": "Primeshows",
+    "base": "https://primeshows.org",
+    "supportedTypes": [
+      "movie",
+      "tv",
+      "anime"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-comvie": {
+    "id": "ms-comvie",
+    "name": "Comvie",
+    "base": "https://comvie.lol",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-zetmoon": {
+    "id": "ms-zetmoon",
+    "name": "ZetMoon",
+    "base": "https://zetmoon.live",
+    "supportedTypes": [
+      "movie",
+      "tv",
+      "anime"
+    ],
+    "contentLanguage": [
+      "en",
+      "ru"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "anime-animepahe": {
+    "id": "anime-animepahe",
+    "name": "animepahe",
+    "base": "https://animepahe.pw",
+    "supportedTypes": [
+      "anime"
+    ],
+    "contentLanguage": [
+      "ja",
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "anime-anizone": {
+    "id": "anime-anizone",
+    "name": "AniZone",
+    "base": "https://anizone.to",
+    "supportedTypes": [
+      "anime"
+    ],
+    "contentLanguage": [
+      "ja",
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "anime-anikage": {
+    "id": "anime-anikage",
+    "name": "Anikage",
+    "base": "https://anikage.cc",
+    "supportedTypes": [
+      "anime"
+    ],
+    "contentLanguage": [
+      "ja",
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "anime-gotaku": {
+    "id": "anime-gotaku",
+    "name": "Gotaku",
+    "base": "https://gotaku.to",
+    "supportedTypes": [
+      "anime"
+    ],
+    "contentLanguage": [
+      "ja",
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "anime-mkissa": {
+    "id": "anime-mkissa",
+    "name": "MKissa",
+    "base": "https://mkissa.to",
+    "supportedTypes": [
+      "anime"
+    ],
+    "contentLanguage": [
+      "ja",
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "anime-ani-pm": {
+    "id": "anime-ani-pm",
+    "name": "ani.pm",
+    "base": "https://anipm.pk",
+    "supportedTypes": [
+      "anime"
+    ],
+    "contentLanguage": [
+      "ja",
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "anime-animex": {
+    "id": "anime-animex",
+    "name": "AnimeX",
+    "base": "https://animex.one",
+    "supportedTypes": [
+      "anime"
+    ],
+    "contentLanguage": [
+      "ja",
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "anime-anilight": {
+    "id": "anime-anilight",
+    "name": "AniLight",
+    "base": "https://anilight.live",
+    "supportedTypes": [
+      "anime"
+    ],
+    "contentLanguage": [
+      "ja",
+      "en"
+    ],
+    "formats": [
+      "mp4"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "anime-nekowatch": {
+    "id": "anime-nekowatch",
+    "name": "NekoWatch",
+    "base": "https://nekowatch.xyz",
+    "supportedTypes": [
+      "anime"
+    ],
+    "contentLanguage": [
+      "ja",
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-youflex": {
+    "id": "ms-youflex",
+    "name": "Youflex",
+    "base": "https://youflex.top",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "anime-miruro": {
+    "id": "anime-miruro",
+    "name": "Miruro",
+    "base": "https://miruro.cx",
+    "supportedTypes": [
+      "anime"
+    ],
+    "contentLanguage": [
+      "ja",
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-heartive": {
+    "id": "ms-heartive",
+    "name": "Heartive",
+    "base": "https://heartiveplaystv.pages.dev",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-flyflix": {
+    "id": "ms-flyflix",
+    "name": "Flyflix",
+    "base": "https://flyflix.app",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": true,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-fireflix": {
+    "id": "ms-fireflix",
+    "name": "Fireflix",
+    "base": "https://fireflix4.pages.dev",
+    "supportedTypes": [
+      "movie",
+      "tv",
+      "anime"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-watchseries": {
+    "id": "ms-watchseries",
+    "name": "WatchSeries",
+    "base": "https://watchseries.bar",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-flixvo": {
+    "id": "ms-flixvo",
+    "name": "Flixvo",
+    "base": "https://flixvo.pro",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-tonkacine": {
+    "id": "ms-tonkacine",
+    "name": "TonkaCine",
+    "base": "https://tonkacine.watch",
+    "supportedTypes": [
+      "movie",
+      "tv",
+      "anime"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-cinewave": {
+    "id": "ms-cinewave",
+    "name": "CineWave",
+    "base": "https://watch.cinewave.qzz.io",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-hydrahd": {
+    "id": "ms-hydrahd",
+    "name": "HydraHD",
+    "base": "https://hydrahd.com",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-aurorascreen": {
+    "id": "ms-aurorascreen",
+    "name": "AuroraScreen",
+    "base": "https://www.aurorascreen.mov",
+    "supportedTypes": [
+      "movie",
+      "tv",
+      "anime"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "ms-vidbox": {
+    "id": "ms-vidbox",
+    "name": "Vidbox",
+    "base": "https://vidbox.wtf",
+    "supportedTypes": [
+      "movie",
+      "tv",
+      "anime"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }
