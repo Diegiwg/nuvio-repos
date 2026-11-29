@@ -1,25 +1,23 @@
 {
   "manifestVersion": 1,
-  "name": "43 of 89 - Diegiwg Provider's",
-  "version": "1.15.0",
+  "name": "30 of 89 - Diegiwg Provider's",
+  "version": "1.16.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
     {
       "id": "4movie",
       "name": "4Movie",
-      "description": "[verified] 4movie.in. verified and online",
-      "version": "1.0.0",
+      "description": "[unverified] 4movie.in. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. Live check of GET /api/tmdb/search/multi?query=Inception returned 20",
+      "version": "1.0.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/4movie.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
+      "filename": "build/providers/4movie.js",
+      "enabled": false,
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -177,15 +175,15 @@
     {
       "id": "bingebang",
       "name": "BingeBang",
-      "description": "[verified] bingebang.sx. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] bingebang.sx. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. Live re-check on 2026-11-29: GET / from bingebang.sx exposes meta[na",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/bingebang.js",
-      "enabled": true,
+      "filename": "build/providers/bingebang.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -296,13 +294,13 @@
       "id": "cinebros",
       "name": "CineBros",
       "description": "[verified] cinebros.net. verified and online",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/cinebros.js",
+      "filename": "build/providers/cinebros.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -355,20 +353,16 @@
     {
       "id": "cinemaos",
       "name": "CinemaOS",
-      "description": "[verified] cinemaos.live. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] cinemaos.live. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb?requestID=searchMovie&query=matrix returned 200 with r",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/cinemaos.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4",
-        "embed"
-      ],
+      "filename": "build/providers/cinemaos.js",
+      "enabled": false,
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -450,14 +444,14 @@
     {
       "id": "ds-filmo",
       "name": "Filmo",
-      "description": "[verified] filmo.to. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] filmo.to. unverified: Downgraded from verified to unverified during the TypeScript migration: search and the player endpoint are real, but no playable media was ever observed. GET /search/suggest?q=interstellar answered {\"movies\":",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie"
       ],
-      "filename": "providers/ds-filmo.js",
-      "enabled": true,
+      "filename": "build/providers/ds-filmo.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -467,15 +461,15 @@
     {
       "id": "flixer",
       "name": "Flixer",
-      "description": "[verified] flixer.gd. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] flixer.gd. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb/search/multi?query=Inception answered 200 with real TM",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/flixer.js",
-      "enabled": true,
+      "filename": "build/providers/flixer.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -540,14 +534,14 @@
     {
       "id": "ds-fsharetv",
       "name": "FshareTV",
-      "description": "[verified] fsharetv.co. verified and online",
-      "version": "0.1.0",
+      "description": "[blocked] fsharetv.co. blocked: Downgraded from verified to blocked during the TypeScript migration: search is real, but the player cannot be inspected. GET /api/movie/autocomplete-search?query=interstellar (endpoint found in js/disk.js) answe",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie"
       ],
-      "filename": "providers/ds-fsharetv.js",
-      "enabled": true,
+      "filename": "build/providers/ds-fsharetv.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -577,15 +571,15 @@
     {
       "id": "ghostflix",
       "name": "Ghostflix",
-      "description": "[verified] ghostflix.st. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] ghostflix.st. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb/search/multi?query=Inception answered 200 with real TM",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ghostflix.js",
-      "enabled": true,
+      "filename": "build/providers/ghostflix.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -595,15 +589,15 @@
     {
       "id": "greybox",
       "name": "GreyBox",
-      "description": "[verified] greyboxtv.duckdns.org. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] greyboxtv.duckdns.org. unverified: Downgraded from verified to unverified: search and player pages are real but no playable HTTP media was ever observed. /search?q=matrix returns SSR cards with /movie/603 and title in gxsp-title-line; /movie/w",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/greybox.js",
-      "enabled": true,
+      "filename": "build/providers/greybox.js",
+      "enabled": false,
       "formats": [
         "embed"
       ],
@@ -748,15 +742,15 @@
     {
       "id": "ds-levidia",
       "name": "Levidia",
-      "description": "[verified] levidia.ch. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] levidia.ch. unverified: Downgraded from verified to unverified during the TypeScript migration: search is real, but no playable media was ever observed. levidia.ch failed with a fetch error and supernova.to answered Cloudflare 403; ",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-levidia.js",
-      "enabled": true,
+      "filename": "build/providers/ds-levidia.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -807,15 +801,15 @@
     {
       "id": "ds-m4uhd",
       "name": "M4uHD",
-      "description": "[verified] m4uhd.vip. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] m4uhd.vip. unverified: Downgraded from verified to unverified during the TypeScript migration: search and the documented player endpoint are real, but no playable media was ever observed. GET /searchJS?term=interstellar answered HT",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-m4uhd.js",
-      "enabled": true,
+      "filename": "build/providers/ds-m4uhd.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -843,15 +837,15 @@
     {
       "id": "meowtv",
       "name": "MeowTV",
-      "description": "[verified] meowtv.ru. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] meowtv.ru. unverified: Downgraded from verified to unverified: the ticket and stream endpoints are real but no playable HTTP media was observed. POST /streams/ticket returned {ticket}; GET /streams/movie/27205?s=acme&list=1 and /st",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/meowtv.js",
-      "enabled": true,
+      "filename": "build/providers/meowtv.js",
+      "enabled": false,
       "formats": [
         "m3u8",
         "mp4"
@@ -1038,15 +1032,15 @@
     {
       "id": "nxsha",
       "name": "Nxsha",
-      "description": "[verified] web.nxsha.app. verified and online",
-      "version": "1.0.0",
+      "description": "[unverified] web.nxsha.app. unverified: Downgraded from verified to unverified: search and catalog are real but no playable HTTP media was ever observed. /api/home-feed?tabKey=movies&country=US answered 200 with sliderItems; /search?q=Shawshank ret",
+      "version": "1.0.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/nxsha.js",
-      "enabled": true,
+      "filename": "build/providers/nxsha.js",
+      "enabled": false,
       "formats": [
         "embed"
       ],
@@ -1552,15 +1546,15 @@
     {
       "id": "vidplay",
       "name": "VidPlay",
-      "description": "[verified] vidplay.to. verified and online",
-      "version": "1.0.0",
+      "description": "[unverified] vidplay.to. unverified: Downgraded from verified to unverified: the TMDB search is real but no playable HTTP media was ever observed. The Expo bundle searches api.themoviedb.org/3/search/movie and /search/tv with the embedded key 3d",
+      "version": "1.0.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/vidplay.js",
-      "enabled": true,
+      "filename": "build/providers/vidplay.js",
+      "enabled": false,
       "formats": [
         "embed"
       ],
@@ -1626,13 +1620,13 @@
       "id": "willow",
       "name": "Willow",
       "description": "[verified] willowmovies.com. verified and online",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/willow.js",
+      "filename": "build/providers/willow.js",
       "enabled": true,
       "formats": [
         "m3u8",
@@ -1708,18 +1702,16 @@
     {
       "id": "4movie",
       "name": "4Movie",
-      "description": "[verified] 4movie.in. verified and online",
-      "version": "1.0.0",
+      "description": "[unverified] 4movie.in. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. Live check of GET /api/tmdb/search/multi?query=Inception returned 20",
+      "version": "1.0.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/4movie.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
+      "filename": "build/providers/4movie.js",
+      "enabled": false,
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -1877,15 +1869,15 @@
     {
       "id": "bingebang",
       "name": "BingeBang",
-      "description": "[verified] bingebang.sx. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] bingebang.sx. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. Live re-check on 2026-11-29: GET / from bingebang.sx exposes meta[na",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/bingebang.js",
-      "enabled": true,
+      "filename": "build/providers/bingebang.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -1996,13 +1988,13 @@
       "id": "cinebros",
       "name": "CineBros",
       "description": "[verified] cinebros.net. verified and online",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/cinebros.js",
+      "filename": "build/providers/cinebros.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -2055,20 +2047,16 @@
     {
       "id": "cinemaos",
       "name": "CinemaOS",
-      "description": "[verified] cinemaos.live. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] cinemaos.live. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb?requestID=searchMovie&query=matrix returned 200 with r",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/cinemaos.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4",
-        "embed"
-      ],
+      "filename": "build/providers/cinemaos.js",
+      "enabled": false,
+      "formats": [],
       "contentLanguage": [
         "en"
       ],
@@ -2150,14 +2138,14 @@
     {
       "id": "ds-filmo",
       "name": "Filmo",
-      "description": "[verified] filmo.to. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] filmo.to. unverified: Downgraded from verified to unverified during the TypeScript migration: search and the player endpoint are real, but no playable media was ever observed. GET /search/suggest?q=interstellar answered {\"movies\":",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie"
       ],
-      "filename": "providers/ds-filmo.js",
-      "enabled": true,
+      "filename": "build/providers/ds-filmo.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -2167,15 +2155,15 @@
     {
       "id": "flixer",
       "name": "Flixer",
-      "description": "[verified] flixer.gd. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] flixer.gd. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb/search/multi?query=Inception answered 200 with real TM",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/flixer.js",
-      "enabled": true,
+      "filename": "build/providers/flixer.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -2240,14 +2228,14 @@
     {
       "id": "ds-fsharetv",
       "name": "FshareTV",
-      "description": "[verified] fsharetv.co. verified and online",
-      "version": "0.1.0",
+      "description": "[blocked] fsharetv.co. blocked: Downgraded from verified to blocked during the TypeScript migration: search is real, but the player cannot be inspected. GET /api/movie/autocomplete-search?query=interstellar (endpoint found in js/disk.js) answe",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie"
       ],
-      "filename": "providers/ds-fsharetv.js",
-      "enabled": true,
+      "filename": "build/providers/ds-fsharetv.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -2277,15 +2265,15 @@
     {
       "id": "ghostflix",
       "name": "Ghostflix",
-      "description": "[verified] ghostflix.st. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] ghostflix.st. unverified: TypeScript migration with studied metadata. Downgraded from verified to unverified: search is real but no playable media was ever observed. GET /api/tmdb/search/multi?query=Inception answered 200 with real TM",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ghostflix.js",
-      "enabled": true,
+      "filename": "build/providers/ghostflix.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -2295,15 +2283,15 @@
     {
       "id": "greybox",
       "name": "GreyBox",
-      "description": "[verified] greyboxtv.duckdns.org. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] greyboxtv.duckdns.org. unverified: Downgraded from verified to unverified: search and player pages are real but no playable HTTP media was ever observed. /search?q=matrix returns SSR cards with /movie/603 and title in gxsp-title-line; /movie/w",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/greybox.js",
-      "enabled": true,
+      "filename": "build/providers/greybox.js",
+      "enabled": false,
       "formats": [
         "embed"
       ],
@@ -2448,15 +2436,15 @@
     {
       "id": "ds-levidia",
       "name": "Levidia",
-      "description": "[verified] levidia.ch. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] levidia.ch. unverified: Downgraded from verified to unverified during the TypeScript migration: search is real, but no playable media was ever observed. levidia.ch failed with a fetch error and supernova.to answered Cloudflare 403; ",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-levidia.js",
-      "enabled": true,
+      "filename": "build/providers/ds-levidia.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -2507,15 +2495,15 @@
     {
       "id": "ds-m4uhd",
       "name": "M4uHD",
-      "description": "[verified] m4uhd.vip. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] m4uhd.vip. unverified: Downgraded from verified to unverified during the TypeScript migration: search and the documented player endpoint are real, but no playable media was ever observed. GET /searchJS?term=interstellar answered HT",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/ds-m4uhd.js",
-      "enabled": true,
+      "filename": "build/providers/ds-m4uhd.js",
+      "enabled": false,
       "formats": [],
       "contentLanguage": [
         "en"
@@ -2543,15 +2531,15 @@
     {
       "id": "meowtv",
       "name": "MeowTV",
-      "description": "[verified] meowtv.ru. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] meowtv.ru. unverified: Downgraded from verified to unverified: the ticket and stream endpoints are real but no playable HTTP media was observed. POST /streams/ticket returned {ticket}; GET /streams/movie/27205?s=acme&list=1 and /st",
+      "version": "0.1.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/meowtv.js",
-      "enabled": true,
+      "filename": "build/providers/meowtv.js",
+      "enabled": false,
       "formats": [
         "m3u8",
         "mp4"
@@ -2738,15 +2726,15 @@
     {
       "id": "nxsha",
       "name": "Nxsha",
-      "description": "[verified] web.nxsha.app. verified and online",
-      "version": "1.0.0",
+      "description": "[unverified] web.nxsha.app. unverified: Downgraded from verified to unverified: search and catalog are real but no playable HTTP media was ever observed. /api/home-feed?tabKey=movies&country=US answered 200 with sliderItems; /search?q=Shawshank ret",
+      "version": "1.0.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/nxsha.js",
-      "enabled": true,
+      "filename": "build/providers/nxsha.js",
+      "enabled": false,
       "formats": [
         "embed"
       ],
@@ -3252,15 +3240,15 @@
     {
       "id": "vidplay",
       "name": "VidPlay",
-      "description": "[verified] vidplay.to. verified and online",
-      "version": "1.0.0",
+      "description": "[unverified] vidplay.to. unverified: Downgraded from verified to unverified: the TMDB search is real but no playable HTTP media was ever observed. The Expo bundle searches api.themoviedb.org/3/search/movie and /search/tv with the embedded key 3d",
+      "version": "1.0.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/vidplay.js",
-      "enabled": true,
+      "filename": "build/providers/vidplay.js",
+      "enabled": false,
       "formats": [
         "embed"
       ],
@@ -3326,13 +3314,13 @@
       "id": "willow",
       "name": "Willow",
       "description": "[verified] willowmovies.com. verified and online",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/willow.js",
+      "filename": "build/providers/willow.js",
       "enabled": true,
       "formats": [
         "m3u8",
