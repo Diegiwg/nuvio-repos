@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
-  "name": "47 of 90 - Diegiwg Provider's",
-  "version": "1.10.0",
+  "name": "46 of 90 - Diegiwg Provider's",
+  "version": "1.11.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -1532,13 +1532,13 @@
       "id": "tonitrus",
       "name": "Tonitrus",
       "description": "[verified] tonitrus.online. verified and online",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/tonitrus.js",
+      "filename": "build/providers/tonitrus.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1552,13 +1552,13 @@
       "id": "vaultplayer",
       "name": "VaultPlayer",
       "description": "[verified] vaultplayer.co.uk. verified and online",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/vaultplayer.js",
+      "filename": "build/providers/vaultplayer.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1683,20 +1683,21 @@
     {
       "id": "zenox",
       "name": "Zenox",
-      "description": "[verified] zenox.lol. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] zenox.lol. unverified: Downgraded from the earlier 'verified' claim to 'unverified': search and session are confirmed but no playable manifest was observed in this check. GET /api/search?q=The Matrix (TMDB 603) and Breaking Bad (TV",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/zenox.js",
-      "enabled": true,
+      "filename": "build/providers/zenox.js",
+      "enabled": false,
       "formats": [
         "m3u8"
       ],
       "contentLanguage": [
-        "en"
+        "en",
+        "ja"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=zenox.lol&sz=128"
     },
@@ -3250,13 +3251,13 @@
       "id": "tonitrus",
       "name": "Tonitrus",
       "description": "[verified] tonitrus.online. verified and online",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/tonitrus.js",
+      "filename": "build/providers/tonitrus.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -3270,13 +3271,13 @@
       "id": "vaultplayer",
       "name": "VaultPlayer",
       "description": "[verified] vaultplayer.co.uk. verified and online",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/vaultplayer.js",
+      "filename": "build/providers/vaultplayer.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -3401,20 +3402,21 @@
     {
       "id": "zenox",
       "name": "Zenox",
-      "description": "[verified] zenox.lol. verified and online",
-      "version": "0.1.0",
+      "description": "[unverified] zenox.lol. unverified: Downgraded from the earlier 'verified' claim to 'unverified': search and session are confirmed but no playable manifest was observed in this check. GET /api/search?q=The Matrix (TMDB 603) and Breaking Bad (TV",
+      "version": "0.2.0",
       "author": "nuvio-stream-aggregators",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/zenox.js",
-      "enabled": true,
+      "filename": "build/providers/zenox.js",
+      "enabled": false,
       "formats": [
         "m3u8"
       ],
       "contentLanguage": [
-        "en"
+        "en",
+        "ja"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=zenox.lol&sz=128"
     },
