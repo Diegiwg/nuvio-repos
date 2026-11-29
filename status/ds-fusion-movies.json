@@ -1,24 +1,30 @@
 {
   "id": "ds-fusion-movies",
   "site": "Fusion Movies",
-  "checkedAt": "2026-11-28T23:28:52.858Z",
+  "checkedAt": "2026-11-29T08:08:35Z",
   "status": "verified",
   "domainsTestados": [
-    "www4.fusionmovies.to"
+    "www4.fusionmovies.to (200)"
   ],
   "endpoints": [
-    "https://www4.fusionmovies.to/query/interstellar",
-    "https://www4.fusionmovies.to/get_search/interstellar",
-    "https://www4.fusionmovies.to/film/interstellar/sLWvVvZH",
-    "https://www4.fusionmovies.to/film/interstellar/sLWvVvZH-watch.html?server=server_1",
-    "https://www4.fusionmovies.to/user/serverlist/sLWvVvZH?ep=0",
-    "https://www4.fusionmovies.to/tv-series/<slug>/<id>/<epId>-watch.html?server=server_1"
+    "GET https://www4.fusionmovies.to/query/interstellar (200, suggest page exposing the site's real route registry)",
+    "GET https://www4.fusionmovies.to/get_search/interstellar (200, HTML with /film/interstellar/sLWvVvZH and other real film links)",
+    "GET https://www4.fusionmovies.to/get_search/breaking%20bad (200, HTML with /tv-series/breaking-bad-season-N/<id> links)",
+    "GET https://www4.fusionmovies.to/film/interstellar/sLWvVvZH (200, HTML with og:image and og:title metadata)",
+    "GET https://www4.fusionmovies.to/user/serverlist/sLWvVvZH?ep=0 (200, HTML with data-value=\"server_N\" server keys)",
+    "GET https://www4.fusionmovies.to/film/interstellar/sLWvVvZH-watch.html?server=server_1 with X-Requested-With: XMLHttpRequest (200, JSON with direct mp4 src/label/size)",
+    "GET https://www4.fusionmovies.to/tv-series/breaking-bad-season-2/QblNAN9t (200, HTML with data-ep-id and 'Episode NN' titles)",
+    "GET https://www4.fusionmovies.to/tv-series/breaking-bad-season-2/QblNAN9t/fuvgezj6-watch.html?server=server_1 (200, JSON with direct mp4 sources)",
+    "GET https://stream-1-1-ip6.loadshare.org/slice/12/.../480?...token=... (200/206, video/mp4 — real media observed)"
   ],
-  "notes": "Addons/js/scripts.min.js revela GET /query/<q> (suggest) e window.site_links.get_search=/get_search; GET /get_search/interstellar respondeu 200 com links /film/<slug>/<id> reais. O bundle ofuscado do serverlist mostra url: location.pathname+'?server='+server; GET /film/interstellar/sLWvVvZH-watch.html?server=server_1 respondeu HTTP 200 com JSON real: sources mp4 em stream-1-1-ip6.loadshare.org com labels 480 e 360 (tokens de IP/expiracao curtos). Para series, a pagina /tv-series/<slug>/<id> traz links /<epId>-watch.html com data-ep-id. Provider implementa busca e player para movie e tv.",
-  "version": "0.1.0",
+  "notes": "Verified again on 2026-11-29. The addon bundle's /query/<q> page and window.site_links point at /get_search/<q>, which returned real /film/<slug>/<id> and /tv-series/<slug>-season-N/<id> links for Interstellar and Breaking Bad. The obfuscated server-list script uses location.pathname + '?server=<key>': the watch endpoint only answers with JSON when X-Requested-With: XMLHttpRequest is sent, and it returned real direct mp4 sources (480p/360p, byte sizes) for movies and for Breaking Bad S02E01; a fetched URL answered HTTP 200 with content-type video/mp4. The season page maps 'Episode NN' titles to real -watch.html paths and /user/serverlist/<id>?ep=<epId> supplies extra server keys; searches mix unrelated season pages, so the provider restricts the season list to the picked show. Player metadata comes from those source rows: quality label, size, server label and the token's remaining TTL, rendered by a technical formatName; allow_pre_fetch is false and no eval or embed is used. Important limitation: the CDN URLs are IP-bound and signed for only about 60 seconds (ip/st/exp/hmac in the token), so a URL can expire or be rejected from a different network before playback; no stable media URL was observed. Site interface and TMDB search language are English ('en'), although some slugs advertise dubbed versions. TypeScript migration with studied metadata.",
+  "version": "0.2.0",
   "supportedTypes": [
     "movie",
     "tv"
+  ],
+  "contentLanguage": [
+    "en"
   ],
   "formats": [
     "mp4"
