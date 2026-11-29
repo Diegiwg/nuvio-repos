@@ -1,0 +1,30 @@
+{
+  "id": "ms-cineshine",
+  "site": "Cineshine",
+  "status": "verified",
+  "checkedAt": "2026-11-29T13:28:00.000Z",
+  "domainsTestados": [
+    "cineshine.org",
+    "flaxmovies.xyz",
+    "astra0.thatis3word.dev"
+  ],
+  "endpoints": [
+    "https://api.themoviedb.org/3/search/multi?api_key=<public-bundle-key>&query=<title>",
+    "https://flaxmovies.xyz/embed/movie/<tmdbId>",
+    "https://astra0.thatis3word.dev/api/resolve?type=movie&id=<tmdbId>",
+    "https://astra0.thatis3word.dev/api/resolve?type=tv&id=<tmdbId>&season=<s>&episode=<e>&s=<s>&e=<e>"
+  ],
+  "notes": "The site HTML is an inline React bundle that searches TMDB directly (public key 59cb9a7a... in the bundle) and lists embed-only servers (cinezo, cinesrc, moviesapi, flaxmovies, ...). Inspecting the flaxmovies.xyz embed listed by Cineshine revealed its real resolver: astra0.thatis3word.dev/api/resolve. GET with type=movie&id=19995 returned success=true with 6 sources (Citadel 720p/480p HLS, DripStream HLS/MP4); GET on the first HLS URL returned a valid #EXTM3U playlist. Signed URLs expire in minutes, so allow_pre_fetch is false and the provider never probes them; no embed/iframe is returned as a stream. getStreams('19995','movie') produced real signed direct HLS/MP4 URLs. English-language movies and TV series; TV uses the season/episode/s/e parameters observed in the embed HTML.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8",
+    "mp4"
+  ]
+}
