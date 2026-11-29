@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "name": "50 of 91 - Diegiwg Provider's",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
   "providers": [
@@ -1758,7 +1758,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/br-brflix.js",
+      "filename": "build/providers/br-brflix.js",
       "enabled": false,
       "formats": [
         "m3u8",
@@ -3671,7 +3671,7 @@
         "movie",
         "tv"
       ],
-      "filename": "providers/br-brflix.js",
+      "filename": "build/providers/br-brflix.js",
       "enabled": false,
       "formats": [
         "m3u8",
