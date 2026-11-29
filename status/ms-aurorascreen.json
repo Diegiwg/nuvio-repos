@@ -1,0 +1,37 @@
+{
+  "id": "ms-aurorascreen",
+  "site": "AuroraScreen",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T14:15:00.000Z",
+  "domainsTestados": [
+    "aurorascreen.mov",
+    "aurorascreen.org",
+    "stream-site.aurorascreen.workers.dev",
+    "vidup.to",
+    "vidfast.pro",
+    "soapy.to",
+    "iframe.pstream.mov"
+  ],
+  "endpoints": [
+    "https://api.themoviedb.org/3/search/multi?query=<title>&page=1&api_key=<public>",
+    "https://www.aurorascreen.mov/movie.html?id=<tmdbId>",
+    "https://www.aurorascreen.mov/tv.html?id=<tmdbId>",
+    "https://www.aurorascreen.mov/player.html?name=<title>&year=<year>&id=<tmdbId>&type=<movie|tv>",
+    "https://stream-site.aurorascreen.workers.dev/?name=<title>",
+    "https://soapy.to/embed/movies.php?tmdbid=<tmdbId>&player=romio",
+    "https://vidfast.pro/movie/<tmdbId>?autoPlay=true",
+    "https://vidup.to/movie/<tmdbId>?autoPlay=true"
+  ],
+  "notes": "Both domains answer HTTP 200. The site bundles use the real TMDB /search/multi endpoint and expose /movie.html?id=, /tv.html?id=, an /Anime/ section and a /player.html route. A cloud server API is documented in the bundle: https://stream-site.aurorascreen.workers.dev/?name=<title> returns servers[] with resolve_url values that the page fetches for {stream_url}; however, real probes returned 'Access Denied: 403' from generic origins and 'Not found' (HTTP 500) for Avatar and Fight Club with the site origin. The other servers (soapy.to, vidfast.pro, vidup.to, atlantic.st, iframe.pstream.mov) are client-rendered iframes with no direct HLS/mp4 in their HTML. No playable media was observed, so the provider implements search and returns [] with a TODO; pre-fetch disabled. No iframe is returned as a stream.",
+  "version": "0.0.1",
+  "supportedTypes": [
+    "movie",
+    "tv",
+    "anime"
+  ],
+  "formats": [],
+  "contentLanguage": [
+    "en"
+  ],
+  "allow_pre_fetch": false
+}
