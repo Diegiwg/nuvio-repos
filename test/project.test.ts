@@ -44,6 +44,10 @@ check('every site has a valid section', () => {
       assert.strictEqual(site.section, 'Anime Streaming', 'anime-* id outside Anime Streaming: ' + site.id);
     } else if (site.id.indexOf('br-') === 0) {
       assert.strictEqual(site.section, 'Pirataria.link BR', 'br-* id outside Pirataria.link BR: ' + site.id);
+    } else if (site.id.indexOf('tv-') === 0) {
+      assert.strictEqual(site.section, 'TV Streaming', 'tv-* id outside TV Streaming: ' + site.id);
+    } else if (site.id.indexOf('ms-') === 0) {
+      assert.strictEqual(site.section, 'Multi-Server', 'ms-* id outside Multi-Server: ' + site.id);
     } else {
       assert.strictEqual(site.section, 'Stream Aggregators', 'unprefixed id outside Stream Aggregators: ' + site.id);
     }

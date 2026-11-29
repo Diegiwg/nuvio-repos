@@ -1,6 +1,6 @@
 /**
  * Extracts services from the FMHY "Stream Aggregators", "Dedicated Server",
- * and "Anime Streaming" sections into data/sites.json.
+ * "Anime Streaming", "TV Streaming" and "Multi-Server" sections into data/sites.json.
  * Usage: bun scripts/parse-fmhy.ts [/path/to/video.html]
  */
 'use strict';
@@ -19,6 +19,18 @@ const sections = [
     name: 'Anime Streaming',
     prefix: 'anime-',
     contentLanguage: ['ja', 'en']
+  },
+  {
+    id: 'tv-streaming',
+    name: 'TV Streaming',
+    prefix: 'tv-',
+    contentLanguage: ['en']
+  },
+  {
+    id: 'multi-server',
+    name: 'Multi-Server',
+    prefix: 'ms-',
+    contentLanguage: ['en']
   }
 ];
 
@@ -128,8 +140,9 @@ const parsed = sections.flatMap((section) => {
 const output = path.join(root, 'data', 'sites.json');
 const registry = JSON.parse(fs.readFileSync(output, 'utf8'));
 const existingIds = new Set(registry.sites.map((site) => site.id));
+const expandable = ['Anime Streaming', 'TV Streaming', 'Multi-Server'];
 const added = parsed.filter((site) =>
-  site.section === 'Anime Streaming' && !existingIds.has(site.id));
+  expandable.indexOf(site.section) !== -1 && !existingIds.has(site.id));
 const sites = registry.sites.concat(added);
 const sectionNames = sections.map((section) => section.name)
   .concat(registry.sections.filter((name) => !sections.some((section) => section.name === name)));

@@ -5,9 +5,11 @@
     "Stream Aggregators",
     "Dedicated Server",
     "Anime Streaming",
+    "TV Streaming",
+    "Multi-Server",
     "Pirataria.link BR"
   ],
-  "total": 200,
+  "total": 257,
   "sites": [
     {
       "id": "7movies",
@@ -3433,6 +3435,1019 @@
       "features": "Crimson Subs - Donghua / Sub /",
       "contentLanguage": [
         "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "anime-itasha",
+      "section": "Anime Streaming",
+      "name": "Itasha",
+      "domains": [
+        {
+          "host": "itasha.live",
+          "url": "https://itasha.live/",
+          "label": "Itasha"
+        }
+      ],
+      "features": "ItashaNew - Sub / Dub / Auto-Next",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "id": "tv-primewire",
+      "section": "TV Streaming",
+      "name": "PrimeWire",
+      "domains": [
+        {
+          "host": "primewire.mov",
+          "url": "https://www.primewire.mov/",
+          "label": "PrimeWire"
+        },
+        {
+          "host": "primewire.zip",
+          "url": "https://primewire.zip/",
+          "label": "2"
+        }
+      ],
+      "features": "PrimeWire, 2 - TV / Anime / Mostly 3rd Party Hosts / Status / Mirrors",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-best-series",
+      "section": "TV Streaming",
+      "name": "Best Series",
+      "domains": [
+        {
+          "host": "bstsrs.in",
+          "url": "https://bstsrs.in/",
+          "label": "Best Series"
+        },
+        {
+          "host": "topsrs.day",
+          "url": "https://topsrs.day/",
+          "label": "2"
+        },
+        {
+          "host": "srstop.link",
+          "url": "https://srstop.link/",
+          "label": "3"
+        }
+      ],
+      "features": "Best Series, 2, 3 - TV / 3rd Party Hosts",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-noxx",
+      "section": "TV Streaming",
+      "name": "NOXX",
+      "domains": [
+        {
+          "host": "noxx.gg",
+          "url": "https://noxx.gg/",
+          "label": "NOXX"
+        }
+      ],
+      "features": "NOXX - TV / 3rd Party Hosts",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-az-series",
+      "section": "TV Streaming",
+      "name": "AZ Series",
+      "domains": [
+        {
+          "host": "azseries.org",
+          "url": "https://azseries.org/",
+          "label": "AZ Series"
+        }
+      ],
+      "features": "AZ Series - TV / 3rd Party Hosts",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-levidia",
+      "section": "TV Streaming",
+      "name": "Levidia",
+      "domains": [
+        {
+          "host": "levidia.ch",
+          "url": "https://www.levidia.ch/",
+          "label": "Levidia"
+        },
+        {
+          "host": "supernova.to",
+          "url": "https://supernova.to/",
+          "label": "2"
+        },
+        {
+          "host": "ww1.goojara.to",
+          "url": "https://ww1.goojara.to/",
+          "label": "3"
+        }
+      ],
+      "features": "Levidia, 2, 3 - TV / 3rd Party Hosts",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-history",
+      "section": "TV Streaming",
+      "name": "HISTORY",
+      "domains": [
+        {
+          "host": "play.history.com",
+          "url": "https://play.history.com/",
+          "label": "HISTORY"
+        }
+      ],
+      "features": "HISTORY - Full History / A+E Episodes",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-adult-swim",
+      "section": "TV Streaming",
+      "name": "Adult Swim",
+      "domains": [
+        {
+          "host": "adultswim.com",
+          "url": "https://www.adultswim.com/",
+          "label": "Adult Swim"
+        }
+      ],
+      "features": "Adult Swim - Full Adult Swim Episodes",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-disneynow",
+      "section": "TV Streaming",
+      "name": "⁠DisneyNOW",
+      "domains": [
+        {
+          "host": "disneynow.com",
+          "url": "https://disneynow.com/",
+          "label": "⁠DisneyNOW"
+        }
+      ],
+      "features": "⁠DisneyNOW - Full Disney Episodes / US Only",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-red-bull-tv",
+      "section": "TV Streaming",
+      "name": "Red Bull TV",
+      "domains": [
+        {
+          "host": "redbull.tv",
+          "url": "https://www.redbull.tv/",
+          "label": "Red Bull TV"
+        }
+      ],
+      "features": "Red Bull TV - Full Red Bull TV Episodes / Movies",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-sfbtv",
+      "section": "TV Streaming",
+      "name": "SFBTV",
+      "domains": [
+        {
+          "host": "diva.sfsu.edu",
+          "url": "https://diva.sfsu.edu/",
+          "label": "SFBTV"
+        }
+      ],
+      "features": "SFBTV - San Francisco TV Archive",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-hdclump",
+      "section": "TV Streaming",
+      "name": "HDclump",
+      "domains": [
+        {
+          "host": "hdclump.com",
+          "url": "https://hdclump.com/",
+          "label": "HDclump"
+        }
+      ],
+      "features": "HDclump - Documentaries / Cooking / Gardening",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-brokensilenze",
+      "section": "TV Streaming",
+      "name": "BrokenSilenze",
+      "domains": [
+        {
+          "host": "brokensilenze.net",
+          "url": "https://www.brokensilenze.net/",
+          "label": "BrokenSilenze"
+        }
+      ],
+      "features": "BrokenSilenze - Reality TV",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-awardstreams",
+      "section": "TV Streaming",
+      "name": "AwardStreams",
+      "domains": [
+        {
+          "host": "awardstreams.pages.dev",
+          "url": "https://awardstreams.pages.dev/",
+          "label": "AwardStreams"
+        },
+        {
+          "host": "x.com",
+          "url": "https://x.com/",
+          "label": "main"
+        }
+      ],
+      "features": "AwardStreams - Live Award Show Replays / /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-the-silent-library",
+      "section": "TV Streaming",
+      "name": "The Silent Library",
+      "domains": [
+        {
+          "host": "thesilentlibrary.com",
+          "url": "https://thesilentlibrary.com/",
+          "label": "The Silent Library"
+        }
+      ],
+      "features": "The Silent Library - Japanese Game Shows",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-myrm",
+      "section": "TV Streaming",
+      "name": "MyRM",
+      "domains": [
+        {
+          "host": "myrunningman.com",
+          "url": "https://myrunningman.com/",
+          "label": "MyRM"
+        }
+      ],
+      "features": "MyRM - My Running Man Episodes / / /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-no-laughing-batsu-game-list",
+      "section": "TV Streaming",
+      "name": "No-Laughing Batsu Game List",
+      "domains": [
+        {
+          "host": "redd.it",
+          "url": "https://redd.it/",
+          "label": "No-Laughing Batsu Game List"
+        }
+      ],
+      "features": "No-Laughing Batsu Game List",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-twc-classics",
+      "section": "TV Streaming",
+      "name": "TWC Classics",
+      "domains": [
+        {
+          "host": "twcclassics.com",
+          "url": "https://twcclassics.com/",
+          "label": "TWC Classics"
+        }
+      ],
+      "features": "TWC Classics - Weather Channel Replays",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-parade-tv",
+      "section": "TV Streaming",
+      "name": "⁠Parade TV",
+      "domains": [
+        {
+          "host": "taylor.fyi",
+          "url": "https://taylor.fyi/",
+          "label": "⁠Parade TV"
+        }
+      ],
+      "features": "⁠Parade TVNew - Macy's Thanksgiving Day Parade Archive (1924 to Now)",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "tv-tv-streaming-cse",
+      "section": "TV Streaming",
+      "name": "TV Streaming CSE",
+      "domains": [
+        {
+          "host": "cse.google.com",
+          "url": "https://cse.google.com/",
+          "label": "TV Streaming CSE"
+        }
+      ],
+      "features": "TV Streaming CSE",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-1waves",
+      "section": "Multi-Server",
+      "name": "1Waves",
+      "domains": [
+        {
+          "host": "1waves.gd",
+          "url": "http://1waves.gd/",
+          "label": "1Waves"
+        },
+        {
+          "host": "1flex.org",
+          "url": "https://www.1flex.org/",
+          "label": "1Flex"
+        },
+        {
+          "host": "1tube.org",
+          "url": "https://www.1tube.org/",
+          "label": "1Tube"
+        }
+      ],
+      "features": "1WavesNew, 1Flex or 1Tube - 8 Sources / Popup + Redirect Free /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-anicine",
+      "section": "Multi-Server",
+      "name": "AniCine",
+      "domains": [
+        {
+          "host": "anicine.live",
+          "url": "https://anicine.live/",
+          "label": "AniCine"
+        }
+      ],
+      "features": "AniCine - 11 Sources / Popup + Redirect Free /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-primeshows",
+      "section": "Multi-Server",
+      "name": "Primeshows",
+      "domains": [
+        {
+          "host": "primeshows.org",
+          "url": "https://www.primeshows.org/",
+          "label": "Primeshows"
+        },
+        {
+          "host": "netshows.xyz",
+          "url": "https://netshows.xyz/",
+          "label": "NetShows"
+        },
+        {
+          "host": "youshows.org",
+          "url": "https://youshows.org/",
+          "label": "YouShows"
+        }
+      ],
+      "features": "Primeshows, NetShows, YouShows - 9 Sources / Ad-Toggle /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-zetmoon",
+      "section": "Multi-Server",
+      "name": "ZetMoon",
+      "domains": [
+        {
+          "host": "zetmoon.live",
+          "url": "https://zetmoon.live/",
+          "label": "ZetMoon"
+        }
+      ],
+      "features": "ZetMoon - 39 Sources / Popup + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-fireflix",
+      "section": "Multi-Server",
+      "name": "Fireflix",
+      "domains": [
+        {
+          "host": "fireflix4.pages.dev",
+          "url": "https://fireflix4.pages.dev/",
+          "label": "Fireflix"
+        }
+      ],
+      "features": "Fireflix - 7 Sources",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-tonkacine",
+      "section": "Multi-Server",
+      "name": "TonkaCine",
+      "domains": [
+        {
+          "host": "tonkacine.watch",
+          "url": "https://tonkacine.watch/",
+          "label": "TonkaCine"
+        }
+      ],
+      "features": "TonkaCine - 9 Sources / Popup + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-cinewave",
+      "section": "Multi-Server",
+      "name": "CineWave",
+      "domains": [
+        {
+          "host": "watch.cinewave.qzz.io",
+          "url": "https://watch.cinewave.qzz.io/",
+          "label": "CineWave"
+        }
+      ],
+      "features": "CineWave - 22 Sources",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-hydrahd",
+      "section": "Multi-Server",
+      "name": "HydraHD",
+      "domains": [
+        {
+          "host": "hydrahd.gd",
+          "url": "https://hydrahd.gd/",
+          "label": "HydraHD"
+        },
+        {
+          "host": "hydrahd.com",
+          "url": "https://hydrahd.com/",
+          "label": "2"
+        }
+      ],
+      "features": "HydraHD, 2 - 13 Sources / Status /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-aurorascreen",
+      "section": "Multi-Server",
+      "name": "AuroraScreen",
+      "domains": [
+        {
+          "host": "aurorascreen.mov",
+          "url": "https://www.aurorascreen.mov/",
+          "label": "AuroraScreen"
+        },
+        {
+          "host": "aurorascreen.org",
+          "url": "https://www.aurorascreen.org/",
+          "label": "2"
+        }
+      ],
+      "features": "AuroraScreen, 2 - 4 Sources /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-vidbox",
+      "section": "Multi-Server",
+      "name": "Vidbox",
+      "domains": [
+        {
+          "host": "vidbox.wtf",
+          "url": "https://vidbox.wtf/",
+          "label": "Vidbox"
+        },
+        {
+          "host": "cinehd.vc",
+          "url": "https://cinehd.vc/",
+          "label": "2"
+        }
+      ],
+      "features": "Vidbox, 2 - 46 Sources / Popup + Redirect Free / Status /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-candlestream",
+      "section": "Multi-Server",
+      "name": "CandleStream",
+      "domains": [
+        {
+          "host": "candlestream.xyz",
+          "url": "https://candlestream.xyz/",
+          "label": "CandleStream"
+        }
+      ],
+      "features": "CandleStream - 21 Sources / Popup + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-hdtoday",
+      "section": "Multi-Server",
+      "name": "HDToday",
+      "domains": [
+        {
+          "host": "hdtoday.com.tr",
+          "url": "https://hdtoday.com.tr/",
+          "label": "HDToday"
+        }
+      ],
+      "features": "HDToday - 38 Sources / Pop up + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-cineshine",
+      "section": "Multi-Server",
+      "name": "Cineshine",
+      "domains": [
+        {
+          "host": "cineshine.org",
+          "url": "https://cineshine.org/",
+          "label": "Cineshine"
+        }
+      ],
+      "features": "CineshineNew - 38 Sources / Pop up + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-aloso",
+      "section": "Multi-Server",
+      "name": "Aloso",
+      "domains": [
+        {
+          "host": "aloso.vercel.app",
+          "url": "https://aloso.vercel.app/",
+          "label": "Aloso"
+        }
+      ],
+      "features": "AlosoNew - 46 Sources / Pop up + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-comvie",
+      "section": "Multi-Server",
+      "name": "Comvie",
+      "domains": [
+        {
+          "host": "comvie.lol",
+          "url": "https://comvie.lol/",
+          "label": "Comvie"
+        }
+      ],
+      "features": "Comvie - 39 Sources / Popup + Redirect Free /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-youflex",
+      "section": "Multi-Server",
+      "name": "Youflex",
+      "domains": [
+        {
+          "host": "youflex.top",
+          "url": "https://youflex.top/",
+          "label": "Youflex"
+        }
+      ],
+      "features": "Youflex - 30 Sources / Popup + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-heartive",
+      "section": "Multi-Server",
+      "name": "Heartive",
+      "domains": [
+        {
+          "host": "heartiveplaystv.pages.dev",
+          "url": "https://heartiveplaystv.pages.dev/",
+          "label": "Heartive"
+        }
+      ],
+      "features": "Heartive - 12 Sources / Popup + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-flyflix",
+      "section": "Multi-Server",
+      "name": "Flyflix",
+      "domains": [
+        {
+          "host": "flyflix.app",
+          "url": "https://flyflix.app/",
+          "label": "Flyflix"
+        }
+      ],
+      "features": "Flyflix - 23 Sources / Popup + Redirect Free /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-watchseries",
+      "section": "Multi-Server",
+      "name": "WatchSeries",
+      "domains": [
+        {
+          "host": "watchseries.bar",
+          "url": "https://watchseries.bar/",
+          "label": "WatchSeries"
+        },
+        {
+          "host": "watchseries.show",
+          "url": "https://watchseries.show/",
+          "label": "2"
+        }
+      ],
+      "features": "WatchSeries, 2 - 8 Sources / Ad-Toggle / Mirrors",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-flixvo",
+      "section": "Multi-Server",
+      "name": "Flixvo",
+      "domains": [
+        {
+          "host": "flixvo.pro",
+          "url": "https://flixvo.pro/",
+          "label": "Flixvo"
+        },
+        {
+          "host": "flixvo.fun",
+          "url": "https://flixvo.fun/",
+          "label": "2"
+        }
+      ],
+      "features": "Flixvo, 2 - 30 Sources / Popup + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-bingeflix",
+      "section": "Multi-Server",
+      "name": "Bingeflix",
+      "domains": [
+        {
+          "host": "bingeflix.tv",
+          "url": "https://bingeflix.tv/",
+          "label": "Bingeflix"
+        }
+      ],
+      "features": "Bingeflix - 11 Sources /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-streamex",
+      "section": "Multi-Server",
+      "name": "StreameX",
+      "domains": [
+        {
+          "host": "streamex.hn",
+          "url": "https://streamex.hn/",
+          "label": "StreameX"
+        },
+        {
+          "host": "streamex.ws",
+          "url": "https://streamex.ws/",
+          "label": "2"
+        }
+      ],
+      "features": "StreameX, 2 - 15 Sources / Popup + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-cinenest",
+      "section": "Multi-Server",
+      "name": "CineNest",
+      "domains": [
+        {
+          "host": "cine-nest-nine.vercel.app",
+          "url": "https://cine-nest-nine.vercel.app/",
+          "label": "CineNest"
+        }
+      ],
+      "features": "CineNest - 32 Sources / Popup + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-pawflix",
+      "section": "Multi-Server",
+      "name": "Pawflix",
+      "domains": [
+        {
+          "host": "pawflix.foo.ng",
+          "url": "https://pawflix.foo.ng/",
+          "label": "Pawflix"
+        }
+      ],
+      "features": "Pawflix - 41 Sources / Redirect + Popup Free / Invite",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-cinebytv",
+      "section": "Multi-Server",
+      "name": "CinebyTV",
+      "domains": [
+        {
+          "host": "cinebytv.com",
+          "url": "https://cinebytv.com/",
+          "label": "CinebyTV"
+        }
+      ],
+      "features": "CinebyTV - 16 Sources /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-milkbox",
+      "section": "Multi-Server",
+      "name": "MilkBox",
+      "domains": [
+        {
+          "host": "milkbox.fyi",
+          "url": "https://milkbox.fyi/",
+          "label": "MilkBox"
+        }
+      ],
+      "features": "MilkBox - 40 Sources / Popup + Redirect Free /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-fishystream",
+      "section": "Multi-Server",
+      "name": "FishyStream",
+      "domains": [
+        {
+          "host": "fishystream-app.pages.dev",
+          "url": "https://fishystream-app.pages.dev/",
+          "label": "FishyStream"
+        }
+      ],
+      "features": "FishyStream - 24 Sources / Popup + Redirect Free /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-duafile",
+      "section": "Multi-Server",
+      "name": "DuaFile",
+      "domains": [
+        {
+          "host": "download.duafile.com",
+          "url": "https://download.duafile.com/",
+          "label": "DuaFile"
+        }
+      ],
+      "features": "DuaFile - 57 Sources",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-meowly",
+      "section": "Multi-Server",
+      "name": "Meowly",
+      "domains": [
+        {
+          "host": "meowly.qzz.io",
+          "url": "https://meowly.qzz.io/",
+          "label": "Meowly"
+        }
+      ],
+      "features": "Meowly - 12 Sources /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-tvids",
+      "section": "Multi-Server",
+      "name": "TVids",
+      "domains": [
+        {
+          "host": "tvids.to",
+          "url": "https://www.tvids.to/",
+          "label": "TVids"
+        },
+        {
+          "host": "tvids.net",
+          "url": "https://www.tvids.net/",
+          "label": "2"
+        },
+        {
+          "host": "watch-tvseries.net",
+          "url": "https://watch-tvseries.net/",
+          "label": "3"
+        },
+        {
+          "host": "tvids.me",
+          "url": "https://tvids.me/",
+          "label": "4"
+        }
+      ],
+      "features": "TVids, 2, 3, 4 - 11 Sources",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-movies-to-watch",
+      "section": "Multi-Server",
+      "name": "Movies To Watch",
+      "domains": [
+        {
+          "host": "moviestowatch.top",
+          "url": "https://www.moviestowatch.top/",
+          "label": "Movies To Watch"
+        }
+      ],
+      "features": "Movies To Watch - 25 Sources / Popup + Redirect Free",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-watchorbit",
+      "section": "Multi-Server",
+      "name": "WatchOrbit",
+      "domains": [
+        {
+          "host": "watchorbit.me",
+          "url": "https://watchorbit.me/",
+          "label": "WatchOrbit"
+        }
+      ],
+      "features": "WatchOrbit - 51 Sources",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-moviepire",
+      "section": "Multi-Server",
+      "name": "Moviepire",
+      "domains": [
+        {
+          "host": "moviepire.ru",
+          "url": "https://moviepire.ru/",
+          "label": "Moviepire"
+        },
+        {
+          "host": "phland.org",
+          "url": "https://phland.org/",
+          "label": "2"
+        }
+      ],
+      "features": "Moviepire, 2 - 38 Sources /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-ev01",
+      "section": "Multi-Server",
+      "name": "Ev01",
+      "domains": [
+        {
+          "host": "ev01.ws",
+          "url": "https://ev01.ws/",
+          "label": "Ev01"
+        }
+      ],
+      "features": "Ev01 - 54 Sources",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-warflix",
+      "section": "Multi-Server",
+      "name": "Warflix",
+      "domains": [
+        {
+          "host": "warflix.im",
+          "url": "https://warflix.im/",
+          "label": "Warflix"
+        }
+      ],
+      "features": "Warflix - 29 Sources / Mirrors / /",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-flixfusion",
+      "section": "Multi-Server",
+      "name": "FlixFusion",
+      "domains": [
+        {
+          "host": "flixfusion.cyou",
+          "url": "https://flixfusion.cyou/",
+          "label": "FlixFusion"
+        }
+      ],
+      "features": "FlixFusion - 40 Sources",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "ms-streaming-cse",
+      "section": "Multi-Server",
+      "name": "Streaming CSE",
+      "domains": [
+        {
+          "host": "cse.google.com",
+          "url": "https://cse.google.com/",
+          "label": "Streaming CSE"
+        }
+      ],
+      "features": "Streaming CSE, 2, 3, 4 - Multi-Site Search",
+      "contentLanguage": [
         "en"
       ]
     }
