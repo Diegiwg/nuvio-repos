@@ -2,16 +2,30 @@
   "id": "catflix",
   "site": "Catflix",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:38:00.000Z",
-  "domainsTestados": ["catflix.mov", "beta.cinecat.eu"],
+  "checkedAt": "2026-11-29T01:05:00.000Z",
+  "domainsTestados": [
+    "catflix.mov",
+    "beta.cinecat.eu",
+    "zcdn1.chandlerjaramillojxcs.workers.dev",
+    "zcdn2.chandlerjaramillojxcs.workers.dev",
+    "zcdn3.chandlerjaramillojxcs.workers.dev"
+  ],
   "endpoints": [
-    "https://api.themoviedb.org/3/search/multi?api_key=<public key from bundle>&query=<title>",
+    "https://api.tmdb.org/3/search/multi?api_key=<public key from bundle>&query=<title>",
+    "https://api.tmdb.org/3/movie/<tmdbId>?api_key=<public key from bundle>&language=en-US",
     "https://zcdn1.chandlerjaramillojxcs.workers.dev/cdn?tmdb=<tmdbId>&type=movie",
     "https://zcdn1.chandlerjaramillojxcs.workers.dev/cdn?tmdb=<tmdbId>&type=tv&season=<s>&episode=<e>",
-    "https://zcdn1.chandlerjaramillojxcs.workers.dev/play/<token>"
+    "https://zcdn2.chandlerjaramillojxcs.workers.dev/cdn?tmdb=<tmdbId>&type=movie",
+    "https://zcdn3.chandlerjaramillojxcs.workers.dev/cdn?tmdb=<tmdbId>&type=movie",
+    "https://zcdn{1,2,3}.chandlerjaramillojxcs.workers.dev/play/<token>"
   ],
-  "notes": "SvelteKit app (movie-web fork). config.js exposes VITE_SOURCES_API_URL=https://edge.catflix.mov (sources requires cap_required), TMDB_PROXY_URL, and VITE_ZCDN_URL. The public TMDB key 1865f43a0549ca50d341dd9ab8b29f49 was extracted from the MF2rT9FS.js bundle; /3/search/multi returned real JSON. The real route used by the app for the CDN is ZCDN_URL + /cdn?tmdb=&type=; it responded with ready:true and a /play/<token> URL, whose GET returned an #EXTM3U playlist with 2160p/1080p variants (content-type application/vnd.apple.mpegurl), for both movies and episodes. The provider uses TMDB search + /cdn to obtain direct HLS. beta.cinecat.eu only redirects to catflix.mov.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "Verified with a real getStreams('19995','movie') run: TMDB search/details resolved Avatar, ZCDN /cdn answered { ready:true, url:/play/<token>, rb:<hex> }, and GET on the returned /play URL returned HTTP 200 with content-type application/vnd.apple.mpegurl and an #EXTM3U master containing 3840x2160, 1920x1080, 1280x720 and 852x480 variants. TV /cdn?tmdb=1396&type=tv&season=1&episode=1 also returned ready:true. The three zcdn hosts are the real VITE_ZCDN_URL list from the live config.js and all three answered /cdn and served HLS. The /play URL is a freshly minted signed ticket (a different opaque token on every /cdn call, encrypted/signed segments, cache-control: private), so allow_pre_fetch is false and the ticket is never probed; bitrate, audio and subtitle details appear in the name only when they are present in real CDN data. The 4k label reflects the observed top master variant. edge.catflix.mov/sources still requires human verification (cap_required) and is not used. beta.cinecat.eu only redirects to catflix.mov.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
