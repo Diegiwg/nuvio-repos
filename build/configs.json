@@ -309,5 +309,60 @@
     "allow_pre_fetch": false,
     "nameStyle": "rich",
     "hasCustomEnricher": true
+  },
+  "vaultplayer": {
+    "id": "vaultplayer",
+    "name": "VaultPlayer",
+    "base": "https://vaultplayer.co.uk",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "tonitrus": {
+    "id": "tonitrus",
+    "name": "Tonitrus",
+    "base": "https://tonitrus.online",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
+  },
+  "zenox": {
+    "id": "zenox",
+    "name": "Zenox",
+    "base": "https://zenox.lol",
+    "supportedTypes": [
+      "movie",
+      "tv"
+    ],
+    "contentLanguage": [
+      "en",
+      "ja"
+    ],
+    "formats": [
+      "m3u8"
+    ],
+    "allow_pre_fetch": false,
+    "nameStyle": "rich",
+    "hasCustomEnricher": true
   }
 }

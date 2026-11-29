@@ -1,5 +1,11 @@
 [
   {
+    "version": "1.10.0",
+    "bump": "minor",
+    "reason": "BingR, NOVA and ThugTV migration batch",
+    "at": "2026-11-29T01:45:00.125Z"
+  },
+  {
     "version": "1.9.0",
     "bump": "minor",
     "reason": "Chillflix, Cineruv and FrameXTV migration batch",
