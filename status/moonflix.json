@@ -2,11 +2,31 @@
   "id": "moonflix",
   "site": "Moonflix",
   "status": "verified",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["moonflix.website", "player.moonflix.website"],
-  "endpoints": ["GET https://vidb-02at.onrender.com/api/stream?tmdb=<id>&type=movie", "GET ...&s=<season>&e=<episode>"],
-  "notes": "A real test returned availability and direct HLS sources; search via TMDB.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "checkedAt": "2026-11-29T02:04:31Z",
+  "domainsTestados": [
+    "moonflix.website",
+    "player.moonflix.website",
+    "vidb-02at.onrender.com",
+    "img.rousav.tech",
+    "gzip.rousav.tech",
+    "api.tmdb.org"
+  ],
+  "endpoints": [
+    "GET https://api.tmdb.org/3/search/multi?api_key=<key>&language=en-US&query=<title>&page=1",
+    "GET https://vidb-02at.onrender.com/api/stream?tmdb=<id>&type=movie",
+    "GET https://vidb-02at.onrender.com/api/stream?tmdb=<id>&s=<season>&e=<episode>",
+    "GET <sources[].url> (direct .m3u8 HLS manifest)"
+  ],
+  "notes": "Verified with real getStreams() calls: Fight Club (TMDB 550) and the title string 'Fight Club' both returned a direct 1080p HLS source from server 'orion' (img.rousav.tech/index.m3u8?api_key=...), and Breaking Bad S1E1 (TMDB 1396) returned a direct HLS source from gzip.rousav.tech. All manifests answered HTTP 200 with #EXTM3U; pre-flight extracted audio, subtitle, bitrate and codec fields from them. The stream API also returns real 'server' ('orion'), 'thumbnails' (sprite preview URL), 'sources[].quality' and '_meta' fields; it does not expose audio/subtitle fields, so those come from the HLS manifest only. No embed or player URL is returned as a stream. supportedTypes ['movie','tv'] is based on observed successful responses from both endpoint shapes; contentLanguage ['en'] is based on the site's <html lang=\"en\">, English UI/description and TMDB language=en-US lookups (the many audio/subs tracks are per-source features, not a separate catalog language); formats ['m3u8'] reflects that only HLS URLs were returned, never mp4. One transient 403 from gzip.rousav.tech was observed and resolved on retry; the movie HLS URL carries a stable public api_key and the TV URL is unsigned, so neither is a single-use ticket and pre-fetch probing is safe (allow_pre_fetch: true).",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
