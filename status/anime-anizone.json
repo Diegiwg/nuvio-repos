@@ -1,0 +1,27 @@
+{
+  "id": "anime-anizone",
+  "site": "AniZone",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T18:00:00.000Z",
+  "domainsTestados": [
+    "anizone.to"
+  ],
+  "endpoints": [
+    "https://anizone.to/",
+    "https://anizone.to/anime",
+    "https://anizone.to/livewire/update",
+    "https://anizone.to/build/assets/app-D7l3y0y9.js"
+  ],
+  "notes": "Laravel Livewire application. The home page and /anime return HTTP 200 but every anime card, the search form (wire:submit=simpleSearch) and the player are rendered client-side from signed Livewire snapshots posted to /livewire/update. No public JSON search endpoint, episode endpoint or m3u8 URL appears in the initial HTML or the app bundle. TODO: reproduce the snapshot/checksum exchange (or find a public player API) and observe a direct media URL before enabling. Format is unconfirmed.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ]
+}
