@@ -1,0 +1,28 @@
+{
+  "id": "anime-anikage",
+  "site": "Anikage",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T18:00:00.000Z",
+  "domainsTestados": [
+    "anikage.cc"
+  ],
+  "endpoints": [
+    "https://anikage.cc/browse?search=<q>",
+    "https://anikage.cc/api/media/anime/<slug>/episodes",
+    "https://anikage.cc/api/media/anime/<slug>/episodes/<n>/servers",
+    "https://anikage.cc/api/media/anime/<slug>/episodes/<n>/sources?provider=koto&type=sub",
+    "https://anikage.cc/anime/watch/<slug>?episode=<n>"
+  ],
+  "notes": "SvelteKit site with a real JSON API: /api/media/anime/<slug>/episodes and .../episodes/<n>/servers returned HTTP 200 with episode and server lists, and .../sources?provider=koto&type=sub returned sources with isM3U8=true and quality fields. However every source url is a 300-byte AES/base64 blob starting with 'AccUU6KvTnWE', not an http(s) media URL; the other servers only expose embeds on third-party sites. TODO: recover the decryption key/algorithm from the JS bundle and verify a #EXTM3U response before enabling. Embeds are deliberately not returned as streams.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "anime"
+  ],
+  "formats": [
+    "m3u8"
+  ],
+  "contentLanguage": [
+    "ja",
+    "en"
+  ]
+}
