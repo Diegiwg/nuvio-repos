@@ -1,17 +1,34 @@
 {
   "id": "shuttletv",
   "site": "ShuttleTV",
-  "status": "verified",
-  "checkedAt": "2026-11-28T22:49:00.000Z",
-  "domainsTestados": ["shuttletv.pk", "shuttletv.me"],
+  "status": "unverified",
+  "checkedAt": "2026-11-29T01:12:00.000Z",
+  "domainsTestados": [
+    "shuttletv.pk",
+    "shuttletv.me",
+    "cinesrc.st"
+  ],
   "endpoints": [
     "https://api.themoviedb.org/3/search/multi?query=<title>&api_key=<key from bundle>&language=en",
+    "https://api.themoviedb.org/3/movie/<id>?api_key=<key>&language=en&append_to_response=credits",
+    "https://api.themoviedb.org/3/tv/<id>?api_key=<key>&language=en&append_to_response=credits",
+    "https://shuttletv.pk/watch/<id>?s=<season>&e=<episode>",
     "https://cinesrc.st/embed/movie/<tmdbId>?back=close&subtitles=off",
     "https://cinesrc.st/embed/tv/<tmdbId>?s=<season>&e=<episode>&back=close&subtitles=off",
-    "https://cinesrc.st/api/q0sbvslkjwk6"
+    "POST https://cinesrc.st/api/q0sbvslkjwk6 (requires challenge)",
+    "POST https://cinesrc.st/api/c/bootstrap (requires x-cs-q)",
+    "POST https://cinesrc.st/api/c/issue and /api/c/stage2/issue (WASM challenge)"
   ],
-  "notes": "Next.js/Turbopack app. Public TMDB key ea021b3b0775c8531592713ab727f254 extracted from chunk 10fbf00f1ca686b7.js; /search/multi returned real results. The /watch/<id> page builds an iframe at cinesrc.st/embed/movie/<id> or /embed/tv/<id>?s=&e= (both observed with HTTP 200). Direct HLS extraction requires a WASM challenge (/api/c/bootstrap, /api/c/issue, /api/c/stage2/issue) before /api/q0sbvslkjwk6; not reproduced in the provider, which returns the real player URL. shuttletv.me is under Cloudflare 403.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["embed"]
+  "notes": "Unverified: the catalogue and player pages are reachable, but no playable media URL was observed. Next.js/Turbopack app. Public TMDB key ea021b3b0775c8531592713ab727f254 from chunk 10fbf00f1ca686b7.js; /search/multi?language=en returned real movie/tv/person hits and the site has separate /movies and /series routes plus separate /trending/movie/week and /trending/tv/week calls, so supportedTypes ['movie','tv'] is site-specific (no anime-only catalogue). Every site TMDB request hardcodes language=en, the app uses <html lang=\"en\"> and player_settings defaults to preferredSubtitleLanguage 'English', so contentLanguage ['en'] is studied rather than copied. The /watch/<id> page embeds cinesrc.st/embed/(movie|tv)/<id> (HTTP 200), but those are HTML player pages and are deliberately not returned as playable streams. Direct streams are protected by a browser-only WASM challenge: POST /api/q0sbvslkjwk6 answered 'e1:invalid_challenge' without a challenge, /api/c/bootstrap answered HTTP 428 without x-cs-q, and challenge generation requires /donut.js plus an external crypto script with client-side response decryption. Febbox sources need a logged-in febboxToken. formats ['embed'] records the only observed URL kind; allow_pre_fetch is false because any future CineSrc URL would be a short-lived signed ticket. getStreams() returns [] with a TODO in getPlayableStreams() until the challenge can be reproduced; shuttletv.me is behind Cloudflare 403.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "embed"
+  ]
 }
