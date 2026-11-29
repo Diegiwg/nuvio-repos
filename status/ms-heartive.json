@@ -1,0 +1,24 @@
+{
+  "id": "ms-heartive",
+  "site": "Heartive",
+  "status": "blocked",
+  "checkedAt": "2026-11-29T13:50:00.000Z",
+  "domainsTestados": [
+    "heartiveplaystv.pages.dev"
+  ],
+  "endpoints": [
+    "https://heartiveplaystv.pages.dev/"
+  ],
+  "notes": "The only registered domain for this Multi-Server entry answers HTTP 451 with Cloudflare error code 1026 for a browser User-Agent (body: 'error code: 1026'). The homepage returns 17 bytes of plain text: no HTML, script bundles, search route or player page to inspect, and no other domain is registered for this id. No endpoint can be documented or tested honestly, so the provider is a safe stub returning no media and no embed/iframe. Stored types/language reflect the registry entry, not an observed player. Status: blocked until the domain is restored.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
+}
