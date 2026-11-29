@@ -2,16 +2,26 @@
   "id": "atlantic",
   "site": "Atlantic",
   "status": "verified",
-  "checkedAt": "2026-11-28T22:44:00.000Z",
-  "domainsTestados": ["atlantic.bz", "fprime.at", "atlantic.st"],
+  "checkedAt": "2026-11-29T01:07:12.000Z",
+  "domainsTestados": [
+    "atlantic.bz",
+    "atlantic.st",
+    "fprime.at"
+  ],
   "endpoints": [
     "https://db.hls.lol/3/search/multi?query=<title>&page=1&api_key=<public key from bundle>",
+    "https://db.hls.lol/3/<movie|tv>/<id>?api_key=<public key from bundle>&language=en-US&append_to_response=credits",
     "https://pal.hls.lol/fs/embed?title=<title>&year=<year>&type=movie",
     "https://pal.hls.lol/fs/embed?title=<title>&type=tv&seasonId=<s>&episodeId=<e>",
     "https://embedsun.cc/embed-<id>.html"
   ],
-  "notes": "Vite SPA. The bundle exposes the TMDB proxy db.hls.lol/3 (search/multi returned real JSON) and the public key 1865f43a0549ca50d341dd9ab8b29f49. The site queries pal.hls.lol/fs/embed?title=&type= (observed with found:true and FileSuN/VOE/Doodstream embeds, for both movies and series). The FileSuN embed (embedsun.cc) contained a direct HLS master.m3u8 for Avatar (movie) and Game of Thrones S01E01 (tv), both responding. fprime.at is a SPA clone with no distinguishable endpoints of its own.",
-  "version": "1.0.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "Verified with real media: the TypeScript provider returned one direct HLS master.m3u8 for Avatar (TMDB 19995) and for Game of Thrones S01E01 (TMDB 1399), both from the FileSuN embedsun.cc embed discovered through pal.hls.lol/fs/embed; the master playlist responded HTTP 200 with #EXTM3U and 720p/480p variants. The public TMDB proxy db.hls.lol/3 supplies search and TMDB details (cast, genres, rating, poster, runtime); the real embed page supplies bitrate 2160000, label 720p HD, poster and a Romanian VTT caption track, which are rendered in the stream name together with the URL's s/e signature TTL. HLS URLs are signed with s (issue epoch) and e=43200 (12h lifetime): expired URLs are filtered, the remaining TTL is shown in the name, and allow_pre_fetch is false so tickets are not probed. Only direct .m3u8 URLs are returned - embed and site pages (atlantic.bz/atlantic.st/fprime.at) are never returned as streams, avoiding the stale-link homepage failure. Honest limitation: The Hunger Games: Sunrise on the Reaping (TMDB 1300968) returns 0 streams because PAL answers {\"found\":false} for the 2026 title; without a year PAL falls back to a different Hunger Games movie with a non-embedsun player, which is deliberately rejected. VOE/Doodstream players from PAL are also ignored. fprime.at is a SPA clone; atlantic.st serves the same site and is listed only as a historical domain.",
+  "version": "1.1.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
