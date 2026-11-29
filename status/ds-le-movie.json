@@ -2,20 +2,29 @@
   "id": "ds-le-movie",
   "site": "LE MOVIE",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:18:17Z",
+  "checkedAt": "2026-11-29T04:33:54Z",
   "domainsTestados": [
     "lemovie.site (200)",
     "embed.lemovie.site (200)"
   ],
   "endpoints": [
-    "GET https://lemovie.site/api/tmdb/search/multi?_catalogue_rev=day1&api_key=<chave publica do bundle>&query=Inception&language=en-US (200, JSON com results)",
-    "GET https://lemovie.site/api/bolt-self/movie/27205 (403 'Playback is available on LE MOVIE only')",
-    "GET https://embed.lemovie.site/embed/movie/27205?autoPlay=true (200, HTML com const streamUrl)",
+    "GET https://lemovie.site/api/tmdb/search/multi?_catalogue_rev=day1&api_key=<public bundle key>&query=Inception&language=en-US (200, JSON with TMDB results)",
+    "GET https://lemovie.site/api/bolt-self/movie/27205 (403 'Playback is available on LE MOVIE only' — not used)",
+    "GET https://embed.lemovie.site/embed/movie/27205?autoPlay=true (200, HTML with const streamUrl)",
     "GET https://embed.lemovie.site/embed/tv/1396/1/1?autoPlay=true (200, streamUrl /playlist-linode/tv/1396/1/1/master.m3u8?token=...)",
-    "GET https://embed.lemovie.site/playlist-linode/movie/27205/master.m3u8?token=... (200, #EXTM3U com audio/tracks e variantes)"
+    "GET https://embed.lemovie.site/playlist-linode/movie/27205/master.m3u8?token=... (200, #EXTM3U with audio/subtitle tracks and a 1920x1080 variant)",
+    "GET https://embed.lemovie.site/playlist-linode/tv/1396/1/1/master.m3u8?token=... (200, #EXTM3U, multi-audio)"
   ],
-  "notes": "Busca TMDB local confirmada e master HLS real observado no HTML do embed proprio (token assinado gerado pelo site). Os segmentos sao embaralhados com XOR 0xA5 via loader customizado do hls.js; o provider devolve a URL do master com Referer do embed, mas a reproduzibilidade final depende do descrambling no cliente. Verificado com busca e player observados.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "notes": "Verified again on 2026-11-29: the local TMDB-style search returns real results and the site's own embed pages expose a signed master HLS URL for both movies and TV episodes (HTTP 200, #EXTM3U observed for Inception 27205 and Breaking Bad 1396 S01E01). The provider resolves only that URL; it never returns the embed page or a guessed URL. The master is read once for honest metadata (one 1080p/4.5Mbps variant, audio tracks, subtitle tracks with fansub labels, codec and a token expiry of about eight hours); allow_pre_fetch is false so the short-lived signed ticket is not probed by the shared pre-flight. The site's custom hls.js loader XOR-scrambles segments with 0xA5 on the client, so final playback still depends on the Nuvio player handling that loader. Interface, search language and TMDB titles are English ('en'), while the player offers many dubbed audio tracks and subtitles. TypeScript migration with studied metadata.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
