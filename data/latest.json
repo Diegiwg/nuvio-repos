@@ -1,0 +1,10 @@
+{
+  "version": "1.3.0",
+  "name": "50 of 91 - Diegiwg Provider's",
+  "commit": "9d9564dfd4980761389fa8adda8bd1400e9b3a88",
+  "shortCommit": "9d9564d",
+  "stableManifest": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@main/manifest.json",
+  "pinnedRaw": "https://raw.githubusercontent.com/Diegiwg/nuvio-repos/9d9564dfd4980761389fa8adda8bd1400e9b3a88/manifest.json",
+  "pinnedJsDelivr": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@9d9564dfd4980761389fa8adda8bd1400e9b3a88/manifest.json",
+  "updatedAt": "2026-11-29T00:36:22.439Z"
+}
