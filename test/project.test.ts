@@ -126,8 +126,11 @@ check('providers have valid syntax and Hermes compatibility', () => {
       const code = source
         .replace(/\/\*[\s\S]*?\*\//g, '')
         .replace(/\/\/[^\n]*/g, '');
-      const syntax = cp.spawnSync('node', ['--check', file], { encoding: 'utf8' });
-      assert.strictEqual(syntax.status, 0, site.id + ': ' + syntax.stderr.slice(0, 200));
+      try {
+        new Function(source);
+      } catch (err) {
+        throw new Error(site.id + ': invalid syntax: ' + err.message.slice(0, 200));
+      }
       assert.ok(!/\basync\s+function\b/.test(code), site.id + ': async function');
       assert.ok(!/\bawait\b/.test(code), site.id + ': await');
       assert.ok(!/\?\./.test(code), site.id + ': optional chaining');
