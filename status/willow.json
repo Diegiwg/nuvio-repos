@@ -1,8 +1,8 @@
 {
   "id": "willow",
   "site": "Willow",
-  "status": "verified",
-  "checkedAt": "2026-11-28T22:42:57Z",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T09:40:00Z",
   "domainsTestados": [
     "willowmovies.com",
     "aarems.org (player script, unreachable from this environment)"
@@ -29,11 +29,14 @@
       "observed": "HTTP 200, player pages with an external script; no m3u8 in the HTML"
     }
   ],
-  "notes": "Status verified because the search endpoint /api/tmdb/search/multi responded with real data. The provider implements this search and tries the real /api/download; when there are no links (as in the tests), it returns []. The player script at aarems.org was not reachable, so there is no way to confirm direct streams at this time.",
+  "notes": "Downgraded from verified to unverified: the search endpoint is real but no playable HTTP media was ever observed. /api/tmdb/search/multi?query=Shawshank answered 200 with The Shawshank Redemption (movie, id 278); /api/download?id=...&type=movie|tv[&s=&e=] exists but returned 404 {error:'No download links found'} for every tested id (278, 70160, 1396/1/1, 171802/1/1), including source= variants; /stream/movie/<id> and /stream/tv/<id>?s=&e= answered 200 with player pages whose external script at aarems.org was unreachable and with no m3u8 in the HTML. supportedTypes ['movie','tv'] reflects the type parameter of the documented search/download routes; contentLanguage ['en'] reflects the English TMDB search results; formats ['m3u8','mp4'] records the formats the download schema advertises, which were never observed in a response. allow_pre_fetch is false and the provider returns [] with a TODO in getPlayableStreams(), accepting only a real http(s) URL from /api/download; no embed or invented URL is returned as a stream.",
   "version": "1.0.1",
   "supportedTypes": [
     "movie",
     "tv"
+  ],
+  "contentLanguage": [
+    "en"
   ],
   "formats": [
     "m3u8",
