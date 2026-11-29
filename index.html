@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuvio Repos — Diegiwg Providers</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b0d12; --card:#151923; --fg:#eef2ff; --mut:#9aa4bd; --accent:#7cc4ff; --ok:#3ddc97; }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5 }
+    header { padding:48px 20px 28px; text-align:center; border-bottom:1px solid #232a3a }
+    h1 { margin:0 0 8px; font-size:clamp(28px,6vw,46px); letter-spacing:-1px }
+    .sub { color:var(--mut); max-width:720px; margin:0 auto }
+    main { max-width:860px; margin:0 auto; padding:28px 18px 60px }
+    .card { background:var(--card); border:1px solid #232a3a; border-radius:16px; padding:20px; margin:18px 0 }
+    .label { font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--mut) }
+    .url { display:block; background:#0e121b; border:1px solid #2a3346; border-radius:10px; padding:12px; margin:10px 0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; word-break:break-all; color:var(--accent) }
+    .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px }
+    button, a.btn { appearance:none; border:0; border-radius:10px; padding:12px 18px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block }
+    .primary { background:var(--fg); color:#0b0d12 }
+    .ghost { background:#222b3c; color:var(--fg); border:1px solid #35405a }
+    .stats { display:flex; gap:14px; flex-wrap:wrap; margin-top:10px }
+    .stat { background:#0e121b; border-radius:12px; padding:12px 16px; min-width:110px }
+    .stat b { display:block; font-size:24px }
+    ol { padding-left:22px }
+    li { margin:8px 0 }
+    footer { text-align:center; color:var(--mut); padding:24px; border-top:1px solid #232a3a }
+    code { background:#0e121b; padding:2px 6px; border-radius:6px; color:var(--accent) }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Nuvio Repos</h1>
+  <p class="sub">Providers dedicados para filmes, séries e animes — inglês e português do Brasil, com metadados técnicos de stream.</p>
+</header>
+
+<main>
+  <section class="card">
+    <div class="label">Versão publicada</div>
+    <div id="version" style="font-size:26px;font-weight:800;margin-top:4px">carregando…</div>
+    <div id="catname" class="sub"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="card">
+    <div class="label">URL estável do manifest (instalar no Nuvio)</div>
+    <span class="url" id="stable">https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@main/manifest.json</span>
+    <div class="row">
+      <button class="primary" id="copyStable">Copiar URL estável</button>
+      <a class="btn ghost" href="manifest.json" download>Baixar manifest.json</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="label">URL fixa por commit (sem cache — ideal para testar)</div>
+    <span class="url" id="pinned">carregando…</span>
+    <div class="row"><button class="ghost" id="copyPinned">Copiar URL pinned</button></div>
+  </section>
+
+  <section class="card">
+    <div class="label">Como instalar na TV</div>
+    <ol>
+      <li>Abra o Nuvio e vá em <code>Configurações → Conteúdo e Descoberta → Plugins</code>.</li>
+      <li>Toque em <code>Adicionar repositório de plugins</code>.</li>
+      <li>Cole a URL estável acima e confirme.</li>
+      <li>Se o contador não atualizar, toque no ícone de recarregar algumas vezes — o app carrega os providers em lotes.</li>
+      <li>Para testar sem cache, use a URL pinned.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="label">Links</div>
+    <div class="row">
+      <a class="btn ghost" href="https://github.com/Diegiwg/nuvio-repos">Repositório</a>
+      <a class="btn ghost" href="https://github.com/Diegiwg/nuvio-repos/releases">Releases</a>
+      <a class="btn ghost" href="AGENTS.md">Regras do projeto</a>
+      <a class="btn ghost" href="docs/REFERENCE_PROJECTS.md">Pesquisa de técnicas</a>
+    </div>
+  </section>
+</main>
+
+<footer>Feito para a comunidade Nuvio · não hospeda conteúdo · use com responsabilidade</footer>
+
+<script>
+  function copy(text, button) {
+    navigator.clipboard.writeText(text).then(function () {
+      var old = button.textContent;
+      button.textContent = 'Copiado!';
+      setTimeout(function () { button.textContent = old; }, 1500);
+    });
+  }
+  document.getElementById('copyStable').onclick = function () { copy(document.getElementById('stable').textContent, this); };
+  document.getElementById('copyPinned').onclick = function () { copy(document.getElementById('pinned').textContent, this); };
+
+  fetch('data/latest.json').then(function (r) { return r.json(); }).then(function (d) {
+    document.getElementById('version').textContent = d.version;
+    document.getElementById('catname').textContent = d.name || '';
+    document.getElementById('pinned').textContent = d.pinnedRaw;
+  }).catch(function () {});
+
+  fetch('data/manifest-report.json').then(function (r) { return r.json(); }).then(function (r) {
+    var counts = r.counts || {};
+    var html = '';
+    [['enabled','Habilitados'],['disabled','Desabilitados'],['off','Offline'],['invalid','Inválidos']].forEach(function (item) {
+      html += '<div class="stat"><span class="label">' + item[1] + '</span><b>' +
+        ((counts[item[0]] || 0)) + '</b></div>';
+    });
+    document.getElementById('stats').innerHTML = html;
+  }).catch(function () {});
+</script>
+</body>
+</html>
