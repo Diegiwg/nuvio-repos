@@ -1,0 +1,30 @@
+{
+  "id": "ms-youflex",
+  "site": "Youflex",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T13:48:00.000Z",
+  "domainsTestados": [
+    "youflex.top",
+    "tvserver2.skool2.workers.dev"
+  ],
+  "endpoints": [
+    "https://youflex.top/",
+    "https://youflex.top/watch",
+    "https://youflex.top/search",
+    "https://api.themoviedb.org/3/search/multi?api_key=<public-chunk-key>&query=<title>",
+    "https://tvserver2.skool2.workers.dev?destination=<encoded-url>",
+    "https://cors.erynith.workers.dev"
+  ],
+  "notes": "Without a browser User-Agent Cloudflare answers HTTP 403; with a normal Chrome User-Agent the Next.js home page renders (HTTP 200) but its catalog is stored in a compressed __NEXT_DATA__ blob. The /watch page chunks reveal a real TMDB API key and a rotating set of *.workers.dev CORS relays; relay URLs are generated at runtime with encoded/obfuscated keys and the chunk also lists embed-only players (111movies.net, cinesrc.st, embedmaster.link, ...). No stable site-owned playback endpoint or direct .m3u8/mp4 URL was observed in server responses, so getPlayableStreams returns [] with a TODO and no embed/iframe is returned as a stream. English-language movies and TV series. Status downgraded to unverified until a real direct media route is identified.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
+}
