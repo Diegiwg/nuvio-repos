@@ -2,11 +2,26 @@
   "id": "thugtv",
   "site": "ThugTV",
   "status": "verified",
-  "checkedAt": "2026-11-28T00:00:00Z",
-  "domainsTestados": ["thugtv.st"],
-  "endpoints": ["GET /api/tmdb/search?q=", "GET /api/stream/movie/<tmdbId>", "GET /api/stream/tv/<tmdbId>/<s>/<e>"],
-  "notes": "A real test returned HLS sources (e.g. img1.hscow.com/.../index.m3u8) with quality and variants.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["m3u8"]
+  "checkedAt": "2026-11-29T01:42:27Z",
+  "domainsTestados": [
+    "thugtv.st",
+    "www.thugtv.online"
+  ],
+  "endpoints": [
+    "GET /api/tmdb/search?q=",
+    "GET /api/stream/movie/<tmdbId>",
+    "GET /api/stream/tv/<tmdbId>/<s>/<e>"
+  ],
+  "notes": "Live search for 'Breaking Bad' returned media_type tv (1396) and movie rows, and both stream endpoints returned direct HLS sources. The Citadel URLs from movie 559969 and TV 1396 S01E01 were fetched with HTTP 200 and an #EXTM3U playlist. Source labels, qualityVariants (720p/480p), audioStreams and subtitle tracks are exposed by the API and are mapped into the streams. Embed-type rows are player pages and resolver rows have an empty url, so neither is returned. The alternative Velvet mirror answered HTTP 503 from this IP. URLs carry signed Expires tickets of about 3 hours, so pre-fetch is disabled. www.thugtv.online redirects to the canonical thugtv.st. Site UI and TMDB metadata are English; per-track languages are audio/subtitle renditions, not the catalogue locale.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en"
+  ],
+  "formats": [
+    "m3u8"
+  ]
 }
