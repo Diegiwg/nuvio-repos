@@ -1,8 +1,8 @@
 {
   "id": "kaizoku",
   "site": "Kaizoku",
-  "status": "verified",
-  "checkedAt": "2026-11-28T22:49:56Z",
+  "status": "unverified",
+  "checkedAt": "2026-11-29T08:09:01Z",
   "domainsTestados": [
     "kaizoku.site",
     "api.kaizoku.site",
@@ -15,8 +15,18 @@
     "https://api.kaizoku.site/api/catalog/torrents?kind=<movie|tv>&id=<tmdbId>",
     "https://movies.kaizoku.site/watch/movie/<tmdbId>"
   ],
-  "notes": "Real search confirmed: /api/catalog/search?q=The Matrix returned 20 results with catalog=tmdb; /api/catalog/movie/603 and /api/catalog/tv/1396 return details; /api/catalog/torrents?kind=movie&id=603 returned 266 torrents (magnet links). Since Nuvio only accepts http(s) URLs, the provider uses the player page movies.kaizoku.site/watch/movie/<id> (observed with HTTP 200) when torrents are available.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["embed", "magnet"]
+  "notes": "Downgraded from verified to unverified: search and metadata are real, but no playable HTTP media was ever observed. /api/catalog/search?q=The Matrix returned 20 tmdb movie/tv rows (id 603 etc.); /api/catalog/movie/603 and /api/catalog/tv/1396 returned real details (genres, runtimeMinutes, tagline, nested cast); /api/catalog/torrents?kind=movie&id=603 returned 266 rows that only contain magnet:?xt=urn:btih links plus quality/size/seeders/infoHash/fileIdx. kind=anime with an itasha id is rejected (ZodError: expected movie|tv, numeric id), so the documented playback chain is TMDB movie/tv only even though a Naruto search also returned itasha/anime rows with native Japanese titles. The movies.kaizoku.site/watch/movie/603 page answers HTTP 200 but is an HTML SPA: no .m3u8/.mp4 URL appears in its HTML or player bundles, and its 'Download via stream' action hands the magnet to a desktop-library IPC action. supportedTypes ['movie','tv'] reflects the endpoints that accept a kind; contentLanguage ['en','ja'] reflects the English UI/primary TMDB titles and the observed Japanese native anime titles; formats ['magnet','embed'] records the only URL kinds seen, neither playable. allow_pre_fetch is false and getStreams() returns [] with a TODO in getPlayableStreams(): an embed page or magnet must never be returned as a stream.",
+  "version": "0.1.1",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "contentLanguage": [
+    "en",
+    "ja"
+  ],
+  "formats": [
+    "magnet",
+    "embed"
+  ]
 }
