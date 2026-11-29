@@ -2,16 +2,28 @@
   "id": "ds-subsl",
   "site": "SubSL",
   "status": "verified",
-  "checkedAt": "2026-11-28T23:03:17.000Z",
-  "domainsTestados": ["subsl.top", "arrangement-devel-holiday-significant.trycloudflare.com"],
-  "endpoints": [
-    "https://subsl.top/search?q=interstellar",
-    "https://arrangement-devel-holiday-significant.trycloudflare.com/movies/search/?title=avatar&genre=all&skip=0&limit=10",
-    "https://arrangement-devel-holiday-significant.trycloudflare.com/tvshows/search/?title=breaking%20bad&genre=all&skip=0&limit=1",
-    "https://subsl.top/_next/static/chunks/app/search/page-53cfe77472e80428.js"
+  "checkedAt": "2026-11-29T04:35:00.000Z",
+  "domainsTestados": [
+    "subsl.top",
+    "arrangement-devel-holiday-significant.trycloudflare.com",
+    "scontent-bom5-2.xx.fbcdn.net"
   ],
-  "notes": "Next.js SPA. O backend real foi extraido do chunk app/search/page-53cfe77472e80428.js (tunel trycloudflare.com). GET /movies/search/?title=&genre=all&skip=0&limit=10 e GET /tvshows/search/?title= responderam JSON real: filmes trazem movie_links[].url/.quality e series trazem seasons[].episodes[].video_link, ambos URLs mp4 diretos em scontent-*.fbcdn.net (HTTP 200). Provider implementa busca e streams para movie e tv; teste local retornou 1 stream para Avatar e 1 para Breaking Bad S1E1.",
-  "version": "0.1.0",
-  "supportedTypes": ["movie", "tv"],
-  "formats": ["mp4"]
+  "endpoints": [
+    "GET https://arrangement-devel-holiday-significant.trycloudflare.com/movies/search/?title=<title>&genre=all&skip=0&limit=10 -> {total, movies[]} with title, imdb_code, year, rating, description, image_link, backdrop_path, subtitles (.srt) and movie_links[].url/.quality",
+    "GET https://arrangement-devel-holiday-significant.trycloudflare.com/tvshows/search/?title=<title>&genre=all&skip=0&limit=10 -> {total, tv_shows[]} with title, imdb_code, year, genre[], rating, description and seasons[].episodes[].video_link/.title/.episode_number",
+    "GET https://subsl.top/search?q=interstellar -> Next.js SPA shell (<html lang=\"en\">)",
+    "GET https://subsl.top/_next/static/chunks/app/search/page-53cfe77472e80428.js -> chunk that exposes the real API host"
+  ],
+  "notes": "TypeScript migration with studied metadata. SubSL is a Next.js SPA; the real search API host was extracted from the app/search/page-*.js chunk and is a temporary trycloudflare tunnel (documented risk: if the tunnel expires, search returns no media and the provider returns []). Live re-check on 2026-11-29: GET /movies/search/?title=avatar answered HTTP 200 with 3 real movie rows (Avatar 2009, tt0499549, movie_links[].quality '720P' and a direct scontent-*.fbcdn.net .mp4 URL); GET /tvshows/search/?title=breaking bad answered HTTP 200 with Breaking Bad plus 5 seasons and real per-episode video_link mp4 URLs, titles and descriptions. A ranged GET on the Avatar link returned HTTP 206, content-type video/mp4, ~657 MB and the ftyp/isom MP4 box, so direct media was observed (status stays verified). supportedTypes ['movie','tv'] is observed from both search routes; contentLanguage ['en'] comes from the site's <html lang=\"en\">, English UI and English TMDB-style descriptions (the .srt files are per-title subtitle tracks, not the catalogue language); formats ['mp4'] reflects every observed media URL (no m3u8 was seen). The FB CDN URLs are signed (`oh`, `oe` hex expiry, currently ~3 days) and very large, so allow_pre_fetch is false and no URL is probed; the real `bitrate` and remaining `oe` TTL are rendered as technical metadata in the rich name. enrichMetadata maps only observed fields (server host, quality, bitrate, signed-URL TTL, measured search latency, IMDb id, .srt subtitle file) and formatName keeps technical info only. The movie resolution is the site's own '720P'; TV episode rows expose no resolution, so they stay honestly labelled 'auto' instead of inventing one. Player/embed pages are never returned as streams.",
+  "version": "0.2.0",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "formats": [
+    "mp4"
+  ],
+  "contentLanguage": [
+    "en"
+  ]
 }
