@@ -168,6 +168,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
     },
     {
+      "id": "br-brflix",
+      "name": "BRFLIX",
+      "description": "[verified] brflix.lat. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/br-brflix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
+    },
+    {
       "id": "ms-candlestream",
       "name": "CandleStream",
       "description": "[verified] candlestream.xyz. verified and online",
@@ -329,26 +350,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
-    },
-    {
-      "id": "ds-hollymoviehd",
-      "name": "HollyMovieHD",
-      "description": "[verified] hollymoviehd.cc. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-hollymoviehd.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=hollymoviehd.cc&sz=128"
     },
     {
       "id": "br-kairou",
@@ -776,6 +777,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
     },
     {
+      "id": "br-brflix",
+      "name": "BRFLIX",
+      "description": "[verified] brflix.lat. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/br-brflix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
+    },
+    {
       "id": "ms-candlestream",
       "name": "CandleStream",
       "description": "[verified] candlestream.xyz. verified and online",
@@ -937,26 +959,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
-    },
-    {
-      "id": "ds-hollymoviehd",
-      "name": "HollyMovieHD",
-      "description": "[verified] hollymoviehd.cc. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-hollymoviehd.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=hollymoviehd.cc&sz=128"
     },
     {
       "id": "br-kairou",
