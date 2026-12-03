@@ -1,10 +1,10 @@
 {
   "version": "1.19.0",
   "name": "30 of 30 - Diegiwg Provider's",
-  "commit": "92c9ab77fee886a7e1ca33621a9dada5cf3e11aa",
-  "shortCommit": "92c9ab7",
+  "commit": "622a4383811e427dc2cbd234221556549b3a8213",
+  "shortCommit": "622a438",
   "stableManifest": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@main/manifest.json",
-  "pinnedRaw": "https://raw.githubusercontent.com/Diegiwg/nuvio-repos/92c9ab77fee886a7e1ca33621a9dada5cf3e11aa/manifest.json",
-  "pinnedJsDelivr": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@92c9ab77fee886a7e1ca33621a9dada5cf3e11aa/manifest.json",
-  "updatedAt": "2026-12-02T02:41:57.645Z"
+  "pinnedRaw": "https://raw.githubusercontent.com/Diegiwg/nuvio-repos/622a4383811e427dc2cbd234221556549b3a8213/manifest.json",
+  "pinnedJsDelivr": "https://cdn.jsdelivr.net/gh/Diegiwg/nuvio-repos@622a4383811e427dc2cbd234221556549b3a8213/manifest.json",
+  "updatedAt": "2026-12-03T07:31:20.019Z"
 }
