@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "name": "30 of 30 - Diegiwg Provider's",
+  "name": "29 of 29 - Diegiwg Provider's",
   "version": "1.19.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
@@ -64,28 +64,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=aloso.vercel.app&sz=128"
-    },
-    {
-      "id": "ms-anicine",
-      "name": "AniCine",
-      "description": "[verified] anicine.live. verified and online",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "anime"
-      ],
-      "filename": "build/providers/ms-anicine.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=anicine.live&sz=128"
     },
     {
       "id": "ds-arc018",
@@ -672,28 +650,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=aloso.vercel.app&sz=128"
-    },
-    {
-      "id": "ms-anicine",
-      "name": "AniCine",
-      "description": "[verified] anicine.live. verified and online",
-      "version": "0.1.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv",
-        "anime"
-      ],
-      "filename": "build/providers/ms-anicine.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en",
-        "ja"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=anicine.live&sz=128"
     },
     {
       "id": "ds-arc018",
