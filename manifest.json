@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "name": "29 of 29 - Diegiwg Provider's",
+  "name": "28 of 28 - Diegiwg Provider's",
   "version": "1.19.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
@@ -144,6 +144,27 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
+    },
+    {
+      "id": "br-brflix",
+      "name": "BRFLIX",
+      "description": "[verified] brflix.lat. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/br-brflix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
     },
     {
       "id": "ms-candlestream",
@@ -309,26 +330,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
     },
     {
-      "id": "ds-hollymoviehd",
-      "name": "HollyMovieHD",
-      "description": "[verified] hollymoviehd.cc. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-hollymoviehd.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=hollymoviehd.cc&sz=128"
-    },
-    {
       "id": "br-kairou",
       "name": "Kairou",
       "description": "[verified] kairou.space. verified and online",
@@ -348,26 +349,6 @@
         "pt-BR"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=kairou.space&sz=128"
-    },
-    {
-      "id": "ds-lookmovie",
-      "name": "LookMovie",
-      "description": "[verified] lookmovie2.to. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-lookmovie.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
     },
     {
       "id": "moonflix",
@@ -732,6 +713,27 @@
       "logo": "https://www.google.com/s2/favicons?domain=bingr.st&sz=128"
     },
     {
+      "id": "br-brflix",
+      "name": "BRFLIX",
+      "description": "[verified] brflix.lat. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/br-brflix.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "pt-BR"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=brflix.lat&sz=128"
+    },
+    {
       "id": "ms-candlestream",
       "name": "CandleStream",
       "description": "[verified] candlestream.xyz. verified and online",
@@ -895,26 +897,6 @@
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
     },
     {
-      "id": "ds-hollymoviehd",
-      "name": "HollyMovieHD",
-      "description": "[verified] hollymoviehd.cc. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-hollymoviehd.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=hollymoviehd.cc&sz=128"
-    },
-    {
       "id": "br-kairou",
       "name": "Kairou",
       "description": "[verified] kairou.space. verified and online",
@@ -934,26 +916,6 @@
         "pt-BR"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=kairou.space&sz=128"
-    },
-    {
-      "id": "ds-lookmovie",
-      "name": "LookMovie",
-      "description": "[verified] lookmovie2.to. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-lookmovie.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
     },
     {
       "id": "moonflix",
