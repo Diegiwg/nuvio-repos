@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "name": "29 of 29 - Diegiwg Provider's",
+  "name": "28 of 28 - Diegiwg Provider's",
   "version": "1.19.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
@@ -368,26 +368,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
-    },
-    {
-      "id": "moonflix",
-      "name": "Moonflix",
-      "description": "[verified] moonflix.website. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/moonflix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=moonflix.website&sz=128"
     },
     {
       "id": "movienerds",
@@ -954,26 +934,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
-    },
-    {
-      "id": "moonflix",
-      "name": "Moonflix",
-      "description": "[verified] moonflix.website. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/moonflix.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=moonflix.website&sz=128"
     },
     {
       "id": "movienerds",
