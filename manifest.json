@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "name": "29 of 29 - Diegiwg Provider's",
+  "name": "28 of 28 - Diegiwg Provider's",
   "version": "1.19.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
@@ -24,26 +24,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=7movies.ws&sz=128"
-    },
-    {
-      "id": "ds-abibli",
-      "name": "Abibli",
-      "description": "[verified] abibli.com. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-abibli.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=abibli.com&sz=128"
     },
     {
       "id": "ms-aloso",
@@ -610,26 +590,6 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=7movies.ws&sz=128"
-    },
-    {
-      "id": "ds-abibli",
-      "name": "Abibli",
-      "description": "[verified] abibli.com. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-abibli.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=abibli.com&sz=128"
     },
     {
       "id": "ms-aloso",
