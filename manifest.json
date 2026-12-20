@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "name": "27 of 27 - Diegiwg Provider's",
+  "name": "28 of 28 - Diegiwg Provider's",
   "version": "1.19.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
@@ -548,6 +548,26 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=vaultplayer.co.uk&sz=128"
+    },
+    {
+      "id": "vumeto",
+      "name": "Vumeto",
+      "description": "[verified] vumeto.live. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/vumeto.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vumeto.live&sz=128"
     }
   ],
   "scrapers": [
@@ -1094,6 +1114,26 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=vaultplayer.co.uk&sz=128"
+    },
+    {
+      "id": "vumeto",
+      "name": "Vumeto",
+      "description": "[verified] vumeto.live. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/vumeto.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vumeto.live&sz=128"
     }
   ]
 }
