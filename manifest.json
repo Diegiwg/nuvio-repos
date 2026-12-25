@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "name": "25 of 25 - Diegiwg Provider's",
+  "name": "27 of 27 - Diegiwg Provider's",
   "version": "1.19.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
@@ -247,6 +247,28 @@
       "logo": "https://www.google.com/s2/favicons?domain=flyflix.app&sz=128"
     },
     {
+      "id": "framextv",
+      "name": "frameXTV",
+      "description": "[verified] framextv.cc. verified and online",
+      "version": "1.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/framextv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en",
+        "hi"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=framextv.cc&sz=128"
+    },
+    {
       "id": "ds-fusion-movies",
       "name": "Fusion Movies",
       "description": "[verified] www4.fusionmovies.to. verified and online",
@@ -265,6 +287,26 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
+    },
+    {
+      "id": "ds-hollymoviehd",
+      "name": "HollyMovieHD",
+      "description": "[verified] hollymoviehd.cc. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ds-hollymoviehd.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=hollymoviehd.cc&sz=128"
     },
     {
       "id": "br-kairou",
@@ -751,6 +793,28 @@
       "logo": "https://www.google.com/s2/favicons?domain=flyflix.app&sz=128"
     },
     {
+      "id": "framextv",
+      "name": "frameXTV",
+      "description": "[verified] framextv.cc. verified and online",
+      "version": "1.1.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/framextv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en",
+        "hi"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=framextv.cc&sz=128"
+    },
+    {
       "id": "ds-fusion-movies",
       "name": "Fusion Movies",
       "description": "[verified] www4.fusionmovies.to. verified and online",
@@ -769,6 +833,26 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=www4.fusionmovies.to&sz=128"
+    },
+    {
+      "id": "ds-hollymoviehd",
+      "name": "HollyMovieHD",
+      "description": "[verified] hollymoviehd.cc. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ds-hollymoviehd.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=hollymoviehd.cc&sz=128"
     },
     {
       "id": "br-kairou",
