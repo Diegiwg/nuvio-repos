@@ -6,26 +6,6 @@
   "author": "nuvio-stream-aggregators",
   "providers": [
     {
-      "id": "7movies",
-      "name": "7Movies",
-      "description": "[verified] 7movies.ws. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/7movies.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=7movies.ws&sz=128"
-    },
-    {
       "id": "ms-aloso",
       "name": "Aloso",
       "description": "[verified] aloso.vercel.app. verified and online",
@@ -488,6 +468,26 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=rivo.st&sz=128"
+    },
+    {
+      "id": "ds-subsl",
+      "name": "SubSL",
+      "description": "[verified] subsl.top. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ds-subsl.js",
+      "enabled": true,
+      "formats": [
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=subsl.top&sz=128"
     },
     {
       "id": "thugtv",
@@ -552,26 +552,6 @@
   ],
   "scrapers": [
     {
-      "id": "7movies",
-      "name": "7Movies",
-      "description": "[verified] 7movies.ws. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/7movies.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=7movies.ws&sz=128"
-    },
-    {
       "id": "ms-aloso",
       "name": "Aloso",
       "description": "[verified] aloso.vercel.app. verified and online",
@@ -1034,6 +1014,26 @@
         "en"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=rivo.st&sz=128"
+    },
+    {
+      "id": "ds-subsl",
+      "name": "SubSL",
+      "description": "[verified] subsl.top. verified and online",
+      "version": "0.2.0",
+      "author": "nuvio-stream-aggregators",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "build/providers/ds-subsl.js",
+      "enabled": true,
+      "formats": [
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=subsl.top&sz=128"
     },
     {
       "id": "thugtv",
