@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "name": "27 of 27 - Diegiwg Provider's",
+  "name": "26 of 26 - Diegiwg Provider's",
   "version": "1.19.0",
   "description": "Dedicated scrapers for FMHY aggregators. Offline or invalid sites are flagged in data/manifest-report.json and left out of the manifest.",
   "author": "nuvio-stream-aggregators",
@@ -308,26 +308,6 @@
         "pt-BR"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=kairou.space&sz=128"
-    },
-    {
-      "id": "ds-lookmovie",
-      "name": "LookMovie",
-      "description": "[verified] lookmovie2.to. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-lookmovie.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
     },
     {
       "id": "moonflix",
@@ -854,26 +834,6 @@
         "pt-BR"
       ],
       "logo": "https://www.google.com/s2/favicons?domain=kairou.space&sz=128"
-    },
-    {
-      "id": "ds-lookmovie",
-      "name": "LookMovie",
-      "description": "[verified] lookmovie2.to. verified and online",
-      "version": "0.2.0",
-      "author": "nuvio-stream-aggregators",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "build/providers/ds-lookmovie.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=lookmovie2.to&sz=128"
     },
     {
       "id": "moonflix",
